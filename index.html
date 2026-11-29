@@ -11433,7 +11433,7 @@
       const mathFormulas = {
         asl: {
           html: `<div style="line-height: 1.8;">
-                   ℒ<sub>ASL</sub>(&theta;) = <span style="font-size: 1.25em;">&frac1N;</span> &sum;<sub>i=1</sub><sup>N</sup> &rho;<sub>&tau;</sub>(y<sub>i</sub> &minus; f<sub>&theta;</sub>(x<sub>i</sub>)) + &lambda; ||&theta;||<sub>2</sub><sup>2</sup>
+                   ℒ<sub>ASL</sub>(&theta;) = <span style="font-size: 1.25em;"><sup>1</sup>&frasl;<sub>N</sub></span> &sum;<sub>i=1</sub><sup>N</sup> &rho;<sub>&tau;</sub>(y<sub>i</sub> &minus; f<sub>&theta;</sub>(x<sub>i</sub>)) + &lambda; ||&theta;||<sub>2</sub><sup>2</sup>
                  </div>
                  <div style="font-size: 13px; color: var(--text-muted); margin-top: 10px; font-family: 'PocketGull', sans-serif;">
                    Asymmetric Laplace Pinball Quantile Loss (&tau; = 0.50 median, &tau; = 0.95 extreme upper bound)
@@ -11443,7 +11443,7 @@
         enzyme: {
           html: `<div style="line-height: 1.8;">
                    v = <span style="font-size: 1.15em;">(V<sub>max</sub> [S]) / (K<sub>m</sub> + [S])</span> &nbsp;&hArr;&nbsp; 
-                   <span style="font-size: 1.15em;">&frac1v;</span> = (<span style="font-size: 1.15em;">K<sub>m</sub> / V<sub>max</sub></span>) &middot; <span style="font-size: 1.15em;">&frac1{[S]}</span> + <span style="font-size: 1.15em;">&frac1{V<sub>max</sub>}</span>
+                   <span style="font-size: 1.15em;"><sup>1</sup>&frasl;<sub>v</sub></span> = (<span style="font-size: 1.15em;">K<sub>m</sub> / V<sub>max</sub></span>) &middot; <span style="font-size: 1.15em;"><sup>1</sup>&frasl;<sub>[S]</sub></span> + <span style="font-size: 1.15em;"><sup>1</sup>&frasl;<sub>V<sub>max</sub></sub></span>
                  </div>
                  <div style="font-size: 13px; color: var(--text-muted); margin-top: 10px; font-family: 'PocketGull', sans-serif;">
                    Michaelis-Menten & Lineweaver-Burk Double-Reciprocal Enzyme Saturation Kinetics

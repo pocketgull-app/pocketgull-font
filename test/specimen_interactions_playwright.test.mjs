@@ -80,7 +80,7 @@ function createLocalServer() {
 const BROWSERS = [
   { name: 'Chromium', launcher: chromium },
   { name: 'Firefox', launcher: firefox },
-  { name: 'WebKit', launcher: webkit }
+  ...(process.platform === 'win32' ? [] : [{ name: 'WebKit', launcher: webkit }])
 ];
 
 for (const { name: browserName, launcher } of BROWSERS) {
