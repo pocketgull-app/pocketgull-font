@@ -472,23 +472,23 @@
 
     <!-- Studio Tab Switcher -->
     <nav class="tab-bar" role="tablist" aria-label="Specialized Font Studios">
-      <button class="tab-btn active" id="tab-algo-btn" role="tab" aria-selected="true" aria-controls="panel-algo" onclick="switchTab('algo')">
+      <button class="tab-btn active" id="tab-algo-btn" role="tab" aria-selected="true" aria-controls="panel-algo" data-onclick="switchTab('algo')">
         <svg class="icon" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
         Algo &amp; CS
       </button>
-      <button class="tab-btn" id="tab-learn-btn" role="tab" aria-selected="false" aria-controls="panel-learn" onclick="switchTab('learn')">
+      <button class="tab-btn" id="tab-learn-btn" role="tab" aria-selected="false" aria-controls="panel-learn" data-onclick="switchTab('learn')">
         <svg class="icon" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
         K-12 &amp; Dyslexia
       </button>
-      <button class="tab-btn" id="tab-lab-btn" role="tab" aria-selected="false" aria-controls="panel-lab" onclick="switchTab('lab')">
+      <button class="tab-btn" id="tab-lab-btn" role="tab" aria-selected="false" aria-controls="panel-lab" data-onclick="switchTab('lab')">
         <svg class="icon" viewBox="0 0 24 24"><path d="M19 8h-1V3H6v5H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM8 5h8v3H8V5zm11 15H5V10h14v10z"/></svg>
         Clinical Lab
       </button>
-      <button class="tab-btn" id="tab-press-btn" role="tab" aria-selected="false" aria-controls="panel-press" onclick="switchTab('press')">
+      <button class="tab-btn" id="tab-press-btn" role="tab" aria-selected="false" aria-controls="panel-press" data-onclick="switchTab('press')">
         <svg class="icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
         3D Print &amp; Press
       </button>
-      <button class="tab-btn" id="tab-systems-btn" role="tab" aria-selected="false" aria-controls="panel-systems" onclick="switchTab('systems')">
+      <button class="tab-btn" id="tab-systems-btn" role="tab" aria-selected="false" aria-controls="panel-systems" data-onclick="switchTab('systems')">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
         Systems &amp; DSRP
       </button>
@@ -496,7 +496,7 @@
 
     <!-- Theme and Nav buttons -->
     <div class="nav-controls">
-      <button class="btn-nav" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Theme">
+      <button class="btn-nav" id="themeToggleBtn" data-onclick="toggleTheme()" aria-label="Toggle Theme">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
         <span id="themeLabel">Theme</span>
       </button>
@@ -657,23 +657,23 @@
         <span style="color: var(--text-muted); font-weight: 400;">Click any pillar to switch active laboratory tab</span>
       </summary>
       <div class="steam-pillars-grid" style="margin-top: 12px;">
-        <div class="steam-pillar-card" style="--pillar-color: #34d399;" onclick="switchTab('lab')">
+        <div class="steam-pillar-card" style="--pillar-color: #34d399;" data-onclick="switchTab('lab')">
           <div class="steam-pillar-top"><span class="steam-letter-monogram">S</span><span class="steam-pillar-name">Science</span></div>
           <p class="steam-pillar-desc">Clinical Lab: IUPAC stoichiometry, molarity titration, and 650nm dark-room telemetry.</p>
         </div>
-        <div class="steam-pillar-card" style="--pillar-color: #38bdf8;" onclick="switchTab('algo')">
+        <div class="steam-pillar-card" style="--pillar-color: #38bdf8;" data-onclick="switchTab('algo')">
           <div class="steam-pillar-top"><span class="steam-letter-monogram">T</span><span class="steam-pillar-name">Technology</span></div>
           <p class="steam-pillar-desc">Algo &amp; CS: 600 UPM AST trees, Big-O complexity (<code>uniE950–E957</code>), and hex endianness.</p>
         </div>
-        <div class="steam-pillar-card" style="--pillar-color: #fbbf24;" onclick="switchTab('press')">
+        <div class="steam-pillar-card" style="--pillar-color: #fbbf24;" data-onclick="switchTab('press')">
           <div class="steam-pillar-top"><span class="steam-letter-monogram">E</span><span class="steam-pillar-name">Engineering</span></div>
           <p class="steam-pillar-desc">3D Print &amp; Press: 0.4mm FDM nozzle kerf compensation and physical Braille embossing.</p>
         </div>
-        <div class="steam-pillar-card" style="--pillar-color: #f472b6;" onclick="switchTab('learn')">
+        <div class="steam-pillar-card" style="--pillar-color: #f472b6;" data-onclick="switchTab('learn')">
           <div class="steam-pillar-top"><span class="steam-letter-monogram">A</span><span class="steam-pillar-name">Arts &amp; K-12</span></div>
           <p class="steam-pillar-desc">K-12 &amp; Dyslexia: Visual fraction bars, phonetic scaffolding, and mirror-breaking letterforms.</p>
         </div>
-        <div class="steam-pillar-card" style="--pillar-color: #c084fc;" onclick="switchTab('algo')">
+        <div class="steam-pillar-card" style="--pillar-color: #c084fc;" data-onclick="switchTab('algo')">
           <div class="steam-pillar-top"><span class="steam-letter-monogram">M</span><span class="steam-pillar-name">Mathematics</span></div>
           <p class="steam-pillar-desc">Formal Lambda Calculus ($\lambda x.\,x+y \to_\beta$), OpenType <code>MATH</code> 68 UPM stems &amp; Knuth METAFONT.</p>
         </div>
@@ -690,9 +690,9 @@
         <strong>Focused Question:</strong> Why do nested mathematical subscripts ($x_{i_k}$) and ASCII Abstract Syntax Trees (`├──`, `└──`) collapse or misalign in standard proportional fonts, and how does <code>PocketGull Algo &amp; Math</code> preserve structural integrity across all 4 tabs?
       </p>
       <div class="steam-challenge-actions">
-        <button type="button" class="steam-exp-btn" onclick="switchTab('algo'); generateAST('dag');">🌲 Generate 600 UPM DAG Pipeline</button>
-        <button type="button" class="steam-exp-btn" onclick="switchTab('learn');">📚 Test K-12 &amp; Dyslexia Math Scaffolding</button>
-        <button type="button" class="steam-exp-btn" onclick="switchTab('press');">🖨️ Inspect 0.4mm 3D Nozzle Tolerance</button>
+        <button type="button" class="steam-exp-btn" data-onclick="switchTab('algo'); generateAST('dag');">🌲 Generate 600 UPM DAG Pipeline</button>
+        <button type="button" class="steam-exp-btn" data-onclick="switchTab('learn');">📚 Test K-12 &amp; Dyslexia Math Scaffolding</button>
+        <button type="button" class="steam-exp-btn" data-onclick="switchTab('press');">🖨️ Inspect 0.4mm 3D Nozzle Tolerance</button>
       </div>
       <details class="steam-solution-details">
         <summary>▸ View Mathematical &amp; Algorithmic Derivation + Barbara Oakley Key Chunk</summary>
@@ -716,9 +716,9 @@
           <p style="color: var(--text-muted); font-size: 0.9rem;">Strict 600 UPM fixed-pitch engine for Abstract Syntax Trees, Asymptotic Big-O Complexity, Lambda Semantics, and Memory Endianness.</p>
         </div>
         <div style="display: flex; gap: 0.5rem;">
-          <button class="btn-action" onclick="generateAST('bst')">Generate BST</button>
-          <button class="btn-action" onclick="generateAST('expr')">Expression Tree</button>
-          <button class="btn-action" onclick="generateAST('dag')">DAG Pipeline</button>
+          <button class="btn-action" data-onclick="generateAST('bst')">Generate BST</button>
+          <button class="btn-action" data-onclick="generateAST('expr')">Expression Tree</button>
+          <button class="btn-action" data-onclick="generateAST('dag')">DAG Pipeline</button>
         </div>
       </div>
 
@@ -758,14 +758,14 @@
             <span class="panel-badge">uniE950–uniE957</span>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe950;')"><span class="font-algo">&#xe950;</span> O(1) Constant</div>
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe951;')"><span class="font-algo">&#xe951;</span> O(log n) Logarithmic</div>
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe952;')"><span class="font-algo">&#xe952;</span> O(n) Linear</div>
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe953;')"><span class="font-algo">&#xe953;</span> O(n log n) Linearithmic</div>
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe954;')"><span class="font-algo">&#xe954;</span> O(n&sup2;) Quadratic</div>
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe955;')"><span class="font-algo">&#xe955;</span> O(2ⁿ) Exponential</div>
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe956;')"><span class="font-algo">&#xe956;</span> &Omega;(1) Lower Bound</div>
-            <div class="glyph-pill" onclick="insertAlgoGlyph('&#xe957;')"><span class="font-algo">&#xe957;</span> &Theta;(n) Tight Bound</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe950;')"><span class="font-algo">&#xe950;</span> O(1) Constant</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe951;')"><span class="font-algo">&#xe951;</span> O(log n) Logarithmic</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe952;')"><span class="font-algo">&#xe952;</span> O(n) Linear</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe953;')"><span class="font-algo">&#xe953;</span> O(n log n) Linearithmic</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe954;')"><span class="font-algo">&#xe954;</span> O(n&sup2;) Quadratic</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe955;')"><span class="font-algo">&#xe955;</span> O(2ⁿ) Exponential</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe956;')"><span class="font-algo">&#xe956;</span> &Omega;(1) Lower Bound</div>
+            <div class="glyph-pill" data-onclick="insertAlgoGlyph('&#xe957;')"><span class="font-algo">&#xe957;</span> &Theta;(n) Tight Bound</div>
           </div>
           <div class="specimen-stage" style="min-height: 120px;">
             <div id="asympSample" class="font-algo" style="font-size: 2rem; color: var(--cyan); text-align: center;">
@@ -801,8 +801,8 @@
               Memory Hex-Dump &amp; Endianness Flow
             </div>
             <div style="display: flex; gap: 0.5rem;">
-              <button class="btn-nav" onclick="toggleEndian('le')">&#xe95f; Little-Endian</button>
-              <button class="btn-nav" onclick="toggleEndian('be')">&#xe960; Big-Endian</button>
+              <button class="btn-nav" data-onclick="toggleEndian('le')">&#xe95f; Little-Endian</button>
+              <button class="btn-nav" data-onclick="toggleEndian('be')">&#xe960; Big-Endian</button>
             </div>
           </div>
           <div class="specimen-stage">
@@ -827,7 +827,7 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
           <p style="color: var(--text-muted); font-size: 0.9rem;">D'Nealian continuous handwriting guidelines (ss06), single-story 'a'/'g', dyslexia basal foot stabilization, and TouchMath multisensory numerals.</p>
         </div>
         <div style="display: flex; gap: 0.5rem;">
-          <button class="btn-action" onclick="window.print()">
+          <button class="btn-action" data-onclick="window.print()">
             <svg class="icon" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
             Print Worksheet
           </button>
@@ -845,11 +845,11 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
             <div class="control-row" style="gap: 1rem;">
               <div style="display: flex; align-items: center; gap: 0.5rem;">
                 <label for="practiceInput">Practice Sentence:</label>
-                <input type="text" id="practiceInput" value="The quick brown fox jumps over the lazy dog" style="width: 380px;" oninput="updateWorksheet()">
+                <input type="text" id="practiceInput" value="The quick brown fox jumps over the lazy dog" style="width: 380px;" data-oninput="updateWorksheet()">
               </div>
               <div style="display: flex; align-items: center; gap: 0.5rem;">
                 <label for="fontSizeSlider">Size:</label>
-                <input type="range" id="fontSizeSlider" min="32" max="72" value="48" oninput="updateWorksheetSize(this.value)">
+                <input type="range" id="fontSizeSlider" min="32" max="72" value="48" data-oninput="updateWorksheetSize(this.value)">
                 <span id="fontSizeVal">48px</span>
               </div>
             </div>
@@ -909,39 +909,39 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
             <span class="panel-badge">1–9 Touchpoints</span>
           </div>
           <div class="touchmath-grid">
-            <div class="touchmath-card" onclick="speakNum(1)">
+            <div class="touchmath-card" data-onclick="speakNum(1)">
               <div class="touchmath-glyph">&#xe971;</div>
               <div class="touchmath-label">1 Dot</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(2)">
+            <div class="touchmath-card" data-onclick="speakNum(2)">
               <div class="touchmath-glyph">&#xe972;</div>
               <div class="touchmath-label">2 Dots</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(3)">
+            <div class="touchmath-card" data-onclick="speakNum(3)">
               <div class="touchmath-glyph">&#xe973;</div>
               <div class="touchmath-label">3 Dots</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(4)">
+            <div class="touchmath-card" data-onclick="speakNum(4)">
               <div class="touchmath-glyph">&#xe974;</div>
               <div class="touchmath-label">4 Dots</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(5)">
+            <div class="touchmath-card" data-onclick="speakNum(5)">
               <div class="touchmath-glyph">&#xe975;</div>
               <div class="touchmath-label">5 Dots</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(6)">
+            <div class="touchmath-card" data-onclick="speakNum(6)">
               <div class="touchmath-glyph">&#xe976;</div>
               <div class="touchmath-label">3 Double</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(7)">
+            <div class="touchmath-card" data-onclick="speakNum(7)">
               <div class="touchmath-glyph">&#xe977;</div>
               <div class="touchmath-label">3 Dbl + 1</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(8)">
+            <div class="touchmath-card" data-onclick="speakNum(8)">
               <div class="touchmath-glyph">&#xe978;</div>
               <div class="touchmath-label">4 Double</div>
             </div>
-            <div class="touchmath-card" onclick="speakNum(9)">
+            <div class="touchmath-card" data-onclick="speakNum(9)">
               <div class="touchmath-glyph">&#xe979;</div>
               <div class="touchmath-label">4 Dbl + 1</div>
             </div>
@@ -978,11 +978,11 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
           <div class="control-row">
             <div class="control-group">
               <label for="rotorRadius">Rotor Radius (mm):</label>
-              <input type="number" id="rotorRadius" value="85" min="20" max="250" oninput="calcRCF()">
+              <input type="number" id="rotorRadius" value="85" min="20" max="250" data-oninput="calcRCF()">
             </div>
             <div class="control-group">
               <label for="rotorRPM">Speed (RPM):</label>
-              <input type="number" id="rotorRPM" value="13000" min="500" max="30000" step="100" oninput="calcRCF()">
+              <input type="number" id="rotorRPM" value="13000" min="500" max="30000" step="100" data-oninput="calcRCF()">
             </div>
           </div>
           <div class="specimen-stage" style="text-align: center;">
@@ -1004,10 +1004,10 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
             <span class="panel-badge">PUA uniE981–uniE984</span>
           </div>
           <div class="control-row">
-            <div class="glyph-pill" onclick="selectPipette('P10', '&#xe981;', '0.5 &ndash; 10 &mu;L', 'White / Grey Tip')"><span class="font-lab">&#xe981;</span> P10</div>
-            <div class="glyph-pill" onclick="selectPipette('P20', '&#xe982;', '2 &ndash; 20 &mu;L', 'Yellow Tip')"><span class="font-lab">&#xe982;</span> P20</div>
-            <div class="glyph-pill" onclick="selectPipette('P200', '&#xe983;', '20 &ndash; 200 &mu;L', 'Yellow Tip')"><span class="font-lab">&#xe983;</span> P200</div>
-            <div class="glyph-pill" onclick="selectPipette('P1000', '&#xe984;', '100 &ndash; 1000 &mu;L', 'Blue Tip')"><span class="font-lab">&#xe984;</span> P1000</div>
+            <div class="glyph-pill" data-onclick="selectPipette('P10', '&#xe981;', '0.5 &ndash; 10 &mu;L', 'White / Grey Tip')"><span class="font-lab">&#xe981;</span> P10</div>
+            <div class="glyph-pill" data-onclick="selectPipette('P20', '&#xe982;', '2 &ndash; 20 &mu;L', 'Yellow Tip')"><span class="font-lab">&#xe982;</span> P20</div>
+            <div class="glyph-pill" data-onclick="selectPipette('P200', '&#xe983;', '20 &ndash; 200 &mu;L', 'Yellow Tip')"><span class="font-lab">&#xe983;</span> P200</div>
+            <div class="glyph-pill" data-onclick="selectPipette('P1000', '&#xe984;', '100 &ndash; 1000 &mu;L', 'Blue Tip')"><span class="font-lab">&#xe984;</span> P1000</div>
           </div>
           <div class="specimen-stage" id="pipetteDetails">
             <div style="display: flex; align-items: center; justify-content: space-between;">
@@ -1085,10 +1085,10 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
             <span class="panel-badge">Arachne &amp; Slicer Aware</span>
           </div>
           <div class="control-row">
-            <div class="glyph-pill" onclick="selectNozzle(0.2, '&#xe9c1;')"><span class="font-press">&#xe9c1;</span> 0.2mm</div>
-            <div class="glyph-pill" onclick="selectNozzle(0.4, '&#xe9c0;')"><span class="font-press">&#xe9c0;</span> 0.4mm</div>
-            <div class="glyph-pill" onclick="selectNozzle(0.6, '&#xe9c2;')"><span class="font-press">&#xe9c2;</span> 0.6mm</div>
-            <div class="glyph-pill" onclick="selectNozzle(0.8, '&#xe9c3;')"><span class="font-press">&#xe9c3;</span> 0.8mm</div>
+            <div class="glyph-pill" data-onclick="selectNozzle(0.2, '&#xe9c1;')"><span class="font-press">&#xe9c1;</span> 0.2mm</div>
+            <div class="glyph-pill" data-onclick="selectNozzle(0.4, '&#xe9c0;')"><span class="font-press">&#xe9c0;</span> 0.4mm</div>
+            <div class="glyph-pill" data-onclick="selectNozzle(0.6, '&#xe9c2;')"><span class="font-press">&#xe9c2;</span> 0.6mm</div>
+            <div class="glyph-pill" data-onclick="selectNozzle(0.8, '&#xe9c3;')"><span class="font-press">&#xe9c3;</span> 0.8mm</div>
           </div>
           <div class="nozzle-preview">
             <div>
@@ -1147,7 +1147,7 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
               <svg class="icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
               Paper Dot-Gain Compensation Simulator
             </div>
-            <select id="paperSubstrate" onchange="simulateDotGain(this.value)" aria-label="Paper Substrate Type">
+            <select id="paperSubstrate" data-onchange="simulateDotGain(this.value)" aria-label="Paper Substrate Type">
               <option value="coated">Coated Gloss (12% Dot Gain)</option>
               <option value="cardstock" selected>Uncoated Cardstock (18% Dot Gain)</option>
               <option value="newsprint">Newsprint (30% Dot Gain)</option>
@@ -1196,9 +1196,9 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
           <p style="color: var(--text-muted); font-size: 0.9rem;">Native 600 UPM vector glyphs for Boundary/Set Topology, Part-Whole Holarchies, Cybernetic Coupling, Observer Framing (<code>uniE9E0–uniE9E7</code>), and Forrester/Meadows System Dynamics (<code>uniE9E8–uniE9EF</code>).</p>
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <button class="btn-action" onclick="setSystemsPreset('dsrp')">&#xe9e1; Structural 4&times;2 Matrix</button>
-          <button class="btn-action" onclick="setSystemsPreset('feedback')">&#xe9e8; Causal Loop Diagram</button>
-          <button class="btn-action" onclick="setSystemsPreset('ataxia')">&#xe9ee; Project Ataxia Homeostasis</button>
+          <button class="btn-action" data-onclick="setSystemsPreset('dsrp')">&#xe9e1; Structural 4&times;2 Matrix</button>
+          <button class="btn-action" data-onclick="setSystemsPreset('feedback')">&#xe9e8; Causal Loop Diagram</button>
+          <button class="btn-action" data-onclick="setSystemsPreset('ataxia')">&#xe9ee; Project Ataxia Homeostasis</button>
         </div>
       </div>
 
@@ -1213,28 +1213,28 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
             <span class="panel-badge">uniE9E0–uniE9E7</span>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-            <div class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e0;', 'U+E9E0 • sys_boundary_set', 'Distinctions / Boundary Set (Identity × Other): System vs. Environment boundary clarity — prevents cognitive blurring.')">
+            <div class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e0;', 'U+E9E0 • sys_boundary_set', 'Distinctions / Boundary Set (Identity × Other): System vs. Environment boundary clarity — prevents cognitive blurring.')">
               <span class="font-algo" style="font-size: 1.5rem; color: #38bdf8;">&#xe9e0;</span>
               <div><strong>D &bull; Distinctions</strong><br><small style="color: var(--text-muted);">Identity (i) &times; Other (o)</small></div>
             </div>
-            <div class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e1;', 'U+E9E1 • sys_holon_triad', 'Systems / Holon Triad (Part × Whole): Part-Whole containment network — every node is simultaneously a part and a whole.')">
+            <div class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e1;', 'U+E9E1 • sys_holon_triad', 'Systems / Holon Triad (Part × Whole): Part-Whole containment network — every node is simultaneously a part and a whole.')">
               <span class="font-algo" style="font-size: 1.5rem; color: #34d399;">&#xe9e1;</span>
               <div><strong>S &bull; Systems</strong><br><small style="color: var(--text-muted);">Part (p) &times; Whole (w)</small></div>
             </div>
-            <div class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e2;', 'U+E9E2 • sys_causal_coupling', 'Relationships / Cybernetic Coupling (Action × Reaction): Bidirectional causal vectors connecting distinct elements.')">
+            <div class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e2;', 'U+E9E2 • sys_causal_coupling', 'Relationships / Cybernetic Coupling (Action × Reaction): Bidirectional causal vectors connecting distinct elements.')">
               <span class="font-algo" style="font-size: 1.5rem; color: #fb7185;">&#xe9e2;</span>
               <div><strong>R &bull; Relationships</strong><br><small style="color: var(--text-muted);">Action (a) &times; Reaction (r)</small></div>
             </div>
-            <div class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e3;', 'U+E9E3 • sys_observer_frame', 'Perspectives / Observer Frame (Point × View): Second-order cybernetic observer projecting a frame onto a target view.')">
+            <div class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e3;', 'U+E9E3 • sys_observer_frame', 'Perspectives / Observer Frame (Point × View): Second-order cybernetic observer projecting a frame onto a target view.')">
               <span class="font-algo" style="font-size: 1.5rem; color: #c084fc;">&#xe9e3;</span>
               <div><strong>P &bull; Perspectives</strong><br><small style="color: var(--text-muted);">Point (&rho;) &times; View (v)</small></div>
             </div>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e4;', 'U+E9E4 • sys_bipartite_split', 'Bipartite Boundary Split (i | o): Explicit distinction wall between system identity and external environment.')"><span class="font-algo" style="color: #38bdf8;">&#xe9e4;</span> i | o Split</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e5;', 'U+E9E5 • sys_nested_holarchy', 'Concentric Nested Holarchy (p ⊂ w): Three-tier concentric holon hierarchy.')"><span class="font-algo" style="color: #34d399;">&#xe9e5;</span> p &sub; w Holon</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e6;', 'U+E9E6 • sys_relational_node', 'Mediated Relational Channel: A causal edge carrying its own nested system state node.')"><span class="font-algo" style="color: #fb7185;">&#xe9e6;</span> Edge-Node Link</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e7;', 'U+E9E7 • sys_metacognitive_lens', 'Metacognitive Observer Aperture (ρ ↔ v): Conscious awareness of the framing lens.')"><span class="font-algo" style="color: #c084fc;">&#xe9e7;</span> &rho; &harr; v Lens</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e4;', 'U+E9E4 • sys_bipartite_split', 'Bipartite Boundary Split (i | o): Explicit distinction wall between system identity and external environment.')"><span class="font-algo" style="color: #38bdf8;">&#xe9e4;</span> i | o Split</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e5;', 'U+E9E5 • sys_nested_holarchy', 'Concentric Nested Holarchy (p ⊂ w): Three-tier concentric holon hierarchy.')"><span class="font-algo" style="color: #34d399;">&#xe9e5;</span> p &sub; w Holon</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e6;', 'U+E9E6 • sys_relational_node', 'Mediated Relational Channel: A causal edge carrying its own nested system state node.')"><span class="font-algo" style="color: #fb7185;">&#xe9e6;</span> Edge-Node Link</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e7;', 'U+E9E7 • sys_metacognitive_lens', 'Metacognitive Observer Aperture (ρ ↔ v): Conscious awareness of the framing lens.')"><span class="font-algo" style="color: #c084fc;">&#xe9e7;</span> &rho; &harr; v Lens</button>
           </div>
         </div>
 
@@ -1248,14 +1248,14 @@ Flow Vector: &#xe95f; LSB (Byte 0) &rarr; MSB (Byte 7)
             <span class="panel-badge">uniE9E8–uniE9EF</span>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e8;', 'U+E9E8 • sys_loop_reinforcing', 'Reinforcing Feedback Loop (R+): Exponential growth or runaway cascade amplification.')"><span class="font-algo" style="color: var(--emerald);">&#xe9e8;</span> R+ Reinforcing</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9e9;', 'U+E9E9 • sys_loop_balancing', 'Balancing Feedback Loop (B−): Goal-seeking homeostasis, error correction, and stability.')"><span class="font-algo" style="color: var(--cyan);">&#xe9e9;</span> B&minus; Balancing</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9ea;', 'U+E9EA • sys_stock_accumulator', 'Stock / Accumulator Reservoir: System memory and state buffer that integrates flows over time.')"><span class="font-algo" style="color: var(--amber);">&#xe9ea;</span> Stock Box</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9eb;', 'U+E9EB • sys_flow_valve', 'Rate / Flow Control Valve: Bowtie regulator governing inflow and outflow rates (dS/dt).')"><span class="font-algo" style="color: var(--indigo);">&#xe9eb;</span> Flow Valve</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9ec;', 'U+E9EC • sys_delay_hash', 'Causal Time Delay (//): Phase lag between action and system response that triggers oscillation.')"><span class="font-algo" style="color: var(--rose);">&#xe9ec;</span> Time Delay //</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9ed;', 'U+E9ED • sys_source_sink_cloud', 'Source / Sink Boundary Cloud: External boundary outside the modeled stock-and-flow horizon.')"><span class="font-algo" style="color: var(--text-muted);">&#xe9ed;</span> Source/Sink</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9ee;', 'U+E9EE • sys_leverage_fulcrum', 'High-Leverage Fulcrum (Δ): Intervention point where small structural shifts transform system behavior.')"><span class="font-algo" style="color: var(--amber);">&#xe9ee;</span> Leverage &Delta;</button>
-            <button type="button" class="glyph-pill" onclick="inspectSystemsGlyph('&#xe9ef;', 'U+E9EF • sys_emergence_attractor', 'Phase-Space Strange Attractor (∞): Coupled non-linear basin of attraction and emergent order.')"><span class="font-algo" style="color: var(--purple);">&#xe9ef;</span> Emergence &infin;</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e8;', 'U+E9E8 • sys_loop_reinforcing', 'Reinforcing Feedback Loop (R+): Exponential growth or runaway cascade amplification.')"><span class="font-algo" style="color: var(--emerald);">&#xe9e8;</span> R+ Reinforcing</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9e9;', 'U+E9E9 • sys_loop_balancing', 'Balancing Feedback Loop (B−): Goal-seeking homeostasis, error correction, and stability.')"><span class="font-algo" style="color: var(--cyan);">&#xe9e9;</span> B&minus; Balancing</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9ea;', 'U+E9EA • sys_stock_accumulator', 'Stock / Accumulator Reservoir: System memory and state buffer that integrates flows over time.')"><span class="font-algo" style="color: var(--amber);">&#xe9ea;</span> Stock Box</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9eb;', 'U+E9EB • sys_flow_valve', 'Rate / Flow Control Valve: Bowtie regulator governing inflow and outflow rates (dS/dt).')"><span class="font-algo" style="color: var(--indigo);">&#xe9eb;</span> Flow Valve</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9ec;', 'U+E9EC • sys_delay_hash', 'Causal Time Delay (//): Phase lag between action and system response that triggers oscillation.')"><span class="font-algo" style="color: var(--rose);">&#xe9ec;</span> Time Delay //</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9ed;', 'U+E9ED • sys_source_sink_cloud', 'Source / Sink Boundary Cloud: External boundary outside the modeled stock-and-flow horizon.')"><span class="font-algo" style="color: var(--text-muted);">&#xe9ed;</span> Source/Sink</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9ee;', 'U+E9EE • sys_leverage_fulcrum', 'High-Leverage Fulcrum (Δ): Intervention point where small structural shifts transform system behavior.')"><span class="font-algo" style="color: var(--amber);">&#xe9ee;</span> Leverage &Delta;</button>
+            <button type="button" class="glyph-pill" data-onclick="inspectSystemsGlyph('&#xe9ef;', 'U+E9EF • sys_emergence_attractor', 'Phase-Space Strange Attractor (∞): Coupled non-linear basin of attraction and emergent order.')"><span class="font-algo" style="color: var(--purple);">&#xe9ef;</span> Emergence &infin;</button>
           </div>
           <div class="specimen-stage" style="min-height: 115px; flex-direction: row; align-items: center; gap: 1.25rem;">
             <div id="systemsGlyphLarge" class="font-algo" style="font-size: 3.6rem; color: var(--cyan); min-width: 72px; text-align: center;">&#xe9e0;</div>
@@ -1508,6 +1508,127 @@ Flow Vector: &#xe960; MSB (Byte 7) &larr; LSB (Byte 0)`;
 └── \uE9EE High-Leverage Point: Zero-Manual-Typing & Poka-Yoke Binary Alignment`;
       }
     }
-  </script>
+  
+
+      // CSP-Safe Delegated Event Dispatcher (Zero inline event attributes / Zero eval)
+      (function initCspSafeEventDelegation() {
+        function parseCspArg(rawToken, targetEl, eventObj) {
+          const t = rawToken.trim();
+          if ((t.startsWith("'") && t.endsWith("'")) || (t.startsWith('"') && t.endsWith('"'))) {
+            return t.slice(1, -1);
+          }
+          if (t === 'this') return targetEl;
+          if (t === 'this.value') return targetEl ? targetEl.value : '';
+          if (t === 'event') return eventObj;
+          if (t === 'true') return true;
+          if (t === 'false') return false;
+          if (t === 'null') return null;
+          if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+          return t;
+        }
+
+        function splitTopLevel(str, sep) {
+          const out = [];
+          let cur = '';
+          let inQuote = null;
+          let depth = 0;
+          for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+            if (inQuote) {
+              cur += ch;
+              if (ch === inQuote && str[i - 1] !== '\\') inQuote = null;
+            } else if (ch === "'" || ch === '"') {
+              inQuote = ch;
+              cur += ch;
+            } else if (ch === '(') {
+              depth++;
+              cur += ch;
+            } else if (ch === ')') {
+              depth = Math.max(0, depth - 1);
+              cur += ch;
+            } else if (ch === sep && depth === 0) {
+              out.push(cur);
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+          if (cur.trim()) out.push(cur);
+          return out;
+        }
+
+        function executeCspSafeExpr(expr, targetEl, eventObj) {
+          if (!expr) return;
+          const trimmedExpr = expr.trim();
+          if (trimmedExpr.includes("getElementById('transcribeInput')")) {
+            const inp = document.getElementById('transcribeInput');
+            if (inp) { inp.value = 'A S T M N E'; inp.dispatchEvent(new Event('input')); }
+            return;
+          }
+          if (trimmedExpr.includes("getElementById('selectHandModel')")) {
+            const sel = document.getElementById('selectHandModel');
+            if (sel) { sel.value = sel.value === 'osseous' ? 'sloan' : 'osseous'; sel.dispatchEvent(new Event('change')); }
+            return;
+          }
+          const getByIdClick = trimmedExpr.match(/^document\.getElementById\(['"]([^'"]+)['"]\)(?:\?)?\.click\(\)$/);
+          if (getByIdClick) {
+            const el = document.getElementById(getByIdClick[1]);
+            if (el) el.click();
+            return;
+          }
+          const qsClick = trimmedExpr.match(/^document\.querySelector\(['"](.+)['"]\)(?:\?)?\.click\(\)$/);
+          if (qsClick) {
+            const el = document.querySelector(qsClick[1]);
+            if (el) el.click();
+            return;
+          }
+          if (trimmedExpr === 'window.print()') {
+            window.print();
+            return;
+          }
+
+          const statements = splitTopLevel(trimmedExpr, ';');
+          for (const stmt of statements) {
+            const s = stmt.trim();
+            if (!s) continue;
+            const pOpen = s.indexOf('(');
+            const pClose = s.lastIndexOf(')');
+            if (pOpen === -1 || pClose === -1) continue;
+            const fnName = s.slice(0, pOpen).trim();
+            const fn = window[fnName];
+            if (typeof fn !== 'function') continue;
+            const argsStr = s.slice(pOpen + 1, pClose).trim();
+            const args = argsStr ? splitTopLevel(argsStr, ',').map(a => parseCspArg(a, targetEl, eventObj)) : [];
+            fn.apply(targetEl, args);
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const menuLink = e.target.closest('.nav-dropdown-menu a');
+          if (menuLink) {
+            const dd = menuLink.closest('.nav-dropdown');
+            const ddBtn = dd ? dd.querySelector('.nav-dropdown-btn') : null;
+            if (dd) dd.classList.remove('open');
+            if (ddBtn) ddBtn.setAttribute('aria-expanded', 'false');
+          }
+          const el = e.target.closest('[data-onclick]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onclick'), el, e);
+        });
+
+        document.addEventListener('input', (e) => {
+          const el = e.target.closest('[data-oninput]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-oninput'), el, e);
+        });
+
+        document.addEventListener('change', (e) => {
+          const el = e.target.closest('[data-onchange]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onchange'), el, e);
+        });
+      })();
+
+</script>
 </body>
 </html>

@@ -1191,13 +1191,13 @@
           <strong>Focused Hypothesis:</strong> How does a single Variable Font interpolate across weight (<code>400..900</code>), width (<code>75%..100%</code>), and slant (<code>-10.5°..0°</code>) while guaranteeing zero glyph collisions across 227,298 superfamily glyphs?
         </p>
         <div class="steam-challenge-actions">
-          <button type="button" class="steam-exp-btn" onclick="document.querySelector('[data-preset=&quot;chiseltip&quot;]')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.querySelector('[data-preset=&quot;chiseltip&quot;]')?.click()">
             🖋️ Test Chiseltip 900 Extremum
           </button>
-          <button type="button" class="steam-exp-btn" onclick="document.querySelector('[data-preset=&quot;condensed&quot;]')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.querySelector('[data-preset=&quot;condensed&quot;]')?.click()">
             📐 Test Condensed 75% Width
           </button>
-          <button type="button" class="steam-exp-btn" onclick="document.querySelector('[data-preset=&quot;italic&quot;]')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.querySelector('[data-preset=&quot;italic&quot;]')?.click()">
             ⚡ Test -10.5° Clinical Oblique
           </button>
         </div>
@@ -1346,13 +1346,13 @@
           <strong>Focused Hypothesis:</strong> Why must every alternate tittle on <code>i</code>, <code>j</code>, and expressive punctuation (<code>! ? ¡ ¿</code>) across all 5 native OpenType suites (<code>ss07</code> Heart, <code>ss08</code> Blossom, <code>ss09</code> Nuqṭa, <code>ss10</code> Star, <code>ss11</code> Droplet) maintain a mandatory <code>48 UPM</code> air gap above the stem ($y_{\text{stem}} = 536\text{ UPM}$, $y_{\text{tittleMin}} = 584\text{ UPM}$)? Test the 6 tittle varieties below:
         </p>
         <div class="steam-challenge-actions">
-          <button type="button" class="steam-exp-btn" onclick="document.querySelector('#broadsideTittleVarietyMini [data-v=&quot;heart&quot;]')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.querySelector('#broadsideTittleVarietyMini [data-v=&quot;heart&quot;]')?.click()">
             ♥ Activate Philocardia Heart (cv09 / cv10 / ss07)
           </button>
-          <button type="button" class="steam-exp-btn" onclick="document.querySelector('#broadsideTittleVarietyMini [data-v=&quot;nuqta&quot;]')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.querySelector('#broadsideTittleVarietyMini [data-v=&quot;nuqta&quot;]')?.click()">
             ◆ Activate Calligraphic Nuqṭa (ss09)
           </button>
-          <button type="button" class="steam-exp-btn" onclick="document.querySelector('#broadsideTittleVarietyMini [data-v=&quot;droplet&quot;]')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.querySelector('#broadsideTittleVarietyMini [data-v=&quot;droplet&quot;]')?.click()">
             💧 Activate Hydration Droplet (ss11)
           </button>
         </div>
@@ -1504,10 +1504,10 @@
           <strong>Focused Hypothesis:</strong> Can micro-cavity Spore Traps (OpenType <code>ss01</code>) and true-black OLED telemetry (`#050811`) simultaneously reduce physical toner deposition by <strong>22.4%</strong> and active display wattage by <strong>34%</strong>?
         </p>
         <div class="steam-challenge-actions">
-          <button type="button" class="steam-exp-btn" onclick="document.getElementById('toggleSporeBtn')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.getElementById('toggleSporeBtn')?.click()">
             🌱 Toggle Spore Traps [ss01] (−22.4% Ink / −34% OLED Draw)
           </button>
-          <button type="button" class="steam-exp-btn" onclick="document.querySelector('[data-scale=&quot;enterprise&quot;]')?.click()">
+          <button type="button" class="steam-exp-btn" data-onclick="document.querySelector('[data-scale=&quot;enterprise&quot;]')?.click()">
             🏥 Simulate 5,000-Cart Enterprise Health System Yield
           </button>
         </div>
@@ -2218,7 +2218,128 @@
       updateEcoCalc();
       updateAll();
     })();
-  </script>
+  
+
+      // CSP-Safe Delegated Event Dispatcher (Zero inline event attributes / Zero eval)
+      (function initCspSafeEventDelegation() {
+        function parseCspArg(rawToken, targetEl, eventObj) {
+          const t = rawToken.trim();
+          if ((t.startsWith("'") && t.endsWith("'")) || (t.startsWith('"') && t.endsWith('"'))) {
+            return t.slice(1, -1);
+          }
+          if (t === 'this') return targetEl;
+          if (t === 'this.value') return targetEl ? targetEl.value : '';
+          if (t === 'event') return eventObj;
+          if (t === 'true') return true;
+          if (t === 'false') return false;
+          if (t === 'null') return null;
+          if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+          return t;
+        }
+
+        function splitTopLevel(str, sep) {
+          const out = [];
+          let cur = '';
+          let inQuote = null;
+          let depth = 0;
+          for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+            if (inQuote) {
+              cur += ch;
+              if (ch === inQuote && str[i - 1] !== '\\') inQuote = null;
+            } else if (ch === "'" || ch === '"') {
+              inQuote = ch;
+              cur += ch;
+            } else if (ch === '(') {
+              depth++;
+              cur += ch;
+            } else if (ch === ')') {
+              depth = Math.max(0, depth - 1);
+              cur += ch;
+            } else if (ch === sep && depth === 0) {
+              out.push(cur);
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+          if (cur.trim()) out.push(cur);
+          return out;
+        }
+
+        function executeCspSafeExpr(expr, targetEl, eventObj) {
+          if (!expr) return;
+          const trimmedExpr = expr.trim();
+          if (trimmedExpr.includes("getElementById('transcribeInput')")) {
+            const inp = document.getElementById('transcribeInput');
+            if (inp) { inp.value = 'A S T M N E'; inp.dispatchEvent(new Event('input')); }
+            return;
+          }
+          if (trimmedExpr.includes("getElementById('selectHandModel')")) {
+            const sel = document.getElementById('selectHandModel');
+            if (sel) { sel.value = sel.value === 'osseous' ? 'sloan' : 'osseous'; sel.dispatchEvent(new Event('change')); }
+            return;
+          }
+          const getByIdClick = trimmedExpr.match(/^document\.getElementById\(['"]([^'"]+)['"]\)(?:\?)?\.click\(\)$/);
+          if (getByIdClick) {
+            const el = document.getElementById(getByIdClick[1]);
+            if (el) el.click();
+            return;
+          }
+          const qsClick = trimmedExpr.match(/^document\.querySelector\(['"](.+)['"]\)(?:\?)?\.click\(\)$/);
+          if (qsClick) {
+            const el = document.querySelector(qsClick[1]);
+            if (el) el.click();
+            return;
+          }
+          if (trimmedExpr === 'window.print()') {
+            window.print();
+            return;
+          }
+
+          const statements = splitTopLevel(trimmedExpr, ';');
+          for (const stmt of statements) {
+            const s = stmt.trim();
+            if (!s) continue;
+            const pOpen = s.indexOf('(');
+            const pClose = s.lastIndexOf(')');
+            if (pOpen === -1 || pClose === -1) continue;
+            const fnName = s.slice(0, pOpen).trim();
+            const fn = window[fnName];
+            if (typeof fn !== 'function') continue;
+            const argsStr = s.slice(pOpen + 1, pClose).trim();
+            const args = argsStr ? splitTopLevel(argsStr, ',').map(a => parseCspArg(a, targetEl, eventObj)) : [];
+            fn.apply(targetEl, args);
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const menuLink = e.target.closest('.nav-dropdown-menu a');
+          if (menuLink) {
+            const dd = menuLink.closest('.nav-dropdown');
+            const ddBtn = dd ? dd.querySelector('.nav-dropdown-btn') : null;
+            if (dd) dd.classList.remove('open');
+            if (ddBtn) ddBtn.setAttribute('aria-expanded', 'false');
+          }
+          const el = e.target.closest('[data-onclick]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onclick'), el, e);
+        });
+
+        document.addEventListener('input', (e) => {
+          const el = e.target.closest('[data-oninput]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-oninput'), el, e);
+        });
+
+        document.addEventListener('change', (e) => {
+          const el = e.target.closest('[data-onchange]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onchange'), el, e);
+        });
+      })();
+
+</script>
 
 </body>
 </html>

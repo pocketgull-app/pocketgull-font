@@ -200,8 +200,16 @@ test('E2E [JS Invariant]: index.html inline script compiles with 0 syntax errors
     new vm.Script(scriptCode);
   }, 'index.html inline script must compile cleanly without syntax errors');
 
-  // Verify all event handlers declared in HTML attributes are exposed on window
-  const onAttrRegex = /\bon\w+="([^"]+)"/g;
+  // Verify zero raw inline event attributes (onclick, oninput, onchange, onmouseenter, onmouseleave) exist
+  const rawInlineMatches = [...indexHtml.matchAll(/\s(on(?:click|input|change|mouseenter|mouseleave))\s*=\s*"([^"]+)"/gi)];
+  assert.equal(
+    rawInlineMatches.length,
+    0,
+    `index.html must contain zero raw inline event handler attributes (blocked by strict CSP), found ${rawInlineMatches.length}`
+  );
+
+  // Verify all CSP-safe delegated data-on* handlers are exposed on window
+  const onAttrRegex = /\bdata-on\w+="([^"]+)"/g;
   let match;
   const calledFns = new Set();
   while ((match = onAttrRegex.exec(indexHtml)) !== null) {
@@ -214,7 +222,7 @@ test('E2E [JS Invariant]: index.html inline script compiles with 0 syntax errors
   for (const fn of calledFns) {
     assert.ok(
       scriptCode.includes('window.' + fn),
-      `Function '${fn}' called from HTML attribute must be exposed on window`
+      `Function '${fn}' called from data-on* attribute must be exposed on window`
     );
   }
 });

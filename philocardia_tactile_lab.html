@@ -924,10 +924,10 @@
     </div>
 
     <div class="nav-controls">
-      <button type="button" class="nav-btn" id="btnAudioToggle" onclick="toggleAudioEngine()" aria-label="Toggle Acoustic Audio Feedback">
+      <button type="button" class="nav-btn" id="btnAudioToggle" data-onclick="toggleAudioEngine()" aria-label="Toggle Acoustic Audio Feedback">
         <span id="audioIcon">🔇</span> <span id="audioLabel">Audio: Silent</span>
       </button>
-      <button type="button" class="nav-btn" id="btnThemeToggle" onclick="cycleTheme()" aria-label="Cycle UI theme">
+      <button type="button" class="nav-btn" id="btnThemeToggle" data-onclick="cycleTheme()" aria-label="Cycle UI theme">
         🎨 <span id="themeLabel">Theme: Obsidian</span>
       </button>
       <a href="standards/PHILOCARDIC_DYNAMIC_TACTILE_BRAILLE_SPECIFICATION.md" target="_blank" class="nav-btn" style="color: var(--cyan); border-color: rgba(56,189,248,0.3);">📄 Research Spec ↗</a>
@@ -958,16 +958,16 @@
       <!-- Active Cadence Selection (Steady Rolling by Default) -->
       <div class="hero-pacing-pill-row" role="group" aria-label="Tactile Rolling Cadence Selection">
         <span style="font-family: var(--mono-stack); font-size: 0.75rem; color: var(--text-muted); margin-right: 4px;">Rolling Cadence:</span>
-        <button type="button" class="pacing-chip active" id="chipSteady" onclick="setCadence('steady')" aria-pressed="true">
+        <button type="button" class="pacing-chip active" id="chipSteady" data-onclick="setCadence('steady')" aria-pressed="true">
           🕊️ Steady Natural Roll (Rock-Solid Dots · 0 Vibration)
         </button>
-        <button type="button" class="pacing-chip" id="chipCloud" onclick="setCadence('cloud')" aria-pressed="false">
+        <button type="button" class="pacing-chip" id="chipCloud" data-onclick="setCadence('cloud')" aria-pressed="false">
           ☁️ Cloud-Soft Roll (Pure Velvet Touch · 18.2 kPa)
         </button>
-        <button type="button" class="pacing-chip" id="chipFast" onclick="setCadence('fast')" aria-pressed="false">
+        <button type="button" class="pacing-chip" id="chipFast" data-onclick="setCadence('fast')" aria-pressed="false">
           ⚡ Rapid Skim Roll (High Velocity 360 WPM)
         </button>
-        <button type="button" class="pacing-chip" id="chipStillness" onclick="setCadence('stillness')" aria-pressed="false">
+        <button type="button" class="pacing-chip" id="chipStillness" data-onclick="setCadence('stillness')" aria-pressed="false">
           🌸 Velvet Stillness (100% Pain-Free · Rest Mode)
         </button>
       </div>
@@ -1017,17 +1017,17 @@
         <div class="sensory-toolbar">
           <div class="slider-group">
             <label for="sliderPinHeight">Elevation:</label>
-            <input type="range" id="sliderPinHeight" min="15" max="65" value="48" oninput="updatePinHeight(this.value)">
+            <input type="range" id="sliderPinHeight" min="15" max="65" value="48" data-oninput="updatePinHeight(this.value)">
             <span id="lblPinHeight">0.48 mm</span>
           </div>
           <div class="slider-group">
             <label for="sliderThermal">Thermal:</label>
-            <input type="range" id="sliderThermal" min="20" max="38" step="0.5" value="33.5" oninput="updateThermal(this.value)">
+            <input type="range" id="sliderThermal" min="20" max="38" step="0.5" value="33.5" data-oninput="updateThermal(this.value)">
             <span id="lblThermal" style="color: var(--amber);">33.5°C</span>
           </div>
           <div class="slider-group">
             <label for="sliderBouma">Bouma Gap:</label>
-            <input type="range" id="sliderBouma" min="0" max="100" value="40" oninput="updateBoumaGap(this.value)">
+            <input type="range" id="sliderBouma" min="0" max="100" value="40" data-oninput="updateBoumaGap(this.value)">
             <span id="lblBouma">+0.04em</span>
           </div>
         </div>
@@ -1045,7 +1045,7 @@
 
         <div class="dimensions-list" role="list">
           <!-- Dim 1 -->
-          <div class="dim-item active" onclick="selectDimension(1)" role="listitem" tabindex="0">
+          <div class="dim-item active" data-onclick="selectDimension(1)" role="listitem" tabindex="0">
             <div class="dim-head">
               <span class="dim-title">💚 I. Cushioned Quadratic Heart-Dots</span>
               <span class="dim-num">25 UPM FILLET</span>
@@ -1056,7 +1056,7 @@
           </div>
 
           <!-- Dim 2 -->
-          <div class="dim-item" onclick="selectDimension(2)" role="listitem" tabindex="0">
+          <div class="dim-item" data-onclick="selectDimension(2)" role="listitem" tabindex="0">
             <div class="dim-head">
               <span class="dim-title">🛡️ II. Rock-Solid Tactile Stability</span>
               <span class="dim-num">0 PULSATION / ZERO CHATTER</span>
@@ -1067,7 +1067,7 @@
           </div>
 
           <!-- Dim 3 -->
-          <div class="dim-item" onclick="selectDimension(3)" role="listitem" tabindex="0">
+          <div class="dim-item" data-onclick="selectDimension(3)" role="listitem" tabindex="0">
             <div class="dim-head">
               <span class="dim-title">📈 III. Tactile Prosody &amp; Multi-Elevation</span>
               <span class="dim-num">WHISPER ↔ FORTE</span>
@@ -1078,7 +1078,7 @@
           </div>
 
           <!-- Dim 4 -->
-          <div class="dim-item" onclick="selectDimension(4)" role="listitem" tabindex="0">
+          <div class="dim-item" data-onclick="selectDimension(4)" role="listitem" tabindex="0">
             <div class="dim-head">
               <span class="dim-title">🌡️ IV. Affective Thermal Warmth</span>
               <span class="dim-num">33.5°C SKIN CONTACT</span>
@@ -1089,7 +1089,7 @@
           </div>
 
           <!-- Dim 5 -->
-          <div class="dim-item" onclick="selectDimension(5)" role="listitem" tabindex="0">
+          <div class="dim-item" data-onclick="selectDimension(5)" role="listitem" tabindex="0">
             <div class="dim-head">
               <span class="dim-title">🌬️ V. Herman Bouma Somatic Breath Waves</span>
               <span class="dim-num">4-7-8 INTERVAL</span>
@@ -1113,7 +1113,7 @@
       </div>
 
       <div class="translator-box">
-        <input type="text" id="txtTransInput" class="trans-input" value="Amoxicillin 500 mg • You are safe and loved" placeholder="Type text here..." oninput="handleTranslationInput(this.value)">
+        <input type="text" id="txtTransInput" class="trans-input" value="Amoxicillin 500 mg • You are safe and loved" placeholder="Type text here..." data-oninput="handleTranslationInput(this.value)">
 
         <div class="stage-output-area">
           <div class="braille-display-strip" id="brailleStage" aria-label="Braille output stage">
@@ -1127,10 +1127,10 @@
         <!-- Quick Insert Samples -->
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
           <span style="font-family: var(--mono-stack); font-size: 0.72rem; color: var(--text-muted);">Quick Presets:</span>
-          <button type="button" class="pacing-chip" onclick="loadSample('rx')">💊 Pediatric Amoxicillin 500 mg</button>
-          <button type="button" class="pacing-chip" onclick="loadSample('sanctuary')">🌿 Bedside Healing Sanctuary</button>
-          <button type="button" class="pacing-chip" onclick="loadSample('poetry')">📖 Rilke: Let Everything Happen</button>
-          <button type="button" class="pacing-chip" onclick="loadSample('vitals')">💚 Clinical Vitals Normal (Resting)</button>
+          <button type="button" class="pacing-chip" data-onclick="loadSample('rx')">💊 Pediatric Amoxicillin 500 mg</button>
+          <button type="button" class="pacing-chip" data-onclick="loadSample('sanctuary')">🌿 Bedside Healing Sanctuary</button>
+          <button type="button" class="pacing-chip" data-onclick="loadSample('poetry')">📖 Rilke: Let Everything Happen</button>
+          <button type="button" class="pacing-chip" data-onclick="loadSample('vitals')">💚 Clinical Vitals Normal (Resting)</button>
         </div>
       </div>
     </section>
@@ -1148,21 +1148,21 @@
       <!-- Landscape Selection Chips -->
       <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1rem;">
         <span style="font-family: var(--mono-stack); font-size: 0.72rem; color: var(--text-muted);">Master Plates:</span>
-        <button type="button" class="pacing-chip active" id="chipHoh" onclick="loadAnsciiPlate('hoh')">
+        <button type="button" class="pacing-chip active" id="chipHoh" data-onclick="loadAnsciiPlate('hoh')">
           🌲 Hoh Rainforest Cathedral (Light Shafts)
         </button>
-        <button type="button" class="pacing-chip" id="chipSea" onclick="loadAnsciiPlate('sea')">
+        <button type="button" class="pacing-chip" id="chipSea" data-onclick="loadAnsciiPlate('sea')">
           🌊 Pacific Breakers &amp; Sea Stack
         </button>
-        <button type="button" class="pacing-chip" id="chipAlvord" onclick="loadAnsciiPlate('alvord')">
+        <button type="button" class="pacing-chip" id="chipAlvord" data-onclick="loadAnsciiPlate('alvord')">
           🌌 Alvord Dark Sky &amp; Milky Way
         </button>
-        <button type="button" class="pacing-chip" id="chipOwl" onclick="loadAnsciiPlate('owl')">
+        <button type="button" class="pacing-chip" id="chipOwl" data-onclick="loadAnsciiPlate('owl')">
           🦉 Northern Saw-Whet Owl (Living Pulse)
         </button>
         <label class="pacing-chip" id="chipCustomPhoto" style="cursor: pointer;" title="Ingest any photo in-browser (Client-side HTML5 Canvas · Zero uploads)">
           📁 Ingest Custom Photo (In-Browser)
-          <input type="file" id="filePhotoUpload" accept="image/*" style="display: none;" onchange="handleCustomPhotoUpload(event)">
+          <input type="file" id="filePhotoUpload" accept="image/*" style="display: none;" data-onchange="handleCustomPhotoUpload(event)">
         </label>
       </div>
 
@@ -1170,7 +1170,7 @@
         <!-- Left: Optical Master Plate Preview & In-Browser Dropzone -->
         <div class="anscii-photo-preview-wrap" id="ansciiDropzone" title="Drag &amp; drop any image here or press Ctrl+V to paste">
           <canvas id="photoPreviewCanvas" class="anscii-canvas-preview" width="360" height="240"></canvas>
-          <div class="anscii-dropzone-overlay" id="dropzoneOverlay" onclick="document.getElementById('filePhotoUpload').click()">
+          <div class="anscii-dropzone-overlay" id="dropzoneOverlay" data-onclick="document.getElementById('filePhotoUpload').click()">
             <span style="font-size:0.75rem; color:var(--cyan); font-weight:600;">📥 Drop image here or Ctrl+V paste</span>
             <span style="font-size:0.65rem; color:var(--text-muted);">100% In-Browser · HTML5 Canvas · Private</span>
           </div>
@@ -1190,12 +1190,12 @@
 
           <div class="anscii-toolbar">
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <button type="button" class="nav-btn" onclick="copyAnsciiBraille()">📋 Copy ANSCII Text</button>
-              <button type="button" class="nav-btn" onclick="toggleAnsciiInvert()">🌗 Invert Dither</button>
-              <button type="button" class="nav-btn" onclick="streamPhotoToLathe()" title="Mount this photo as tactile texture onto the rolling lathe mandrel" style="color: var(--emerald); border-color: rgba(16, 185, 129, 0.4);">🌀 Stream to Lathe</button>
+              <button type="button" class="nav-btn" data-onclick="copyAnsciiBraille()">📋 Copy ANSCII Text</button>
+              <button type="button" class="nav-btn" data-onclick="toggleAnsciiInvert()">🌗 Invert Dither</button>
+              <button type="button" class="nav-btn" data-onclick="streamPhotoToLathe()" title="Mount this photo as tactile texture onto the rolling lathe mandrel" style="color: var(--emerald); border-color: rgba(16, 185, 129, 0.4);">🌀 Stream to Lathe</button>
               <div class="slider-group">
                 <label for="sliderAnsciiCols">Density:</label>
-                <input type="range" id="sliderAnsciiCols" min="40" max="80" value="54" oninput="updateAnsciiResolution(this.value)">
+                <input type="range" id="sliderAnsciiCols" min="40" max="80" value="54" data-oninput="updateAnsciiResolution(this.value)">
                 <span id="lblAnsciiCols">54 cols</span>
               </div>
             </div>
@@ -1244,18 +1244,18 @@
         <!-- Interactive Transport & Speed Controls -->
         <div class="rstp-controls-row">
           <div class="rstp-btn-group">
-            <button type="button" class="nav-btn rstp-play-btn" id="btnRstpPlay" onclick="toggleRstpPlay()">
+            <button type="button" class="nav-btn rstp-play-btn" id="btnRstpPlay" data-onclick="toggleRstpPlay()">
               <span id="rstpPlayIcon">▶</span> <span id="rstpPlayLabel">Start Stream</span>
             </button>
-            <button type="button" class="nav-btn" onclick="stepRstp(-1)" title="Previous Word">⏮ Step</button>
-            <button type="button" class="nav-btn" onclick="stepRstp(1)" title="Next Word">⏭ Step</button>
-            <button type="button" class="nav-btn" onclick="resetRstp()" title="Reset Stream">🔄 Reset</button>
+            <button type="button" class="nav-btn" data-onclick="stepRstp(-1)" title="Previous Word">⏮ Step</button>
+            <button type="button" class="nav-btn" data-onclick="stepRstp(1)" title="Next Word">⏭ Step</button>
+            <button type="button" class="nav-btn" data-onclick="resetRstp()" title="Reset Stream">🔄 Reset</button>
           </div>
 
           <!-- Speed Slider -->
           <div class="slider-group" style="min-width: 240px;">
             <label for="sliderWpm">Reading Velocity:</label>
-            <input type="range" id="sliderWpm" min="60" max="360" step="10" value="240" oninput="updateRstpWpm(this.value)">
+            <input type="range" id="sliderWpm" min="60" max="360" step="10" value="240" data-oninput="updateRstpWpm(this.value)">
             <span id="lblRstpWpm" style="font-weight: 700; color: var(--emerald);">240 WPM</span>
           </div>
 
@@ -1273,21 +1273,21 @@
       <div style="margin-top: 1.5rem;">
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
           <span style="font-family: var(--mono-stack); font-size: 0.72rem; color: var(--text-muted);">Story Presets:</span>
-          <button type="button" class="pacing-chip active" id="chipRstpPresetHoh" onclick="loadRstpStory('hoh')">
+          <button type="button" class="pacing-chip active" id="chipRstpPresetHoh" data-onclick="loadRstpStory('hoh')">
             🌲 Hoh Rainforest Cathedral (Phil Gear)
           </button>
-          <button type="button" class="pacing-chip" id="chipRstpPresetRx" onclick="loadRstpStory('rx')">
+          <button type="button" class="pacing-chip" id="chipRstpPresetRx" data-onclick="loadRstpStory('rx')">
             💊 Pediatric Clinical Discharge
           </button>
-          <button type="button" class="pacing-chip" id="chipRstpPresetRilke" onclick="loadRstpStory('rilke')">
+          <button type="button" class="pacing-chip" id="chipRstpPresetRilke" data-onclick="loadRstpStory('rilke')">
             📖 Rilke: Letters to a Young Poet
           </button>
-          <button type="button" class="pacing-chip" id="chipRstpPresetHeart" onclick="loadRstpStory('heart')">
+          <button type="button" class="pacing-chip" id="chipRstpPresetHeart" data-onclick="loadRstpStory('heart')">
             💚 Philocardia Sanctuary &amp; Hope
           </button>
         </div>
 
-        <textarea id="txtRstpCustomStory" class="trans-input" rows="3" style="width: 100%; resize: vertical; font-family: var(--sans-stack); font-size: 0.9rem;" placeholder="Paste any book chapter, clinical chart, or personal story to stream via RSTP..." oninput="handleCustomRstpInput(this.value)">Under the moss-draped spruce, shafts of morning light pierce the emerald cathedral. Time stands still in peaceful sanctuary.</textarea>
+        <textarea id="txtRstpCustomStory" class="trans-input" rows="3" style="width: 100%; resize: vertical; font-family: var(--sans-stack); font-size: 0.9rem;" placeholder="Paste any book chapter, clinical chart, or personal story to stream via RSTP..." data-oninput="handleCustomRstpInput(this.value)">Under the moss-draped spruce, shafts of morning light pierce the emerald cathedral. Time stands still in peaceful sanctuary.</textarea>
       </div>
 
       <!-- Real-Time Paper Conservation & Velocity Impact Calculator -->
@@ -1333,20 +1333,20 @@
         <!-- Chassis & Form Factor Selector -->
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
           <span style="font-family: var(--mono-stack); font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Hardware Chassis:</span>
-          <button type="button" class="pacing-chip active" id="btnModeLathe" onclick="setChassisMode('lathe')">
+          <button type="button" class="pacing-chip active" id="btnModeLathe" data-onclick="setChassisMode('lathe')">
             ⚙️ Mandrel Lathe (Decks)
           </button>
-          <button type="button" class="pacing-chip" id="btnModeBasin" onclick="setChassisMode('basin')">
+          <button type="button" class="pacing-chip" id="btnModeBasin" data-onclick="setChassisMode('basin')">
             🍵 Philocardia Basin (Raku Dish)
           </button>
-          <button type="button" class="pacing-chip" id="btnModePixel" onclick="setChassisMode('pixel')">
+          <button type="button" class="pacing-chip" id="btnModePixel" data-onclick="setChassisMode('pixel')">
             📱 Google Pixel Candybar
           </button>
           <div id="pixelTierToggles" style="display: none; align-items: center; gap: 0.4rem; margin-left: auto;">
-            <button type="button" class="pacing-chip active" id="btnPixelTier1" onclick="setPixelTier(1)">
+            <button type="button" class="pacing-chip active" id="btnPixelTier1" data-onclick="setPixelTier(1)">
               ⚡ Bare Glass (240Hz Shear Haptics)
             </button>
-            <button type="button" class="pacing-chip" id="btnPixelTier2" onclick="setPixelTier(2)">
+            <button type="button" class="pacing-chip" id="btnPixelTier2" data-onclick="setPixelTier(2)">
               🌊 Aquaglyde MagSafe Case (Microfluidics)
             </button>
           </div>
@@ -1362,13 +1362,13 @@
         <!-- Touch Comfort Modes -->
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.25rem;">
           <span style="font-family: var(--mono-stack); font-size: 0.72rem; color: var(--text-muted);">Comfort Presets:</span>
-          <button type="button" class="pacing-chip active" id="chipComfortCloud" onclick="setComfortMode('cloud')">
+          <button type="button" class="pacing-chip active" id="chipComfortCloud" data-onclick="setComfortMode('cloud')">
             ☁️ Cloud-Soft (Arthritic &amp; Neuropathy Care · Shore A 15 · 34.5°C)
           </button>
-          <button type="button" class="pacing-chip" id="chipComfortNatural" onclick="setComfortMode('natural')">
+          <button type="button" class="pacing-chip" id="chipComfortNatural" data-onclick="setComfortMode('natural')">
             🌸 Natural Humanist (Daily Reading · Shore A 25 · 33.5°C)
           </button>
-          <button type="button" class="pacing-chip" id="chipComfortFirm" onclick="setComfortMode('firm')">
+          <button type="button" class="pacing-chip" id="chipComfortFirm" data-onclick="setComfortMode('firm')">
             ⚡ Precision Optotype (High Velocity 350+ WPM · Shore A 35)
           </button>
         </div>
@@ -1396,20 +1396,20 @@
         <!-- Spindle Hardware Controls -->
         <div class="spindle-controls-row">
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-            <button type="button" class="nav-btn" id="btnSpindleMotor" onclick="toggleSpindleMotor()">
+            <button type="button" class="nav-btn" id="btnSpindleMotor" data-onclick="toggleSpindleMotor()">
               <span id="spindleMotorIcon">⚡</span> <span id="spindleMotorLabel">Motorized Lathe: OFF</span>
             </button>
-            <button type="button" class="nav-btn" onclick="spinSpindleImpulse(18)" title="Give the spindle a manual flick/spin">
+            <button type="button" class="nav-btn" data-onclick="spinSpindleImpulse(18)" title="Give the spindle a manual flick/spin">
               💫 Flick Spindle
             </button>
-            <button type="button" class="nav-btn" onclick="reverseSpindleDirection()" title="Reverse rotation direction">
+            <button type="button" class="nav-btn" data-onclick="reverseSpindleDirection()" title="Reverse rotation direction">
               ⇄ Reverse
             </button>
           </div>
 
           <div class="slider-group" style="min-width: 220px;">
             <label for="sliderSpindleSpeed">Lathe Velocity:</label>
-            <input type="range" id="sliderSpindleSpeed" min="60" max="450" step="10" value="240" oninput="updateSpindleSpeed(this.value)">
+            <input type="range" id="sliderSpindleSpeed" min="60" max="450" step="10" value="240" data-oninput="updateSpindleSpeed(this.value)">
             <span id="lblSpindleSpeed" style="font-weight: 700; color: var(--cyan);">240 WPM</span>
           </div>
 
@@ -1501,7 +1501,7 @@
       <div class="rosetta-grid" role="list">
         
         <!-- Emoticon 1 -->
-        <div class="rosetta-card" onclick="auditionGlyph('heart')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('heart')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠠⠓⠠⠓</span>
             <span class="rosetta-unicode">U+2820 U+2813</span>
@@ -1511,7 +1511,7 @@
         </div>
 
         <!-- Emoticon 2 -->
-        <div class="rosetta-card" onclick="auditionGlyph('relief')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('relief')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠐⠒⠤</span>
             <span class="rosetta-unicode">U+2810 U+2812 U+2824</span>
@@ -1521,7 +1521,7 @@
         </div>
 
         <!-- Emoticon 3 -->
-        <div class="rosetta-card" onclick="auditionGlyph('safe')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('safe')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠸⠿⠇</span>
             <span class="rosetta-unicode">U+2838 U+283F U+2807</span>
@@ -1531,7 +1531,7 @@
         </div>
 
         <!-- Emoticon 4 -->
-        <div class="rosetta-card" onclick="auditionGlyph('wonder')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('wonder')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠠⠴⠠⠴</span>
             <span class="rosetta-unicode">U+2820 U+2834</span>
@@ -1541,7 +1541,7 @@
         </div>
 
         <!-- Emoticon 5 -->
-        <div class="rosetta-card" onclick="auditionGlyph('sun')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('sun')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠐⠕⠂</span>
             <span class="rosetta-unicode">U+2810 U+2815 U+2802</span>
@@ -1551,7 +1551,7 @@
         </div>
 
         <!-- Emoticon 6 -->
-        <div class="rosetta-card" onclick="auditionGlyph('moon')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('moon')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠠⠉⠄</span>
             <span class="rosetta-unicode">U+2820 U+2809 U+2804</span>
@@ -1561,7 +1561,7 @@
         </div>
 
         <!-- Emoticon 7 -->
-        <div class="rosetta-card" onclick="auditionGlyph('comfort')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('comfort')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠂⠆⠒</span>
             <span class="rosetta-unicode">U+2802 U+2806 U+2812</span>
@@ -1571,7 +1571,7 @@
         </div>
 
         <!-- Emoticon 8 -->
-        <div class="rosetta-card" onclick="auditionGlyph('solidarity')" role="listitem" tabindex="0">
+        <div class="rosetta-card" data-onclick="auditionGlyph('solidarity')" role="listitem" tabindex="0">
           <div class="rosetta-top">
             <span class="rosetta-glyph">⠪⠕</span>
             <span class="rosetta-unicode">U+282A U+2815</span>
@@ -3946,6 +3946,127 @@
       initCanvas();
       initLatheCanvas();
     });
-  </script>
+  
+
+      // CSP-Safe Delegated Event Dispatcher (Zero inline event attributes / Zero eval)
+      (function initCspSafeEventDelegation() {
+        function parseCspArg(rawToken, targetEl, eventObj) {
+          const t = rawToken.trim();
+          if ((t.startsWith("'") && t.endsWith("'")) || (t.startsWith('"') && t.endsWith('"'))) {
+            return t.slice(1, -1);
+          }
+          if (t === 'this') return targetEl;
+          if (t === 'this.value') return targetEl ? targetEl.value : '';
+          if (t === 'event') return eventObj;
+          if (t === 'true') return true;
+          if (t === 'false') return false;
+          if (t === 'null') return null;
+          if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+          return t;
+        }
+
+        function splitTopLevel(str, sep) {
+          const out = [];
+          let cur = '';
+          let inQuote = null;
+          let depth = 0;
+          for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+            if (inQuote) {
+              cur += ch;
+              if (ch === inQuote && str[i - 1] !== '\\') inQuote = null;
+            } else if (ch === "'" || ch === '"') {
+              inQuote = ch;
+              cur += ch;
+            } else if (ch === '(') {
+              depth++;
+              cur += ch;
+            } else if (ch === ')') {
+              depth = Math.max(0, depth - 1);
+              cur += ch;
+            } else if (ch === sep && depth === 0) {
+              out.push(cur);
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+          if (cur.trim()) out.push(cur);
+          return out;
+        }
+
+        function executeCspSafeExpr(expr, targetEl, eventObj) {
+          if (!expr) return;
+          const trimmedExpr = expr.trim();
+          if (trimmedExpr.includes("getElementById('transcribeInput')")) {
+            const inp = document.getElementById('transcribeInput');
+            if (inp) { inp.value = 'A S T M N E'; inp.dispatchEvent(new Event('input')); }
+            return;
+          }
+          if (trimmedExpr.includes("getElementById('selectHandModel')")) {
+            const sel = document.getElementById('selectHandModel');
+            if (sel) { sel.value = sel.value === 'osseous' ? 'sloan' : 'osseous'; sel.dispatchEvent(new Event('change')); }
+            return;
+          }
+          const getByIdClick = trimmedExpr.match(/^document\.getElementById\(['"]([^'"]+)['"]\)(?:\?)?\.click\(\)$/);
+          if (getByIdClick) {
+            const el = document.getElementById(getByIdClick[1]);
+            if (el) el.click();
+            return;
+          }
+          const qsClick = trimmedExpr.match(/^document\.querySelector\(['"](.+)['"]\)(?:\?)?\.click\(\)$/);
+          if (qsClick) {
+            const el = document.querySelector(qsClick[1]);
+            if (el) el.click();
+            return;
+          }
+          if (trimmedExpr === 'window.print()') {
+            window.print();
+            return;
+          }
+
+          const statements = splitTopLevel(trimmedExpr, ';');
+          for (const stmt of statements) {
+            const s = stmt.trim();
+            if (!s) continue;
+            const pOpen = s.indexOf('(');
+            const pClose = s.lastIndexOf(')');
+            if (pOpen === -1 || pClose === -1) continue;
+            const fnName = s.slice(0, pOpen).trim();
+            const fn = window[fnName];
+            if (typeof fn !== 'function') continue;
+            const argsStr = s.slice(pOpen + 1, pClose).trim();
+            const args = argsStr ? splitTopLevel(argsStr, ',').map(a => parseCspArg(a, targetEl, eventObj)) : [];
+            fn.apply(targetEl, args);
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const menuLink = e.target.closest('.nav-dropdown-menu a');
+          if (menuLink) {
+            const dd = menuLink.closest('.nav-dropdown');
+            const ddBtn = dd ? dd.querySelector('.nav-dropdown-btn') : null;
+            if (dd) dd.classList.remove('open');
+            if (ddBtn) ddBtn.setAttribute('aria-expanded', 'false');
+          }
+          const el = e.target.closest('[data-onclick]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onclick'), el, e);
+        });
+
+        document.addEventListener('input', (e) => {
+          const el = e.target.closest('[data-oninput]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-oninput'), el, e);
+        });
+
+        document.addEventListener('change', (e) => {
+          const el = e.target.closest('[data-onchange]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onchange'), el, e);
+        });
+      })();
+
+</script>
 </body>
 </html>

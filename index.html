@@ -170,7 +170,7 @@
       --btn-border-hover: #06b6d4;
       --btn-text-subtle: #f8fafc;
       --btn-text-hover: #ffffff;
-      --font-vf-family: 'PocketGull Bold', 'PocketGull', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-vf-family: 'PocketGull VF', 'PocketGull', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-halftone: inherit;
       --font-inline: inherit;
       --font-outline: inherit;
@@ -1206,8 +1206,21 @@
       transition: color 0.2s ease;
     }
 
+    .nav-links a {
+      white-space: nowrap;
+    }
+
     .nav-links a:hover {
       color: var(--cyan);
+    }
+
+    @media (max-width: 1140px) {
+      .nav-links > a.nav-link {
+        display: none;
+      }
+      .chapter-hud-display .chap-label {
+        max-width: 115px;
+      }
     }
 
     /* Clean Top Navbar Dropdown */
@@ -4956,12 +4969,12 @@
 
       <!-- Integrated Chapter HUD Scrubber -->
       <div class="masthead-chapter-hud" id="mastheadChapterHud" role="navigation" aria-label="Current Chapter Navigation">
-        <button type="button" class="chapter-hud-btn" id="prevChapterBtn" onclick="prevChapter()" aria-label="Previous Chapter" title="Previous Chapter">‹</button>
-        <button type="button" class="chapter-hud-display" id="chapterHudDisplay" onclick="toggleTextbookToc()" title="Current Chapter • Click to open Curriculum Syllabus">
+        <button type="button" class="chapter-hud-btn" id="prevChapterBtn" data-onclick="prevChapter()" aria-label="Previous Chapter" title="Previous Chapter">‹</button>
+        <button type="button" class="chapter-hud-display" id="chapterHudDisplay" data-onclick="toggleTextbookToc()" title="Current Chapter • Click to open Curriculum Syllabus">
           <span class="chap-badge" id="chapterHudBadge">Vol. I</span>
           <span class="chap-label" id="chapterHudTitle">Frontispiece</span>
         </button>
-        <button type="button" class="chapter-hud-btn" id="nextChapterBtn" onclick="nextChapter()" aria-label="Next Chapter" title="Next Chapter">›</button>
+        <button type="button" class="chapter-hud-btn" id="nextChapterBtn" data-onclick="nextChapter()" aria-label="Next Chapter" title="Next Chapter">›</button>
       </div>
     </div>
 
@@ -4972,7 +4985,7 @@
         </button>
         <div class="nav-dropdown-menu">
           <a href="standards/FDA_ISMP_CLINICAL_DIGITAL_TYPOGRAPHY_SPECIFICATION.md" target="_blank" rel="noopener">🏛️ FDA/ISMP Consensus Spec</a>
-          <a href="#docDrillPanel" onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')">🔬 Evidence Focus • Doc Drill</a>
+          <a href="#docDrillPanel" data-onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')">🔬 Evidence Focus • Doc Drill</a>
           <a href="a11y_studio.html">♿ A11y &amp; Neuro-Ergonomic Lab</a>
           <a href="philocardia_tactile_lab.html">💖 Philocardia Tactile Lab</a>
           <a href="artisan_foundry.html" style="color: #fbbf24; font-weight: 700;">🌿 Artisan Foundry Shop ($29–$199 Stripe)</a>
@@ -4982,19 +4995,19 @@
           <a href="music_studio.html">🎼 Music Studio (WebAudio)</a>
           <a href="kinetic_laboratory.html">⚙️ Kinetic Lab (TIM Contraption)</a>
           <a href="closed_caption_studio.html">📺 Closed Caption &amp; Teletext Studio</a>
-          <a href="#scientific-lab" onclick="toggleStudioDrawer('scientific-lab', true)">🔬 Scientific &amp; Math Lab</a>
-          <a href="#chromatic-studio" onclick="toggleStudioDrawer('chromatic-studio', true)">🎨 Chromatic Multi-Layer Studio</a>
-          <a href="#scripts" onclick="toggleStudioDrawer('scripts', true)">🌐 Universal World Scripts (SMoE)</a>
-          <a href="#ecological" onclick="toggleStudioDrawer('ecological', true)">🌿 Eco &amp; Battery Calculator</a>
-          <a href="#raster-benchmark" onclick="toggleStudioDrawer('raster-benchmark', true)">⚡ 30.8× Speed Benchmark</a>
+          <a href="#scientific-lab" data-onclick="toggleStudioDrawer('scientific-lab', true)">🔬 Scientific &amp; Math Lab</a>
+          <a href="#chromatic-studio" data-onclick="toggleStudioDrawer('chromatic-studio', true)">🎨 Chromatic Multi-Layer Studio</a>
+          <a href="#scripts" data-onclick="toggleStudioDrawer('scripts', true)">🌐 Universal World Scripts (SMoE)</a>
+          <a href="#ecological" data-onclick="toggleStudioDrawer('ecological', true)">🌿 Eco &amp; Battery Calculator</a>
+          <a href="#raster-benchmark" data-onclick="toggleStudioDrawer('raster-benchmark', true)">⚡ 30.8× Speed Benchmark</a>
         </div>
       </div>
-      <a href="#docDrillPanel" onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')" class="nav-link" style="color: var(--cyan); font-weight: 600;" title="Evidence-Backed Socratic Tutor">🔬 Doc Drill</a>
+      <a href="#docDrillPanel" data-onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')" class="nav-link" style="color: var(--cyan); font-weight: 600;" title="Evidence-Backed Socratic Tutor">🔬 Doc Drill</a>
       <a href="standards/FDA_ISMP_CLINICAL_DIGITAL_TYPOGRAPHY_SPECIFICATION.md" target="_blank" rel="noopener" class="nav-link" title="Formal FDA &amp; ISMP Clinical Digital Typography Specification (AAMI HE75 Standard)">🏛️ FDA Spec</a>
     </nav>
 
     <div class="nav-actions">
-      <button type="button" class="textbook-toc-btn" id="textbookTocBtn" onclick="toggleTextbookToc()" title="Open Interactive Textbook Table of Contents &amp; Curriculum">
+      <button type="button" class="textbook-toc-btn" id="textbookTocBtn" data-onclick="toggleTextbookToc()" title="Open Interactive Textbook Table of Contents &amp; Curriculum">
         <span>📖</span> <span class="toc-btn-label">Contents</span>
       </button>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Switch Theme (Dark, Washi Rice Paper, Light)">
@@ -5022,21 +5035,21 @@
           <div style="font-family: 'PocketGull Mono', monospace; font-size: 0.68rem; color: var(--emerald);">Interactive Clinical &amp; Polymath Syllabus</div>
         </div>
       </div>
-      <button type="button" class="toc-close-btn" onclick="toggleTextbookToc()" aria-label="Close Table of Contents">✕</button>
+      <button type="button" class="toc-close-btn" data-onclick="toggleTextbookToc()" aria-label="Close Table of Contents">✕</button>
     </div>
 
     <div class="toc-drawer-body">
       <div class="toc-curriculum-meta">
         <div class="toc-meta-pill"><span>⏱️</span> 8 Chapters • 32 min curriculum</div>
         <div class="toc-meta-pill"><span>🔬</span> 10 Hands-on Laboratories</div>
-        <button type="button" class="toc-tour-pill" onclick="toggleTextbookToc(); toggleSocraticTour();">
+        <button type="button" class="toc-tour-pill" data-onclick="toggleTextbookToc(); toggleSocraticTour();">
           <span>▶</span> Launch Hands-Free Auto-Tour
         </button>
       </div>
 
       <div class="toc-chapters-list">
         <!-- Frontispiece -->
-        <a href="#header-broadside" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#header-broadside" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Vol. I</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Frontispiece: Superfamily Genesis</div>
@@ -5046,7 +5059,7 @@
         </a>
 
         <!-- Ch 1 -->
-        <a href="#waterfall" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#waterfall" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 1</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Optometrics: Sloan 5:1 Acuity &amp; Bouma Crowding</div>
@@ -5056,7 +5069,7 @@
         </a>
 
         <!-- Ch 2 -->
-        <a href="#variable" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#variable" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 2</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Kinematics: The 16-Axis Variable Continuum</div>
@@ -5066,7 +5079,7 @@
         </a>
 
         <!-- Ch 3 -->
-        <a href="#ismp" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#ismp" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 3</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Clinical Safety: ISMP Life-Critical Disambiguation</div>
@@ -5076,7 +5089,7 @@
         </a>
 
         <!-- Ch 4 -->
-        <a href="#telemetry" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#telemetry" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 4</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">ICU Telemetry: Fixed 600 UPM Monospace &amp; ECG</div>
@@ -5086,7 +5099,7 @@
         </a>
 
         <!-- Ch 5 -->
-        <a href="#scientific-lab" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#scientific-lab" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 5</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Science, Chemistry &amp; Acoustics: 650nm, 118 Elements &amp; 88-Key Piano</div>
@@ -5096,7 +5109,7 @@
         </a>
 
         <!-- Ch 6 -->
-        <a href="#atelier" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#atelier" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 6</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Tactile Atelier &amp; Polymath Provenance: Cardstock &amp; Pigments</div>
@@ -5106,7 +5119,7 @@
         </a>
 
         <!-- Ch 7 -->
-        <a href="#scripts" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#scripts" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 7</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Sovereign Cartography: UNDRIP Accord &amp; Braille</div>
@@ -5116,7 +5129,7 @@
         </a>
 
         <!-- Ch 8 -->
-        <a href="#download" class="toc-chapter-link" onclick="toggleTextbookToc()">
+        <a href="#download" class="toc-chapter-link" data-onclick="toggleTextbookToc()">
           <div class="toc-chap-badge">Ch. 8</div>
           <div class="toc-chap-info">
             <div class="toc-chap-title">Foundry Governance: Memory Safety &amp; Distribution</div>
@@ -5127,7 +5140,7 @@
       </div>
     </div>
   </div>
-  <div id="textbookTocBackdrop" class="textbook-toc-backdrop" style="display: none;" onclick="toggleTextbookToc()"></div>
+  <div id="textbookTocBackdrop" class="textbook-toc-backdrop" style="display: none;" data-onclick="toggleTextbookToc()"></div>
 
   <main class="container" id="mainContent">
 
@@ -5433,13 +5446,13 @@
                 <!-- Quick Domain Sample Text Chips -->
         <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center;">
           <span style="font-size: 11px; color: var(--text-muted); font-family: 'PocketGull Mono'; margin-right: 4px;">Quick Insert:</span>
-          <button type="button" class="vf-chip vf-chip-purple" onclick="setVfSample('braille')">⠁⠃⠉ Tactile Braille</button>
-          <button type="button" class="vf-chip vf-chip-purple" onclick="setVfSample('braille_philocardia')">💚 Philocardia Braille</button>
-          <button type="button" class="vf-chip vf-chip-emerald" onclick="setVfSample('hearts')">💚 Philocardia Hearts</button>
-          <button type="button" class="vf-chip vf-chip-cyan" onclick="setVfSample('ismp')">0̸ Slashed Zero &amp; Dosage</button>
-          <button type="button" class="vf-chip vf-chip-emerald" onclick="setVfSample('sloan')">👁️ Sloan 5:1 Acuity</button>
-          <button type="button" class="vf-chip vf-chip-blue" onclick="setVfSample('inuktitut')">ᐃ Inuktitut Syllabics</button>
-          <button type="button" class="vf-chip vf-chip-amber" onclick="setVfSample('arabic')">نقطة Arabic Nuqta</button>
+          <button type="button" class="vf-chip vf-chip-purple" data-onclick="setVfSample('braille')">⠁⠃⠉ Tactile Braille</button>
+          <button type="button" class="vf-chip vf-chip-purple" data-onclick="setVfSample('braille_philocardia')">💚 Philocardia Braille</button>
+          <button type="button" class="vf-chip vf-chip-emerald" data-onclick="setVfSample('hearts')">💚 Philocardia Hearts</button>
+          <button type="button" class="vf-chip vf-chip-cyan" data-onclick="setVfSample('ismp')">0̸ Slashed Zero &amp; Dosage</button>
+          <button type="button" class="vf-chip vf-chip-emerald" data-onclick="setVfSample('sloan')">👁️ Sloan 5:1 Acuity</button>
+          <button type="button" class="vf-chip vf-chip-blue" data-onclick="setVfSample('inuktitut')">ᐃ Inuktitut Syllabics</button>
+          <button type="button" class="vf-chip vf-chip-amber" data-onclick="setVfSample('arabic')">نقطة Arabic Nuqta</button>
         </div>
         <div id="vf-playground-text" contenteditable="true" spellcheck="false" style="font-family: var(--font-vf-family, 'PocketGull VF'); font-size: 36px; line-height: 1.3; color: var(--sample-text); font-variation-settings: 'wght' 600, 'wdth' 100, 'slnt' 0, 'opsz' 36; padding: 20px; background: var(--surface-inner); border-radius: 8px; border: 1px dashed var(--card-border); outline: none; min-height: 80px; text-align: left;">
           Vitals Restored: Peaceful Sinus Rhythm 72 bpm • Amoxicillin 500 mg Completed • BP 120/80 mmHg
@@ -5900,7 +5913,7 @@
         </a>
 
         <!-- Card 2: Scientific & Math Lab -->
-        <a href="#scientific-lab" class="studio-portal-item" onclick="toggleStudioDrawer('scientific-lab', true)">
+        <a href="#scientific-lab" class="studio-portal-item" data-onclick="toggleStudioDrawer('scientific-lab', true)">
           <div class="studio-portal-icon" style="background: rgba(96, 165, 250, 0.15); color: #60a5fa;">🔬</div>
           <div class="studio-portal-content">
             <h3>Scientific &amp; Math Lab <span>Interactive ▾</span></h3>
@@ -5927,7 +5940,7 @@
         </a>
 
         <!-- Card 5: Chromatic & 3D Studio -->
-        <a href="#chromatic-studio" class="studio-portal-item" onclick="toggleStudioDrawer('chromatic-studio', true)">
+        <a href="#chromatic-studio" class="studio-portal-item" data-onclick="toggleStudioDrawer('chromatic-studio', true)">
           <div class="studio-portal-icon" style="background: rgba(236, 72, 153, 0.15); color: #ec4899;">🎨</div>
           <div class="studio-portal-content">
             <h3>Chromatic &amp; Halftone Studio <span>Interactive ▾</span></h3>
@@ -5936,7 +5949,7 @@
         </a>
 
         <!-- Card 6: Universal World Scripts -->
-        <a href="#scripts" class="studio-portal-item" onclick="toggleStudioDrawer('scripts', true)">
+        <a href="#scripts" class="studio-portal-item" data-onclick="toggleStudioDrawer('scripts', true)">
           <div class="studio-portal-icon" style="background: rgba(20, 184, 166, 0.15); color: #2dd4bf;">🌐</div>
           <div class="studio-portal-content">
             <h3>Universal World Scripts <span>Interactive ▾</span></h3>
@@ -5945,7 +5958,7 @@
         </a>
 
         <!-- Card 7: Eco & Battery Calculator -->
-        <a href="#ecological" class="studio-portal-item" onclick="toggleStudioDrawer('ecological', true)">
+        <a href="#ecological" class="studio-portal-item" data-onclick="toggleStudioDrawer('ecological', true)">
           <div class="studio-portal-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald);">🌿</div>
           <div class="studio-portal-content">
             <h3>Eco &amp; Battery Calculator <span>Interactive ▾</span></h3>
@@ -5963,7 +5976,7 @@
         </a>
 
         <!-- Card 8: Speed Benchmark -->
-        <a href="#raster-benchmark" class="studio-portal-item" onclick="toggleStudioDrawer('raster-benchmark', true)">
+        <a href="#raster-benchmark" class="studio-portal-item" data-onclick="toggleStudioDrawer('raster-benchmark', true)">
           <div class="studio-portal-icon" style="background: rgba(34, 197, 94, 0.15); color: #4ade80;">⚡</div>
           <div class="studio-portal-content">
             <h3>Live Rasterizer Benchmark <span>Interactive ▾</span></h3>
@@ -5987,16 +6000,16 @@
 
       <!-- Lab Tab Navigation -->
       <div class="sci-tab-bar">
-        <button type="button" class="sci-tab-btn active" id="tabAstroBtn" onclick="switchSciTab('astro')">
+        <button type="button" class="sci-tab-btn active" id="tabAstroBtn" data-onclick="switchSciTab('astro')">
           🔭 Scotopic Night Astronomy HUD
         </button>
-        <button type="button" class="sci-tab-btn" id="tabMathBtn" onclick="switchSciTab('math')">
+        <button type="button" class="sci-tab-btn" id="tabMathBtn" data-onclick="switchSciTab('math')">
           📐 Academic Mathematics &amp; Pharmacokinetics
         </button>
-        <button type="button" class="sci-tab-btn" id="tabPianoBtn" onclick="switchSciTab('piano')">
+        <button type="button" class="sci-tab-btn" id="tabPianoBtn" data-onclick="switchSciTab('piano')">
           🎹 ROYGBIV Rainbow Piano &amp; Solfège
         </button>
-        <button type="button" class="sci-tab-btn" id="tabChemBtn" onclick="switchSciTab('chem')">
+        <button type="button" class="sci-tab-btn" id="tabChemBtn" data-onclick="switchSciTab('chem')">
           🧪 Periodic Table &amp; IUPAC CPK Chemistry
         </button>
       </div>
@@ -6012,13 +6025,13 @@
           </div>
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="daltonismSelectorGroup" class="daltonismSelectorGroup">
-          <button type="button" class="sci-tab-btn active" id="btnCvdNormal" data-cvd="normal" onclick="setDaltonismFilter('normal')">Normal Vision</button>
-          <button type="button" class="sci-tab-btn" id="btnCvdProtanopia" data-cvd="protanopia" onclick="setDaltonismFilter('protanopia')" title="Red-cone absent (1% males)">Protanopia (Red-Blind)</button>
-          <button type="button" class="sci-tab-btn" id="btnCvdDeuteranopia" data-cvd="deuteranopia" onclick="setDaltonismFilter('deuteranopia')" title="Green-cone absent (6% males)">Deuteranopia (Green-Blind)</button>
-          <button type="button" class="sci-tab-btn" id="btnCvdTritanopia" data-cvd="tritanopia" onclick="setDaltonismFilter('tritanopia')" title="Blue-cone absent (Rare)">Tritanopia (Blue-Blind)</button>
-          <button type="button" class="sci-tab-btn" id="btnCvdMonochromacy" data-cvd="monochromacy" onclick="setDaltonismFilter('monochromacy')" title="Total color blindness / Achromatopsia">Monochromacy (100% Greyscale)</button>
-          <button type="button" class="sci-tab-btn" id="btnOpticalGlare" data-optical="glare" onclick="toggleOpticalGlare()" title="Simulate high-intensity surgical lamp or sunlight direct glare">☀️ Direct Glare</button>
-          <button type="button" class="sci-tab-btn" id="btnOpticalVeiling" data-optical="veiling" onclick="toggleVeilingGlare()" title="Simulate veiling specular reflection / ambient washout">🌫️ Veiling Washout</button>
+          <button type="button" class="sci-tab-btn active" id="btnCvdNormal" data-cvd="normal" data-onclick="setDaltonismFilter('normal')">Normal Vision</button>
+          <button type="button" class="sci-tab-btn" id="btnCvdProtanopia" data-cvd="protanopia" data-onclick="setDaltonismFilter('protanopia')" title="Red-cone absent (1% males)">Protanopia (Red-Blind)</button>
+          <button type="button" class="sci-tab-btn" id="btnCvdDeuteranopia" data-cvd="deuteranopia" data-onclick="setDaltonismFilter('deuteranopia')" title="Green-cone absent (6% males)">Deuteranopia (Green-Blind)</button>
+          <button type="button" class="sci-tab-btn" id="btnCvdTritanopia" data-cvd="tritanopia" data-onclick="setDaltonismFilter('tritanopia')" title="Blue-cone absent (Rare)">Tritanopia (Blue-Blind)</button>
+          <button type="button" class="sci-tab-btn" id="btnCvdMonochromacy" data-cvd="monochromacy" data-onclick="setDaltonismFilter('monochromacy')" title="Total color blindness / Achromatopsia">Monochromacy (100% Greyscale)</button>
+          <button type="button" class="sci-tab-btn" id="btnOpticalGlare" data-optical="glare" data-onclick="toggleOpticalGlare()" title="Simulate high-intensity surgical lamp or sunlight direct glare">☀️ Direct Glare</button>
+          <button type="button" class="sci-tab-btn" id="btnOpticalVeiling" data-optical="veiling" data-onclick="toggleVeilingGlare()" title="Simulate veiling specular reflection / ambient washout">🌫️ Veiling Washout</button>
         </div>
       </div>
 
@@ -6031,7 +6044,7 @@
               <span class="badge" style="color: #f87171; border-color: rgba(248, 113, 113, 0.4); margin-bottom: 4px;">Dark-Sky Observatory Telemetry</span>
               <h3 style="font-family: 'PocketGull Bold'; font-size: 20px; margin-top: 4px;">650nm Scotopic Observational Console</h3>
             </div>
-            <button type="button" class="astro-mode-btn" id="scotopicToggleBtn" onclick="toggleScotopicNight()">
+            <button type="button" class="astro-mode-btn" id="scotopicToggleBtn" data-onclick="toggleScotopicNight()">
               <span id="scotopicIcon">🔴</span> <span id="scotopicLabel">Activate 650nm Scotopic Red Mode</span>
             </button>
           </div>
@@ -6048,7 +6061,7 @@
                 <span id="valAstroRA" style="font-family: 'PocketGull Mono'; font-weight: 700; color: var(--slide-rule-hairline, #ef4444);">12h 30m 49.4s</span>
               </label>
               <div class="slide-rule-track-wrapper">
-                <input type="range" id="sliderAstroRA" class="slide-rule-slider" aria-label="Right Ascension (alpha)" min="0" max="360" step="0.5" value="187.7" oninput="updateAstroTelemetry()">
+                <input type="range" id="sliderAstroRA" class="slide-rule-slider" aria-label="Right Ascension (alpha)" min="0" max="360" step="0.5" value="187.7" data-oninput="updateAstroTelemetry()">
               </div>
               <div class="slide-rule-scale-ticks">
                 <span>0&deg;</span>
@@ -6064,7 +6077,7 @@
                 <span id="valAstroDec" style="font-family: 'PocketGull Mono'; font-weight: 700; color: var(--slide-rule-hairline, #ef4444);">+12&deg; 23' 28"</span>
               </label>
               <div class="slide-rule-track-wrapper">
-                <input type="range" id="sliderAstroDec" class="slide-rule-slider" aria-label="Declination (delta)" min="-90" max="90" step="0.5" value="12.39" oninput="updateAstroTelemetry()">
+                <input type="range" id="sliderAstroDec" class="slide-rule-slider" aria-label="Declination (delta)" min="-90" max="90" step="0.5" value="12.39" data-oninput="updateAstroTelemetry()">
               </div>
               <div class="slide-rule-scale-ticks">
                 <span>-90&deg;</span>
@@ -6080,7 +6093,7 @@
                 <span id="valAstroAirmass" style="font-family: 'PocketGull Mono'; font-weight: 700; color: var(--slide-rule-hairline, #ef4444);">1.04</span>
               </label>
               <div class="slide-rule-track-wrapper">
-                <input type="range" id="sliderAstroAirmass" class="slide-rule-slider" aria-label="Air Mass (X)" min="1.00" max="3.00" step="0.01" value="1.04" oninput="updateAstroTelemetry()">
+                <input type="range" id="sliderAstroAirmass" class="slide-rule-slider" aria-label="Air Mass (X)" min="1.00" max="3.00" step="0.01" value="1.04" data-oninput="updateAstroTelemetry()">
               </div>
               <div class="slide-rule-scale-ticks">
                 <span>1.0X</span>
@@ -6159,10 +6172,10 @@
               <h3 style="font-family: 'PocketGull Bold'; font-size: 20px; margin-top: 4px;">68 UPM Stem Weight vs. Dark-Mode Hairline Collapse</h3>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="mathFormulaTabs">
-              <button type="button" class="sci-tab-btn active" style="font-size: 11px; padding: 6px 12px;" onclick="selectMathFormula('asl', this)">ℒ_ASL Loss</button>
-              <button type="button" class="sci-tab-btn" style="font-size: 11px; padding: 6px 12px;" onclick="selectMathFormula('enzyme', this)">Enzyme Kinetics</button>
-              <button type="button" class="sci-tab-btn" style="font-size: 11px; padding: 6px 12px;" onclick="selectMathFormula('pkpd', this)">PK/PD Bolus Decay</button>
-              <button type="button" class="sci-tab-btn" style="font-size: 11px; padding: 6px 12px;" onclick="selectMathFormula('delims', this)">Stepped Brackets</button>
+              <button type="button" class="sci-tab-btn active" style="font-size: 11px; padding: 6px 12px;" data-onclick="selectMathFormula('asl', this)">ℒ_ASL Loss</button>
+              <button type="button" class="sci-tab-btn" style="font-size: 11px; padding: 6px 12px;" data-onclick="selectMathFormula('enzyme', this)">Enzyme Kinetics</button>
+              <button type="button" class="sci-tab-btn" style="font-size: 11px; padding: 6px 12px;" data-onclick="selectMathFormula('pkpd', this)">PK/PD Bolus Decay</button>
+              <button type="button" class="sci-tab-btn" style="font-size: 11px; padding: 6px 12px;" data-onclick="selectMathFormula('delims', this)">Stepped Brackets</button>
             </div>
           </div>
 
@@ -6179,19 +6192,19 @@
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--card-border);">
             <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted);">
               <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="mathFeatZero" checked onchange="updateMathFeatures()">
+                <input type="checkbox" id="mathFeatZero" checked data-onchange="updateMathFeatures()">
                 <strong style="color: var(--sample-text);">zero</strong> (ISMP Slashed Zero)
               </label>
               <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="mathFeatL" checked onchange="updateMathFeatures()">
+                <input type="checkbox" id="mathFeatL" checked data-onchange="updateMathFeatures()">
                 <strong style="color: var(--sample-text);">cv05</strong> (Curved Foot l)
               </label>
               <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="mathFeatI" checked onchange="updateMathFeatures()">
+                <input type="checkbox" id="mathFeatI" checked data-onchange="updateMathFeatures()">
                 <strong style="color: var(--sample-text);">ss02</strong> (Serifed Capital I)
               </label>
               <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="mathFeatTnum" checked onchange="updateMathFeatures()">
+                <input type="checkbox" id="mathFeatTnum" checked data-onchange="updateMathFeatures()">
                 <strong style="color: var(--sample-text);">tnum</strong> (Tabular Figures)
               </label>
             </div>
@@ -6207,12 +6220,12 @@
                 Scientific Source Snippet &bull; 1-Line Embed:
               </div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="mathSnippetLangTabs">
-                <button type="button" class="piano-octave-nav-btn" style="border-color: var(--cyan); color: var(--cyan); font-weight: 700;" onclick="switchMathSnippetLang('latex', this)">LaTeX</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="switchMathSnippetLang('typst', this)">Typst</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="switchMathSnippetLang('python', this)">Python</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="switchMathSnippetLang('r', this)">R (ggplot2)</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="switchMathSnippetLang('cpp', this)">C / C++</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="switchMathSnippetLang('unix', this)">Shell / AWK / Perl</button>
+                <button type="button" class="piano-octave-nav-btn" style="border-color: var(--cyan); color: var(--cyan); font-weight: 700;" data-onclick="switchMathSnippetLang('latex', this)">LaTeX</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="switchMathSnippetLang('typst', this)">Typst</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="switchMathSnippetLang('python', this)">Python</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="switchMathSnippetLang('r', this)">R (ggplot2)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="switchMathSnippetLang('cpp', this)">C / C++</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="switchMathSnippetLang('unix', this)">Shell / AWK / Perl</button>
               </div>
             </div>
             <pre style="font-family: 'PocketGull Mono', monospace; background: var(--surface-inner); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; font-size: 12px; color: var(--sky-accent); overflow-x: auto; min-height: 48px; line-height: 1.5;" id="mathLatexSnippet">\usepackage[slashedzero,curvedl,serifedI,tabular]{pocketgull-math}</pre>
@@ -6260,12 +6273,12 @@
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--card-border);">
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
               <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-right: 4px;">Instrument View:</span>
-              <button type="button" class="sci-tab-btn active" id="btnViewPiano" onclick="switchInstrumentView('piano')">🎹 Full 88-Key Concert Grand (A0–C8)</button>
-              <button type="button" class="sci-tab-btn" id="btnViewGuitar" onclick="switchInstrumentView('guitar')">🎸 6-String Guitar (EADGBE)</button>
-              <button type="button" class="sci-tab-btn" id="btnViewHarmonica" onclick="switchInstrumentView('harmonica')">💨 10-Hole Diatonic Harmonica (Key of C)</button>
+              <button type="button" class="sci-tab-btn active" id="btnViewPiano" data-onclick="switchInstrumentView('piano')">🎹 Full 88-Key Concert Grand (A0–C8)</button>
+              <button type="button" class="sci-tab-btn" id="btnViewGuitar" data-onclick="switchInstrumentView('guitar')">🎸 6-String Guitar (EADGBE)</button>
+              <button type="button" class="sci-tab-btn" id="btnViewHarmonica" data-onclick="switchInstrumentView('harmonica')">💨 10-Hole Diatonic Harmonica (Key of C)</button>
             </div>
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-              <button type="button" class="hero-btn-secondary" id="btnConnectMidi" onclick="connectWebMidi()" style="font-size: 11px; padding: 6px 12px; border-color: var(--cyan); color: var(--cyan);">
+              <button type="button" class="hero-btn-secondary" id="btnConnectMidi" data-onclick="connectWebMidi()" style="font-size: 11px; padding: 6px 12px; border-color: var(--cyan); color: var(--cyan);">
                 <span>🔌</span> <span id="midiStatusLabel">Connect Web MIDI / Keyboard</span>
               </button>
             </div>
@@ -6302,14 +6315,14 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--card-border);">
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Octave Jump:</span>
-                <button type="button" class="piano-octave-nav-btn" onclick="jumpPianoOctave(0)">A0 (Sub-contra)</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="jumpPianoOctave(1)">C1 (Contra)</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="jumpPianoOctave(2)">C2 (Great)</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="jumpPianoOctave(3)">C3 (Small)</button>
-                <button type="button" class="piano-octave-nav-btn" style="border-color: var(--cyan); color: var(--cyan); font-weight: 700;" onclick="jumpPianoOctave(4)">C4 (Middle C)</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="jumpPianoOctave(5)">C5 (2-Line)</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="jumpPianoOctave(6)">C6 (3-Line)</button>
-                <button type="button" class="piano-octave-nav-btn" onclick="jumpPianoOctave(7)">C7 (4-Line)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="jumpPianoOctave(0)">A0 (Sub-contra)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="jumpPianoOctave(1)">C1 (Contra)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="jumpPianoOctave(2)">C2 (Great)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="jumpPianoOctave(3)">C3 (Small)</button>
+                <button type="button" class="piano-octave-nav-btn" style="border-color: var(--cyan); color: var(--cyan); font-weight: 700;" data-onclick="jumpPianoOctave(4)">C4 (Middle C)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="jumpPianoOctave(5)">C5 (2-Line)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="jumpPianoOctave(6)">C6 (3-Line)</button>
+                <button type="button" class="piano-octave-nav-btn" data-onclick="jumpPianoOctave(7)">C7 (4-Line)</button>
               </div>
               <div style="font-family: 'PocketGull Mono'; font-size: 11px; color: var(--text-muted);">
                 <span style="color: #ef4444;">●</span> Red (27.5Hz) &rarr; <span style="color: #a855f7;">●</span> Violet (4186Hz) &bull; 88 Keys Stretched
@@ -6327,97 +6340,97 @@
             <div class="guitar-neck-grid" id="guitarNeckGrid">
               <!-- String 1: High E (E4, 329.63 Hz, Yellow) -->
               <div class="guitar-string-row">
-                <div class="guitar-nut-label" onclick="playGuitarFret(1, 0, 'E4', 329.63, 'Yellow', 'Mi')"><span>E₄</span> <small style="color: #eab308;">0</small></div>
+                <div class="guitar-nut-label" data-onclick="playGuitarFret(1, 0, 'E4', 329.63, 'Yellow', 'Mi')"><span>E₄</span> <small style="color: #eab308;">0</small></div>
                 <div class="guitar-string-wire" style="height: 1.5px;"></div>
                 <div class="guitar-frets-container">
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 1, 'F4', 349.23, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 2, 'F#4', 369.99, 'Obsidian', 'Fi')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 3, 'G4', 392.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 4, 'G#4', 415.30, 'Obsidian', 'Si')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 5, 'A4', 440.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 6, 'A#4', 466.16, 'Obsidian', 'Li')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 7, 'B4', 493.88, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(1, 8, 'C5', 523.25, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 1, 'F4', 349.23, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 2, 'F#4', 369.99, 'Obsidian', 'Fi')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 3, 'G4', 392.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 4, 'G#4', 415.30, 'Obsidian', 'Si')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 5, 'A4', 440.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 6, 'A#4', 466.16, 'Obsidian', 'Li')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 7, 'B4', 493.88, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(1, 8, 'C5', 523.25, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
                 </div>
               </div>
 
               <!-- String 2: B (B3, 246.94 Hz, Violet) -->
               <div class="guitar-string-row">
-                <div class="guitar-nut-label" onclick="playGuitarFret(2, 0, 'B3', 246.94, 'Violet', 'Ti')"><span>B₃</span> <small style="color: #a855f7;">0</small></div>
+                <div class="guitar-nut-label" data-onclick="playGuitarFret(2, 0, 'B3', 246.94, 'Violet', 'Ti')"><span>B₃</span> <small style="color: #a855f7;">0</small></div>
                 <div class="guitar-string-wire" style="height: 1.8px;"></div>
                 <div class="guitar-frets-container">
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 1, 'C4', 261.63, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 2, 'C#4', 277.18, 'Obsidian', 'Di')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 3, 'D4', 293.66, 'Orange', 'Re')"><span class="guitar-fret-marker" style="background: #f97316;">D</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 4, 'D#4', 311.13, 'Obsidian', 'Ri')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 5, 'E4', 329.63, 'Yellow', 'Mi')"><span class="guitar-fret-marker" style="background: #eab308;">E</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 6, 'F4', 349.23, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 7, 'F#4', 369.99, 'Obsidian', 'Fi')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(2, 8, 'G4', 392.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 1, 'C4', 261.63, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 2, 'C#4', 277.18, 'Obsidian', 'Di')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 3, 'D4', 293.66, 'Orange', 'Re')"><span class="guitar-fret-marker" style="background: #f97316;">D</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 4, 'D#4', 311.13, 'Obsidian', 'Ri')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 5, 'E4', 329.63, 'Yellow', 'Mi')"><span class="guitar-fret-marker" style="background: #eab308;">E</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 6, 'F4', 349.23, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 7, 'F#4', 369.99, 'Obsidian', 'Fi')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(2, 8, 'G4', 392.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
                 </div>
               </div>
 
               <!-- String 3: G (G3, 196.00 Hz, Blue) -->
               <div class="guitar-string-row">
-                <div class="guitar-nut-label" onclick="playGuitarFret(3, 0, 'G3', 196.00, 'Blue', 'Sol')"><span>G₃</span> <small style="color: #3b82f6;">0</small></div>
+                <div class="guitar-nut-label" data-onclick="playGuitarFret(3, 0, 'G3', 196.00, 'Blue', 'Sol')"><span>G₃</span> <small style="color: #3b82f6;">0</small></div>
                 <div class="guitar-string-wire" style="height: 2.2px;"></div>
                 <div class="guitar-frets-container">
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 1, 'G#3', 207.65, 'Obsidian', 'Si')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 2, 'A3', 220.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 3, 'A#3', 233.08, 'Obsidian', 'Li')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 4, 'B3', 246.94, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 5, 'C4', 261.63, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 6, 'C#4', 277.18, 'Obsidian', 'Di')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 7, 'D4', 293.66, 'Orange', 'Re')"><span class="guitar-fret-marker" style="background: #f97316;">D</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(3, 8, 'D#4', 311.13, 'Obsidian', 'Ri')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 1, 'G#3', 207.65, 'Obsidian', 'Si')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 2, 'A3', 220.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 3, 'A#3', 233.08, 'Obsidian', 'Li')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 4, 'B3', 246.94, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 5, 'C4', 261.63, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 6, 'C#4', 277.18, 'Obsidian', 'Di')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 7, 'D4', 293.66, 'Orange', 'Re')"><span class="guitar-fret-marker" style="background: #f97316;">D</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(3, 8, 'D#4', 311.13, 'Obsidian', 'Ri')"></div>
                 </div>
               </div>
 
               <!-- String 4: D (D3, 146.83 Hz, Orange) -->
               <div class="guitar-string-row">
-                <div class="guitar-nut-label" onclick="playGuitarFret(4, 0, 'D3', 146.83, 'Orange', 'Re')"><span>D₃</span> <small style="color: #f97316;">0</small></div>
+                <div class="guitar-nut-label" data-onclick="playGuitarFret(4, 0, 'D3', 146.83, 'Orange', 'Re')"><span>D₃</span> <small style="color: #f97316;">0</small></div>
                 <div class="guitar-string-wire" style="height: 2.8px;"></div>
                 <div class="guitar-frets-container">
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 1, 'D#3', 155.56, 'Obsidian', 'Ri')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 2, 'E3', 164.81, 'Yellow', 'Mi')"><span class="guitar-fret-marker" style="background: #eab308;">E</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 3, 'F3', 174.61, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 4, 'F#3', 185.00, 'Obsidian', 'Fi')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 5, 'G3', 196.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 6, 'G#3', 207.65, 'Obsidian', 'Si')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 7, 'A3', 220.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(4, 8, 'A#3', 233.08, 'Obsidian', 'Li')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 1, 'D#3', 155.56, 'Obsidian', 'Ri')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 2, 'E3', 164.81, 'Yellow', 'Mi')"><span class="guitar-fret-marker" style="background: #eab308;">E</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 3, 'F3', 174.61, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 4, 'F#3', 185.00, 'Obsidian', 'Fi')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 5, 'G3', 196.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 6, 'G#3', 207.65, 'Obsidian', 'Si')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 7, 'A3', 220.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(4, 8, 'A#3', 233.08, 'Obsidian', 'Li')"></div>
                 </div>
               </div>
 
               <!-- String 5: A (A2, 110.00 Hz, Indigo) -->
               <div class="guitar-string-row">
-                <div class="guitar-nut-label" onclick="playGuitarFret(5, 0, 'A2', 110.00, 'Indigo', 'La')"><span>A₂</span> <small style="color: #6366f1;">0</small></div>
+                <div class="guitar-nut-label" data-onclick="playGuitarFret(5, 0, 'A2', 110.00, 'Indigo', 'La')"><span>A₂</span> <small style="color: #6366f1;">0</small></div>
                 <div class="guitar-string-wire" style="height: 3.4px;"></div>
                 <div class="guitar-frets-container">
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 1, 'A#2', 116.54, 'Obsidian', 'Li')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 2, 'B2', 123.47, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 3, 'C3', 130.81, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 4, 'C#3', 138.59, 'Obsidian', 'Di')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 5, 'D3', 146.83, 'Orange', 'Re')"><span class="guitar-fret-marker" style="background: #f97316;">D</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 6, 'D#3', 155.56, 'Obsidian', 'Ri')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 7, 'E3', 164.81, 'Yellow', 'Mi')"><span class="guitar-fret-marker" style="background: #eab308;">E</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(5, 8, 'F3', 174.61, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 1, 'A#2', 116.54, 'Obsidian', 'Li')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 2, 'B2', 123.47, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 3, 'C3', 130.81, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 4, 'C#3', 138.59, 'Obsidian', 'Di')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 5, 'D3', 146.83, 'Orange', 'Re')"><span class="guitar-fret-marker" style="background: #f97316;">D</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 6, 'D#3', 155.56, 'Obsidian', 'Ri')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 7, 'E3', 164.81, 'Yellow', 'Mi')"><span class="guitar-fret-marker" style="background: #eab308;">E</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(5, 8, 'F3', 174.61, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
                 </div>
               </div>
 
               <!-- String 6: Low E (E2, 82.41 Hz, Yellow) -->
               <div class="guitar-string-row">
-                <div class="guitar-nut-label" onclick="playGuitarFret(6, 0, 'E2', 82.41, 'Yellow', 'Mi')"><span>E₂</span> <small style="color: #eab308;">0</small></div>
+                <div class="guitar-nut-label" data-onclick="playGuitarFret(6, 0, 'E2', 82.41, 'Yellow', 'Mi')"><span>E₂</span> <small style="color: #eab308;">0</small></div>
                 <div class="guitar-string-wire" style="height: 4.2px;"></div>
                 <div class="guitar-frets-container">
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 1, 'F2', 87.31, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 2, 'F#2', 92.50, 'Obsidian', 'Fi')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 3, 'G2', 98.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 4, 'G#2', 103.83, 'Obsidian', 'Si')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 5, 'A2', 110.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 6, 'A#2', 116.54, 'Obsidian', 'Li')"></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 7, 'B2', 123.47, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
-                  <div class="guitar-fret-cell" onclick="playGuitarFret(6, 8, 'C3', 130.81, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 1, 'F2', 87.31, 'Green', 'Fa')"><span class="guitar-fret-marker" style="background: #10b981;">F</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 2, 'F#2', 92.50, 'Obsidian', 'Fi')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 3, 'G2', 98.00, 'Blue', 'Sol')"><span class="guitar-fret-marker" style="background: #3b82f6;">G</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 4, 'G#2', 103.83, 'Obsidian', 'Si')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 5, 'A2', 110.00, 'Indigo', 'La')"><span class="guitar-fret-marker" style="background: #6366f1;">A</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 6, 'A#2', 116.54, 'Obsidian', 'Li')"></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 7, 'B2', 123.47, 'Violet', 'Ti')"><span class="guitar-fret-marker" style="background: #a855f7;">B</span></div>
+                  <div class="guitar-fret-cell" data-onclick="playGuitarFret(6, 8, 'C3', 130.81, 'Red', 'Do')"><span class="guitar-fret-marker" style="background: #ef4444;">C</span></div>
                 </div>
               </div>
 
@@ -6451,13 +6464,13 @@
             <div class="harmonica-holes-grid" id="harmonicaHolesGrid">
               <!-- Hole 1: Blow C4 (Red), Draw D4 (Orange) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(1, 'blow', 'C4', 261.63, 'Red', 'Do')" aria-label="Hole 1 Blow C4">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(1, 'blow', 'C4', 261.63, 'Red', 'Do')" aria-label="Hole 1 Blow C4">
                   <span class="harmonica-reed-note" style="color: #ef4444;">C₄</span>
                   <span class="harmonica-reed-hz">261.6</span>
                   <span class="harmonica-reed-sol">Do</span>
                 </button>
                 <div class="harmonica-hole-number">1</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(1, 'draw', 'D4', 293.66, 'Orange', 'Re')" aria-label="Hole 1 Draw D4">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(1, 'draw', 'D4', 293.66, 'Orange', 'Re')" aria-label="Hole 1 Draw D4">
                   <span class="harmonica-reed-note" style="color: #f97316;">D₄</span>
                   <span class="harmonica-reed-hz">293.7</span>
                   <span class="harmonica-reed-sol">Re</span>
@@ -6466,13 +6479,13 @@
 
               <!-- Hole 2: Blow E4 (Yellow), Draw G4 (Blue) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(2, 'blow', 'E4', 329.63, 'Yellow', 'Mi')" aria-label="Hole 2 Blow E4">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(2, 'blow', 'E4', 329.63, 'Yellow', 'Mi')" aria-label="Hole 2 Blow E4">
                   <span class="harmonica-reed-note" style="color: #eab308;">E₄</span>
                   <span class="harmonica-reed-hz">329.6</span>
                   <span class="harmonica-reed-sol">Mi</span>
                 </button>
                 <div class="harmonica-hole-number">2</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(2, 'draw', 'G4', 392.00, 'Blue', 'Sol')" aria-label="Hole 2 Draw G4">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(2, 'draw', 'G4', 392.00, 'Blue', 'Sol')" aria-label="Hole 2 Draw G4">
                   <span class="harmonica-reed-note" style="color: #3b82f6;">G₄</span>
                   <span class="harmonica-reed-hz">392.0</span>
                   <span class="harmonica-reed-sol">Sol</span>
@@ -6481,13 +6494,13 @@
 
               <!-- Hole 3: Blow G4 (Blue), Draw B4 (Violet) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(3, 'blow', 'G4', 392.00, 'Blue', 'Sol')" aria-label="Hole 3 Blow G4">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(3, 'blow', 'G4', 392.00, 'Blue', 'Sol')" aria-label="Hole 3 Blow G4">
                   <span class="harmonica-reed-note" style="color: #3b82f6;">G₄</span>
                   <span class="harmonica-reed-hz">392.0</span>
                   <span class="harmonica-reed-sol">Sol</span>
                 </button>
                 <div class="harmonica-hole-number">3</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(3, 'draw', 'B4', 493.88, 'Violet', 'Ti')" aria-label="Hole 3 Draw B4">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(3, 'draw', 'B4', 493.88, 'Violet', 'Ti')" aria-label="Hole 3 Draw B4">
                   <span class="harmonica-reed-note" style="color: #a855f7;">B₄</span>
                   <span class="harmonica-reed-hz">493.9</span>
                   <span class="harmonica-reed-sol">Ti</span>
@@ -6496,13 +6509,13 @@
 
               <!-- Hole 4: Blow C5 (Red), Draw D5 (Orange) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(4, 'blow', 'C5', 523.25, 'Red', 'Do')" aria-label="Hole 4 Blow C5">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(4, 'blow', 'C5', 523.25, 'Red', 'Do')" aria-label="Hole 4 Blow C5">
                   <span class="harmonica-reed-note" style="color: #ef4444;">C₅</span>
                   <span class="harmonica-reed-hz">523.3</span>
                   <span class="harmonica-reed-sol">Do</span>
                 </button>
                 <div class="harmonica-hole-number">4</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(4, 'draw', 'D5', 587.33, 'Orange', 'Re')" aria-label="Hole 4 Draw D5">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(4, 'draw', 'D5', 587.33, 'Orange', 'Re')" aria-label="Hole 4 Draw D5">
                   <span class="harmonica-reed-note" style="color: #f97316;">D₅</span>
                   <span class="harmonica-reed-hz">587.3</span>
                   <span class="harmonica-reed-sol">Re</span>
@@ -6511,13 +6524,13 @@
 
               <!-- Hole 5: Blow E5 (Yellow), Draw F5 (Green) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(5, 'blow', 'E5', 659.25, 'Yellow', 'Mi')" aria-label="Hole 5 Blow E5">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(5, 'blow', 'E5', 659.25, 'Yellow', 'Mi')" aria-label="Hole 5 Blow E5">
                   <span class="harmonica-reed-note" style="color: #eab308;">E₅</span>
                   <span class="harmonica-reed-hz">659.3</span>
                   <span class="harmonica-reed-sol">Mi</span>
                 </button>
                 <div class="harmonica-hole-number">5</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(5, 'draw', 'F5', 698.46, 'Green', 'Fa')" aria-label="Hole 5 Draw F5">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(5, 'draw', 'F5', 698.46, 'Green', 'Fa')" aria-label="Hole 5 Draw F5">
                   <span class="harmonica-reed-note" style="color: #10b981;">F₅</span>
                   <span class="harmonica-reed-hz">698.5</span>
                   <span class="harmonica-reed-sol">Fa</span>
@@ -6526,13 +6539,13 @@
 
               <!-- Hole 6: Blow G5 (Blue), Draw A5 (Indigo) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(6, 'blow', 'G5', 783.99, 'Blue', 'Sol')" aria-label="Hole 6 Blow G5">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(6, 'blow', 'G5', 783.99, 'Blue', 'Sol')" aria-label="Hole 6 Blow G5">
                   <span class="harmonica-reed-note" style="color: #3b82f6;">G₅</span>
                   <span class="harmonica-reed-hz">784.0</span>
                   <span class="harmonica-reed-sol">Sol</span>
                 </button>
                 <div class="harmonica-hole-number">6</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(6, 'draw', 'A5', 880.00, 'Indigo', 'La')" aria-label="Hole 6 Draw A5">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(6, 'draw', 'A5', 880.00, 'Indigo', 'La')" aria-label="Hole 6 Draw A5">
                   <span class="harmonica-reed-note" style="color: #6366f1;">A₅</span>
                   <span class="harmonica-reed-hz">880.0</span>
                   <span class="harmonica-reed-sol">La</span>
@@ -6541,13 +6554,13 @@
 
               <!-- Hole 7: Blow C6 (Red), Draw B5 (Violet) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(7, 'blow', 'C6', 1046.50, 'Red', 'Do')" aria-label="Hole 7 Blow C6">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(7, 'blow', 'C6', 1046.50, 'Red', 'Do')" aria-label="Hole 7 Blow C6">
                   <span class="harmonica-reed-note" style="color: #ef4444;">C₆</span>
                   <span class="harmonica-reed-hz">1046.5</span>
                   <span class="harmonica-reed-sol">Do</span>
                 </button>
                 <div class="harmonica-hole-number">7</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(7, 'draw', 'B5', 987.77, 'Violet', 'Ti')" aria-label="Hole 7 Draw B5">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(7, 'draw', 'B5', 987.77, 'Violet', 'Ti')" aria-label="Hole 7 Draw B5">
                   <span class="harmonica-reed-note" style="color: #a855f7;">B₅</span>
                   <span class="harmonica-reed-hz">987.8</span>
                   <span class="harmonica-reed-sol">Ti</span>
@@ -6556,13 +6569,13 @@
 
               <!-- Hole 8: Blow E6 (Yellow), Draw D6 (Orange) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(8, 'blow', 'E6', 1318.51, 'Yellow', 'Mi')" aria-label="Hole 8 Blow E6">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(8, 'blow', 'E6', 1318.51, 'Yellow', 'Mi')" aria-label="Hole 8 Blow E6">
                   <span class="harmonica-reed-note" style="color: #eab308;">E₆</span>
                   <span class="harmonica-reed-hz">1318.5</span>
                   <span class="harmonica-reed-sol">Mi</span>
                 </button>
                 <div class="harmonica-hole-number">8</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(8, 'draw', 'D6', 1174.66, 'Orange', 'Re')" aria-label="Hole 8 Draw D6">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(8, 'draw', 'D6', 1174.66, 'Orange', 'Re')" aria-label="Hole 8 Draw D6">
                   <span class="harmonica-reed-note" style="color: #f97316;">D₆</span>
                   <span class="harmonica-reed-hz">1174.7</span>
                   <span class="harmonica-reed-sol">Re</span>
@@ -6571,13 +6584,13 @@
 
               <!-- Hole 9: Blow G6 (Blue), Draw F6 (Green) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(9, 'blow', 'G6', 1567.98, 'Blue', 'Sol')" aria-label="Hole 9 Blow G6">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(9, 'blow', 'G6', 1567.98, 'Blue', 'Sol')" aria-label="Hole 9 Blow G6">
                   <span class="harmonica-reed-note" style="color: #3b82f6;">G₆</span>
                   <span class="harmonica-reed-hz">1568.0</span>
                   <span class="harmonica-reed-sol">Sol</span>
                 </button>
                 <div class="harmonica-hole-number">9</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(9, 'draw', 'F6', 1396.91, 'Green', 'Fa')" aria-label="Hole 9 Draw F6">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(9, 'draw', 'F6', 1396.91, 'Green', 'Fa')" aria-label="Hole 9 Draw F6">
                   <span class="harmonica-reed-note" style="color: #10b981;">F₆</span>
                   <span class="harmonica-reed-hz">1396.9</span>
                   <span class="harmonica-reed-sol">Fa</span>
@@ -6586,13 +6599,13 @@
 
               <!-- Hole 10: Blow C7 (Red), Draw A6 (Indigo) -->
               <div class="harmonica-hole-column">
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(10, 'blow', 'C7', 2093.00, 'Red', 'Do')" aria-label="Hole 10 Blow C7">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(10, 'blow', 'C7', 2093.00, 'Red', 'Do')" aria-label="Hole 10 Blow C7">
                   <span class="harmonica-reed-note" style="color: #ef4444;">C₇</span>
                   <span class="harmonica-reed-hz">2093.0</span>
                   <span class="harmonica-reed-sol">Do</span>
                 </button>
                 <div class="harmonica-hole-number">10</div>
-                <button type="button" class="harmonica-reed-btn" onclick="playHarmonicaReed(10, 'draw', 'A6', 1760.00, 'Indigo', 'La')" aria-label="Hole 10 Draw A6">
+                <button type="button" class="harmonica-reed-btn" data-onclick="playHarmonicaReed(10, 'draw', 'A6', 1760.00, 'Indigo', 'La')" aria-label="Hole 10 Draw A6">
                   <span class="harmonica-reed-note" style="color: #6366f1;">A₆</span>
                   <span class="harmonica-reed-hz">1760.0</span>
                   <span class="harmonica-reed-sol">La</span>
@@ -6604,11 +6617,11 @@
           <!-- Quick Scale Player Chips -->
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="eco-scale-btn" onclick="playPianoChord('c_major')">▶ Play C Major Chord</button>
-              <button type="button" class="eco-scale-btn" onclick="playPianoArpeggio()">🌈 Play C4–B4 Octave</button>
-              <button type="button" class="eco-scale-btn" onclick="playFullRainbowGlissando()" style="border-color: #ec4899; color: #ec4899; font-weight: 700;">✨ 88-Key Stretched Rainbow Glissando (A0–C8)</button>
-              <button type="button" class="eco-scale-btn" onclick="playGuitarChord('open_c')" style="border-color: #f97316; color: #f97316;">🎸 Strum Open C Guitar Chord</button>
-              <button type="button" class="eco-scale-btn" onclick="playHarmonicaRiff()" style="border-color: #38bdf8; color: #38bdf8; font-weight: 700;">💨 Blow Harmonica Riff (C4-E4-G4-C5)</button>
+              <button type="button" class="eco-scale-btn" data-onclick="playPianoChord('c_major')">▶ Play C Major Chord</button>
+              <button type="button" class="eco-scale-btn" data-onclick="playPianoArpeggio()">🌈 Play C4–B4 Octave</button>
+              <button type="button" class="eco-scale-btn" data-onclick="playFullRainbowGlissando()" style="border-color: #ec4899; color: #ec4899; font-weight: 700;">✨ 88-Key Stretched Rainbow Glissando (A0–C8)</button>
+              <button type="button" class="eco-scale-btn" data-onclick="playGuitarChord('open_c')" style="border-color: #f97316; color: #f97316;">🎸 Strum Open C Guitar Chord</button>
+              <button type="button" class="eco-scale-btn" data-onclick="playHarmonicaRiff()" style="border-color: #38bdf8; color: #38bdf8; font-weight: 700;">💨 Blow Harmonica Riff (C4-E4-G4-C5)</button>
             </div>
             <div style="font-size: 11px; font-family: 'PocketGull Mono'; color: var(--emerald);">
               Audio Engine: Pure WebAudio Synthesizer &bull; Zero External Plugins
@@ -6698,14 +6711,14 @@
           </div>
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;" class="daltonismSelectorGroup" id="fullPtableDaltonismGroup">
-          <button type="button" class="sci-tab-btn active" data-cvd="normal" onclick="setDaltonismFilter('normal')">Normal Vision</button>
-          <button type="button" class="sci-tab-btn" data-cvd="protanopia" onclick="setDaltonismFilter('protanopia')" title="Red-cone absent (1% males)">Protanopia (Red-Blind)</button>
-          <button type="button" class="sci-tab-btn" data-cvd="deuteranopia" onclick="setDaltonismFilter('deuteranopia')" title="Green-cone absent (6% males)">Deuteranopia (Green-Blind)</button>
-          <button type="button" class="sci-tab-btn" data-cvd="tritanopia" onclick="setDaltonismFilter('tritanopia')" title="Blue-cone absent (Rare)">Tritanopia (Blue-Blind)</button>
-          <button type="button" class="sci-tab-btn" data-cvd="monochromacy" onclick="setDaltonismFilter('monochromacy')" title="Total color blindness / Achromatopsia">Monochromacy (100% Greyscale)</button>
-          <button type="button" class="sci-tab-btn" data-optical="glare" onclick="toggleOpticalGlare()" title="Simulate high-intensity surgical lamp or sunlight direct glare">☀️ Direct Glare</button>
-          <button type="button" class="sci-tab-btn" data-optical="veiling" onclick="toggleVeilingGlare()" title="Simulate veiling specular reflection / ambient washout">🌫️ Veiling Washout</button>
-          <button type="button" class="sci-tab-btn" id="btnPtableWhiteBoard" onclick="togglePtableWhiteBoard()" title="Toggle White Laboratory Chart presentation">⚪ White Board</button>
+          <button type="button" class="sci-tab-btn active" data-cvd="normal" data-onclick="setDaltonismFilter('normal')">Normal Vision</button>
+          <button type="button" class="sci-tab-btn" data-cvd="protanopia" data-onclick="setDaltonismFilter('protanopia')" title="Red-cone absent (1% males)">Protanopia (Red-Blind)</button>
+          <button type="button" class="sci-tab-btn" data-cvd="deuteranopia" data-onclick="setDaltonismFilter('deuteranopia')" title="Green-cone absent (6% males)">Deuteranopia (Green-Blind)</button>
+          <button type="button" class="sci-tab-btn" data-cvd="tritanopia" data-onclick="setDaltonismFilter('tritanopia')" title="Blue-cone absent (Rare)">Tritanopia (Blue-Blind)</button>
+          <button type="button" class="sci-tab-btn" data-cvd="monochromacy" data-onclick="setDaltonismFilter('monochromacy')" title="Total color blindness / Achromatopsia">Monochromacy (100% Greyscale)</button>
+          <button type="button" class="sci-tab-btn" data-optical="glare" data-onclick="toggleOpticalGlare()" title="Simulate high-intensity surgical lamp or sunlight direct glare">☀️ Direct Glare</button>
+          <button type="button" class="sci-tab-btn" data-optical="veiling" data-onclick="toggleVeilingGlare()" title="Simulate veiling specular reflection / ambient washout">🌫️ Veiling Washout</button>
+          <button type="button" class="sci-tab-btn" id="btnPtableWhiteBoard" data-onclick="togglePtableWhiteBoard()" title="Toggle White Laboratory Chart presentation">⚪ White Board</button>
         </div>
       </div>
 
@@ -7166,13 +7179,13 @@
 
           <!-- Phosphor Mode Switcher -->
           <div style="display: flex; gap: 6px;">
-            <button type="button" class="crt-phosphor-btn active" onclick="switchCrtPhosphor('amber')" id="crtBtnAmber" style="font-size: 11px; padding: 4px 10px; border-radius: 4px; border: 1px solid #d97706; background: #78350f; color: #fbbf24; cursor: pointer; font-weight: 700;">
+            <button type="button" class="crt-phosphor-btn active" data-onclick="switchCrtPhosphor('amber')" id="crtBtnAmber" style="font-size: 11px; padding: 4px 10px; border-radius: 4px; border: 1px solid #d97706; background: #78350f; color: #fbbf24; cursor: pointer; font-weight: 700;">
               Amber (P3)
             </button>
-            <button type="button" class="crt-phosphor-btn" onclick="switchCrtPhosphor('green')" id="crtBtnGreen" style="font-size: 11px; padding: 4px 10px; border-radius: 4px; border: 1px solid #15803d; background: #052e16; color: #4ade80; cursor: pointer; font-weight: 700;">
+            <button type="button" class="crt-phosphor-btn" data-onclick="switchCrtPhosphor('green')" id="crtBtnGreen" style="font-size: 11px; padding: 4px 10px; border-radius: 4px; border: 1px solid #15803d; background: #052e16; color: #4ade80; cursor: pointer; font-weight: 700;">
               Green (P1)
             </button>
-            <button type="button" class="crt-phosphor-btn" onclick="switchCrtPhosphor('scotopic')" id="crtBtnScotopic" style="font-size: 11px; padding: 4px 10px; border-radius: 4px; border: 1px solid #991b1b; background: #450a0a; color: #f87171; cursor: pointer; font-weight: 700;">
+            <button type="button" class="crt-phosphor-btn" data-onclick="switchCrtPhosphor('scotopic')" id="crtBtnScotopic" style="font-size: 11px; padding: 4px 10px; border-radius: 4px; border: 1px solid #991b1b; background: #450a0a; color: #f87171; cursor: pointer; font-weight: 700;">
               Scotopic 650nm
             </button>
           </div>
@@ -7576,7 +7589,7 @@
                 <span style="font-size: 12px; color: var(--text-muted); font-family: 'PocketGull', 'Segoe UI', sans-serif;">
                   Browse by Written Language or by Country/Place &bull; Safe Medicine Labels
                 </span>
-                <button type="button" onclick="openDocDrill('UNDRIP Accord', 'INDIGENOUS SOVEREIGNTY')" style="font-size: 11px; font-weight: 700; color: #f59e0b; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 8px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                <button type="button" data-onclick="openDocDrill('UNDRIP Accord', 'INDIGENOUS SOVEREIGNTY')" style="font-size: 11px; font-weight: 700; color: #f59e0b; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 8px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
                   🪶 UNDRIP Accord Doc Drill
                 </button>
                 <a href="https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html" target="_blank" rel="noopener noreferrer" style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.3); display: inline-flex; align-items: center; gap: 3px;" title="Official United Nations Declaration on the Rights of Indigenous Peoples">
@@ -8386,7 +8399,7 @@
               <option value="100" selected>36,200 Glyphs (Standard Stress)</option>
               <option value="200">72,400 Glyphs (Deep EHR Pass)</option>
             </select>
-            <button id="btnRunLiveBench" type="button" onclick="runLiveBrowserBenchmark()" style="background: var(--emerald); color: #000; font-weight: 700; border: none; border-radius: 6px; padding: 9px 18px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);">
+            <button id="btnRunLiveBench" type="button" data-onclick="runLiveBrowserBenchmark()" style="background: var(--emerald); color: #000; font-weight: 700; border: none; border-radius: 6px; padding: 9px 18px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);">
               <span>▶</span> Run Live Benchmark
             </button>
           </div>
@@ -8989,14 +9002,14 @@
           <a href="ENTERPRISE.md" target="_blank">Enterprise OEM Spec</a>
           <a href="artisan_foundry.html" style="color: #fbbf24; font-weight: 700;">Artisan Pro Packs ($29+)</a>
           <a href="specimen-broadside.html">Broadside Proof</a>
-          <a href="#docDrillPanel" onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')">Doc Drill</a>
+          <a href="#docDrillPanel" data-onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')">Doc Drill</a>
         </div>
       </div>
     </footer>
   </main>
 
   <!-- Floating Doc Drill Launcher Trigger -->
-  <button type="button" id="docDrillFloatTrigger" class="doc-drill-float-btn" aria-label="Evidence Focus • Doc Drill - Socratic Learning Drawer" title="Evidence Focus • Doc Drill" onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')">
+  <button type="button" id="docDrillFloatTrigger" class="doc-drill-float-btn" aria-label="Evidence Focus • Doc Drill - Socratic Learning Drawer" title="Evidence Focus • Doc Drill" data-onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')">
     <span class="pulse-indicator"></span>
     <span>Evidence Focus • Doc Drill</span>
   </button>
@@ -9019,17 +9032,17 @@
       <span class="doc-drill-title">Evidence Focus • Doc Drill</span>
       <span class="doc-drill-badge" id="drillBadge">OPHTHALMOLOGY</span>
       <div style="display: flex; align-items: center; gap: 0.4rem; margin-left: auto;">
-        <button type="button" class="doc-drill-close" id="drillClose" aria-label="Close Evidence Focus Panel" onclick="closeDocDrill()">✕</button>
+        <button type="button" class="doc-drill-close" id="drillClose" aria-label="Close Evidence Focus Panel" data-onclick="closeDocDrill()">✕</button>
       </div>
     </div>
     <div id="drillTourBar" class="doc-drill-tour-bar" style="display: none;">
       <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-family: 'PocketGull Mono', monospace;">
         <span id="tourProgressText" style="color: var(--emerald); font-weight: 700;">Stop 1 of 8</span>
         <div style="display: flex; gap: 4px; align-items: center;">
-          <button type="button" class="tour-ctrl-btn" onclick="prevSocraticStop()" title="Previous Stop" aria-label="Previous Tour Stop">⏮ Prev</button>
-          <button type="button" class="tour-ctrl-btn" id="tourPlayPauseBtn" onclick="toggleTourPause()" title="Pause / Resume" aria-label="Pause or Resume Tour">⏸</button>
-          <button type="button" class="tour-ctrl-btn" onclick="nextSocraticStop()" title="Next Stop" aria-label="Next Tour Stop">Next ⏭</button>
-          <button type="button" class="tour-ctrl-btn" onclick="jumpToCurrentTourStage()" style="color: var(--cyan); border-color: var(--cyan);" title="Scroll &amp; Highlight Stage" aria-label="View current stage">📍 View</button>
+          <button type="button" class="tour-ctrl-btn" data-onclick="prevSocraticStop()" title="Previous Stop" aria-label="Previous Tour Stop">⏮ Prev</button>
+          <button type="button" class="tour-ctrl-btn" id="tourPlayPauseBtn" data-onclick="toggleTourPause()" title="Pause / Resume" aria-label="Pause or Resume Tour">⏸</button>
+          <button type="button" class="tour-ctrl-btn" data-onclick="nextSocraticStop()" title="Next Stop" aria-label="Next Tour Stop">Next ⏭</button>
+          <button type="button" class="tour-ctrl-btn" data-onclick="jumpToCurrentTourStage()" style="color: var(--cyan); border-color: var(--cyan);" title="Scroll &amp; Highlight Stage" aria-label="View current stage">📍 View</button>
         </div>
       </div>
       <div class="tour-meter-track" style="margin-top: 6px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;">
@@ -9049,7 +9062,7 @@
     <div class="doc-drill-input-row" style="position: relative;">
       <div id="drillSearchPopup" class="doc-drill-search-popup" style="display: none;"></div>
       <input class="doc-drill-input" id="drillInput" type="text" maxlength="300" autocomplete="off" placeholder="Search or ask: Sloan, ISMP, Philocardia, Periodic Table…" aria-label="Drill Down question input">
-      <button type="button" class="doc-drill-send" id="drillSend" aria-label="Send question" onclick="sendDrillFollowUp()">
+      <button type="button" class="doc-drill-send" id="drillSend" aria-label="Send question" data-onclick="sendDrillFollowUp()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
           <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
         </svg>
@@ -9403,6 +9416,19 @@
           slider.addEventListener('input', () => {
             activateVf();
             resetVfPresets();
+            if (vfText) {
+              const curTxt = vfText.dataset.rawText || vfText.textContent || '';
+              if (a.id === 'NUQT' && !/[\u0600-\u06FF]/.test(curTxt)) {
+                vfText.dataset.rawText = 'نقطة خط عربي • Arabic Nuqta Natural Calligraphic Pen Angle Footprint';
+                vfText.textContent = vfText.dataset.rawText;
+              } else if (a.id === 'INUK' && !/[\u1400-\u167F]/.test(curTxt)) {
+                vfText.dataset.rawText = 'ᐃᓄᒃᑎᑐᑦ • Inuktitut Syllabics Apex Acuity Standards (Nunavut & Arctic Telehealth)';
+                vfText.textContent = vfText.dataset.rawText;
+              } else if (a.id === 'BRLS' && !/[\u2800-\u28FF]/.test(curTxt)) {
+                vfText.dataset.rawText = '⠠⠁⠍⠕⠭⠊⠉⠊⠇⠇⠊⠝⠀⠼⠑⠚⠚⠀⠍⠛⠀•⠀(Amoxicillin 500 mg • 72 bpm)';
+                vfText.textContent = vfText.dataset.rawText;
+              }
+            }
             updateAllAxes();
           });
         }
@@ -10869,7 +10895,7 @@
         const grid = document.getElementById('solarBodiesSelectorGrid');
         if (!grid) return;
         grid.innerHTML = solarSystemBodies.map(b => `
-          <button type="button" onclick="inspectSolarBody('${b.key}')" style="background: var(--surface-inner); border: 1px solid var(--card-border); border-top: 3px solid ${b.hex}; border-radius: 6px; padding: 6px 8px; text-align: center; cursor: pointer; transition: transform 0.15s ease;" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='none'">
+          <button type="button" data-onclick="inspectSolarBody('${b.key}')" style="background: var(--surface-inner); border: 1px solid var(--card-border); border-top: 3px solid ${b.hex}; border-radius: 6px; padding: 6px 8px; text-align: center; cursor: pointer; transition: transform 0.15s ease;">
             <div style="font-family: 'PocketGull Math', 'PocketGull Mono', serif; font-size: 22px; color: ${b.hex}; line-height: 1.1;">${b.sym}</div>
             <div style="font-family: 'PocketGull Bold'; font-size: 11px; color: var(--text-main); margin-top: 2px;">${b.name.split(' ')[0]}</div>
             <div style="font-size: 9px; color: var(--text-muted); font-family: 'PocketGull Mono';">${b.au}</div>
@@ -11287,7 +11313,7 @@
         const grid = document.getElementById('chemElementGrid');
         if (!grid) return;
         grid.innerHTML = iupacPeriodicElements.map(e => `
-          <button type="button" onclick="inspectChemElement('${e.sym}')" style="background: var(--surface-inner); border: 1px solid var(--card-border); border-top: 3px solid ${e.hex}; border-radius: 6px; padding: 8px 10px; text-align: left; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='none'">
+          <button type="button" data-onclick="inspectChemElement('${e.sym}')" style="background: var(--surface-inner); border: 1px solid var(--card-border); border-top: 3px solid ${e.hex}; border-radius: 6px; padding: 8px 10px; text-align: left; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;">
             <div style="display: flex; justify-content: space-between; align-items: baseline;">
               <span style="font-family: 'PocketGull Mono'; font-size: 10px; color: var(--text-muted);">${e.z}</span>
               <span style="font-family: 'PocketGull Mono'; font-size: 9px; color: var(--text-muted);">${e.mass}</span>
@@ -15419,6 +15445,126 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
       initDocDrill();
       initTextbookController();
       initWorldMapStudio();
+
+      // CSP-Safe Delegated Event Dispatcher (Zero inline event attributes / Zero eval)
+      (function initCspSafeEventDelegation() {
+        function parseCspArg(rawToken, targetEl, eventObj) {
+          const t = rawToken.trim();
+          if ((t.startsWith("'") && t.endsWith("'")) || (t.startsWith('"') && t.endsWith('"'))) {
+            return t.slice(1, -1);
+          }
+          if (t === 'this') return targetEl;
+          if (t === 'this.value') return targetEl ? targetEl.value : '';
+          if (t === 'event') return eventObj;
+          if (t === 'true') return true;
+          if (t === 'false') return false;
+          if (t === 'null') return null;
+          if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+          return t;
+        }
+
+        function splitTopLevel(str, sep) {
+          const out = [];
+          let cur = '';
+          let inQuote = null;
+          let depth = 0;
+          for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+            if (inQuote) {
+              cur += ch;
+              if (ch === inQuote && str[i - 1] !== '\\') inQuote = null;
+            } else if (ch === "'" || ch === '"') {
+              inQuote = ch;
+              cur += ch;
+            } else if (ch === '(') {
+              depth++;
+              cur += ch;
+            } else if (ch === ')') {
+              depth = Math.max(0, depth - 1);
+              cur += ch;
+            } else if (ch === sep && depth === 0) {
+              out.push(cur);
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+          if (cur.trim()) out.push(cur);
+          return out;
+        }
+
+        function executeCspSafeExpr(expr, targetEl, eventObj) {
+          if (!expr) return;
+          const trimmedExpr = expr.trim();
+          if (trimmedExpr.includes("getElementById('transcribeInput')")) {
+            const inp = document.getElementById('transcribeInput');
+            if (inp) { inp.value = 'A S T M N E'; inp.dispatchEvent(new Event('input')); }
+            return;
+          }
+          if (trimmedExpr.includes("getElementById('selectHandModel')")) {
+            const sel = document.getElementById('selectHandModel');
+            if (sel) { sel.value = sel.value === 'osseous' ? 'sloan' : 'osseous'; sel.dispatchEvent(new Event('change')); }
+            return;
+          }
+          const getByIdClick = trimmedExpr.match(/^document\.getElementById\(['"]([^'"]+)['"]\)(?:\?)?\.click\(\)$/);
+          if (getByIdClick) {
+            const el = document.getElementById(getByIdClick[1]);
+            if (el) el.click();
+            return;
+          }
+          const qsClick = trimmedExpr.match(/^document\.querySelector\(['"](.+)['"]\)(?:\?)?\.click\(\)$/);
+          if (qsClick) {
+            const el = document.querySelector(qsClick[1]);
+            if (el) el.click();
+            return;
+          }
+          if (trimmedExpr === 'window.print()') {
+            window.print();
+            return;
+          }
+
+          const statements = splitTopLevel(trimmedExpr, ';');
+          for (const stmt of statements) {
+            const s = stmt.trim();
+            if (!s) continue;
+            const pOpen = s.indexOf('(');
+            const pClose = s.lastIndexOf(')');
+            if (pOpen === -1 || pClose === -1) continue;
+            const fnName = s.slice(0, pOpen).trim();
+            const fn = window[fnName];
+            if (typeof fn !== 'function') continue;
+            const argsStr = s.slice(pOpen + 1, pClose).trim();
+            const args = argsStr ? splitTopLevel(argsStr, ',').map(a => parseCspArg(a, targetEl, eventObj)) : [];
+            fn.apply(targetEl, args);
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const menuLink = e.target.closest('.nav-dropdown-menu a');
+          if (menuLink) {
+            const dd = menuLink.closest('.nav-dropdown');
+            const ddBtn = dd ? dd.querySelector('.nav-dropdown-btn') : null;
+            if (dd) dd.classList.remove('open');
+            if (ddBtn) ddBtn.setAttribute('aria-expanded', 'false');
+          }
+          const el = e.target.closest('[data-onclick]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onclick'), el, e);
+        });
+
+        document.addEventListener('input', (e) => {
+          const el = e.target.closest('[data-oninput]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-oninput'), el, e);
+        });
+
+        document.addEventListener('change', (e) => {
+          const el = e.target.closest('[data-onchange]');
+          if (!el) return;
+          executeCspSafeExpr(el.getAttribute('data-onchange'), el, e);
+        });
+      })();
+
     })();
   </script>
 

@@ -42,6 +42,9 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
+const FIREBASE_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'firebase.json'), 'utf8'));
+const PROD_CSP_HEADER = FIREBASE_CONFIG.hosting.headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
+
 function createLocalServer() {
   return http.createServer((req, res) => {
     let reqPath = decodeURI(req.url.split('?')[0]);
@@ -66,7 +69,8 @@ function createLocalServer() {
       res.writeHead(200, {
         'Content-Type': contentType,
         'Content-Length': stats.size,
-        'Access-Control-Allow-Origin': '*'
+        'Access-Control-Allow-Origin': '*',
+        'Content-Security-Policy': PROD_CSP_HEADER
       });
       fs.createReadStream(fullPath).pipe(res);
     });
