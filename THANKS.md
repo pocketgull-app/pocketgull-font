@@ -112,6 +112,7 @@ The modern digital text stack relies on an extraordinary group of low-level open
 - **Behdad Esfahbod**: Chief architect of **HarfBuzz**, the universal OpenType text shaping engine powering Chromium, Firefox, Android, and GNOME. HarfBuzz's flawless implementation of complex multi-script glyph reordering and mark attachment makes universal world script rendering possible.
 - **Werner Lemberg**: Longtime steward, maintainer, and architect of **FreeType**, rendering billions of glyphs daily across operating systems with subpixel hinting and anti-aliasing fidelity.
 - **Khaled Hosny**: Physician, typographer, and software engineer whose work spans HarfBuzz, the **W3C OpenType Sanitizer (OTS)**, modern OpenType Math layout engines (`unicode-math`), and the authentic digital preservation of traditional Arabic calligraphy.
+- **Ned Holbrook**: For decades of public OpenType specification stewardship, variable font table design (`STAT`, `fvar`/`HVAR`, `meta`), and font-engineering rigor that inspired PocketGull's OpenType 1.9 and CoreText conformance checks.
 
 ---
 
@@ -133,5 +134,7 @@ We honor two pioneering web typography engineers whose conceptual models inspire
 - **[Roel Nieskens](https://pixelambacht.nl)** (*PixelAmbacht*): Creator of **[Wakamai Fondue](https://wakamaifondue.com)** and pioneer of CSS Custom Property (`--var`) axis inheritance patterns, demonstrating how web authors can compose `font-variation-settings` cleanly across the DOM cascade without clobbering orthogonal OpenType axes.
 
 ---
+
+*Note: Acknowledgements reflect gratitude for public specifications, published scholarship, and open-source tooling, and do not imply personal or organizational endorsement.*
 
 *“To see clearly is poetry, prophecy, and religion, all in one.”* — John Ruskin

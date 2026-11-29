@@ -231,7 +231,7 @@ PocketGull provides native vector coverage across **27+ global and Indigenous he
 * **Dieter Rams & Susan Kare**: For humanist HCI design invariants (*"Weniger, aber besser"*) and archetypal clinical icon semiosis.
 * **The Google Fonts Team & Fontbakery**: For championing the libre typography commons and automated OpenType quality assurance.
 * **Robin Williams, Ellen Lupton & Karen Cheng**: For seminal books in typographic education (*The Non-Designer's Type Book*, *The Mac is not a typewriter*), spatial hierarchy (*Thinking with Type*), and anatomical precision (*Designing Type*).
-* **Behdad Esfahbod, Khaled Hosny & Werner Lemberg**: For low-level text shaping (HarfBuzz), font rasterization (FreeType), and memory-safe sanitization (W3C OTS).
+* **Behdad Esfahbod, Khaled Hosny, Werner Lemberg & Ned Holbrook**: For low-level text shaping (HarfBuzz), font rasterization (FreeType), memory-safe sanitization (W3C OTS), and public OpenType 1.9 / variable-font table standards (`STAT`, `HVAR`, `meta`).
 * **The FontLab Engineering Team**: For pioneering continuous variable font interpolation and `.vfj` vector interchange.
 * **[Laurence Penney](https://lorp.org) & [Roel Nieskens](https://pixelambacht.nl)**: For pioneering OpenType variable font web playgrounds ([Axis-Praxis](https://www.axis-praxis.org)), open-source tuple/contour inspection concepts ([Samsa](https://github.com/Lorp/samsa)), OpenType feature diagnostics ([Wakamai Fondue](https://wakamaifondue.com)), and CSS custom-property axis inheritance patterns.
 * **The Dart Programming Language Team** ([dart.dev](https://dart.dev)): For the soundly-typed, high-performance tooling engine powering our procedural vector synthesis and pre-flight validation.

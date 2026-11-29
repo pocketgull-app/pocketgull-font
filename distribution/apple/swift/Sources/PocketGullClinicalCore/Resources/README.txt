@@ -1,0 +1,1 @@
+Run `python3 distribution/apple/build_apple_bundle.py` from the repository root to stage the audited v4.0.0 static clinical TrueType binaries (`PocketGull-Regular.ttf`, `PocketGull-Bold.ttf`, `PocketGull-Micro.ttf`, `PocketGullMono-Regular.ttf`) into this Swift Package resource directory.
