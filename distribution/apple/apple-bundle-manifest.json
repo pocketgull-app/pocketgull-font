@@ -10,9 +10,9 @@
       "postScriptName": "PocketGull-Regular",
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
-      "glyphCount": 8229,
-      "sizeBytes": 2393744,
-      "sha256": "ebc6d66080f0793743e1fbb40666bbcaa717c6ef902fce0da75454004e2a133b",
+      "glyphCount": 8968,
+      "sizeBytes": 2580308,
+      "sha256": "a5737e46a4bb7685cc1fe87104a333204b0112b24d4c6fa270e5bc2b964154df",
       "isVariable": false,
       "axisCount": 0
     },
@@ -21,9 +21,9 @@
       "postScriptName": "PocketGull-Bold",
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
-      "glyphCount": 8229,
-      "sizeBytes": 2435928,
-      "sha256": "b59f18586d3dc4d4557e102fc03c1f218ca1228aec6fd6bb51e33285dd6d4665",
+      "glyphCount": 8968,
+      "sizeBytes": 2623052,
+      "sha256": "4af1c126a61d501c0cc8b12befc725245c43df0688ff19ed2da0116a18ef9aa6",
       "isVariable": false,
       "axisCount": 0
     },
@@ -72,8 +72,8 @@
         "PocketGull-Micro.ttf",
         "PocketGullMono-Regular.ttf"
       ],
-      "sizeBytes": 12241290,
-      "sha256": "3857cf47f30989b2fc42ee1dbaa07558360f39be258c43af1793043fef532846"
+      "sizeBytes": 12777866,
+      "sha256": "faab22f58916e16fe087f322994e3a19b762533dcce5640448ce81cff64c9860"
     },
     {
       "path": "distribution/apple/PocketGull-Full-VF.mobileconfig",
@@ -86,8 +86,8 @@
         "PocketGullMono-Regular.ttf",
         "PocketGull-VF.ttf"
       ],
-      "sizeBytes": 37914583,
-      "sha256": "c254dbf85203babdf50e192686ffec17c39e1eb89f8c9f6be34fde711421e94d"
+      "sizeBytes": 38451159,
+      "sha256": "f8c5522bc64facb681be6f487ca6e3869d310f5b97d67e533c24403b3feffb26"
     }
   ]
 }
