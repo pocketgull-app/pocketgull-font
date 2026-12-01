@@ -148,6 +148,7 @@ Nous adressons notre profonde gratitude aux personnes et initiatives qui rendent
 * **Randal L. Schwartz** : Pour des décennies de contributions fondamentales au logiciel libre, à la pédagogie des développeurs, à la défense de Perl et de Dart, et pour son exigence d'une rigueur absolue dans l'outillage en ligne de commande.
 * **Les Gardiens Linguistiques Autochtones & Praticiens Cliniques** : Pour leur dévouement culturel inestimable au sein des 574+ tribus souveraines, Premières Nations et conseils circumpolaires.
 * **Les Pionniers de la Vision et de la Sécurité des Patients** : Louise L. Sloan (optotypes 5:1), Herman Bouma (encombrement visuel périphérique) et l'Institut pour la Sécurité des Pratiques Médicamenteuses (ISMP).
+* **David H. Blackwell (1919–2010)** : Mathématicien et statisticien pionnier (théorème de Rao-Blackwell, théorie de la décision bayésienne, programmation dynamique et comparabilité des expériences), dont la rigueur et l'exigence de clarté mathématique inspirent **PocketGull Math**.
 
 Consultez **[THANKS.md](THANKS.md)** pour l'ensemble des hommages et dédicaces.
 

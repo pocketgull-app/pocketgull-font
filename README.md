@@ -228,6 +228,7 @@ PocketGull provides native vector coverage across **27+ global and Indigenous he
 * **[Emma Marichal](https://github.com/emmamarichal)**: For foundational linguistic research, sovereign orthographic case studies (Chinuk Pipa, Neo-Tifinagh, Cherokee, Ethiopic Geʻez, Adlam & Vai), character curation, and guidance on open-source typography.
 * **[Thomas Phinney](https://www.thomasphinney.com)** ([The Font Detective](https://thefontdetective.com)): For OpenType binary table forensics, 2-byte word alignment (`loca[i] % 2 == 0`), and serving as our foundry mentor.
 * **Donald E. Knuth & John D. Hobby**: For establishing typography as a mathematical discipline (TeX, METAFONT, MetaPost) and algorithmic pen-stroke envelope translation.
+* **David H. Blackwell (1919–2010)**: Pioneering mathematician and statistician (Rao–Blackwell theorem, Bayesian decision theory, Blackwell informativeness, dynamic programming, renewal theory, and approachability), honored for his enduring rigor and commitment to mathematical understanding that inspire **PocketGull Math**.
 * **Dieter Rams & Susan Kare**: For humanist HCI design invariants (*"Weniger, aber besser"*) and archetypal clinical icon semiosis.
 * **The Google Fonts Team & Fontbakery**: For championing the libre typography commons and automated OpenType quality assurance.
 * **Robin Williams, Ellen Lupton & Karen Cheng**: For seminal books in typographic education (*The Non-Designer's Type Book*, *The Mac is not a typewriter*), spatial hierarchy (*Thinking with Type*), and anatomical precision (*Designing Type*).

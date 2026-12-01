@@ -35,6 +35,19 @@ We express our profound intellectual gratitude to **Donald E. Knuth** and **John
 
 ---
 
+## 📊 David H. Blackwell — Decision Theory, Statistical Clarity & Mathematical Understanding
+
+We honor **David Harold Blackwell** (1919–2010), pioneering American mathematician and statistician, longtime Professor of Statistics at the University of California, Berkeley (and former chair at Howard University), first African American scholar inducted into the U.S. National Academy of Sciences, and posthumous recipient of the National Medal of Science.
+
+Blackwell's landmark theorems and lifelong devotion to mathematical clarity directly inspire **PocketGull Math** and our clinical telemetry standards:
+
+- **Rao–Blackwell Theorem**: Demonstrating that conditioning an estimator on a sufficient statistic reduces expected loss and variance—a cornerstone of clinical biostatistics, Bayesian inference, and decision-support telemetry.
+- **Comparison of Experiments (Blackwell Informativeness)**: Establishing the rigorous order for comparing statistical information channels across decision problems—echoing PocketGull's mission to maximize visual signal fidelity with zero typographic ambiguity.
+- **Dynamic Programming, Renewal Theory & Game Theory**: Foundational advances in Blackwell optimality for Markov decision processes, Blackwell's renewal theorem, and Blackwell's approachability theorem in sequential decision-making and online learning.
+- **Clarity Over Opacity**: Guided by Blackwell's ethos (*"I'm interested in understanding, which is quite a different thing"*), PocketGull Math prioritizes 68 UPM stems, unambiguous Greek/Latin distinctions, and ISMP-safe numerals so mathematical notation illuminates rather than obscures.
+
+---
+
 ## 🌟 Emma Marichal
 
 We express our special thanks and deepest appreciation to **[Emma Marichal](https://github.com/emmamarichal)** for her invaluable linguistic research, sovereign orthographic case study codex definitions, character curation, and guidance on open-source typography.

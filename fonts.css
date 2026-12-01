@@ -2859,3 +2859,97 @@ body.eco-dark-canopy {
     'THRM' var(--pg-thrm, 0);
 }
 
+
+/* =========================================================================
+   Arabic Script Routing (joined Arabic for PocketGull & PocketGull VF)
+   -------------------------------------------------------------------------
+   PocketGull-VF and the static Regular/Bold faces carry only isolated Arabic
+   letters (no joining forms). These faces route Arabic codepoints to
+   PocketGull Soft, which carries full joining, lam-alef ligatures and
+   vowel-mark positioning. Declared last so they take precedence for Arabic;
+   unicode-range means the file downloads only when a page contains Arabic.
+   ========================================================================= */
+@font-face {
+  font-family: 'PocketGull';
+  src: url('fonts/woff2/PocketGull-Soft-Regular.woff2?v=4.0.0') format('woff2'),
+       url('fonts/ttf/PocketGull-Soft-Regular.ttf?v=4.0.0') format('truetype');
+  font-weight: 100 549;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'PocketGull';
+  src: url('fonts/woff2/PocketGull-Soft-Bold.woff2?v=4.0.0') format('woff2'),
+       url('fonts/ttf/PocketGull-Soft-Bold.ttf?v=4.0.0') format('truetype');
+  font-weight: 550 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+/* Arabic has no italic tradition: italic requests get upright Arabic, never synthesized slant */
+@font-face {
+  font-family: 'PocketGull';
+  src: url('fonts/woff2/PocketGull-Soft-Regular.woff2?v=4.0.0') format('woff2'),
+       url('fonts/ttf/PocketGull-Soft-Regular.ttf?v=4.0.0') format('truetype');
+  font-weight: 100 549;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'PocketGull';
+  src: url('fonts/woff2/PocketGull-Soft-Bold.woff2?v=4.0.0') format('woff2'),
+       url('fonts/ttf/PocketGull-Soft-Bold.ttf?v=4.0.0') format('truetype');
+  font-weight: 550 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'PocketGull VF';
+  src: url('fonts/woff2/PocketGull-Soft-Regular.woff2?v=4.0.0') format('woff2'),
+       url('fonts/ttf/PocketGull-Soft-Regular.ttf?v=4.0.0') format('truetype');
+  font-weight: 100 549;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'PocketGull VF';
+  src: url('fonts/woff2/PocketGull-Soft-Bold.woff2?v=4.0.0') format('woff2'),
+       url('fonts/ttf/PocketGull-Soft-Bold.ttf?v=4.0.0') format('truetype');
+  font-weight: 550 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
