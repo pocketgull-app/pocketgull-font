@@ -7,6 +7,14 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/syriac)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

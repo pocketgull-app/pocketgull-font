@@ -56,6 +56,22 @@ SCRIPTS = {
                  ranges=[(0x0C80, 0x0CFF)]),
     "mlym": dict(tags=["mlm2", "mlym"], prefix="nm.",
                  ranges=[(0x0D00, 0x0D7F)]),
+    "orya": dict(tags=["ory2", "orya"], prefix="no.",
+                 ranges=[(0x0B00, 0x0B7F)]),
+    "sinh": dict(tags=["sinh"], prefix="ns.",
+                 ranges=[(0x0D80, 0x0DFF)]),
+    "khmr": dict(tags=["khmr"], prefix="nkh.",
+                 ranges=[(0x1780, 0x17FF), (0x19E0, 0x19FF)]),
+    "mymr": dict(tags=["mym2", "mymr"], prefix="nmy.",
+                 ranges=[(0x1000, 0x109F), (0xAA60, 0xAA7F), (0xA9E0, 0xA9FF)]),
+    "thai": dict(tags=["thai"], prefix="nth.",
+                 ranges=[(0x0E00, 0x0E7F)]),
+    "tibt": dict(tags=["tibt"], prefix="ntb.",
+                 ranges=[(0x0F00, 0x0FFF)]),
+    "laoo": dict(tags=["lao "], prefix="nlo.",
+                 ranges=[(0x0E80, 0x0EFF)]),
+    "syrc": dict(tags=["syrc"], prefix="nsy.",
+                 ranges=[(0x0700, 0x074F), (0x0860, 0x086F)]),
 }
 SHARED = [0x25CC, 0x200C, 0x200D]  # needed by the shaper; PocketGull keeps its own cmap entries
 
@@ -77,11 +93,12 @@ def subset_noto(noto_path: Path, ranges, tags, out: Path) -> None:
     f.save(str(out))
 
 
-def load_renamed(path: Path, prefix: str) -> TTFont:
+def load_renamed(path: Path, prefix: str, shared_alias: Dict[str, str] | None = None) -> TTFont:
     """Load a font with every glyph renamed BEFORE any table is decompiled, so all tables use new names."""
+    alias = shared_alias or {}
     order = TTFont(str(path)).getGlyphOrder()
     f = TTFont(str(path))
-    f.setGlyphOrder([g if g == ".notdef" else prefix + g for g in order])
+    f.setGlyphOrder([g if g == ".notdef" else alias.get(g, prefix + g) for g in order])
     return f
 
 
@@ -212,19 +229,69 @@ def _clean_simple_glyph(gl) -> None:
     gl.endPtsOfContours = new_ends
 
 
+def sort_set_coverages(obj, gid_map: Dict[str, int], seen=None) -> None:
+    """Sort pure-set Coverage.glyphs by GlyphID (ChainContext/Context Format 3 & MarkGlyphSetsDef)."""
+    if seen is None:
+        seen = set()
+    if id(obj) in seen:
+        return
+    seen.add(id(obj))
+    if isinstance(obj, (ot.ChainContextSubst, ot.ChainContextPos)) and getattr(obj, "Format", None) == 3:
+        for attr in ("BacktrackCoverage", "InputCoverage", "LookAheadCoverage"):
+            for cov in getattr(obj, attr, None) or []:
+                cov.glyphs.sort(key=gid_map.__getitem__)
+        return
+    if isinstance(obj, (ot.ContextSubst, ot.ContextPos)) and getattr(obj, "Format", None) == 3:
+        for cov in getattr(obj, "Coverage", None) or []:
+            cov.glyphs.sort(key=gid_map.__getitem__)
+        return
+    if isinstance(obj, ot.MarkGlyphSetsDef):
+        for cov in getattr(obj, "Coverage", None) or []:
+            cov.glyphs.sort(key=gid_map.__getitem__)
+        return
+    if isinstance(obj, list):
+        for v in obj:
+            sort_set_coverages(v, gid_map, seen)
+    elif hasattr(obj, "__dict__"):
+        for v in obj.__dict__.values():
+            sort_set_coverages(v, gid_map, seen)
+
+
 def merge_script(pg_path: Path, noto_path: Path, key: str, out: Path, work: Path) -> Dict[str, int]:
     spec = SCRIPTS[key]
     work.mkdir(parents=True, exist_ok=True)
     sub = work / f"noto_{key}_subset.ttf"
     subset_noto(noto_path, spec["ranges"], spec["tags"], sub)
-    noto = load_renamed(sub, spec["prefix"])
     pg = TTFont(str(pg_path))
 
-    # Glyphs
-    new_glyphs = [g for g in noto.getGlyphOrder() if g != ".notdef"]
-    clash = [g for g in new_glyphs if g in set(pg.getGlyphOrder())]
-    if clash:
-        raise RuntimeError(f"glyph name clash: {clash[:5]}")
+    # Ensure distinct shared shaping glyphs (ZWNJ=uni200C, ZWJ=uni200D, dottedcircle=uni25CC)
+    pg_cmap = pg.getBestCmap()
+    pg_order_set = set(pg.getGlyphOrder())
+    shared_targets = {0x200C: "uni200C", 0x200D: "uni200D", 0x25CC: pg_cmap.get(0x25CC, "uni25CC")}
+    from fontTools.ttLib.tables._g_l_y_f import Glyph
+    for cp, target_name in ((0x200C, "uni200C"), (0x200D, "uni200D")):
+        if pg_cmap.get(cp) != target_name:
+            if target_name not in pg_order_set:
+                pg.setGlyphOrder(pg.getGlyphOrder() + [target_name])
+                pg_order_set.add(target_name)
+                pg["glyf"][target_name] = Glyph()
+                pg["hmtx"][target_name] = (0, 0)
+            for st in pg["cmap"].tables:
+                if st.isUnicode():
+                    st.cmap[cp] = target_name
+            pg_cmap[cp] = target_name
+
+    # Alias Noto's ZWNJ/ZWJ/dottedcircle to PocketGull's shared glyph names so GSUB/GPOS rules match
+    raw_ncmap = TTFont(str(sub)).getBestCmap()
+    shared_alias = {}
+    for cp in SHARED:
+        if cp in raw_ncmap and cp in shared_targets:
+            shared_alias[raw_ncmap[cp]] = shared_targets[cp]
+    noto = load_renamed(sub, spec["prefix"], shared_alias)
+
+    # Glyphs (skip .notdef and any shared glyphs already present in PocketGull)
+    pg_order_set = set(pg.getGlyphOrder())
+    new_glyphs = [g for g in noto.getGlyphOrder() if g != ".notdef" and g not in pg_order_set]
     pg.setGlyphOrder(pg.getGlyphOrder() + new_glyphs)
     for g in new_glyphs:
         gl = noto["glyf"][g]
@@ -281,6 +348,11 @@ def merge_script(pg_path: Path, noto_path: Path, key: str, out: Path, work: Path
 
     r_gsub = import_layout(pg, noto, "GSUB", spec["tags"], mfs_offset, mac_offset)
     r_gpos = import_layout(pg, noto, "GPOS", spec["tags"], mfs_offset, mac_offset)
+
+    gid_map = {g: i for i, g in enumerate(pg.getGlyphOrder())}
+    for tag in ("GDEF", "GSUB", "GPOS"):
+        if tag in pg:
+            sort_set_coverages(pg[tag].table, gid_map)
 
     pg["glyf"].padding = 2
     out.parent.mkdir(parents=True, exist_ok=True)
