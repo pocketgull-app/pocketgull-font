@@ -42,6 +42,20 @@ _spec.loader.exec_module(aas)
 SCRIPTS = {
     "deva": dict(tags=["dev2", "deva"], prefix="nd.",
                  ranges=[(0x0900, 0x097F), (0xA8E0, 0xA8FF), (0x1CD0, 0x1CFF)]),
+    "beng": dict(tags=["bng2", "beng"], prefix="nb.",
+                 ranges=[(0x0980, 0x09FF)]),
+    "gujr": dict(tags=["gjr2", "gujr"], prefix="ng.",
+                 ranges=[(0x0A80, 0x0AFF)]),
+    "guru": dict(tags=["gur2", "guru"], prefix="np.",
+                 ranges=[(0x0A00, 0x0A7F)]),
+    "taml": dict(tags=["tml2", "taml"], prefix="nt.",
+                 ranges=[(0x0B80, 0x0BFF)]),
+    "telu": dict(tags=["tel2", "telu"], prefix="ne.",
+                 ranges=[(0x0C00, 0x0C7F)]),
+    "knda": dict(tags=["knd2", "knda"], prefix="nk.",
+                 ranges=[(0x0C80, 0x0CFF)]),
+    "mlym": dict(tags=["mlm2", "mlym"], prefix="nm.",
+                 ranges=[(0x0D00, 0x0D7F)]),
 }
 SHARED = [0x25CC, 0x200C, 0x200D]  # needed by the shaper; PocketGull keeps its own cmap entries
 
@@ -95,7 +109,7 @@ def drop_scripts(table, tags) -> None:
     table.ScriptList.ScriptCount = len(table.ScriptList.ScriptRecord)
 
 
-def import_layout(dst_tt: TTFont, src_tt: TTFont, tag: str, script_tags: List[str], mfs_offset: int) -> Dict[str, int]:
+def import_layout(dst_tt: TTFont, src_tt: TTFont, tag: str, script_tags: List[str], mfs_offset: int, mac_offset: int = 0) -> Dict[str, int]:
     if tag not in src_tt:
         return {"lookups": 0, "features": 0}
     src = src_tt[tag].table
@@ -108,6 +122,11 @@ def import_layout(dst_tt: TTFont, src_tt: TTFont, tag: str, script_tags: List[st
         remap_lookup_refs(lk2, offset)
         if lk2.LookupFlag & 0x0010:  # UseMarkFilteringSet
             lk2.MarkFilteringSet += mfs_offset
+        if mac_offset and (lk2.LookupFlag & 0xFF00):
+            mac = ((lk2.LookupFlag >> 8) & 0xFF) + mac_offset
+            if mac > 255:
+                raise RuntimeError(f"MarkAttachClass overflow: {mac}")
+            lk2.LookupFlag = (lk2.LookupFlag & 0x00FF) | (mac << 8)
         new_lookups.append(lk2)
 
     # Features referenced by the imported scripts
@@ -158,6 +177,41 @@ def import_layout(dst_tt: TTFont, src_tt: TTFont, tag: str, script_tags: List[st
     return {"lookups": len(new_lookups), "features": len(used)}
 
 
+def _clean_simple_glyph(gl) -> None:
+    """Mask reserved/overlap bits (0xC0), strip bytecode, and drop consecutive duplicate nodes."""
+    if hasattr(gl, "program"):
+        gl.program.fromBytecode(b"")
+    if gl.numberOfContours <= 0 or getattr(gl, "flags", None) is None:
+        return
+    from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+    import array
+
+    new_coords, new_flags, new_ends = [], [], []
+    start = 0
+    for end in gl.endPtsOfContours:
+        pts = list(gl.coordinates[start:end + 1])
+        fls = [f & 0x3F for f in gl.flags[start:end + 1]]
+        c_pts, c_fls = [], []
+        for pt, fl in zip(pts, fls):
+            if c_pts and pt == c_pts[-1]:
+                # Keep on-curve flag if either duplicate point is on-curve
+                c_fls[-1] |= (fl & 0x01)
+                continue
+            c_pts.append(pt)
+            c_fls.append(fl)
+        if len(c_pts) > 1 and c_pts[-1] == c_pts[0]:
+            c_fls[0] |= (c_fls[-1] & 0x01)
+            c_pts.pop()
+            c_fls.pop()
+        new_coords.extend(c_pts)
+        new_flags.extend(c_fls)
+        new_ends.append(len(new_coords) - 1)
+        start = end + 1
+    gl.coordinates = GlyphCoordinates(new_coords)
+    gl.flags = array.array("B", new_flags)
+    gl.endPtsOfContours = new_ends
+
+
 def merge_script(pg_path: Path, noto_path: Path, key: str, out: Path, work: Path) -> Dict[str, int]:
     spec = SCRIPTS[key]
     work.mkdir(parents=True, exist_ok=True)
@@ -174,11 +228,7 @@ def merge_script(pg_path: Path, noto_path: Path, key: str, out: Path, work: Path
     pg.setGlyphOrder(pg.getGlyphOrder() + new_glyphs)
     for g in new_glyphs:
         gl = noto["glyf"][g]
-        if gl.numberOfContours > 0 and getattr(gl, "flags", None) is not None:
-            for i in range(len(gl.flags)):
-                gl.flags[i] &= 0x3F
-        if hasattr(gl, "program"):
-            gl.program.fromBytecode(b"")
+        _clean_simple_glyph(gl)
         pg["glyf"][g] = gl
         pg["hmtx"][g] = noto["hmtx"][g]
     # Composite references are already prefixed (renamed at load)
@@ -217,11 +267,20 @@ def merge_script(pg_path: Path, noto_path: Path, key: str, out: Path, work: Path
         mfs_offset = len(pgd.MarkGlyphSetsDef.Coverage)
         pgd.MarkGlyphSetsDef.Coverage += copy.deepcopy(nd.MarkGlyphSetsDef.Coverage)
         pgd.MarkGlyphSetsDef.MarkSetCount = len(pgd.MarkGlyphSetsDef.Coverage)
-    if getattr(nd, "MarkAttachClassDef", None):
-        raise RuntimeError("MarkAttachClassDef merge not implemented")
+    mac_offset = 0
+    if getattr(nd, "MarkAttachClassDef", None) and nd.MarkAttachClassDef.classDefs:
+        if not getattr(pgd, "MarkAttachClassDef", None):
+            mc = ot.MarkAttachClassDef()
+            mc.classDefs = {}
+            pgd.MarkAttachClassDef = mc
+        mac_offset = max(pgd.MarkAttachClassDef.classDefs.values(), default=0)
+        for gname, cls in nd.MarkAttachClassDef.classDefs.items():
+            if cls + mac_offset > 255:
+                raise RuntimeError(f"MarkAttachClass overflow: {cls + mac_offset}")
+            pgd.MarkAttachClassDef.classDefs[gname] = cls + mac_offset
 
-    r_gsub = import_layout(pg, noto, "GSUB", spec["tags"], mfs_offset)
-    r_gpos = import_layout(pg, noto, "GPOS", spec["tags"], mfs_offset)
+    r_gsub = import_layout(pg, noto, "GSUB", spec["tags"], mfs_offset, mac_offset)
+    r_gpos = import_layout(pg, noto, "GPOS", spec["tags"], mfs_offset, mac_offset)
 
     pg["glyf"].padding = 2
     out.parent.mkdir(parents=True, exist_ok=True)
