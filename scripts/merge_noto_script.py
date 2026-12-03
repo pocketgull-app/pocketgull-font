@@ -72,6 +72,8 @@ SCRIPTS = {
                  ranges=[(0x0E80, 0x0EFF)]),
     "syrc": dict(tags=["syrc"], prefix="nsy.",
                  ranges=[(0x0700, 0x074F), (0x0860, 0x086F)]),
+    "adlm": dict(tags=["adlm"], prefix="nad.",
+                 ranges=[(0x1E900, 0x1E95F)]),
 }
 SHARED = [0x25CC, 0x200C, 0x200D]  # needed by the shaper; PocketGull keeps its own cmap entries
 
@@ -302,15 +304,18 @@ def merge_script(pg_path: Path, noto_path: Path, key: str, out: Path, work: Path
 
     # cmap: the script's codepoints now point at the Noto glyphs (shared shaping chars stay PocketGull's)
     ncmap = noto.getBestCmap()
-    remapped = 0
+    remapped_cps = set()
     for st in pg["cmap"].tables:
         if not st.isUnicode():
             continue
         for a, b in spec["ranges"]:
             for cp in range(a, b + 1):
+                if cp > 0xFFFF and st.format == 4:
+                    continue
                 if cp in ncmap:
                     st.cmap[cp] = ncmap[cp]
-                    remapped += 1 if st is pg["cmap"].tables[0] else 0
+                    remapped_cps.add(cp)
+    remapped = len(remapped_cps)
     # Shared chars missing from PocketGull entirely
     for cp in SHARED:
         if cp in ncmap and cp not in pg.getBestCmap():
