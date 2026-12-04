@@ -417,6 +417,18 @@
       align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .aac-speech-log.aac-urgent-banner {
+      background: rgba(127, 29, 29, 0.42);
+      border-color: #f87171;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.28);
+    }
+
+    .aac-speech-log.aac-urgent-banner #speech-log-text {
+      color: #fef08a !important;
+      font-weight: 700;
     }
 
     .speech-pulsing {
@@ -446,6 +458,8 @@
       cursor: pointer;
       transition: all 0.18s ease;
       color: #f8fafc;
+      font-family: inherit;
+      width: 100%;
       user-select: none;
     }
 
@@ -975,27 +989,35 @@
 
       <!-- Language & Community Translation Bar -->
       <div class="controls-row" style="flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-        <span class="control-label">🌐 Language:</span>
-        <button class="btn lang-btn active" data-lang="en">🇺🇸 English</button>
-        <button class="btn lang-btn" data-lang="es">🇪🇸 Español</button>
-        <button class="btn lang-btn" data-lang="fr">🇫🇷 Français</button>
-        <button class="btn lang-btn" data-lang="de">🇩🇪 Deutsch</button>
+        <span class="control-label"><span aria-hidden="true">🌐</span> Language:</span>
+        <button class="btn lang-btn active" data-lang="en"><span aria-hidden="true">🇺🇸</span> English</button>
+        <button class="btn lang-btn" data-lang="es"><span aria-hidden="true">🇪🇸</span> Español</button>
+        <button class="btn lang-btn" data-lang="fr"><span aria-hidden="true">🇫🇷</span> Français</button>
+        <button class="btn lang-btn" data-lang="de"><span aria-hidden="true">🇩🇪</span> Deutsch</button>
+        <button class="btn lang-btn" data-lang="it"><span aria-hidden="true">🇮🇹</span> Italiano</button>
+        <button class="btn lang-btn" data-lang="pt"><span aria-hidden="true">🇧🇷</span> Português</button>
+        <button class="btn lang-btn" data-lang="hi"><span aria-hidden="true">🇮🇳</span> हिन्दी</button>
+        <button class="btn lang-btn" data-lang="ja"><span aria-hidden="true">🇯🇵</span> 日本語</button>
+        <button class="btn lang-btn" data-lang="zh"><span aria-hidden="true">🇨🇳</span> 中文</button>
+        <button class="btn lang-btn" data-lang="ar"><span aria-hidden="true">🇸🇦</span> العربية</button>
+        <button class="btn lang-btn" data-lang="ru"><span aria-hidden="true">🇷🇺</span> Русский</button>
+        <button class="btn lang-btn" data-lang="vi"><span aria-hidden="true">🇻🇳</span> Tiếng Việt</button>
 
         <span class="control-label" style="margin-left: auto;">Bedside Co-Creation:</span>
         <button id="btn-open-tile-builder" class="btn" style="border-color: var(--teal-accent); color: var(--teal-accent);">
-          ➕ Add Bedside Tile
+          <span aria-hidden="true">➕</span> Add Bedside Tile
         </button>
         <button id="btn-share-board" class="btn" title="Copy shareable URL to clipboard">
-          📋 Share Link
+          <span aria-hidden="true">📋</span> Share Link
         </button>
         <button id="btn-print-board" class="btn" title="Print physical high-contrast bedside card">
-          🖨️ Print Card
+          <span aria-hidden="true">🖨️</span> Print Card
         </button>
         <button id="btn-export-lang" class="btn" title="Download translation JSON template">
-          📥 Export JSON
+          <span aria-hidden="true">📥</span> Export JSON
         </button>
         <button id="btn-import-lang" class="btn" title="Load custom language JSON pack">
-          📤 Import JSON
+          <span aria-hidden="true">📤</span> Import JSON
         </button>
         <input type="file" id="input-import-pack" aria-label="Import AAC Patient Vocabulary Pack JSON" accept=".json" style="display: none;">
       </div>
@@ -1036,6 +1058,24 @@
             </select>
           </div>
         </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.65rem; padding: 0.65rem 0.85rem; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border-subtle); border-radius: 6px;">
+          <button id="btn-record-voice" type="button" class="btn" style="border-color: #f59e0b; color: #fbbf24;">
+            <span aria-hidden="true">🎙️</span> Record Family / Elder Voice
+          </button>
+          <button id="btn-upload-voice" type="button" class="btn" style="border-color: var(--sky-accent); color: var(--sky-accent);">
+            <span aria-hidden="true">📁</span> Attach Audio File
+          </button>
+          <input type="file" id="input-upload-voice" aria-label="Attach local audio recording file" accept="audio/*" style="display: none;">
+          <button id="btn-play-recorded" type="button" class="btn" style="display: none; border-color: var(--teal-accent); color: var(--teal-accent);">
+            <span aria-hidden="true">▶</span> Play Preview
+          </button>
+          <button id="btn-clear-recorded" type="button" class="btn" style="display: none;">
+            <span aria-hidden="true">✕</span> Clear
+          </button>
+          <span id="record-voice-status" style="font-size: 0.8rem; color: #94a3b8;">
+            Optional — record or attach an audio file. Stored 100% locally on this device (IndexedDB · zero cloud upload · OCAP®).
+          </span>
+        </div>
         <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem;">
           <button id="btn-save-tile" class="btn active" style="background: var(--teal-accent); color: #060912; border-color: var(--teal-accent); font-weight: 700;">
             ✓ Add Tile to Board
@@ -1048,6 +1088,23 @@
         <label for="aac-voice-select" class="control-label" style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer;"><span>🗣️ Voice:</span></label>
         <select id="aac-voice-select" aria-label="Synthesized Speech Voice" class="btn" style="background: #1e293b; color: #f8fafc; border: 1px solid var(--border-accent); padding: 0.4rem 0.8rem; border-radius: 6px; font-family: var(--sans-stack); max-width: 340px; text-overflow: ellipsis; cursor: pointer;">
           <option value="">Detecting high-fidelity voices...</option>
+        </select>
+
+        <label for="aac-speak-lang-select" class="control-label" style="margin-left: 0.35rem; display: flex; align-items: center; gap: 0.3rem; cursor: pointer;"><span>🩺 Speak to Nurse:</span></label>
+        <select id="aac-speak-lang-select" aria-label="Spoken Output Language for Clinician Bridge" class="btn" style="background: #1e293b; color: #f8fafc; border: 1px solid var(--border-accent); padding: 0.4rem 0.65rem; border-radius: 6px; font-family: var(--sans-stack); cursor: pointer;">
+          <option value="same">Same as Board</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="hi">🇮🇳 हिन्दी</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="vi">🇻🇳 Tiếng Việt</option>
         </select>
 
         <span class="control-label" style="margin-left: 0.5rem;">Pacing:</span>
@@ -1068,7 +1125,7 @@
         </div>
         <span id="speech-log-text" style="flex: 1; min-width: 240px; color: #38bdf8;">Tap any communication tile below to announce...</span>
         <button id="btn-repeat-speech" class="btn" style="display: none; padding: 0.3rem 0.75rem; font-size: 0.8rem; border-color: var(--teal-accent); color: var(--teal-accent);">
-          🔊 Repeat
+          <span aria-hidden="true">🔊</span> Repeat
         </button>
       </div>
 
@@ -1089,6 +1146,38 @@
         </h3>
         <div id="aac-grid-container" class="pg-aac-grid">
           <!-- Populated dynamically via ES module data -->
+        </div>
+      </div>
+
+      <!-- Patient Emotional State & Personal Agency Row -->
+      <div>
+        <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; color: #ffffff;">
+          Emotional State &amp; Personal Agency (4 Dignity Tiles)
+        </h3>
+        <div id="aac-emotion-container" class="pg-aac-grid">
+          <!-- Populated dynamically via ES module data -->
+        </div>
+      </div>
+
+      <!-- Sovereign Indigenous Language & Direct-to-Tribe Voice Packs -->
+      <div id="sovereign-tribal-packs" class="demo-box no-print" style="margin-top: 1.25rem; border-left: 3px solid #f59e0b; background: rgba(15, 23, 42, 0.72);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <strong style="color: #fbbf24; font-size: 1.05rem;">🪶 Sovereign Indigenous Language &amp; Voice Packs (UNDRIP · OCAP®)</strong>
+          <span class="brand-badge" style="border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;">100% Direct-to-Tribe · 0% Platform Fee</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.5rem 0 0.75rem 0; line-height: 1.55;">
+          PocketGull natively renders Diné Bizaad (Navajo), ᏣᎳᎩ (Cherokee), Lakota, Salish, Ojibwe, Cree, and Inuktitut orthographies — and refuses to fake Indigenous languages with generic AI TTS. Tribal language departments and clinics can author real Elder-recorded voice packs: <strong>free forever</strong> for tribal members, clinics, and Native schools, while institutional hospital licenses route <strong>100% of net Stripe proceeds directly to the authoring tribe</strong> (via Direct Tribal Stripe Payment Links or Stripe Connect with 0% PocketGull fee).
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+          <button id="btn-open-elder-recorder" type="button" class="btn" style="border-color: #f59e0b; color: #fbbf24;">
+            <span aria-hidden="true">🎙️</span> Record Local Family / Elder Tile
+          </button>
+          <button id="btn-import-tribal-pack" type="button" class="btn" style="border-color: var(--teal-accent); color: var(--teal-accent);">
+            <span aria-hidden="true">📤</span> Load Community Language Pack
+          </button>
+          <a href="commercial.html" class="btn" style="text-decoration: none;">
+            <span aria-hidden="true">🤝</span> Tribal Language Program Partner Info
+          </a>
         </div>
       </div>
     </section>
@@ -1146,6 +1235,7 @@
       TELEMETRY_BADGES,
       WONG_BAKER_FACES,
       ICU_PHYSIOLOGICAL_NEEDS,
+      ICU_EMOTIONAL_AGENCY_TILES,
       ASYMMETRIC_MIRROR_PAIRS,
       NEMETH_BRAILLE_MAPPINGS,
       DALTONISM_FILTERS,
@@ -1315,23 +1405,111 @@
     });
 
     // 5. Panel 4: AAC & Wong-Baker Board
+    const speechLogBar = document.querySelector('.aac-speech-log');
     const speechLog = document.getElementById('speech-log-text');
     const speechWave = document.getElementById('speech-wave-icon');
     const repeatBtn = document.getElementById('btn-repeat-speech');
     const voiceSelect = document.getElementById('aac-voice-select');
+    const speakLangSelect = document.getElementById('aac-speak-lang-select');
     const pacingBtns = document.querySelectorAll('.pacing-btn');
     const pitchBtns = document.querySelectorAll('.pitch-btn');
     const facesContainer = document.getElementById('faces-container');
     const aacGridContainer = document.getElementById('aac-grid-container');
+    const aacEmotionContainer = document.getElementById('aac-emotion-container');
+
+    const KOKORO_VOICES = [
+      { id: 'kokoro:woman', persona: 'woman', title: 'Warm Bedside (Woman)' },
+      { id: 'kokoro:man', persona: 'man', title: 'Calm Baritone (Man)' },
+      { id: 'kokoro:nonbinary', persona: 'nonbinary', title: 'Balanced Neutral (Nonbinary)' }
+    ];
+    const NEURAL_LANGS = new Set(['en', 'es', 'fr', 'de', 'it', 'pt', 'hi', 'ja', 'zh', 'ar', 'ru', 'vi']);
+    const PIPER_LANGS = new Set(['de', 'ar', 'ru', 'vi']);
+    const URGENT_CLIP_IDS = new Set(['need-suction', 'need-pain', 'face-8', 'face-10']);
+    const CRITICAL_CLIP_IDS = new Set(['face-10']);
+    const MODERATE_PAIN_IDS = new Set(['face-4', 'face-6']);
+    const COMFORT_CLIP_IDS = new Set([
+      'preview', 'face-0', 'face-2', 'need-water', 'need-cold', 'need-warm',
+      'need-lights', 'emotion-thank_you', 'emotion-overwhelmed', 'emotion-okay'
+    ]);
+    const TREMOR_DEBOUNCE_MS = 350;
 
     let currentLang = 'en';
+    let speakLangOverride = 'same';
     let customBedsideTiles = [];
     let customLangPack = null;
     let availableVoices = [];
     let selectedVoice = null;
+    let selectedKokoroPersona = 'woman';
+    let activeAudio = null;
+    let activeBlobUrl = null;
+    let pendingChimeTimer = null;
+    let aacAudioCtx = null;
+    let aacAudioEl = null;
+    let aacEqNodes = null;
+    let pendingRecordedBlob = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
     let speechRate = 0.93;
     let speechPitch = 0.98;
     let lastSpokenText = '';
+    let lastSpokenClipId = null;
+    let lastTriggerKey = '';
+    let lastTriggerTime = 0;
+
+    // 100% Local On-Device IndexedDB Store for Family / Elder Recorded Voices (OCAP® Zero-Egress)
+    function openVoiceDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open('pg_aac_local_voices', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('recordings')) {
+            db.createObjectStore('recordings');
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveRecordedVoice(tileId, blob) {
+      const db = await openVoiceDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('recordings', 'readwrite');
+        tx.objectStore('recordings').put(blob, tileId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getRecordedVoice(tileId) {
+      try {
+        const db = await openVoiceDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('recordings', 'readonly');
+          const req = tx.objectStore('recordings').get(tileId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function deleteRecordedVoice(tileId) {
+      try {
+        const db = await openVoiceDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('recordings', 'readwrite');
+          tx.objectStore('recordings').delete(tileId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
 
     // Floating Toast Notification
     function showToast(msg) {
@@ -1407,60 +1585,146 @@
       return score;
     }
 
-    function populateVoices() {
-      if (!('speechSynthesis' in window)) {
-        if (voiceSelect) {
-          voiceSelect.innerHTML = '<option>Web Speech not supported in this browser</option>';
-        }
-        return;
+    function getEffectiveSpeakLang() {
+      return speakLangOverride === 'same' ? currentLang : speakLangOverride;
+    }
+
+    function getSpokenTextForClip(langCode, clipId, fallbackText) {
+      const langObj = BUILTIN_LANGUAGES[langCode];
+      if (!langObj || !clipId) return fallbackText;
+      if (clipId === 'preview') return langObj.preview || fallbackText;
+      if (clipId.startsWith('face-')) {
+        const score = clipId.slice('face-'.length);
+        return (langObj.faces && langObj.faces[score] && langObj.faces[score].spoken) || fallbackText;
       }
+      if (clipId.startsWith('need-')) {
+        const key = clipId.slice('need-'.length).toUpperCase();
+        return (langObj.needs && langObj.needs[key] && langObj.needs[key].spoken) || fallbackText;
+      }
+      if (clipId.startsWith('emotion-')) {
+        const key = clipId.slice('emotion-'.length).toUpperCase();
+        return (langObj.emotions && langObj.emotions[key] && langObj.emotions[key].spoken) || fallbackText;
+      }
+      return fallbackText;
+    }
 
-      availableVoices = window.speechSynthesis.getVoices();
-      if (!availableVoices || availableVoices.length === 0) return;
-
+    function populateVoices() {
       if (!voiceSelect) return;
 
+      const prevSelection = voiceSelect.value;
       while (voiceSelect.firstChild) {
         voiceSelect.removeChild(voiceSelect.firstChild);
       }
 
-      const sorted = [...availableVoices].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      const activeSpeakLang = getEffectiveSpeakLang();
+      const kokoroAvailable = NEURAL_LANGS.has(activeSpeakLang) && (!customLangPack || speakLangOverride !== 'same');
+      if (kokoroAvailable) {
+        const isPiper = PIPER_LANGS.has(activeSpeakLang);
+        const engineLabel = isPiper ? 'Piper Neural' : 'Kokoro Neural';
+        const neuralGroup = document.createElement('optgroup');
+        neuralGroup.label = isPiper
+          ? 'Piper Studio Neural (Offline)'
+          : 'Kokoro-82M Studio Neural (Offline)';
+        KOKORO_VOICES.forEach((kv) => {
+          const opt = document.createElement('option');
+          opt.value = kv.id;
+          opt.textContent = `✨ ${engineLabel} — ${kv.title}`;
+          if (selectedKokoroPersona === kv.persona) {
+            opt.selected = true;
+          }
+          neuralGroup.appendChild(opt);
+        });
+        voiceSelect.appendChild(neuralGroup);
+      }
 
-      let autoSelected = false;
-      sorted.forEach((voice) => {
-        const opt = document.createElement('option');
-        opt.value = voice.name;
-        const isNatural = /natural|neural|online|google|wavenet/i.test(voice.name);
-        const prefix = isNatural ? '✨ ' : '';
-        opt.textContent = `${prefix}${voice.name} (${voice.lang})`;
-        voiceSelect.appendChild(opt);
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      } else {
+        availableVoices = [];
+      }
 
-        // Auto-select top-scoring voice matching current language
-        if (!autoSelected && scoreVoice(voice) > 70) {
-          opt.selected = true;
-          selectedVoice = voice;
-          autoSelected = true;
+      if (availableVoices.length > 0) {
+        const sorted = [...availableVoices].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+        const browserGroup = document.createElement('optgroup');
+        browserGroup.label = kokoroAvailable
+          ? 'Browser Voices (Fallback / Custom Tiles)'
+          : 'Browser Voices';
+
+        let autoSelectedBrowser = false;
+        sorted.forEach((voice) => {
+          const opt = document.createElement('option');
+          opt.value = voice.name;
+          const isNatural = /natural|neural|online|google|wavenet/i.test(voice.name);
+          const prefix = isNatural ? '✨ ' : '';
+          opt.textContent = `${prefix}${voice.name} (${voice.lang})`;
+          browserGroup.appendChild(opt);
+
+          if (!autoSelectedBrowser && scoreVoice(voice) > 70) {
+            selectedVoice = voice;
+            if (!kokoroAvailable || (!selectedKokoroPersona && prevSelection === voice.name)) {
+              opt.selected = true;
+            }
+            autoSelectedBrowser = true;
+          }
+        });
+
+        if (!autoSelectedBrowser && sorted.length > 0) {
+          selectedVoice = sorted[0];
+          if (!kokoroAvailable) {
+            browserGroup.firstChild.selected = true;
+          }
         }
-      });
 
-      if (!autoSelected && sorted.length > 0) {
-        selectedVoice = sorted[0];
-        voiceSelect.selectedIndex = 0;
+        if (kokoroAvailable && !selectedKokoroPersona && prevSelection) {
+          const matched = Array.from(browserGroup.children).find(o => o.value === prevSelection);
+          if (matched) matched.selected = true;
+        }
+
+        voiceSelect.appendChild(browserGroup);
+      } else if (!kokoroAvailable) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Web Speech not supported in this browser';
+        voiceSelect.appendChild(opt);
       }
     }
 
+    populateVoices();
     if ('speechSynthesis' in window) {
-      populateVoices();
       window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
     if (voiceSelect) {
       voiceSelect.addEventListener('change', () => {
+        if (voiceSelect.value.startsWith('kokoro:')) {
+          selectedKokoroPersona = voiceSelect.value.slice('kokoro:'.length);
+          const langObj = BUILTIN_LANGUAGES[getEffectiveSpeakLang()] || BUILTIN_LANGUAGES.en;
+          const previewText = langObj.preview || 'Voice ready. Tap any communication tile to speak.';
+          announceSpeech(previewText, 'preview', { bypassDebounce: true });
+          return;
+        }
+        selectedKokoroPersona = null;
         const found = availableVoices.find(v => v.name === voiceSelect.value);
         if (found) {
           selectedVoice = found;
-          announceSpeech(`Voice set to ${found.name.replace(/\(.*?\)/g, '').trim()}`);
+          announceSpeech(`Voice set to ${found.name.replace(/\(.*?\)/g, '').trim()}`, null, { bypassDebounce: true });
         }
+      });
+    }
+
+    if (speakLangSelect) {
+      speakLangSelect.addEventListener('change', () => {
+        speakLangOverride = speakLangSelect.value || 'same';
+        const targetLang = getEffectiveSpeakLang();
+        if (NEURAL_LANGS.has(targetLang) && !selectedKokoroPersona) {
+          selectedKokoroPersona = 'woman';
+        }
+        populateVoices();
+        const targetObj = BUILTIN_LANGUAGES[targetLang];
+        const label = speakLangOverride === 'same'
+          ? 'Same as board language'
+          : (targetObj ? `${targetObj.flag} ${targetObj.name}` : targetLang);
+        showToast(`🩺 Bilingual Bridge: speaking in ${label}`);
       });
     }
 
@@ -1469,7 +1733,7 @@
         pacingBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         speechRate = parseFloat(btn.getAttribute('data-rate'));
-        if (lastSpokenText) announceSpeech(lastSpokenText);
+        if (lastSpokenText) announceSpeech(lastSpokenText, lastSpokenClipId, { bypassDebounce: true });
       });
     });
 
@@ -1478,51 +1742,299 @@
         pitchBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         speechPitch = parseFloat(btn.getAttribute('data-pitch'));
-        if (lastSpokenText) announceSpeech(lastSpokenText);
+        applyToneEq(false);
+        if (lastSpokenText) announceSpeech(lastSpokenText, lastSpokenClipId, { bypassDebounce: true });
       });
     });
 
     if (repeatBtn) {
       repeatBtn.addEventListener('click', () => {
-        if (lastSpokenText) announceSpeech(lastSpokenText);
+        if (lastSpokenText) announceSpeech(lastSpokenText, lastSpokenClipId, { bypassDebounce: true });
       });
     }
 
-    function announceSpeech(text) {
+    function ensureAudioGraph() {
+      if (!aacAudioEl) {
+        aacAudioEl = new Audio();
+        aacAudioEl.preload = 'auto';
+      }
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+
+      if (!aacAudioCtx) {
+        aacAudioCtx = new AudioCtx();
+        const source = aacAudioCtx.createMediaElementSource(aacAudioEl);
+        const hp = aacAudioCtx.createBiquadFilter();
+        hp.type = 'highpass';
+        const lowShelf = aacAudioCtx.createBiquadFilter();
+        lowShelf.type = 'lowshelf';
+        lowShelf.frequency.value = 250;
+        const presence = aacAudioCtx.createBiquadFilter();
+        presence.type = 'peaking';
+        presence.frequency.value = 2800;
+        presence.Q.value = 1.1;
+        const highShelf = aacAudioCtx.createBiquadFilter();
+        highShelf.type = 'highshelf';
+
+        source.connect(hp);
+        hp.connect(lowShelf);
+        lowShelf.connect(presence);
+        presence.connect(highShelf);
+        highShelf.connect(aacAudioCtx.destination);
+        aacEqNodes = { hp, lowShelf, presence, highShelf };
+      }
+
+      if (aacAudioCtx.state === 'suspended') {
+        aacAudioCtx.resume().catch(() => {});
+      }
+      applyToneEq();
+      return aacAudioCtx;
+    }
+
+    function applyToneEq(forceBright = false) {
+      if (!aacEqNodes) return;
+      const isBright = forceBright || speechPitch > 1.0;
+      const now = aacAudioCtx ? aacAudioCtx.currentTime : 0;
+      if (isBright) {
+        // Bright Clarity: cuts through ICU ventilator hum & hallway noise
+        aacEqNodes.hp.frequency.setTargetAtTime(120, now, 0.02);
+        aacEqNodes.lowShelf.gain.setTargetAtTime(-1.5, now, 0.02);
+        aacEqNodes.presence.gain.setTargetAtTime(3.5, now, 0.02);
+        aacEqNodes.highShelf.frequency.setTargetAtTime(5000, now, 0.02);
+        aacEqNodes.highShelf.gain.setTargetAtTime(1.5, now, 0.02);
+      } else {
+        // Warm Bedside: calming low-mid warmth & soft high-frequency roll-off
+        aacEqNodes.hp.frequency.setTargetAtTime(60, now, 0.02);
+        aacEqNodes.lowShelf.gain.setTargetAtTime(2.0, now, 0.02);
+        aacEqNodes.presence.gain.setTargetAtTime(0.0, now, 0.02);
+        aacEqNodes.highShelf.frequency.setTargetAtTime(4500, now, 0.02);
+        aacEqNodes.highShelf.gain.setTargetAtTime(-2.5, now, 0.02);
+      }
+    }
+
+    function getEffectivePlaybackRate(clipId, isNeuralClip) {
+      if (clipId && CRITICAL_CLIP_IDS.has(clipId)) {
+        return Math.max(speechRate, 1.04);
+      }
+      if (clipId && URGENT_CLIP_IDS.has(clipId)) {
+        return Math.max(speechRate, 1.0);
+      }
+      if (clipId && MODERATE_PAIN_IDS.has(clipId)) {
+        return Math.max(speechRate, 0.95);
+      }
+      if (isNeuralClip && clipId && COMFORT_CLIP_IDS.has(clipId)) {
+        // Comfort neural clips are already synthesized at 0.90x; prevent sluggish double-slowdown
+        return Math.max(speechRate, 0.92);
+      }
+      return speechRate;
+    }
+
+    function playUrgentChime(isCritical = false) {
+      const ctx = ensureAudioGraph();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = isCritical
+        ? [
+            { freq: 329.63, start: now, dur: 0.12 },
+            { freq: 493.88, start: now + 0.08, dur: 0.14 },
+            { freq: 329.63, start: now + 0.22, dur: 0.12 },
+            { freq: 493.88, start: now + 0.30, dur: 0.18 }
+          ]
+        : [
+            { freq: 329.63, start: now, dur: 0.14 },        // E4 warm harmonic
+            { freq: 493.88, start: now + 0.09, dur: 0.18 }  // B4 gentle perfect fifth
+          ];
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(isCritical ? 0.13 : 0.11, start + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      });
+    }
+
+    function setWaveSpeaking(isSpeaking) {
+      if (!speechWave) return;
+      if (isSpeaking) {
+        speechWave.textContent = '🔊';
+        speechWave.classList.add('speech-pulsing');
+      } else {
+        speechWave.textContent = '📢';
+        speechWave.classList.remove('speech-pulsing');
+      }
+    }
+
+    function speakWithWebSpeech(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang;
+      }
+      utterance.rate = speechRate;
+      utterance.pitch = speechPitch;
+
+      utterance.onstart = () => setWaveSpeaking(true);
+      utterance.onend = () => setWaveSpeaking(false);
+      utterance.onerror = () => setWaveSpeaking(false);
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function announceSpeech(text, clipId = null, options = {}) {
+      const nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      const triggerKey = `${currentLang}:${clipId || text}`;
+      if (!options.bypassDebounce && triggerKey === lastTriggerKey && (nowMs - lastTriggerTime) < TREMOR_DEBOUNCE_MS) {
+        return;
+      }
+      lastTriggerKey = triggerKey;
+      lastTriggerTime = nowMs;
+
+      const activeSpeakLang = getEffectiveSpeakLang();
+      const isBridged = Boolean(
+        clipId &&
+        !clipId.startsWith('recorded:') &&
+        speakLangOverride !== 'same' &&
+        activeSpeakLang !== currentLang
+      );
+      const outputSpeechText = isBridged
+        ? getSpokenTextForClip(activeSpeakLang, clipId, text)
+        : text;
+
       lastSpokenText = text;
-      speechLog.textContent = text;
+      lastSpokenClipId = clipId;
+      speechLog.textContent = isBridged && outputSpeechText !== text
+        ? `${text}  →  ${outputSpeechText}`
+        : text;
       if (repeatBtn) repeatBtn.style.display = 'inline-block';
 
+      const isUrgent = Boolean(clipId && URGENT_CLIP_IDS.has(clipId));
+      const isCritical = Boolean(clipId && CRITICAL_CLIP_IDS.has(clipId));
+      if (speechLogBar) {
+        speechLogBar.classList.toggle('aac-urgent-banner', isCritical);
+        const barDir = (BUILTIN_LANGUAGES[activeSpeakLang] && BUILTIN_LANGUAGES[activeSpeakLang].dir) || 'ltr';
+        speechLogBar.setAttribute('dir', isBridged ? 'ltr' : barDir);
+      }
+
+      if (pendingChimeTimer) {
+        clearTimeout(pendingChimeTimer);
+        pendingChimeTimer = null;
+      }
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        if (selectedVoice) {
-          utterance.voice = selectedVoice;
-          utterance.lang = selectedVoice.lang;
+      }
+      setWaveSpeaking(false);
+
+      // Local Family / Elder Recorded Voice Path (100% on-device IndexedDB)
+      if (clipId && clipId.startsWith('recorded:')) {
+        const tileId = clipId.slice('recorded:'.length);
+        getRecordedVoice(tileId).then((blob) => {
+          if (!blob) {
+            speakWithWebSpeech(text);
+            return;
+          }
+          ensureAudioGraph();
+          const audio = aacAudioEl || new Audio();
+          activeBlobUrl = URL.createObjectURL(blob);
+          audio.src = activeBlobUrl;
+          audio.preservesPitch = true;
+          audio.playbackRate = speechRate;
+          activeAudio = audio;
+          audio.onplay = () => setWaveSpeaking(true);
+          audio.onended = () => {
+            if (activeAudio === audio) activeAudio = null;
+            setWaveSpeaking(false);
+          };
+          audio.onerror = () => {
+            if (activeAudio === audio) activeAudio = null;
+            setWaveSpeaking(false);
+            speakWithWebSpeech(text);
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (activeAudio === audio) activeAudio = null;
+              setWaveSpeaking(false);
+              speakWithWebSpeech(text);
+            });
+          }
+        });
+        return;
+      }
+
+      const useKokoro = Boolean(
+        selectedKokoroPersona &&
+        clipId &&
+        NEURAL_LANGS.has(activeSpeakLang) &&
+        (!customLangPack || speakLangOverride !== 'same')
+      );
+
+      const effectiveRate = getEffectivePlaybackRate(clipId, useKokoro);
+
+      const triggerSpeech = () => {
+        if (useKokoro) {
+          ensureAudioGraph();
+          applyToneEq(isUrgent);
+          const audio = aacAudioEl || new Audio();
+          audio.src = activeSpeakLang === 'en'
+            ? `audio/aac/${selectedKokoroPersona}/${clipId}.mp3`
+            : `audio/aac/${activeSpeakLang}/${selectedKokoroPersona}/${clipId}.mp3`;
+          audio.preservesPitch = true;
+          audio.playbackRate = effectiveRate;
+          activeAudio = audio;
+
+          audio.onplay = () => setWaveSpeaking(true);
+          audio.onended = () => {
+            if (activeAudio === audio) activeAudio = null;
+            applyToneEq(false);
+            setWaveSpeaking(false);
+          };
+          audio.onerror = () => {
+            if (activeAudio === audio) activeAudio = null;
+            applyToneEq(false);
+            setWaveSpeaking(false);
+            speakWithWebSpeech(outputSpeechText);
+          };
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (activeAudio === audio) activeAudio = null;
+              applyToneEq(false);
+              setWaveSpeaking(false);
+              speakWithWebSpeech(outputSpeechText);
+            });
+          }
+          return;
         }
-        utterance.rate = speechRate;
-        utterance.pitch = speechPitch;
 
-        utterance.onstart = () => {
-          if (speechWave) {
-            speechWave.textContent = '🔊';
-            speechWave.classList.add('speech-pulsing');
-          }
-        };
-        utterance.onend = () => {
-          if (speechWave) {
-            speechWave.textContent = '📢';
-            speechWave.classList.remove('speech-pulsing');
-          }
-        };
-        utterance.onerror = () => {
-          if (speechWave) {
-            speechWave.textContent = '📢';
-            speechWave.classList.remove('speech-pulsing');
-          }
-        };
+        speakWithWebSpeech(outputSpeechText);
+      };
 
-        window.speechSynthesis.speak(utterance);
+      if (isUrgent) {
+        playUrgentChime(isCritical);
+        pendingChimeTimer = setTimeout(() => {
+          pendingChimeTimer = null;
+          triggerSpeech();
+        }, isCritical ? 310 : 150);
+      } else {
+        triggerSpeech();
       }
     }
 
@@ -1539,11 +2051,11 @@
         const faceName = trFace ? trFace.name : face.name;
         const speechPrompt = trFace ? trFace.spoken : face.speechPrompt;
 
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.setAttribute('type', 'button');
         card.className = `pg-face-card face-score-${face.score}`;
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-label', `${faceName}, rating ${face.rating}: ${speechPrompt}`);
+        card.setAttribute('aria-label', `Pain ${face.score}, ${faceName}`);
+        card.setAttribute('title', speechPrompt);
 
         const iconWrap = document.createElement('div');
         iconWrap.className = 'pg-face-icon-wrap';
@@ -1568,14 +2080,7 @@
         card.addEventListener('click', () => {
           document.querySelectorAll('.pg-face-card').forEach(c => c.classList.remove('selected'));
           card.classList.add('selected');
-          announceSpeech(speechPrompt);
-        });
-
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            card.click();
-          }
+          announceSpeech(speechPrompt, `face-${face.score}`);
         });
 
         facesContainer.appendChild(card);
@@ -1600,7 +2105,8 @@
         const tile = document.createElement('button');
         tile.className = 'pg-aac-tile';
         tile.setAttribute('type', 'button');
-        tile.setAttribute('aria-label', `${title}: ${spokenText}`);
+        tile.setAttribute('aria-label', title);
+        tile.setAttribute('title', spokenText);
 
         const iconWrap = document.createElement('div');
         iconWrap.className = 'pg-aac-icon-wrap';
@@ -1620,7 +2126,7 @@
         tile.addEventListener('click', () => {
           document.querySelectorAll('.pg-aac-tile').forEach(t => t.classList.remove('active'));
           tile.classList.add('active');
-          announceSpeech(spokenText);
+          announceSpeech(spokenText, `need-${item.id.toLowerCase()}`);
         });
 
         aacGridContainer.appendChild(tile);
@@ -1640,6 +2146,9 @@
         delBtn.title = 'Remove bedside tile';
         delBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (customItem.hasRecordedVoice && customItem.id) {
+            deleteRecordedVoice(customItem.id);
+          }
           customBedsideTiles.splice(index, 1);
           try {
             localStorage.setItem('pg_custom_bedside_tiles', JSON.stringify(customBedsideTiles));
@@ -1662,22 +2171,74 @@
 
         const badge = document.createElement('span');
         badge.className = 'pg-custom-badge';
-        badge.textContent = customItem.category || 'Bedside';
+        badge.textContent = customItem.hasRecordedVoice
+          ? `🎙️ ${customItem.category || 'Recorded'}`
+          : (customItem.category || 'Bedside');
         tile.appendChild(badge);
 
         tile.addEventListener('click', () => {
           document.querySelectorAll('.pg-aac-tile').forEach(t => t.classList.remove('active'));
           tile.classList.add('active');
-          announceSpeech(customItem.spokenText);
+          const recClipId = customItem.hasRecordedVoice && customItem.id
+            ? `recorded:${customItem.id}`
+            : null;
+          announceSpeech(customItem.spokenText, recClipId);
         });
 
         aacGridContainer.appendChild(tile);
       });
     }
 
+    // Render 4 Emotional State & Personal Agency Tiles
+    function renderEmotionTiles() {
+      if (!aacEmotionContainer) return;
+      while (aacEmotionContainer.firstChild) {
+        aacEmotionContainer.removeChild(aacEmotionContainer.firstChild);
+      }
+
+      const langData = customLangPack || BUILTIN_LANGUAGES[currentLang] || BUILTIN_LANGUAGES.en;
+
+      ICU_EMOTIONAL_AGENCY_TILES.forEach(item => {
+        const trEmo = langData.emotions && langData.emotions[item.id] ? langData.emotions[item.id] : null;
+        const title = trEmo ? trEmo.title : item.title;
+        const category = trEmo ? trEmo.category : item.category;
+        const spokenText = trEmo ? trEmo.spoken : item.spokenText;
+
+        const tile = document.createElement('button');
+        tile.className = 'pg-aac-tile';
+        tile.setAttribute('type', 'button');
+        tile.setAttribute('aria-label', title);
+        tile.setAttribute('title', spokenText);
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'pg-aac-icon-wrap';
+        iconWrap.innerHTML = item.svgIcon; // Safe constant SVG
+        tile.appendChild(iconWrap);
+
+        const label = document.createElement('span');
+        label.className = 'pg-aac-label';
+        label.textContent = title;
+        tile.appendChild(label);
+
+        const sub = document.createElement('span');
+        sub.className = 'pg-aac-sub';
+        sub.textContent = category;
+        tile.appendChild(sub);
+
+        tile.addEventListener('click', () => {
+          document.querySelectorAll('.pg-aac-tile').forEach(t => t.classList.remove('active'));
+          tile.classList.add('active');
+          announceSpeech(spokenText, `emotion-${item.id.toLowerCase()}`);
+        });
+
+        aacEmotionContainer.appendChild(tile);
+      });
+    }
+
     // Initial render of Panel 4 components
     renderWongBakerFaces();
     renderNeedsTiles();
+    renderEmotionTiles();
 
     // 5. Language Switching Controls
     const langBtns = document.querySelectorAll('.lang-btn');
@@ -1687,9 +2248,18 @@
         btn.classList.add('active');
         currentLang = btn.getAttribute('data-lang');
         customLangPack = null; // revert custom import when switching to builtin
+        const langDir = (BUILTIN_LANGUAGES[currentLang] && BUILTIN_LANGUAGES[currentLang].dir) || 'ltr';
+        if (speechLogBar) speechLogBar.setAttribute('dir', langDir);
+        if (aacGridContainer) aacGridContainer.setAttribute('dir', langDir);
+        if (aacEmotionContainer) aacEmotionContainer.setAttribute('dir', langDir);
+        if (facesContainer) facesContainer.setAttribute('dir', langDir);
+        if (NEURAL_LANGS.has(currentLang) && !selectedKokoroPersona) {
+          selectedKokoroPersona = 'woman';
+        }
         populateVoices();
         renderWongBakerFaces();
         renderNeedsTiles();
+        renderEmotionTiles();
         showToast(`Language switched to ${btn.textContent.trim()}`);
       });
     });
@@ -1702,6 +2272,125 @@
     const inputTitle = document.getElementById('input-tile-title');
     const inputSpeech = document.getElementById('input-tile-speech');
     const inputEmoji = document.getElementById('input-tile-emoji');
+    const btnRecordVoice = document.getElementById('btn-record-voice');
+    const btnUploadVoice = document.getElementById('btn-upload-voice');
+    const inputUploadVoice = document.getElementById('input-upload-voice');
+    const btnPlayRecorded = document.getElementById('btn-play-recorded');
+    const btnClearRecorded = document.getElementById('btn-clear-recorded');
+    const recordVoiceStatus = document.getElementById('record-voice-status');
+    const btnOpenElderRecorder = document.getElementById('btn-open-elder-recorder');
+    const btnImportTribalPack = document.getElementById('btn-import-tribal-pack');
+
+    function resetRecorderUI() {
+      pendingRecordedBlob = null;
+      if (btnPlayRecorded) btnPlayRecorded.style.display = 'none';
+      if (btnClearRecorded) btnClearRecorded.style.display = 'none';
+      if (btnRecordVoice) btnRecordVoice.textContent = '🎙️ Record Family / Elder Voice';
+      if (recordVoiceStatus) {
+        recordVoiceStatus.textContent = 'Optional — stored 100% locally on this device (IndexedDB · zero cloud upload · OCAP®).';
+      }
+    }
+
+    if (btnRecordVoice) {
+      btnRecordVoice.addEventListener('click', async () => {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          showToast('Local microphone recording is not supported in this browser');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+          };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            if (recordedChunks.length > 0) {
+              pendingRecordedBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+              if (btnPlayRecorded) btnPlayRecorded.style.display = 'inline-block';
+              if (btnClearRecorded) btnClearRecorded.style.display = 'inline-block';
+              if (recordVoiceStatus) {
+                recordVoiceStatus.textContent = `✓ Recorded ${(pendingRecordedBlob.size / 1024).toFixed(1)} KB locally — tap Play Preview or Add Tile.`;
+              }
+            }
+            btnRecordVoice.textContent = '🎙️ Re-record Voice';
+          };
+          mediaRecorder.start();
+          btnRecordVoice.textContent = '⏹ Stop Recording';
+          if (recordVoiceStatus) recordVoiceStatus.textContent = '🔴 Recording locally on-device... tap Stop when finished.';
+        } catch (err) {
+          const errName = (err && err.name) ? err.name : 'Error';
+          let msg = `Microphone error (${errName}) — try "Attach Audio File" instead.`;
+          if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+            msg = 'No microphone detected on this device — use "📁 Attach Audio File" instead.';
+          } else if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+            msg = 'Microphone blocked — click the site settings icon in the address bar → Allow Microphone (or hard-refresh Ctrl+Shift+R).';
+          } else if (errName === 'NotReadableError') {
+            msg = 'Microphone is busy in another app — close it or use "📁 Attach Audio File".';
+          }
+          if (recordVoiceStatus) recordVoiceStatus.textContent = `⚠️ ${msg}`;
+          showToast(msg);
+        }
+      });
+    }
+
+    if (btnUploadVoice && inputUploadVoice) {
+      btnUploadVoice.addEventListener('click', () => {
+        inputUploadVoice.click();
+      });
+      inputUploadVoice.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 15 * 1024 * 1024) {
+          showToast('Audio file is too large (max 15 MB)');
+          return;
+        }
+        pendingRecordedBlob = file;
+        if (btnPlayRecorded) btnPlayRecorded.style.display = 'inline-block';
+        if (btnClearRecorded) btnClearRecorded.style.display = 'inline-block';
+        if (recordVoiceStatus) {
+          recordVoiceStatus.textContent = `✓ Attached "${file.name}" (${(file.size / 1024).toFixed(1)} KB) locally — tap Play Preview or Add Tile.`;
+        }
+        inputUploadVoice.value = '';
+      });
+    }
+
+    if (btnPlayRecorded) {
+      btnPlayRecorded.addEventListener('click', () => {
+        if (!pendingRecordedBlob) return;
+        const previewUrl = URL.createObjectURL(pendingRecordedBlob);
+        const audio = new Audio(previewUrl);
+        audio.onended = () => URL.revokeObjectURL(previewUrl);
+        audio.onerror = () => URL.revokeObjectURL(previewUrl);
+        audio.play().catch(() => {});
+      });
+    }
+
+    if (btnClearRecorded) {
+      btnClearRecorded.addEventListener('click', resetRecorderUI);
+    }
+
+    if (btnOpenElderRecorder) {
+      btnOpenElderRecorder.addEventListener('click', () => {
+        if (builderCard) {
+          builderCard.style.display = 'flex';
+          builderCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (inputTitle) inputTitle.focus();
+        }
+      });
+    }
+
+    if (btnImportTribalPack) {
+      btnImportTribalPack.addEventListener('click', () => {
+        const importInput = document.getElementById('input-import-pack');
+        if (importInput) importInput.click();
+      });
+    }
 
     if (btnOpenBuilder) {
       btnOpenBuilder.addEventListener('click', () => {
@@ -1718,7 +2407,7 @@
     }
 
     if (btnSaveTile) {
-      btnSaveTile.addEventListener('click', () => {
+      btnSaveTile.addEventListener('click', async () => {
         const title = (inputTitle.value || '').trim();
         const speech = (inputSpeech.value || '').trim() || title;
         const emoji = inputEmoji.value || '💬';
@@ -1729,13 +2418,25 @@
           return;
         }
 
+        const tileId = `CUSTOM_${Date.now()}`;
+        let savedRecording = false;
+        if (pendingRecordedBlob) {
+          try {
+            await saveRecordedVoice(tileId, pendingRecordedBlob);
+            savedRecording = true;
+          } catch (e) {
+            showToast('Saved tile text (local audio storage unavailable)');
+          }
+        }
+
         const newTile = {
-          id: `CUSTOM_${Date.now()}`,
+          id: tileId,
           title: title.slice(0, 40),
           spokenText: speech.slice(0, 200),
-          category: 'Personal',
+          category: savedRecording ? 'Elder / Family' : 'Personal',
           emoji: emoji,
-          isCustom: true
+          isCustom: true,
+          hasRecordedVoice: savedRecording
         };
 
         customBedsideTiles.push(newTile);
@@ -1745,11 +2446,14 @@
 
         inputTitle.value = '';
         inputSpeech.value = '';
+        resetRecorderUI();
         builderCard.style.display = 'none';
 
         renderNeedsTiles();
-        announceSpeech(newTile.spokenText);
-        showToast(`Added "${newTile.title}" to bedside board`);
+        announceSpeech(newTile.spokenText, savedRecording ? `recorded:${tileId}` : null);
+        showToast(savedRecording
+          ? `🎙️ Added "${newTile.title}" with local voice recording`
+          : `Added "${newTile.title}" to bedside board`);
       });
     }
 
@@ -1823,6 +2527,7 @@
             populateVoices();
             renderWongBakerFaces();
             renderNeedsTiles();
+            renderEmotionTiles();
             showToast(`🎉 Loaded translation: ${pack.name || 'Custom Pack'}`);
           } catch (err) {
             showToast('Error parsing JSON file');

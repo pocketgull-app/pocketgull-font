@@ -13,6 +13,7 @@ import {
   TELEMETRY_BADGES,
   WONG_BAKER_FACES,
   ICU_PHYSIOLOGICAL_NEEDS,
+  ICU_EMOTIONAL_AGENCY_TILES,
   ASYMMETRIC_MIRROR_PAIRS,
   ISMP_DISAMBIGUATION_DATA,
   NEMETH_BRAILLE_MAPPINGS,
@@ -345,4 +346,43 @@ test('Superfamily On-Device Labs Atlas & Directed Learning Engine Invariants', (
     }
   }
 });
+
+test('A11y ICU AAC: 12-Language Neural Voice Pack, Web Audio EQ & CSP Media Invariants', () => {
+  assert.equal(ICU_EMOTIONAL_AGENCY_TILES.length, 4, 'Must define 4 emotional agency dignity tiles');
+  const neuralLangs = ['en', 'es', 'fr', 'de', 'it', 'pt', 'hi', 'ja', 'zh', 'ar', 'ru', 'vi'];
+  const personas = ['woman', 'man', 'nonbinary'];
+  const clipIds = [
+    'preview',
+    ...WONG_BAKER_FACES.map(f => `face-${f.score}`),
+    ...ICU_PHYSIOLOGICAL_NEEDS.map(n => `need-${n.id.toLowerCase()}`),
+    ...ICU_EMOTIONAL_AGENCY_TILES.map(e => `emotion-${e.id.toLowerCase()}`)
+  ];
+
+  for (const lang of neuralLangs) {
+    assert.ok(BUILTIN_LANGUAGES[lang], `BUILTIN_LANGUAGES must include ${lang}`);
+    for (const persona of personas) {
+      for (const clipId of clipIds) {
+        const mp3Path = lang === 'en'
+          ? path.join(ROOT_DIR, 'audio', 'aac', persona, `${clipId}.mp3`)
+          : path.join(ROOT_DIR, 'audio', 'aac', lang, persona, `${clipId}.mp3`);
+        assert.ok(fs.existsSync(mp3Path), `Missing neural clip: ${mp3Path}`);
+        assert.ok(fs.statSync(mp3Path).size > 1500, `Neural clip too small: ${mp3Path}`);
+      }
+    }
+  }
+
+  const html = fs.readFileSync(path.join(ROOT_DIR, 'a11y_studio.html'), 'utf8');
+  assert.ok(html.includes('KOKORO_VOICES'), 'a11y_studio.html must define KOKORO_VOICES');
+  assert.ok(html.includes('NEURAL_LANGS'), 'a11y_studio.html must define NEURAL_LANGS');
+  assert.ok(html.includes('applyToneEq'), 'a11y_studio.html must wire Web Audio EQ for Warm Bedside / Bright Clarity');
+  assert.ok(html.includes('playUrgentChime'), 'a11y_studio.html must wire gentle harmonic attention cue for urgent tiles');
+  assert.ok(html.includes('getEffectivePlaybackRate'), 'a11y_studio.html must enforce pain-adaptive pacing floors');
+  assert.ok(html.includes('TREMOR_DEBOUNCE_MS'), 'a11y_studio.html must debounce tremor/distress repeat taps');
+  assert.ok(html.includes('id="aac-speak-lang-select"'), 'a11y_studio.html must provide Bilingual Bridge clinician output selector');
+  assert.ok(html.includes('id="aac-emotion-container"'), 'a11y_studio.html must render emotional agency tiles');
+
+  const firebaseJson = fs.readFileSync(path.join(ROOT_DIR, 'firebase.json'), 'utf8');
+  assert.ok(firebaseJson.includes("media-src 'self'"), "firebase.json CSP must allow media-src 'self' for offline AAC audio");
+});
+
 
