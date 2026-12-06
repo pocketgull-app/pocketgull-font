@@ -84,6 +84,11 @@
           zip: 'fonts/foundry/PocketGull-Kinpaku-Pro-v4.0.0.zip',
           btn: '⬇ Download Kinpaku 24k Gold Pro Pack (.ZIP)'
         },
+        secession_pro: {
+          title: 'PocketGull Secession™ — 1897 Carved Tile COLR Pro Pack Ready!',
+          zip: 'fonts/foundry/PocketGull-Secession-Pro-v4.0.0.zip',
+          btn: '⬇ Download Secession COLR Pro Pack (.ZIP)'
+        },
         artisan_duo_patron: {
           title: 'PocketGull Artisan Duo™ & Patron Pass Ready!',
           zip: 'fonts/foundry/PocketGull-Artisan-Pro-Pack-v4.0.0.zip',
