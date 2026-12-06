@@ -244,13 +244,12 @@
       background: #f4efe3;
       color: #1c1917;
       border: 2px solid #b89448;
-      grid-column: 1 / -1;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     .secession-stage {
       font-family: 'PocketGull Secession', Georgia, serif;
       font-palette: --secession-obsidian;
-      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
       line-height: 1.25;
       padding: 0.75rem 0;
       outline: none;
@@ -260,13 +259,12 @@
       background: #f8f3e8;
       color: #1c1917;
       border: 2px solid #9e6230;
-      grid-column: 1 / -1;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     .kumiko-stage {
       font-family: 'PocketGull Kumiko', monospace;
       font-palette: --kumiko-hinoki;
-      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
       line-height: 1;
       letter-spacing: 0;
       white-space: pre;
@@ -275,6 +273,37 @@
       outline: none;
       border-bottom: 1px dashed rgba(158, 98, 48, 0.35);
     }
+    .kumiko-divider {
+      font-family: 'PocketGull Kumiko', monospace;
+      font-palette: --kumiko-shousugiban;
+      font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+      line-height: 1;
+      letter-spacing: 0;
+      text-align: center;
+      overflow: hidden;
+      white-space: nowrap;
+      margin: 1.5rem auto 0.25rem;
+      opacity: 0.92;
+      user-select: none;
+    }
+    .mini-buy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+    .btn-stripe-sm {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.62rem 0.5rem;
+      border-radius: 0.5rem;
+      background: #f8fafc;
+      color: #070b12;
+    }
+    .btn-stripe-sm:hover { background: #fde68a; }
 
     .eyebrow {
       font-family: var(--mono-stack);
@@ -383,7 +412,7 @@
       margin-top: 1.5rem;
     }
     @media (min-width: 980px) {
-      .pricing-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .tier {
       background: var(--surface);
@@ -541,6 +570,7 @@
         <span>&bull;</span>
         <span>💳 Instant Stripe Checkout</span>
       </div>
+      <div class="kumiko-divider" aria-hidden="true">[----~@+S+@~----]</div>
     </section>
 
     <section class="showcase-grid" aria-label="Interactive Botanica and Kintsugi Type Testers">
@@ -619,12 +649,12 @@
       <article class="specimen-card specimen-kumiko">
         <div>
           <div class="eyebrow" style="color:#854d0e;">4. PocketGull Kumiko™ (組子) &bull; 1000&times;1000 UPM Seamless Japanese Lattice COLR/CPAL</div>
-          <div id="kumikoTester" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko wood lattice">*--------*
-|+X+S+O+X|
-|X#D+S+D#|
-*--------*</div>
+          <div id="kumikoTester" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko wood lattice">1--------2
+|~@+SS+@~|
+|@~D++D~@|
+3--------4</div>
           <p class="kumiko-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.65rem;">
-            Click above and type plain ASCII to weave seamless Japanese shoji lattices live! Keys: <code>+</code> Asanoha, <code>X</code> Diamond, <code>#</code> Shoji, <code>O</code> Kikko, <code>S</code> Sakura, <code>D</code> Hishi, <code>W</code>/<code>H</code> Slats, <code>* - | / \ [ ] .</code> Frame Rails (<code>1.6 KB</code> WOFF2).
+            Type plain ASCII to weave seamless Japanese shoji lattices live! Keys: <code>~</code> Seigaiha Wave, <code>@</code> Shippo, <code>+</code> Asanoha, <code>X</code> Diamond, <code>#</code> Shoji, <code>O</code> Kikko, <code>S</code> Sakura, <code>D</code> Hishi, <code>1 2 3 4</code> Mitered Corners, <code>* - |</code> Rails (<code>3.0 KB</code> WOFF2).
           </p>
         </div>
 
@@ -668,72 +698,23 @@
       <div class="pricing-grid">
         <div class="tier">
           <div>
-            <span class="tier-badge">Herbarium Edition</span>
-            <h3 style="font-size:1.15rem; font-weight:700;">Botanica™ v3 Pro Pack</h3>
+            <span class="tier-badge">Single Artisan Edition</span>
+            <h3 style="font-size:1.15rem; font-weight:700;">Pick Any 1 Pro Pack</h3>
             <div class="price">$29 <span>USD one-time</span></div>
             <ul class="feat-list">
-              <li>Botanica Desktop (<code>.ttf</code>) &amp; Web (<code>.woff2</code>)</li>
-              <li>6 Standalone Herbarium SVG Vector Plates (<code>01..06.svg</code>)</li>
+              <li>Desktop (<code>.ttf</code>) &amp; Web (<code>.woff2</code>) + Built-In COLR/CPAL Palettes</li>
+              <li>Includes Botanica SVGs or Eco-Ink LCA Certificate (per pack)</li>
               <li>3 Workstations + Unlimited Web Views</li>
-              <li>Perpetual Commercial EULA Certificate</li>
+              <li>Perpetual Commercial Studio EULA Certificate</li>
             </ul>
           </div>
           <div>
-            <a class="btn-stripe" href="https://buy.stripe.com/14A14o1eqfIhcjp1zR33W00">Buy via Stripe &mdash; $29 &rarr;</a>
-            <span class="btn-secondary" style="text-decoration:none;">Card &bull; Apple Pay &bull; Google Pay</span>
-          </div>
-        </div>
-
-        <div class="tier">
-          <div>
-            <span class="tier-badge">金箔 24k COLR + Eco-Ink</span>
-            <h3 style="font-size:1.15rem; font-weight:700;">Kinpaku™ 24k Gold Pro Pack</h3>
-            <div class="price">$29 <span>USD one-time</span></div>
-            <ul class="feat-list">
-              <li><strong>Flagship</strong> <code>PocketGull-Kinpaku.ttf</code> (4-Palette 24k Gold Leaf COLR Font)</li>
-              <li>Monochrome Kintsugi v2 (<code>.ttf</code> &amp; <code>.woff2</code>)</li>
-              <li>Wrigley LCA <code>-45.8%</code> Eco-Ink Print Certificate</li>
-              <li>3 Workstations + Unlimited Web Views</li>
-            </ul>
-          </div>
-          <div>
-            <a class="btn-stripe" href="https://buy.stripe.com/3cI00k5uG7bLbflemD33W01">Buy via Stripe &mdash; $29 &rarr;</a>
-            <span class="btn-secondary" style="text-decoration:none;">Card &bull; Apple Pay &bull; Google Pay</span>
-          </div>
-        </div>
-
-        <div class="tier">
-          <div>
-            <span class="tier-badge">1897 Vienna COLR</span>
-            <h3 style="font-size:1.15rem; font-weight:700;">Secession™ Carved Tile Pack</h3>
-            <div class="price">$29 <span>USD one-time</span></div>
-            <ul class="feat-list">
-              <li><code>PocketGull-Secession.ttf</code> &amp; <code>.woff2</code> (4-Palette COLR/CPAL)</li>
-              <li>Obsidian/Gold, Forest/Cream, Terracotta &amp; Cobalt</li>
-              <li>3 Workstations + Unlimited Web Views</li>
-              <li>Perpetual Commercial EULA Certificate</li>
-            </ul>
-          </div>
-          <div>
-            <a class="btn-stripe" href="https://buy.stripe.com/9B6cN73vm4GWdvPboWbV604">Buy via Stripe &mdash; $29 &rarr;</a>
-            <span class="btn-secondary" style="text-decoration:none;">Card &bull; Apple Pay &bull; Google Pay</span>
-          </div>
-        </div>
-
-        <div class="tier">
-          <div>
-            <span class="tier-badge">組子 Wood-Lattice COLR</span>
-            <h3 style="font-size:1.15rem; font-weight:700;">Kumiko™ Shoji Lattice Pack</h3>
-            <div class="price">$29 <span>USD one-time</span></div>
-            <ul class="feat-list">
-              <li><code>PocketGull-Kumiko.ttf</code> &amp; <code>1.6 KB .woff2</code> (COLR/CPAL)</li>
-              <li>16 Seamless 1000&times;1000 UPM Shoji &amp; Frame Tiles</li>
-              <li>4 Wood/Washi Palettes + 3 Workstations</li>
-              <li>Perpetual Commercial EULA Certificate</li>
-            </ul>
-          </div>
-          <div>
-            <a class="btn-stripe" href="https://buy.stripe.com/7sY7sN6HyflAbnHdx4bV605">Buy via Stripe &mdash; $29 &rarr;</a>
+            <div class="mini-buy-grid">
+              <a class="btn-stripe-sm" href="https://buy.stripe.com/14A14o1eqfIhcjp1zR33W00">Botanica &rarr;</a>
+              <a class="btn-stripe-sm" href="https://buy.stripe.com/3cI00k5uG7bLbflemD33W01">Kinpaku &rarr;</a>
+              <a class="btn-stripe-sm" href="https://buy.stripe.com/9B6cN73vm4GWdvPboWbV604">Secession &rarr;</a>
+              <a class="btn-stripe-sm" href="https://buy.stripe.com/7sY7sN6HyflAbnHdx4bV605">Kumiko &rarr;</a>
+            </div>
             <span class="btn-secondary" style="text-decoration:none;">Card &bull; Apple Pay &bull; Google Pay</span>
           </div>
         </div>
@@ -751,7 +732,7 @@
             </ul>
           </div>
           <div>
-            <a class="btn-stripe" href="https://buy.stripe.com/cNibJ21eqcw5dntguL33W02">Support &amp; Download Duo &mdash; $49 &rarr;</a>
+            <a class="btn-stripe" href="https://buy.stripe.com/cNibJ21eqcw5dntguL33W02">Support &amp; Download Suite &mdash; $49 &rarr;</a>
             <span class="btn-secondary" style="text-decoration:none;">Card &bull; Apple Pay &bull; Google Pay</span>
           </div>
         </div>
@@ -763,7 +744,7 @@
             <div class="price">$199 <span>USD one-time</span></div>
             <ul class="feat-list">
               <li>Unlimited Workstations, Web Traffic &amp; App/Game Embedding</li>
-              <li>Full Botanica v3 + Kinpaku 24k Gold COLR + SVG Kit</li>
+              <li>Full 4-Font Artisan Suite (Botanica + Kinpaku + Secession + Kumiko) + SVG Kit</li>
               <li>Full Legal IP Warranty &amp; Indemnification Certificate</li>
               <li>Direct Foundry Priority Support with Phil Gear</li>
             </ul>

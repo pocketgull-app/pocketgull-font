@@ -162,6 +162,23 @@ def _frame_seam() -> List[pathops.Path]:
     ]
 
 
+def _circle_ring(cx: float, cy: float, r: float, width: float, steps: int = 48) -> pathops.Path:
+    """Create a smooth closed stroked circular ring (converted to quadratics for PathOps)."""
+    p = pathops.Path()
+    pen = p.getPen()
+    for i in range(steps):
+        a = (2.0 * math.pi * i) / steps
+        pt = (cx + r * math.cos(a), cy + r * math.sin(a))
+        if i == 0:
+            pen.moveTo(pt)
+        else:
+            pen.lineTo(pt)
+    pen.closePath()
+    p.stroke(width, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4.0)
+    p.convertConicsToQuads()
+    return p
+
+
 def _clip_tile(parts: List[pathops.Path]) -> pathops.Path:
     u = _op(pathops.union, parts)
     c = _op(pathops.intersection, [u], [_rect(0, 0, S, S)])
@@ -269,6 +286,47 @@ def build_tile_paths() -> Dict[str, pathops.Path]:
     # '.' Plain Shoji Washi Tile
     tiles["."] = _clip_tile(_frame_seam())
 
+    # '~' Seigaiha (Concentric Pacific Ocean Wave Arcs — seamless across adjacent tiles!)
+    waves = []
+    # Two staggered rows of concentric wave arcs so '~' tiles seamlessly horizontally & vertically
+    for cx, cy in ((M, 0.0), (0.0, M), (S, M), (M, S)):
+        for r in (160.0, 310.0, 460.0):
+            waves.append(_circle_ring(cx, cy, r, 34.0))
+    tiles["~"] = _clip_tile(_frame_seam() + waves)
+
+    # '@' Shippo (Seven Treasures — interlocking circular petals)
+    shippo = [
+        _circle_ring(M, 0.0, 500.0, 40.0),
+        _circle_ring(S, M, 500.0, 40.0),
+        _circle_ring(M, S, 500.0, 40.0),
+        _circle_ring(0.0, M, 500.0, 40.0),
+        _circle_ring(M, M, 140.0, 34.0),
+    ]
+    tiles["@"] = _clip_tile(_frame_seam() + shippo)
+
+    # '1' Top-Left, '2' Top-Right, '3' Bottom-Left, '4' Bottom-Right True Mitered L-Corners
+    # Match '-' (y: 160..210, 448..552, 790..840) and '|' (x: 160..210, 448..552, 790..840) seamlessly!
+    tiles["1"] = _clip_tile([  # ┌ (connects Right & Down)
+        _rect(160, 0, 210, 840), _rect(160, 790, S, 840),
+        _rect(448, 0, 552, 552), _rect(448, 448, S, 552),
+        _rect(790, 0, 840, 210), _rect(790, 160, S, 210),
+    ])
+    tiles["2"] = _clip_tile([  # ┐ (connects Left & Down)
+        _rect(790, 0, 840, 840), _rect(0, 790, 840, 840),
+        _rect(448, 0, 552, 552), _rect(0, 448, 552, 552),
+        _rect(160, 0, 210, 210), _rect(0, 160, 210, 210),
+    ])
+    tiles["3"] = _clip_tile([  # └ (connects Right & Up)
+        _rect(160, 160, 210, S), _rect(160, 160, S, 210),
+        _rect(448, 448, 552, S), _rect(448, 448, S, 552),
+        _rect(790, 790, 840, S), _rect(790, 790, S, 840),
+    ])
+    tiles["4"] = _clip_tile([  # ┘ (connects Left & Up)
+        _rect(790, 160, 840, S), _rect(0, 160, 840, 210),
+        _rect(448, 448, 552, S), _rect(0, 448, 552, 552),
+        _rect(160, 790, 210, S), _rect(0, 790, 210, 840),
+    ])
+
     return tiles
 
 
@@ -292,8 +350,10 @@ def build() -> None:
         gn = f"kumiko_{ord(ch)}"
         glyph_order.append(gn)
         cmap[ord(ch)] = gn
-        glyf_dict[gn] = _path_to_ttglyph(path)
-        metrics[gn] = (1000, 0)
+        gl = _path_to_ttglyph(path)
+        gl.recalcBounds(None)
+        glyf_dict[gn] = gl
+        metrics[gn] = (1000, gl.xMin if gl.numberOfContours > 0 else 0)
         # Layer 0 = Washi/Gold/Moss backing square (color 0), Layer 1 = Carved wood lattice (color 1)
         colr_layers[gn] = [("tile.bg", 0), (gn, 1)]
 
