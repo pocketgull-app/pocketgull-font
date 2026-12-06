@@ -213,7 +213,10 @@
       var compRaf = null;
       var ballRaf = null;
       var compAudioCtx = null;
+      var compMasterBus = null;
+      var compMasterGain = null;
       var droneNodes = null;
+      var lastInteractionAt = performance.now();
       var activeTiles = [];
       var wordTiles = [];
       var frameTiles = [];
@@ -259,10 +262,28 @@
         }
       };
 
+      function touchActivity() {
+        lastInteractionAt = performance.now();
+        if (compMasterGain && compAudioCtx) {
+          compMasterGain.gain.setTargetAtTime(1.0, compAudioCtx.currentTime, 0.08);
+        }
+      }
+
       function ensureComposerAudio() {
         if (!compAudioCtx) {
           var Ctor = window.AudioContext || window.webkitAudioContext;
-          if (Ctor) { compAudioCtx = new Ctor(); }
+          if (Ctor) {
+            compAudioCtx = new Ctor();
+            // Warm Master Low-Pass Ceiling (1,600 Hz felt/wood warmth — prevents ear fatigue)
+            compMasterBus = compAudioCtx.createBiquadFilter();
+            compMasterBus.type = 'lowpass';
+            compMasterBus.frequency.setValueAtTime(1600, compAudioCtx.currentTime);
+            compMasterBus.Q.setValueAtTime(0.6, compAudioCtx.currentTime);
+            compMasterGain = compAudioCtx.createGain();
+            compMasterGain.gain.setValueAtTime(1.0, compAudioCtx.currentTime);
+            compMasterBus.connect(compMasterGain);
+            compMasterGain.connect(compAudioCtx.destination);
+          }
         }
         if (compAudioCtx && compAudioCtx.state === 'suspended') {
           compAudioCtx.resume();
@@ -272,15 +293,17 @@
 
       function playTone(freq, mode, opts) {
         var ctx = ensureComposerAudio();
-        if (!ctx) { return; }
+        if (!ctx || !compMasterBus) { return; }
         var cfg = fontMeta[mode] || fontMeta.astrolabe;
         var now = ctx.currentTime + ((opts && opts.delay) || 0);
-        var gainPeak = (opts && opts.gain) || 0.10;
+        // Subtle velocity humanization (±18%) so consecutive loops never feel robotic
+        var humanize = 0.82 + Math.random() * 0.34;
+        var gainPeak = ((opts && opts.gain) || 0.10) * humanize;
         var dur = (opts && opts.dur) || 0.50;
         var isPerc = !!(opts && opts.perc);
 
         var master = ctx.createGain();
-        master.connect(ctx.destination);
+        master.connect(compMasterBus);
 
         if (cfg.timbre === 'celesta') {
           var o1 = ctx.createOscillator();
@@ -399,7 +422,7 @@
         filt.frequency.setValueAtTime(280, ctx.currentTime);
         gain.gain.setValueAtTime(0.001, ctx.currentTime);
         gain.gain.linearRampToValueAtTime(0.045, ctx.currentTime + 0.6);
-        o1.connect(filt); o2.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+        o1.connect(filt); o2.connect(filt); filt.connect(gain); gain.connect(compMasterBus || ctx.destination);
         o1.start(); o2.start();
         droneNodes = { ctx: ctx, o1: o1, o2: o2, filt: filt, gain: gain };
       }
@@ -432,10 +455,12 @@
         return meterDefs[key] || meterDefs['4/4'];
       }
 
-      function strikeTileObj(tile, isCyan, beatWeight) {
+      function strikeTileObj(tile, isCyan, beatWeight, silentVisualOnly) {
         var mode = compFont.value || 'astrolabe';
         var w = typeof beatWeight === 'number' ? beatWeight : 0.85;
-        playTileVoice(tile.ch, mode, w);
+        if (!silentVisualOnly) {
+          playTileVoice(tile.ch, mode, w);
+        }
         var cls = isCyan ? 'composer-hit-cyan' : 'composer-hit';
         tile.el.classList.add(cls);
         spawnRipple(tile.el, isCyan);
@@ -512,8 +537,9 @@
               var tileObj = { el: sp, ch: displayCh, pulse: 0, pivt: 0 };
               (function (tObj, borderFlag) {
                 sp.addEventListener('click', function () {
+                  touchActivity();
                   ensureComposerAudio();
-                  strikeTileObj(tObj, borderFlag);
+                  strikeTileObj(tObj, borderFlag, 0.9, false);
                 });
               })(tileObj, isBorderRow || isSideBorder);
               activeTiles.push(tileObj);
@@ -690,6 +716,7 @@
           return;
         }
 
+        touchActivity();
         ensureComposerAudio();
         var isJam = sMode === 'jam';
         var isPoly = sMode === 'poly' && frameTiles.length > 0 && wordTiles.length > 0;
@@ -703,17 +730,31 @@
         var cStepMs = isJam ? mtr.stepMs : Math.round(gStepMs * (2 / 3));
         var gIdx = 0;
         var cIdx = 0;
+        var loopCount = 0;
+        var restUntil = 0;
         var now0 = performance.now();
         var gLast = now0;
         var cLast = now0;
         var wrap = compBall.parentElement;
 
-        if (goldList.length) { strikeTileObj(goldList[0], false, mtr.accents[0]); }
-        if (cyanList.length) { strikeTileObj(cyanList[0], true, mtr.accents[0] * 0.78); }
+        if (goldList.length) { strikeTileObj(goldList[0], false, mtr.accents[0], false); }
+        if (cyanList.length) { strikeTileObj(cyanList[0], true, mtr.accents[0] * 0.78, false); }
 
         function ballTick(now) {
           var curMode = compSoundMode ? compSoundMode.value : 'off';
           if (curMode !== 'single' && curMode !== 'poly' && curMode !== 'jam') { return; }
+
+          // 90-second Wind-Chime Auto-Fade (75s -> 90s idle fade to calm stillness)
+          var idleSec = (now - lastInteractionAt) / 1000.0;
+          if (idleSec >= 90.0) {
+            if (compSoundMode) { compSoundMode.value = 'off'; }
+            syncSoundMode();
+            return;
+          } else if (idleSec >= 75.0 && compMasterGain && compAudioCtx) {
+            var fade = Math.max(0.001, 1.0 - (idleSec - 75.0) / 15.0);
+            compMasterGain.gain.setTargetAtTime(fade, compAudioCtx.currentTime, 0.1);
+          }
+
           var m = getMeter();
           var jamFlag = curMode === 'jam';
           var polyFlag = curMode === 'poly' && frameTiles.length && wordTiles.length;
@@ -722,12 +763,20 @@
           var gList = jamFlag ? [] : (polyFlag ? wordTiles : activeTiles);
           var cList = (jamFlag || polyFlag) ? (frameTiles.length ? frameTiles : activeTiles) : [];
 
-          if (gList.length && compBall) {
+          if (gList.length && compBall && now >= restUntil) {
             var gDt = now - gLast;
             if (gDt >= stepG) {
               gLast = now;
               gIdx = (gIdx + 1) % gList.length;
-              strikeTileObj(gList[gIdx], false, m.accents[gIdx % m.beats]);
+              if (gIdx === 0) {
+                loopCount += 1;
+                // Calm 2-beat breathing rest between stanza loops
+                restUntil = now + stepG * 2;
+              }
+              var gW = m.accents[gIdx % m.beats];
+              // After loop 1, gently skip ~25% of weak beats for airy Eno-style silence
+              var skipGold = loopCount >= 1 && gW < 0.65 && Math.random() < 0.25;
+              strikeTileObj(gList[gIdx], false, gW, skipGold);
               gDt = 0;
             }
             var gArc = 14 + 22 * m.accents[gIdx % m.beats];
@@ -739,7 +788,10 @@
             if (cDt >= stepC) {
               cLast = now;
               cIdx = (cIdx + 1) % cList.length;
-              strikeTileObj(cList[cIdx], true, m.accents[cIdx % m.beats] * 0.78);
+              var cW = m.accents[cIdx % m.beats] * 0.78;
+              // Generous silence: ~35% of weak frame ornament beats ripple visually without chiming
+              var skipCyan = (loopCount >= 1 || jamFlag) && cW < 0.65 && Math.random() < 0.35;
+              strikeTileObj(cList[cIdx], true, cW, skipCyan);
               cDt = 0;
             }
             var cArc = 12 + 18 * m.accents[cIdx % m.beats];
@@ -765,6 +817,7 @@
 
       // Live Typing Synthesizer: every keystroke plays its musical note & illuminates the newly typed tile!
       compInput.addEventListener('keydown', function (ev) {
+        touchActivity();
         var sMode = compSoundMode ? compSoundMode.value : 'off';
         if (sMode === 'off') { return; }
         if (ev.key === 'Backspace' || ev.key === ' ' || ev.key.length === 1) {
