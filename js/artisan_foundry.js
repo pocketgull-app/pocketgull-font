@@ -63,6 +63,39 @@
       });
     });
 
+    // PocketGull Kumiko CPAL Palette Switcher
+    var kumStage = document.getElementById('kumikoTester');
+    var kumCard = kumStage ? kumStage.closest('.specimen-kumiko') : null;
+    var kumBtns = document.querySelectorAll('.kum-pal-btn');
+    kumBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        kumBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        var pal = btn.getAttribute('data-palette');
+        var bg = btn.getAttribute('data-bg');
+        if (kumStage && pal) {
+          kumStage.style.fontPalette = pal;
+        }
+        if (kumCard && bg) {
+          kumCard.style.background = bg;
+          var isDark = bg === '#1c1917' || bg === '#12271e';
+          kumCard.style.color = isDark ? '#f8fafc' : '#1c1917';
+          var desc = kumCard.querySelector('.kumiko-desc');
+          if (desc) {
+            desc.style.color = isDark ? '#cbd5e1' : '#44403c';
+          }
+          var palTitle = kumCard.querySelector('.kumiko-pal-title');
+          if (palTitle) {
+            palTitle.style.color = isDark ? '#fde68a' : '#78350f';
+          }
+        }
+      });
+    });
+
     // Post-Checkout Instant ZIP Delivery Handler (?paid=1&tier=...&session_id=...)
     var params = new URLSearchParams(window.location.search);
     if (params.get('paid') === '1') {
@@ -88,6 +121,11 @@
           title: 'PocketGull Secession™ — 1897 Carved Tile COLR Pro Pack Ready!',
           zip: 'fonts/foundry/PocketGull-Secession-Pro-v4.0.0.zip',
           btn: '⬇ Download Secession COLR Pro Pack (.ZIP)'
+        },
+        kumiko_pro: {
+          title: 'PocketGull Kumiko™ (組子) — Japanese Wood-Lattice COLR Pro Pack Ready!',
+          zip: 'fonts/foundry/PocketGull-Kumiko-Pro-v4.0.0.zip',
+          btn: '⬇ Download Kumiko Lattice Pro Pack (.ZIP)'
         },
         artisan_duo_patron: {
           title: 'PocketGull Artisan Duo™ & Patron Pass Ready!',

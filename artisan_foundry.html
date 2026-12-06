@@ -56,7 +56,7 @@
       "lowPrice": "29.00",
       "highPrice": "199.00",
       "priceCurrency": "USD",
-      "offerCount": "5",
+      "offerCount": "6",
       "availability": "https://schema.org/InStock",
       "offers": [
         {
@@ -85,6 +85,15 @@
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "url": "https://buy.stripe.com/9B6cN73vm4GWdvPboWbV604"
+        },
+        {
+          "@type": "Offer",
+          "name": "Kumiko Seamless Japanese Lattice COLR Pro Pack",
+          "sku": "PG-KUMIKO-29",
+          "price": "29.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.stripe.com/7sY7sN6HyflAbnHdx4bV605"
         },
         {
           "@type": "Offer",
@@ -246,6 +255,25 @@
       padding: 0.75rem 0;
       outline: none;
       border-bottom: 1px dashed rgba(120, 92, 42, 0.4);
+    }
+    .specimen-kumiko {
+      background: #f8f3e8;
+      color: #1c1917;
+      border: 2px solid #9e6230;
+      grid-column: 1 / -1;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .kumiko-stage {
+      font-family: 'PocketGull Kumiko', monospace;
+      font-palette: --kumiko-hinoki;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: pre;
+      overflow-x: auto;
+      padding: 0.75rem 0;
+      outline: none;
+      border-bottom: 1px dashed rgba(158, 98, 48, 0.35);
     }
 
     .eyebrow {
@@ -586,6 +614,32 @@
           </div>
         </div>
       </article>
+
+      <!-- Kumiko Seamless Japanese Wood-Lattice Card -->
+      <article class="specimen-card specimen-kumiko">
+        <div>
+          <div class="eyebrow" style="color:#854d0e;">4. PocketGull Kumiko™ (組子) &bull; 1000&times;1000 UPM Seamless Japanese Lattice COLR/CPAL</div>
+          <div id="kumikoTester" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko wood lattice">*--------*
+|+X+S+O+X|
+|X#D+S+D#|
+*--------*</div>
+          <p class="kumiko-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.65rem;">
+            Click above and type plain ASCII to weave seamless Japanese shoji lattices live! Keys: <code>+</code> Asanoha, <code>X</code> Diamond, <code>#</code> Shoji, <code>O</code> Kikko, <code>S</code> Sakura, <code>D</code> Hishi, <code>W</code>/<code>H</code> Slats, <code>* - | / \ [ ] .</code> Frame Rails (<code>1.6 KB</code> WOFF2).
+          </p>
+        </div>
+
+        <div>
+          <div class="kumiko-pal-title" style="font-family:var(--mono-stack); font-size:0.72rem; font-weight:700; color:#78350f; margin-bottom:0.45rem;">
+            SWITCH BUILT-IN KUMIKO WOOD &amp; WASHI PALETTE:
+          </div>
+          <div class="palette-bar">
+            <button type="button" class="pal-btn kum-pal-btn active" aria-pressed="true" data-palette="--kumiko-hinoki" data-bg="#f8f3e8">0: Hinoki Cedar &amp; Washi</button>
+            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-shousugiban" data-bg="#1c1917">1: Shou Sugi Ban &amp; 24k Gold</button>
+            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-cedar" data-bg="#12271e">2: Red Cedar &amp; Forest Moss</button>
+            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-aizome" data-bg="#eef3f8">3: Aizome Indigo &amp; Linen</button>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- Open Core Monochrome Downloads -->
@@ -666,13 +720,31 @@
           </div>
         </div>
 
+        <div class="tier">
+          <div>
+            <span class="tier-badge">組子 Wood-Lattice COLR</span>
+            <h3 style="font-size:1.15rem; font-weight:700;">Kumiko™ Shoji Lattice Pack</h3>
+            <div class="price">$29 <span>USD one-time</span></div>
+            <ul class="feat-list">
+              <li><code>PocketGull-Kumiko.ttf</code> &amp; <code>1.6 KB .woff2</code> (COLR/CPAL)</li>
+              <li>16 Seamless 1000&times;1000 UPM Shoji &amp; Frame Tiles</li>
+              <li>4 Wood/Washi Palettes + 3 Workstations</li>
+              <li>Perpetual Commercial EULA Certificate</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn-stripe" href="https://buy.stripe.com/7sY7sN6HyflAbnHdx4bV605">Buy via Stripe &mdash; $29 &rarr;</a>
+            <span class="btn-secondary" style="text-decoration:none;">Card &bull; Apple Pay &bull; Google Pay</span>
+          </div>
+        </div>
+
         <div class="tier featured">
           <div>
-            <span class="tier-badge">★ Best Seller &bull; Save $38</span>
+            <span class="tier-badge">★ Best Seller &bull; Save $67</span>
             <h3 style="font-size:1.15rem; font-weight:800;">Artisan Suite™ &amp; Patron Pass</h3>
             <div class="price">$49 <span>USD one-time</span></div>
             <ul class="feat-list">
-              <li><strong>Complete Suite:</strong> Botanica v3 + Kinpaku 24k Gold + <strong>Secession COLR</strong></li>
+              <li><strong>Complete 4-Font Suite:</strong> Botanica + Kinpaku + Secession + <strong>Kumiko</strong></li>
               <li>All 6 Standalone Herbarium SVG Vector Plates</li>
               <li>Expanded Studio Rights: <strong>10 Workstations &amp; 10 Apps</strong></li>
               <li>Foundry Patron Recognition funding free clinical &amp; tribal fonts</li>

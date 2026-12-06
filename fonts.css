@@ -2832,6 +2832,32 @@ body.eco-dark-canopy {
   base-palette: 3; /* 3: Secession Cobalt & Brass */
 }
 
+@font-face {
+  font-family: 'PocketGull Kumiko';
+  src: url('fonts/foundry/PocketGull-Kumiko.woff2?v=4.0.0') format('woff2'),
+       url('fonts/foundry/PocketGull-Kumiko.ttf?v=4.0.0') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-palette-values --kumiko-hinoki {
+  font-family: 'PocketGull Kumiko';
+  base-palette: 0; /* 0: Hinoki Cedar & Washi Paper */
+}
+@font-palette-values --kumiko-shousugiban {
+  font-family: 'PocketGull Kumiko';
+  base-palette: 1; /* 1: Shou Sugi Ban & 24k Gold Leaf */
+}
+@font-palette-values --kumiko-cedar {
+  font-family: 'PocketGull Kumiko';
+  base-palette: 2; /* 2: Western Red Cedar & Forest Moss */
+}
+@font-palette-values --kumiko-aizome {
+  font-family: 'PocketGull Kumiko';
+  base-palette: 3; /* 3: Aizome Indigo & Unbleached Linen */
+}
+
 /* Global Anti-Aliasing, Text-Rendering & Subpixel Smoothing Invariants */
 :root, html, body {
   -webkit-font-smoothing: antialiased;
