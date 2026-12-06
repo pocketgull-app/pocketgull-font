@@ -476,7 +476,8 @@
       function formatCaseLine(text, titleCaps) {
         var cleaned = text.replace(/[^A-Za-z0-9 &,;:'"=?_-]/g, '').trim();
         if (!cleaned) { return ''; }
-        if (!titleCaps) { return cleaned.toLowerCase(); }
+        // When Auto Shift-Cap Initials is unchecked, preserve the writer's own Shift/CAPS punch words!
+        if (!titleCaps) { return cleaned; }
         return cleaned.toLowerCase().replace(/(^|[\s"'(\[])([a-z])/g, function (_, pfx, ch) {
           return pfx + ch.toUpperCase();
         });
@@ -540,12 +541,14 @@
         }).filter(Boolean);
         if (!rawLines.length) { rawLines = ['Pocket Gull']; }
 
-        // Update live Haiku syllable counter pill
+        // Update live Haiku / Comedy Rule-of-3 syllable counter pill
         if (compSyllables) {
           var counts = rawLines.map(countLineSyllables);
           var isHaiku = counts.length === 3 && counts[0] === 5 && counts[1] === 7 && counts[2] === 5;
-          compSyllables.textContent = (isHaiku ? '✓ Haiku ' : 'Syllables: ') + counts.join(' · ');
-          compSyllables.classList.toggle('haiku-match', isHaiku);
+          var isTightPunch = !isHaiku && counts.length === 3 && counts[2] > 0 && counts[2] < counts[0] && counts[2] < counts[1];
+          var prefix = isHaiku ? '✓ Haiku ' : (isTightPunch ? '✓ Tight Punch ' : 'Syllables: ');
+          compSyllables.textContent = prefix + counts.join(' · ');
+          compSyllables.classList.toggle('haiku-match', isHaiku || isTightPunch);
         }
 
         if (chkQuotes.checked) {
@@ -770,15 +773,27 @@
 
       var poetryPresets = {
         haiku: 'Warm cedar lantern\nHush, listen to the quiet\nWhere does starlight rest?',
-        couplet: 'Turn the brass dial slow,\nHear where the cedar winds go'
+        couplet: 'Turn the brass dial slow,\nHear where the cedar winds go',
+        comedy: 'i bought a smart clock,\nit judges my bedtime:\nstill LATE?'
       };
       document.querySelectorAll('.comp-preset-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var key = btn.getAttribute('data-preset');
           if (poetryPresets[key]) {
             compInput.value = poetryPresets[key];
-            if (key === 'haiku') { compFont.value = 'kumiko'; }
-            else if (key === 'couplet') { compFont.value = 'astrolabe'; }
+            if (key === 'haiku') {
+              compFont.value = 'kumiko';
+              chkDropCaps.checked = true;
+              if (compMeter) { compMeter.value = '5/4'; }
+            } else if (key === 'couplet') {
+              compFont.value = 'astrolabe';
+              chkDropCaps.checked = true;
+              if (compMeter) { compMeter.value = '7/8'; }
+            } else if (key === 'comedy') {
+              compFont.value = 'astrolabe';
+              chkDropCaps.checked = false; // Preserve manual ALL-CAPS punch word!
+              if (compMeter) { compMeter.value = '3/4'; }
+            }
             renderComposer();
             syncCompAnim();
           }
