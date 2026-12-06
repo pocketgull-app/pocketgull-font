@@ -1,21 +1,23 @@
-# Fontsource Upstream Onboarding Specification for PocketGull
+# Fontsource Distribution for PocketGull
 
-## Package Target: `@fontsource/pocketgull` & `@fontsource/pocketgull-mono`
+## Live Packages (Published via `fontsource/font-files#229`)
 
-This directory provides the automated packaging and onboarding assets for publishing PocketGull to [Fontsource](https://fontsource.org), the modern open-source npm font delivery platform.
+All four PocketGull families are live on [Fontsource](https://fontsource.org/fonts/pocketgull) and npm (closed [#168](https://github.com/fontsource/font-files/issues/168) via [PR #229](https://github.com/fontsource/font-files/pull/229)):
 
-### How to Submit to Fontsource
-1. Fork [fontsource/fontsource](https://github.com/fontsource/fontsource).
-2. Create package directory: `packages/pocketgull` and `packages/pocketgull-mono`.
-3. Copy `distribution/fontsource/metadata.json` to `packages/pocketgull/metadata.json`.
-4. Run `fontsource` packager CLI to generate standard CSS files and subsets.
-5. Open PR: `feat: add pocketgull clinical superfamily`.
+- `@fontsource/pocketgull` (Sans)
+- `@fontsource/pocketgull-mono` (Mono)
+- `@fontsource/pocketgull-slab` (Slab)
+- `@fontsource/pocketgull-inline` (Inline)
 
-### Target Developer Usage
-Once published, React, Next.js, and web developers can consume PocketGull without CDN tracking:
+> **Note:** For the full superfamily (Variable Font, Math, Serif, and multi-script subsets beyond Latin), use `npm install @pocketgull/font`.
+
+### Developer Usage
+React, Next.js, and web developers can self-host PocketGull without CDN tracking:
 
 ```bash
 npm install @fontsource/pocketgull @fontsource/pocketgull-mono
+# Optional display families:
+npm install @fontsource/pocketgull-slab @fontsource/pocketgull-inline
 ```
 
 ```javascript
@@ -23,4 +25,5 @@ npm install @fontsource/pocketgull @fontsource/pocketgull-mono
 import "@fontsource/pocketgull/400.css"; // Fineliner
 import "@fontsource/pocketgull/700.css"; // Bold Display
 import "@fontsource/pocketgull-mono/400.css"; // ICU Telemetry
+import "@fontsource/pocketgull-slab/700.css"; // Slab Headings
 ```
