@@ -228,6 +228,8 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1.25rem;
+      min-width: 0;
+      overflow-x: hidden;
     }
     .specimen-botanica {
       background: var(--parchment);
@@ -617,13 +619,16 @@
     }
     .fleuron-strip {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
       text-align: center;
       background: #efe9d8;
       border: 1px solid #d6c7a9;
       border-radius: 0.65rem;
       padding: 0.75rem 0.5rem;
+    }
+    @media (min-width: 560px) {
+      .fleuron-strip { grid-template-columns: repeat(6, 1fr); }
     }
     .fleuron-glyph {
       font-family: 'PocketGull Botanica', serif;
@@ -817,6 +822,7 @@
       padding: 2rem 1.5rem;
       text-align: center;
       font-size: 0.8rem;
+      line-height: 2.1;
       color: var(--muted);
     }
   </style>
