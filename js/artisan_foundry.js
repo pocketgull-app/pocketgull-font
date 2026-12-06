@@ -197,6 +197,7 @@
     var compInput = document.getElementById('composerInput');
     var compFont = document.getElementById('composerFont');
     var compSoundMode = document.getElementById('composerSoundMode');
+    var compMeter = document.getElementById('composerMeter');
     var compOut = document.getElementById('composerOutput');
     var compBall = document.getElementById('composerBall');
     var compBallCyan = document.getElementById('composerBallCyan');
@@ -328,11 +329,11 @@
         }
       }
 
-      function playTileVoice(ch, mode) {
+      function playTileVoice(ch, mode, weight) {
         var cfg = fontMeta[mode] || fontMeta.astrolabe;
+        var w = typeof weight === 'number' ? weight : 0.85;
         if (ch === ' ') {
-          // Soft breath-rest harmonic on Spacebar
-          playTone(cfg.scale[0] * 0.5, mode, { gain: 0.05, dur: 0.35 });
+          playTone(cfg.scale[0] * 0.5, mode, { gain: 0.05 * w, dur: 0.35 });
           return;
         }
         if (ch === 'Backspace') {
@@ -340,14 +341,12 @@
           return;
         }
         if (ch === '?') {
-          // Rising two-note musical question
-          playTone(cfg.scale[3], mode, { gain: 0.10, dur: 0.30 });
-          playTone(cfg.scale[5], mode, { gain: 0.11, dur: 0.55, delay: 0.09 });
+          playTone(cfg.scale[3], mode, { gain: 0.10 * w, dur: 0.30 });
+          playTone(cfg.scale[5], mode, { gain: 0.11 * w, dur: 0.55, delay: 0.09 });
           return;
         }
         if (ch === ',') {
-          // Suspended rising fourth musical comma
-          playTone(cfg.scale[2], mode, { gain: 0.09, dur: 0.35 });
+          playTone(cfg.scale[2], mode, { gain: 0.09 * w, dur: 0.35 });
           return;
         }
         var code = ch.charCodeAt(0);
@@ -355,18 +354,16 @@
         var isLower = ch >= 'a' && ch <= 'z';
         var isQuote = ch === '"' || ch === "'" || ch === '“' || ch === '”' || ch === '‘' || ch === '’';
         var baseFreq = cfg.scale[code % cfg.scale.length];
-        if (isUpper) {
-          // Deep bass Shift-Cap medallion + gentle fifth bloom
-          playTone(baseFreq * 0.5, mode, { gain: 0.14, dur: 0.80 });
-          playTone(baseFreq * 0.75, mode, { gain: 0.06, dur: 0.55, delay: 0.02 });
+        if (isUpper || w >= 0.98) {
+          // Downbeat or Shift-Cap medallion: deep resonant root + gentle fifth
+          playTone(baseFreq * 0.5, mode, { gain: 0.14 * w, dur: 0.78 });
+          playTone(baseFreq * 0.75, mode, { gain: 0.06 * w, dur: 0.52, delay: 0.02 });
         } else if (isQuote) {
-          // Shimmering embracing fifth chime
-          playTone(baseFreq * 1.5, mode, { gain: 0.09, dur: 0.55 });
+          playTone(baseFreq * 1.5, mode, { gain: 0.09 * w, dur: 0.55 });
         } else if (isLower) {
-          playTone(baseFreq, mode, { gain: 0.10, dur: 0.48 });
+          playTone(baseFreq, mode, { gain: 0.10 * w, dur: 0.45 });
         } else {
-          // Crisp frame gear / Shoji woodblock percussion
-          playTone(baseFreq * 1.25, mode, { gain: 0.08, dur: 0.25, perc: true });
+          playTone(baseFreq * 1.25, mode, { gain: 0.08 * w, dur: 0.25, perc: true });
         }
       }
 
@@ -421,15 +418,29 @@
         }, 580);
       }
 
-      function strikeTileObj(tile, isCyan) {
+      var meterDefs = {
+        '4/4': { beats: 4, stepMs: 340, accents: [1.0, 0.55, 0.78, 0.55] },
+        '3/4': { beats: 3, stepMs: 360, accents: [1.0, 0.52, 0.58] },
+        '5/4': { beats: 5, stepMs: 320, accents: [1.0, 0.52, 0.55, 0.82, 0.55] },
+        '6/8': { beats: 6, stepMs: 245, accents: [1.0, 0.48, 0.52, 0.80, 0.48, 0.52] },
+        '7/8': { beats: 7, stepMs: 235, accents: [1.0, 0.50, 0.78, 0.50, 0.82, 0.50, 0.55] }
+      };
+
+      function getMeter() {
+        var key = compMeter ? compMeter.value : '4/4';
+        return meterDefs[key] || meterDefs['4/4'];
+      }
+
+      function strikeTileObj(tile, isCyan, beatWeight) {
         var mode = compFont.value || 'astrolabe';
-        playTileVoice(tile.ch, mode);
+        var w = typeof beatWeight === 'number' ? beatWeight : 0.85;
+        playTileVoice(tile.ch, mode, w);
         var cls = isCyan ? 'composer-hit-cyan' : 'composer-hit';
         tile.el.classList.add(cls);
         spawnRipple(tile.el, isCyan);
-        tile.pulse = 1.0;
+        tile.pulse = 0.55 + 0.45 * w;
         var cfg = fontMeta[mode] || fontMeta.astrolabe;
-        tile.pivt = (isCyan ? -1 : 1) * cfg.maxPivt;
+        tile.pivt = (isCyan ? -1 : 1) * cfg.maxPivt * w;
         setTimeout(function () { tile.el.classList.remove(cls); }, 200);
       }
 
@@ -612,7 +623,7 @@
         compRaf = requestAnimationFrame(tick);
       }
 
-      function placeBall(ballEl, wrap, t1, t2, prog) {
+      function placeBall(ballEl, wrap, t1, t2, prog, arcHeight) {
         var wRect = wrap.getBoundingClientRect();
         var r1 = t1.el.getBoundingClientRect();
         var r2 = t2.el.getBoundingClientRect();
@@ -620,7 +631,7 @@
         var y1 = (r1.top - wRect.top) + r1.height * 0.15;
         var x2 = (r2.left - wRect.left) + r2.width * 0.5;
         var y2 = (r2.top - wRect.top) + r2.height * 0.15;
-        var lift = Math.sin(prog * Math.PI) * 26;
+        var lift = Math.sin(prog * Math.PI) * (arcHeight || 26);
         ballEl.style.left = (x1 + (x2 - x1) * prog).toFixed(1) + 'px';
         ballEl.style.top = (y1 + (y2 - y1) * prog - lift).toFixed(1) + 'px';
         // Tactile landing squash (scale 1.35, 0.72) right on contact, stretching cleanly in flight
@@ -668,8 +679,9 @@
         if (compBall && goldList.length) { compBall.classList.add('active'); }
         if (compBallCyan && cyanList.length) { compBallCyan.classList.add('active'); }
 
-        var gStepMs = isPoly ? 450 : 340; // Gold melody
-        var cStepMs = 300;                // Cyan frame (3:2 polyrhythm!)
+        var mtr = getMeter();
+        var gStepMs = isPoly ? Math.round(mtr.stepMs * 1.35) : mtr.stepMs;
+        var cStepMs = Math.round(gStepMs * (2 / 3)); // 3:2 polyrhythm scaled to active time signature
         var gIdx = 0;
         var cIdx = 0;
         var now0 = performance.now();
@@ -677,34 +689,41 @@
         var cLast = now0;
         var wrap = compBall.parentElement;
 
-        if (goldList.length) { strikeTileObj(goldList[0], false); }
-        if (cyanList.length) { strikeTileObj(cyanList[0], true); }
+        if (goldList.length) { strikeTileObj(goldList[0], false, mtr.accents[0]); }
+        if (cyanList.length) { strikeTileObj(cyanList[0], true, mtr.accents[0] * 0.8); }
 
         function ballTick(now) {
           var curMode = compSoundMode ? compSoundMode.value : 'off';
           if (curMode !== 'single' && curMode !== 'poly') { return; }
+          var m = getMeter();
+          var stepG = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? Math.round(m.stepMs * 1.35) : m.stepMs;
+          var stepC = Math.round(stepG * (2 / 3));
           var gList = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? wordTiles : activeTiles;
           var cList = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? frameTiles : [];
           if (!gList.length) { return; }
 
           var gDt = now - gLast;
-          if (gDt >= gStepMs) {
+          if (gDt >= stepG) {
             gLast = now;
             gIdx = (gIdx + 1) % gList.length;
-            strikeTileObj(gList[gIdx], false);
+            var gW = m.accents[gIdx % m.beats];
+            strikeTileObj(gList[gIdx], false, gW);
             gDt = 0;
           }
-          placeBall(compBall, wrap, gList[gIdx % gList.length], gList[(gIdx + 1) % gList.length], Math.min(1, gDt / gStepMs));
+          var gArc = 14 + 22 * m.accents[gIdx % m.beats];
+          placeBall(compBall, wrap, gList[gIdx % gList.length], gList[(gIdx + 1) % gList.length], Math.min(1, gDt / stepG), gArc);
 
           if (cList.length && compBallCyan) {
             var cDt = now - cLast;
-            if (cDt >= cStepMs) {
+            if (cDt >= stepC) {
               cLast = now;
               cIdx = (cIdx + 1) % cList.length;
-              strikeTileObj(cList[cIdx], true);
+              var cW = m.accents[cIdx % m.beats] * 0.8;
+              strikeTileObj(cList[cIdx], true, cW);
               cDt = 0;
             }
-            placeBall(compBallCyan, wrap, cList[cIdx % cList.length], cList[(cIdx + 1) % cList.length], Math.min(1, cDt / cStepMs));
+            var cArc = 12 + 18 * m.accents[cIdx % m.beats];
+            placeBall(compBallCyan, wrap, cList[cIdx % cList.length], cList[(cIdx + 1) % cList.length], Math.min(1, cDt / stepC), cArc);
           }
 
           ballRaf = requestAnimationFrame(ballTick);
@@ -740,6 +759,13 @@
       });
       if (compSoundMode) {
         compSoundMode.addEventListener('change', syncSoundMode);
+      }
+      if (compMeter) {
+        compMeter.addEventListener('change', function () {
+          if (compSoundMode && (compSoundMode.value === 'single' || compSoundMode.value === 'poly')) {
+            syncSoundMode();
+          }
+        });
       }
 
       var poetryPresets = {
