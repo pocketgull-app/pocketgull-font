@@ -546,15 +546,30 @@
         return m ? Math.max(1, m.length) : 1;
       }
 
+      function hasPersian(str) {
+        return /[\u0600-\u06FF]/.test(str);
+      }
+
+      function hasJapanese(str) {
+        return /[\u3040-\u30FF\u4E00-\u9FFF]/.test(str);
+      }
+
       function countLineSyllables(line) {
+        if (hasJapanese(line)) {
+          // Authentic Japanese mora count (exclude small yoon kana ゃゅょぁぃぅぇぉ)
+          var kana = line.replace(/[^\u3041-\u3096\u30A1-\u30F6\u30FC]/g, '');
+          var small = kana.match(/[ゃゅょぁぃぅぇぉャュョァィゥェォ]/g);
+          return Math.max(0, kana.length - (small ? small.length : 0));
+        }
         return line.split(/\s+/).reduce(function (sum, w) {
           return sum + countWordSyllables(w);
         }, 0);
       }
 
       function formatCaseLine(text, titleCaps) {
-        var cleaned = text.replace(/[^A-Za-z0-9 &,;:'"=?_-]/g, '').trim();
+        var cleaned = text.replace(/[^A-Za-z0-9 &,;:'"=?_\-\u0600-\u06FF\u200C\u3040-\u30FF\u4E00-\u9FFF\u3000-\u303F]/g, '').trim();
         if (!cleaned) { return ''; }
+        if (hasPersian(cleaned) || hasJapanese(cleaned)) { return cleaned; }
         // When Auto Shift-Cap Initials is unchecked, preserve the writer's own Shift/CAPS punch words!
         if (!titleCaps) { return cleaned; }
         return cleaned.toLowerCase().replace(/(^|[\s"'(\[])([a-z])/g, function (_, pfx, ch) {
@@ -625,6 +640,90 @@
         });
       }
 
+      function renderScriptFramed(rawLines, cfg, isRtl, isJp) {
+        activePlainText = rawLines.join('\n');
+        activeTiles = [];
+        wordTiles = [];
+        frameTiles = [];
+        while (compOut.firstChild) {
+          compOut.removeChild(compOut.firstChild);
+        }
+        var maxChars = Math.max(12, rawLines.reduce(function (m, l) { return Math.max(m, l.length); }, 0));
+        var friezeCols = Math.min(24, Math.max(14, Math.ceil(maxChars * (isJp ? 1.35 : 0.72)) + 4));
+        if (friezeCols % 2 !== 0) { friezeCols += 1; }
+        var avail = Math.max(240, compOut.clientWidth - 28);
+        var px = Math.max(13, Math.min(30, Math.floor(avail / (friezeCols + 2))));
+        compOut.style.fontSize = px + 'px';
+
+        function makeTileSpan(ch, isBorder) {
+          var sp = document.createElement('span');
+          sp.className = 'composer-tile';
+          sp.textContent = ch;
+          var tObj = { el: sp, ch: ch, pulse: 0, pivt: 0 };
+          sp.addEventListener('click', function () {
+            touchActivity(); ensureComposerAudio(); strikeTileObj(tObj, isBorder, 0.9, false);
+          });
+          sp.addEventListener('pointerenter', function () {
+            if (compSoundMode && compSoundMode.value === 'trace') {
+              touchActivity(); strikeTileObj(tObj, isBorder, 0.72, false);
+            }
+          });
+          activeTiles.push(tObj);
+          if (isBorder) { frameTiles.push(tObj); } else { wordTiles.push(tObj); }
+          return sp;
+        }
+
+        var seq = cfg.topSeq || '4$1!2@3#5%6^';
+        while (seq.length < friezeCols) { seq += (cfg.topSeq || '4$1!2@3#5%6^'); }
+
+        if (chkFrame.checked && cfg.topSeq) {
+          var topRow = document.createElement('div');
+          var topStr = '[' + seq.slice(0, friezeCols) + ']';
+          for (var i = 0; i < topStr.length; i++) { topRow.appendChild(makeTileSpan(topStr[i], true)); }
+          compOut.appendChild(topRow);
+        }
+
+        rawLines.forEach(function (line, idx) {
+          var row = document.createElement('div');
+          row.className = 'composer-script-row';
+          var side = (cfg.sides && cfg.sides.length) ? cfg.sides[idx % cfg.sides.length] : null;
+          if (chkFrame.checked && side) {
+            row.appendChild(makeTileSpan('|', true));
+            row.appendChild(makeTileSpan(side[0][0], true));
+            row.appendChild(makeTileSpan(side[0][1], true));
+          }
+          var txt = document.createElement('span');
+          txt.className = isJp ? 'composer-script-text jp' : 'composer-script-text';
+          txt.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+          txt.textContent = line;
+          var wObj = { el: txt, ch: line[0] || 'a', pulse: 0, pivt: 0 };
+          txt.addEventListener('click', function () {
+            touchActivity(); ensureComposerAudio(); strikeTileObj(wObj, false, 0.9, false);
+          });
+          txt.addEventListener('pointerenter', function () {
+            if (compSoundMode && compSoundMode.value === 'trace') {
+              touchActivity(); strikeTileObj(wObj, false, 0.75, false);
+            }
+          });
+          wordTiles.push(wObj);
+          activeTiles.push(wObj);
+          row.appendChild(txt);
+          if (chkFrame.checked && side) {
+            row.appendChild(makeTileSpan(side[1][0], true));
+            row.appendChild(makeTileSpan(side[1][1], true));
+            row.appendChild(makeTileSpan('|', true));
+          }
+          compOut.appendChild(row);
+        });
+
+        if (chkFrame.checked && cfg.topSeq) {
+          var botRow = document.createElement('div');
+          var botStr = '{' + seq.slice(0, friezeCols).split('').reverse().join('') + '}';
+          for (var j = 0; j < botStr.length; j++) { botRow.appendChild(makeTileSpan(botStr[j], true)); }
+          compOut.appendChild(botRow);
+        }
+      }
+
       function renderComposer() {
         var mode = compFont.value || 'astrolabe';
         var cfg = fontMeta[mode] || fontMeta.astrolabe;
@@ -637,14 +736,28 @@
         }).filter(Boolean);
         if (!rawLines.length) { rawLines = ['Pocket Gull']; }
 
-        // Update live Haiku / Comedy Rule-of-3 syllable counter pill
+        var joinedAll = rawLines.join(' ');
+        var isRtl = hasPersian(joinedAll);
+        var isJp = hasJapanese(joinedAll);
+
+        // Update live Haiku / Rubaiyat / Comedy Rule-of-3 pill
         if (compSyllables) {
-          var counts = rawLines.map(countLineSyllables);
-          var isHaiku = counts.length === 3 && counts[0] === 5 && counts[1] === 7 && counts[2] === 5;
-          var isTightPunch = !isHaiku && counts.length === 3 && counts[2] > 0 && counts[2] < counts[0] && counts[2] < counts[1];
-          var prefix = isHaiku ? '✓ Haiku ' : (isTightPunch ? '✓ Tight Punch ' : 'Syllables: ');
-          compSyllables.textContent = prefix + counts.join(' · ');
-          compSyllables.classList.toggle('haiku-match', isHaiku || isTightPunch);
+          if (isRtl) {
+            compSyllables.textContent = '✓ Rubáiyát (Persian RTL)';
+            compSyllables.classList.add('haiku-match');
+          } else {
+            var counts = rawLines.map(countLineSyllables);
+            var isHaiku = counts.length === 3 && counts[0] === 5 && counts[1] === 7 && counts[2] === 5;
+            var isTightPunch = !isHaiku && counts.length === 3 && counts[2] > 0 && counts[2] < counts[0] && counts[2] < counts[1];
+            var prefix = isHaiku ? (isJp ? '✓ 俳句 Haiku ' : '✓ Haiku ') : (isTightPunch ? '✓ Tight Punch ' : 'Syllables: ');
+            compSyllables.textContent = prefix + counts.join(' · ');
+            compSyllables.classList.toggle('haiku-match', isHaiku || isTightPunch);
+          }
+        }
+
+        if (isRtl || isJp) {
+          renderScriptFramed(rawLines, cfg, isRtl, isJp);
+          return;
         }
 
         if (chkQuotes.checked) {
@@ -924,7 +1037,8 @@
 
       var poetryPresets = {
         haiku: 'Warm cedar lantern\nHush, listen to the quiet\nWhere does starlight rest?',
-        couplet: 'Turn the brass dial slow,\nHear where the cedar winds go',
+        jp_haiku: 'ふるいけや\nかわずとびこむ\nみずのおと',
+        rubaiyat: 'در کارگه کوزه‌گری رفتم دوش\nدیدم دو هزار کوزه گویا و خموش',
         comedy: 'i bought a smart clock,\nit judges my bedtime:\nstill LATE?'
       };
       document.querySelectorAll('.comp-preset-btn').forEach(function (btn) {
@@ -932,13 +1046,13 @@
           var key = btn.getAttribute('data-preset');
           if (poetryPresets[key]) {
             compInput.value = poetryPresets[key];
-            if (key === 'haiku') {
+            if (key === 'haiku' || key === 'jp_haiku') {
               compFont.value = 'kumiko';
               chkDropCaps.checked = true;
               if (compMeter) { compMeter.value = '5/4'; }
-            } else if (key === 'couplet') {
+            } else if (key === 'rubaiyat') {
               compFont.value = 'astrolabe';
-              chkDropCaps.checked = true;
+              chkDropCaps.checked = false;
               if (compMeter) { compMeter.value = '7/8'; }
             } else if (key === 'comedy') {
               compFont.value = 'astrolabe';

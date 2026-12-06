@@ -473,6 +473,26 @@
       filter: brightness(1.38) drop-shadow(0 0 8px rgba(56, 189, 248, 0.85));
       transform: translateY(2.5px) scale(0.985);
     }
+    .composer-script-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45em;
+      margin: 0.12em 0;
+    }
+    .composer-script-text {
+      font-family: 'PocketGull Soft', 'PocketGull', 'Hiragino Sans', 'Yu Gothic', 'Vazirmatn', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      padding: 0.15em 0.65em;
+      color: #5eead4;
+      white-space: nowrap;
+    }
+    .composer-script-text.jp {
+      color: #f4ede0;
+      letter-spacing: 0.14em;
+    }
     .composer-ripple {
       position: absolute;
       width: 14px;
@@ -1027,7 +1047,8 @@ Where does starlight rest?</textarea>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
                 <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="haiku">Haiku (5-7-5)</button>
-                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="couplet">Star Couplet</button>
+                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="jp_haiku">日本語 Haiku</button>
+                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="rubaiyat">فارسی Rub&aacute;iy&aacute;t</button>
                 <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="comedy">Comedy (Rule of 3)</button>
                 <button type="button" id="composerStepBtn" class="vf-breath-btn" style="display:none;">⬇ Step Beat</button>
                 <button type="button" id="composerCopyBtn" class="vf-breath-btn">Copy Text</button>
