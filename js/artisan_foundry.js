@@ -202,6 +202,7 @@
     var compBall = document.getElementById('composerBall');
     var compBallCyan = document.getElementById('composerBallCyan');
     var compCopy = document.getElementById('composerCopyBtn');
+    var compStepBtn = document.getElementById('composerStepBtn');
     var compSyllables = document.getElementById('composerSyllables');
     var chkFrame = document.getElementById('chkFrame');
     var chkAnim = document.getElementById('chkAnim');
@@ -652,6 +653,8 @@
         ballEl.style.transform = 'translate(-50%, -50%) scale(' + sx.toFixed(2) + ', ' + sy.toFixed(2) + ')';
       }
 
+      var stepCursor = 0;
+
       function syncSoundMode() {
         if (ballRaf) {
           cancelAnimationFrame(ballRaf);
@@ -660,10 +663,22 @@
         stopDrone();
         if (compBall) { compBall.classList.remove('active'); }
         if (compBallCyan) { compBallCyan.classList.remove('active'); }
+        if (compStepBtn) { compStepBtn.style.display = 'none'; }
 
         var sMode = compSoundMode ? compSoundMode.value : 'off';
         if (sMode === 'off' || sMode === 'type') {
           if (sMode === 'type') { ensureComposerAudio(); }
+          return;
+        }
+        if (sMode === 'step') {
+          ensureComposerAudio();
+          stepCursor = 0;
+          if (compStepBtn) { compStepBtn.style.display = 'inline-block'; }
+          if (compBall && (wordTiles.length || activeTiles.length)) {
+            compBall.classList.add('active');
+            var sList = wordTiles.length ? wordTiles : activeTiles;
+            placeBall(compBall, compBall.parentElement, sList[0], sList[0], 0, 0);
+          }
           return;
         }
         if (sMode === 'drone') {
@@ -676,15 +691,16 @@
         }
 
         ensureComposerAudio();
+        var isJam = sMode === 'jam';
         var isPoly = sMode === 'poly' && frameTiles.length > 0 && wordTiles.length > 0;
-        var goldList = isPoly ? wordTiles : activeTiles;
-        var cyanList = isPoly ? frameTiles : [];
+        var goldList = isJam ? [] : (isPoly ? wordTiles : activeTiles);
+        var cyanList = (isJam || isPoly) ? (frameTiles.length ? frameTiles : activeTiles) : [];
         if (compBall && goldList.length) { compBall.classList.add('active'); }
         if (compBallCyan && cyanList.length) { compBallCyan.classList.add('active'); }
 
         var mtr = getMeter();
         var gStepMs = isPoly ? Math.round(mtr.stepMs * 1.35) : mtr.stepMs;
-        var cStepMs = Math.round(gStepMs * (2 / 3)); // 3:2 polyrhythm scaled to active time signature
+        var cStepMs = isJam ? mtr.stepMs : Math.round(gStepMs * (2 / 3));
         var gIdx = 0;
         var cIdx = 0;
         var now0 = performance.now();
@@ -693,36 +709,37 @@
         var wrap = compBall.parentElement;
 
         if (goldList.length) { strikeTileObj(goldList[0], false, mtr.accents[0]); }
-        if (cyanList.length) { strikeTileObj(cyanList[0], true, mtr.accents[0] * 0.8); }
+        if (cyanList.length) { strikeTileObj(cyanList[0], true, mtr.accents[0] * 0.78); }
 
         function ballTick(now) {
           var curMode = compSoundMode ? compSoundMode.value : 'off';
-          if (curMode !== 'single' && curMode !== 'poly') { return; }
+          if (curMode !== 'single' && curMode !== 'poly' && curMode !== 'jam') { return; }
           var m = getMeter();
-          var stepG = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? Math.round(m.stepMs * 1.35) : m.stepMs;
-          var stepC = Math.round(stepG * (2 / 3));
-          var gList = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? wordTiles : activeTiles;
-          var cList = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? frameTiles : [];
-          if (!gList.length) { return; }
+          var jamFlag = curMode === 'jam';
+          var polyFlag = curMode === 'poly' && frameTiles.length && wordTiles.length;
+          var stepG = polyFlag ? Math.round(m.stepMs * 1.35) : m.stepMs;
+          var stepC = jamFlag ? m.stepMs : Math.round(stepG * (2 / 3));
+          var gList = jamFlag ? [] : (polyFlag ? wordTiles : activeTiles);
+          var cList = (jamFlag || polyFlag) ? (frameTiles.length ? frameTiles : activeTiles) : [];
 
-          var gDt = now - gLast;
-          if (gDt >= stepG) {
-            gLast = now;
-            gIdx = (gIdx + 1) % gList.length;
-            var gW = m.accents[gIdx % m.beats];
-            strikeTileObj(gList[gIdx], false, gW);
-            gDt = 0;
+          if (gList.length && compBall) {
+            var gDt = now - gLast;
+            if (gDt >= stepG) {
+              gLast = now;
+              gIdx = (gIdx + 1) % gList.length;
+              strikeTileObj(gList[gIdx], false, m.accents[gIdx % m.beats]);
+              gDt = 0;
+            }
+            var gArc = 14 + 22 * m.accents[gIdx % m.beats];
+            placeBall(compBall, wrap, gList[gIdx % gList.length], gList[(gIdx + 1) % gList.length], Math.min(1, gDt / stepG), gArc);
           }
-          var gArc = 14 + 22 * m.accents[gIdx % m.beats];
-          placeBall(compBall, wrap, gList[gIdx % gList.length], gList[(gIdx + 1) % gList.length], Math.min(1, gDt / stepG), gArc);
 
           if (cList.length && compBallCyan) {
             var cDt = now - cLast;
             if (cDt >= stepC) {
               cLast = now;
               cIdx = (cIdx + 1) % cList.length;
-              var cW = m.accents[cIdx % m.beats] * 0.8;
-              strikeTileObj(cList[cIdx], true, cW);
+              strikeTileObj(cList[cIdx], true, m.accents[cIdx % m.beats] * 0.78);
               cDt = 0;
             }
             var cArc = 12 + 18 * m.accents[cIdx % m.beats];
@@ -732,6 +749,18 @@
           ballRaf = requestAnimationFrame(ballTick);
         }
         ballRaf = requestAnimationFrame(ballTick);
+      }
+
+      if (compStepBtn) {
+        compStepBtn.addEventListener('click', function () {
+          var sList = wordTiles.length ? wordTiles : activeTiles;
+          if (!sList.length || !compBall) { return; }
+          var m = getMeter();
+          var tile = sList[stepCursor % sList.length];
+          strikeTileObj(tile, false, m.accents[stepCursor % m.beats]);
+          placeBall(compBall, compBall.parentElement, tile, tile, 0, 0);
+          stepCursor = (stepCursor + 1) % sList.length;
+        });
       }
 
       // Live Typing Synthesizer: every keystroke plays its musical note & illuminates the newly typed tile!
@@ -765,7 +794,7 @@
       }
       if (compMeter) {
         compMeter.addEventListener('change', function () {
-          if (compSoundMode && (compSoundMode.value === 'single' || compSoundMode.value === 'poly')) {
+          if (compSoundMode && (compSoundMode.value === 'single' || compSoundMode.value === 'poly' || compSoundMode.value === 'jam')) {
             syncSoundMode();
           }
         });
