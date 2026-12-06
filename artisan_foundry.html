@@ -264,11 +264,12 @@
     .kumiko-pair {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
+      gap: 0.9rem 1rem;
+      margin-top: 0.45rem;
     }
-    @media (min-width: 640px) {
+    @media (min-width: 560px) {
       .kumiko-pair { grid-template-columns: 1fr 1fr; }
+      .kumiko-span-full { grid-column: 1 / -1; }
     }
     .kumiko-sub {
       font-family: var(--mono-stack);
@@ -282,7 +283,7 @@
     .kumiko-stage {
       font-family: 'PocketGull Kumiko', monospace;
       font-palette: --kumiko-hinoki;
-      font-size: clamp(1.35rem, 2vw, 1.85rem);
+      font-size: clamp(1.2rem, 1.85vw, 1.6rem);
       line-height: 1;
       letter-spacing: 0;
       white-space: pre;
@@ -669,15 +670,22 @@
           <div class="eyebrow" style="color:#854d0e;">4. PocketGull Kumiko™ (組子) &bull; Fixed-Pitch English + 10 Shoji Lattices COLR/CPAL</div>
           <div class="kumiko-pair">
             <div>
-              <div class="kumiko-sub">Shoji Lattice (Keys 1&ndash;0)</div>
-              <div id="kumikoTester" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko shoji lattice">*------*
+              <div class="kumiko-sub">1. Kumiko v1 &bull; Rosette &amp; Shoji</div>
+              <div id="kumikoTester" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko v1 shoji lattice">*------*
 |121412|
 |235153|
 *------*</div>
             </div>
             <div>
-              <div class="kumiko-sub">Framed English + Shoji</div>
-              <div id="kumikoTester2" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Type live framed English and Kumiko shoji">[----------]
+              <div class="kumiko-sub">2. Kumiko v2 &bull; Seigaiha &amp; Shippo</div>
+              <div id="kumikoTester2" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko v2 wave lattice">[------]
+|785587|
+|876678|
+{------}</div>
+            </div>
+            <div class="kumiko-span-full">
+              <div class="kumiko-sub">3. Kumiko &times; Secession &bull; Framed English</div>
+              <div id="kumikoTester3" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Type live framed English and Kumiko shoji">[----------]
 |78POCKET87|
 |87 GULL 78|
 {----------}</div>
