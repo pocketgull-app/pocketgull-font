@@ -383,14 +383,32 @@
       margin-top: 0.6rem;
     }
     .composer-input {
-      flex: 1 1 280px;
+      flex: 1 1 320px;
       font-family: var(--sans-stack);
-      font-size: 0.95rem;
-      padding: 0.65rem 0.9rem;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      padding: 0.55rem 0.85rem;
       border-radius: 0.55rem;
       border: 1px solid #475569;
       background: #070b12;
       color: #f8fafc;
+      resize: vertical;
+      min-height: 4.6rem;
+    }
+    .syllable-pill {
+      font-family: var(--mono-stack);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+    .syllable-pill.haiku-match {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #6ee7b7;
     }
     .composer-select {
       font-family: var(--mono-stack);
@@ -974,32 +992,43 @@
         </div>
       </article>
 
-      <!-- Interactive Sentence Composer (Type any sentence + checkboxes!) -->
-      <article class="specimen-card composer-card" aria-label="Interactive Kinetic Sentence Composer">
+      <!-- Interactive Sentence & Haiku Composer -->
+      <article class="specimen-card composer-card" aria-label="Interactive Kinetic Poetry and Sentence Composer">
         <div>
-          <div class="eyebrow" style="color:#38bdf8;">6. Interactive Sentence Composer &bull; Type Plain English &amp; Check Your Style</div>
+          <div class="eyebrow" style="color:#38bdf8;">6. Interactive Poetry &amp; Haiku Composer &bull; Write 1&ndash;3 Lines &amp; Hear Your Meter</div>
           <div class="composer-row">
-            <input type="text" id="composerInput" class="composer-input" maxlength="80" value="Hush, listen: where does light rest?" aria-label="Type any sentence to typeset in PocketGull Kinetic fonts" placeholder="Type any sentence (e.g. Hush, listen: where does light rest?)...">
-            <select id="composerFont" class="composer-select" aria-label="Choose Kinetic Font Instrument">
-              <option value="astrolabe">Astrolabe Orrery VF (Brass Celesta)</option>
-              <option value="kumiko">Kumiko Shoji VF (Hinoki Marimba)</option>
-              <option value="secession">Secession 1897 VF (Vienna Harp)</option>
-            </select>
-            <select id="composerSoundMode" class="composer-select" aria-label="Choose Musical Experiment Mode">
-              <option value="off">Sound: Off</option>
-              <option value="type">Type &amp; Click to Play</option>
-              <option value="single">Animusic Ball Drop (88 BPM)</option>
-              <option value="poly">Dual-Ball Polyrhythm (3:2)</option>
-              <option value="drone">0.1 Hz Breath Drone + Typing</option>
-            </select>
-            <button type="button" id="composerCopyBtn" class="vf-breath-btn">Copy Typeset Text</button>
-            <a href="kinetic_laboratory.html" class="vf-breath-btn" style="text-decoration:none;">Kinetic Lab &rarr;</a>
+            <textarea id="composerInput" class="composer-input" rows="3" maxlength="120" aria-label="Type a poem, haiku, or sentence to typeset in PocketGull Kinetic fonts" placeholder="Write a 3-line haiku or sentence...">Warm cedar lantern
+Hush, listen to the quiet
+Where does starlight rest?</textarea>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <select id="composerFont" class="composer-select" aria-label="Choose Kinetic Font Instrument">
+                  <option value="astrolabe">Astrolabe Orrery VF (Brass Celesta)</option>
+                  <option value="kumiko">Kumiko Shoji VF (Hinoki Marimba)</option>
+                  <option value="secession">Secession 1897 VF (Vienna Harp)</option>
+                </select>
+                <select id="composerSoundMode" class="composer-select" aria-label="Choose Musical Experiment Mode">
+                  <option value="off">Sound: Off</option>
+                  <option value="type">Type &amp; Click to Play</option>
+                  <option value="single">Animusic Ball Drop (88 BPM)</option>
+                  <option value="poly">Dual-Ball Polyrhythm (3:2)</option>
+                  <option value="drone">0.1 Hz Breath Drone + Typing</option>
+                </select>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="haiku">Haiku (5-7-5)</button>
+                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="couplet">Star Couplet</button>
+                <button type="button" id="composerCopyBtn" class="vf-breath-btn">Copy Text</button>
+                <a href="kinetic_laboratory.html" class="vf-breath-btn" style="text-decoration:none;">Kinetic Lab &rarr;</a>
+              </div>
+            </div>
           </div>
           <div class="composer-checks">
             <label><input type="checkbox" id="chkFrame" checked> Ornate Surround Frame</label>
             <label><input type="checkbox" id="chkAnim" checked> Animated (0.1 Hz)</label>
             <label><input type="checkbox" id="chkDropCaps" checked> Shift-Cap Initials</label>
             <label><input type="checkbox" id="chkQuotes" checked> Embracing Quotes (&ldquo;&hellip;&rdquo;)</label>
+            <span id="composerSyllables" class="syllable-pill" aria-live="polite">Syllables: 5 &middot; 7 &middot; 5</span>
           </div>
           <div class="composer-stage-wrap">
             <div id="composerBall" class="composer-ball" aria-hidden="true"></div>

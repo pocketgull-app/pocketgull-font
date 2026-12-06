@@ -201,6 +201,7 @@
     var compBall = document.getElementById('composerBall');
     var compBallCyan = document.getElementById('composerBallCyan');
     var compCopy = document.getElementById('composerCopyBtn');
+    var compSyllables = document.getElementById('composerSyllables');
     var chkFrame = document.getElementById('chkFrame');
     var chkAnim = document.getElementById('chkAnim');
     var chkDropCaps = document.getElementById('chkDropCaps');
@@ -446,8 +447,24 @@
         return lines;
       }
 
-      function formatCase(text, titleCaps) {
-        var cleaned = text.replace(/[^A-Za-z0-9 &,;:'"=?_-]/g, '').trim() || 'Pocket Gull';
+      function countWordSyllables(word) {
+        var w = word.toLowerCase().replace(/[^a-z]/g, '');
+        if (!w) { return 0; }
+        if (w.length <= 3) { return 1; }
+        w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        var m = w.match(/[aeiouy]{1,2}/g);
+        return m ? Math.max(1, m.length) : 1;
+      }
+
+      function countLineSyllables(line) {
+        return line.split(/\s+/).reduce(function (sum, w) {
+          return sum + countWordSyllables(w);
+        }, 0);
+      }
+
+      function formatCaseLine(text, titleCaps) {
+        var cleaned = text.replace(/[^A-Za-z0-9 &,;:'"=?_-]/g, '').trim();
+        if (!cleaned) { return ''; }
         if (!titleCaps) { return cleaned.toLowerCase(); }
         return cleaned.toLowerCase().replace(/(^|[\s"'(\[])([a-z])/g, function (_, pfx, ch) {
           return pfx + ch.toUpperCase();
@@ -507,22 +524,45 @@
         compOut.style.fontPalette = cfg.palette;
         compOut.style.lineHeight = cfg.lineHeight;
 
-        var phrase = formatCase(compInput.value, chkDropCaps.checked);
+        var rawLines = (compInput.value || '').split(/\r?\n/).map(function (l) {
+          return formatCaseLine(l, chkDropCaps.checked);
+        }).filter(Boolean);
+        if (!rawLines.length) { rawLines = ['Pocket Gull']; }
+
+        // Update live Haiku syllable counter pill
+        if (compSyllables) {
+          var counts = rawLines.map(countLineSyllables);
+          var isHaiku = counts.length === 3 && counts[0] === 5 && counts[1] === 7 && counts[2] === 5;
+          compSyllables.textContent = (isHaiku ? '✓ Haiku ' : 'Syllables: ') + counts.join(' · ');
+          compSyllables.classList.toggle('haiku-match', isHaiku);
+        }
+
         if (chkQuotes.checked) {
-          phrase = '"' + phrase + '"';
+          rawLines[0] = '"' + rawLines[0];
+          rawLines[rawLines.length - 1] = rawLines[rawLines.length - 1] + '"';
         }
 
         if (!chkFrame.checked || mode === 'secession') {
-          setComposerTiles(phrase, false);
+          setComposerTiles(rawLines.join('\n'), false);
           return;
         }
 
-        var lines = wrapWords(phrase, 14);
+        // Preserve explicit stanza line breaks (wrap only lines longer than 26 tiles)
+        var lines = [];
+        rawLines.forEach(function (rl) {
+          if (rl.length > 26) {
+            lines = lines.concat(wrapWords(rl, 22));
+          } else {
+            lines.push(rl);
+          }
+        });
         var innerW = Math.max(8, lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0));
         if (innerW % 2 !== 0) { innerW += 1; }
         var totalInner = innerW + 4;
-        var topFrieze = '[' + cfg.topSeq.slice(0, totalInner) + ']';
-        var botFrieze = '{' + cfg.topSeq.slice(0, totalInner).split('').reverse().join('') + '}';
+        var seq = cfg.topSeq;
+        while (seq.length < totalInner) { seq += cfg.topSeq; }
+        var topFrieze = '[' + seq.slice(0, totalInner) + ']';
+        var botFrieze = '{' + seq.slice(0, totalInner).split('').reverse().join('') + '}';
         var framed = [topFrieze];
         lines.forEach(function (line, idx) {
           var pad = innerW - line.length;
@@ -701,6 +741,23 @@
       if (compSoundMode) {
         compSoundMode.addEventListener('change', syncSoundMode);
       }
+
+      var poetryPresets = {
+        haiku: 'Warm cedar lantern\nHush, listen to the quiet\nWhere does starlight rest?',
+        couplet: 'Turn the brass dial slow,\nHear where the cedar winds go'
+      };
+      document.querySelectorAll('.comp-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset');
+          if (poetryPresets[key]) {
+            compInput.value = poetryPresets[key];
+            if (key === 'haiku') { compFont.value = 'kumiko'; }
+            else if (key === 'couplet') { compFont.value = 'astrolabe'; }
+            renderComposer();
+            syncCompAnim();
+          }
+        });
+      });
 
       if (compCopy) {
         compCopy.addEventListener('click', function () {
