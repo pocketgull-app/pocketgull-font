@@ -405,15 +405,31 @@
         droneNodes = { ctx: ctx, o1: o1, o2: o2, filt: filt, gain: gain };
       }
 
+      function spawnRipple(tileEl, isCyan) {
+        if (!compBall || !compBall.parentElement) { return; }
+        var wrap = compBall.parentElement;
+        var wRect = wrap.getBoundingClientRect();
+        var tRect = tileEl.getBoundingClientRect();
+        var rip = document.createElement('span');
+        rip.className = isCyan ? 'composer-ripple cyan' : 'composer-ripple';
+        rip.style.left = ((tRect.left - wRect.left) + tRect.width * 0.5).toFixed(1) + 'px';
+        rip.style.top = ((tRect.top - wRect.top) + tRect.height * 0.35).toFixed(1) + 'px';
+        wrap.appendChild(rip);
+        setTimeout(function () {
+          if (rip.parentElement) { rip.parentElement.removeChild(rip); }
+        }, 580);
+      }
+
       function strikeTileObj(tile, isCyan) {
         var mode = compFont.value || 'astrolabe';
         playTileVoice(tile.ch, mode);
         var cls = isCyan ? 'composer-hit-cyan' : 'composer-hit';
         tile.el.classList.add(cls);
+        spawnRipple(tile.el, isCyan);
         tile.pulse = 1.0;
         var cfg = fontMeta[mode] || fontMeta.astrolabe;
         tile.pivt = (isCyan ? -1 : 1) * cfg.maxPivt;
-        setTimeout(function () { tile.el.classList.remove(cls); }, 220);
+        setTimeout(function () { tile.el.classList.remove(cls); }, 200);
       }
 
       function wrapWords(str, maxCols) {
@@ -567,6 +583,19 @@
         var lift = Math.sin(prog * Math.PI) * 26;
         ballEl.style.left = (x1 + (x2 - x1) * prog).toFixed(1) + 'px';
         ballEl.style.top = (y1 + (y2 - y1) * prog - lift).toFixed(1) + 'px';
+        // Tactile landing squash (scale 1.35, 0.72) right on contact, stretching cleanly in flight
+        var sx = 1.0;
+        var sy = 1.0;
+        if (prog < 0.14) {
+          var k = 1.0 - (prog / 0.14);
+          sx = 1.0 + 0.35 * k;
+          sy = 1.0 - 0.28 * k;
+        } else if (prog > 0.88) {
+          var k2 = (prog - 0.88) / 0.12;
+          sx = 1.0 + 0.22 * k2;
+          sy = 1.0 - 0.18 * k2;
+        }
+        ballEl.style.transform = 'translate(-50%, -50%) scale(' + sx.toFixed(2) + ', ' + sy.toFixed(2) + ')';
       }
 
       function syncSoundMode() {
