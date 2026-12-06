@@ -215,6 +215,7 @@
       var compAudioCtx = null;
       var compMasterBus = null;
       var compMasterGain = null;
+      var pinkNoiseBuf = null;
       var droneNodes = null;
       var lastInteractionAt = performance.now();
       var activeTiles = [];
@@ -283,6 +284,18 @@
             compMasterGain.gain.setValueAtTime(1.0, compAudioCtx.currentTime);
             compMasterBus.connect(compMasterGain);
             compMasterGain.connect(compAudioCtx.destination);
+            // Synthesize 1.2s organic pink/brown noise buffer for cardstock, cedar & brass stroke tracing
+            var len = Math.floor(compAudioCtx.sampleRate * 1.2);
+            pinkNoiseBuf = compAudioCtx.createBuffer(1, len, compAudioCtx.sampleRate);
+            var ch0 = pinkNoiseBuf.getChannelData(0);
+            var b0 = 0, b1 = 0, b2 = 0;
+            for (var n = 0; n < len; n++) {
+              var white = Math.random() * 2 - 1;
+              b0 = 0.997 * b0 + white * 0.029;
+              b1 = 0.985 * b1 + white * 0.032;
+              b2 = 0.950 * b2 + white * 0.048;
+              ch0[n] = (b0 + b1 + b2 + white * 0.018) * 1.4;
+            }
           }
         }
         if (compAudioCtx && compAudioCtx.state === 'suspended') {
@@ -353,7 +366,47 @@
         }
       }
 
+      function playStrokeTrace(ch, mode) {
+        var ctx = ensureComposerAudio();
+        if (!ctx || !compMasterBus || !pinkNoiseBuf) { return; }
+        var now = ctx.currentTime;
+        var isUpper = ch >= 'A' && ch <= 'Z';
+        var isCurved = /[OoCcSsGgQqUuBbDdPpRr078~@"'“”‘’?]/.test(ch);
+        var isSpace = ch === ' ' || ch === 'Backspace';
+        var dur = isSpace ? 0.07 : (isUpper ? 0.165 : (isCurved ? 0.145 : 0.115));
+
+        var src = ctx.createBufferSource();
+        src.buffer = pinkNoiseBuf;
+        // Start at a random offset in the noise buffer so no two strokes ever sound identical
+        var offset = Math.random() * 0.85;
+
+        var bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        var fStart = mode === 'kumiko' ? 480 : (mode === 'astrolabe' ? 920 : 620);
+        var fPeak = isCurved ? fStart * 1.55 : fStart * 1.22;
+        var fEnd = fStart * 0.85;
+        bp.Q.setValueAtTime(mode === 'astrolabe' ? 2.8 : (mode === 'kumiko' ? 1.7 : 1.35), now);
+        bp.frequency.setValueAtTime(fStart, now);
+        bp.frequency.exponentialRampToValueAtTime(fPeak, now + dur * 0.45);
+        bp.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+
+        var env = ctx.createGain();
+        var peakGain = (isSpace ? 0.05 : (isUpper ? 0.17 : 0.12)) * (0.85 + Math.random() * 0.3);
+        env.gain.setValueAtTime(0.0008, now);
+        env.gain.linearRampToValueAtTime(peakGain, now + dur * 0.22);
+        env.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+        src.connect(bp);
+        bp.connect(env);
+        env.connect(compMasterBus);
+        src.start(now, offset, dur + 0.03);
+      }
+
       function playTileVoice(ch, mode, weight) {
+        if (compSoundMode && compSoundMode.value === 'trace') {
+          playStrokeTrace(ch, mode);
+          return;
+        }
         var cfg = fontMeta[mode] || fontMeta.astrolabe;
         var w = typeof weight === 'number' ? weight : 0.85;
         if (ch === ' ') {
@@ -541,6 +594,12 @@
                   ensureComposerAudio();
                   strikeTileObj(tObj, borderFlag, 0.9, false);
                 });
+                sp.addEventListener('pointerenter', function () {
+                  if (compSoundMode && compSoundMode.value === 'trace') {
+                    touchActivity();
+                    strikeTileObj(tObj, borderFlag, 0.72, false);
+                  }
+                });
               })(tileObj, isBorderRow || isSideBorder);
               activeTiles.push(tileObj);
               if (isBorderRow || isSideBorder) {
@@ -692,8 +751,8 @@
         if (compStepBtn) { compStepBtn.style.display = 'none'; }
 
         var sMode = compSoundMode ? compSoundMode.value : 'off';
-        if (sMode === 'off' || sMode === 'type') {
-          if (sMode === 'type') { ensureComposerAudio(); }
+        if (sMode === 'off' || sMode === 'type' || sMode === 'trace') {
+          if (sMode === 'type' || sMode === 'trace') { ensureComposerAudio(); }
           return;
         }
         if (sMode === 'step') {
