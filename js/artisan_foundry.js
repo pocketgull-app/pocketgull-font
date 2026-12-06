@@ -101,6 +101,175 @@
       });
     });
 
+    // PocketGull Astrolabe 3-Color CPAL Palette Switcher (syncs Normal + Animated stages)
+    var astStage = document.getElementById('astrolabeTester');
+    var astAnimStage = document.getElementById('astrolabeAnimated');
+    var astStages = document.querySelectorAll('.astrolabe-stage');
+    var astCard = document.querySelector('.specimen-astrolabe');
+    var astBtns = document.querySelectorAll('.ast-pal-btn');
+    astBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        astBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        var pal = btn.getAttribute('data-palette');
+        var bg = btn.getAttribute('data-bg');
+        if (pal) {
+          astStages.forEach(function (st) {
+            st.style.fontPalette = pal;
+          });
+        }
+        if (astCard && bg) {
+          astCard.style.background = bg;
+          var isLight = bg === '#f5efe2';
+          astCard.style.color = isLight ? '#1c1917' : '#f8fafc';
+          var desc = astCard.querySelector('.astrolabe-desc');
+          if (desc) {
+            desc.style.color = isLight ? '#44403c' : '#cbd5e1';
+          }
+          var palTitle = astCard.querySelector('.astrolabe-pal-title');
+          if (palTitle) {
+            palTitle.style.color = isLight ? '#78350f' : '#fde68a';
+          }
+          var eyebrow = astCard.querySelector('.astrolabe-eyebrow');
+          if (eyebrow) {
+            eyebrow.style.color = isLight ? '#8c4b24' : '#fbbf24';
+          }
+          astCard.querySelectorAll('.astrolabe-sub').forEach(function (sub) {
+            sub.style.color = isLight ? '#8c4b24' : '#fde68a';
+          });
+        }
+      });
+    });
+
+    // Dedicated Animated Astrolabe Example (honors prefers-reduced-motion)
+    var astAutoBtn = document.getElementById('astrolabeAutoBtn');
+    var astAutoReadout = document.getElementById('astrolabeAutoReadout');
+    if (astAnimStage && astAutoBtn) {
+      var astAutoRaf = null;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function stopAstAuto() {
+        if (astAutoRaf) {
+          cancelAnimationFrame(astAutoRaf);
+          astAutoRaf = null;
+        }
+        astAutoBtn.classList.remove('active');
+        astAutoBtn.setAttribute('aria-pressed', 'false');
+        astAutoBtn.textContent = '▶ Play Orbit (0.1 Hz)';
+      }
+
+      function startAstAuto() {
+        if (astAutoRaf) { return; }
+        astAutoBtn.classList.add('active');
+        astAutoBtn.setAttribute('aria-pressed', 'true');
+        astAutoBtn.textContent = '■ Pause Orbit (0.1 Hz)';
+        var t0 = performance.now();
+        function tick(now) {
+          var elapsed = (now - t0) / 1000.0;
+          var phase = elapsed * 2.0 * Math.PI * 0.1;
+          var puls = 50 + 36 * Math.sin(phase);
+          var pivt = 38 * Math.sin(phase * 0.5);
+          astAnimStage.style.fontVariationSettings = '"PULS" ' + puls.toFixed(1) + ', "PIVT" ' + pivt.toFixed(1);
+          if (astAutoReadout) {
+            astAutoReadout.textContent = 'PULS ' + Math.round(puls) + ' · PIVT ' + Math.round(pivt) + '°';
+          }
+          astAutoRaf = requestAnimationFrame(tick);
+        }
+        astAutoRaf = requestAnimationFrame(tick);
+      }
+
+      astAutoBtn.addEventListener('click', function () {
+        if (astAutoRaf) { stopAstAuto(); } else { startAstAuto(); }
+      });
+
+      if (prefersReduced) {
+        stopAstAuto();
+      } else {
+        startAstAuto();
+      }
+    }
+
+    // Variable-COLR PULS & PIVT Live Sliders + Opt-in 0.1 Hz Calm Breath/Orbit
+    var vfTargets = {
+      secession: secStage ? [secStage] : [],
+      kumiko: Array.prototype.slice.call(kumStages),
+      astrolabe: astStage ? [astStage] : []
+    };
+    var vfLoops = {};
+
+    document.querySelectorAll('.vf-controls').forEach(function (ctrl) {
+      var group = ctrl.getAttribute('data-vf-group');
+      var targets = vfTargets[group] || [];
+      var pulsInput = ctrl.querySelector('input[data-axis="PULS"]');
+      var pivtInput = ctrl.querySelector('input[data-axis="PIVT"]');
+      var pulsOut = ctrl.querySelector('span[data-val="PULS"]');
+      var pivtOut = ctrl.querySelector('span[data-val="PIVT"]');
+      var breathBtn = ctrl.querySelector('.vf-breath-btn');
+      if (!pulsInput || !pivtInput || !targets.length) {
+        return;
+      }
+
+      function applyAxes(puls, pivt) {
+        var fvs = '"PULS" ' + puls.toFixed(1) + ', "PIVT" ' + pivt.toFixed(1);
+        targets.forEach(function (el) {
+          el.style.fontVariationSettings = fvs;
+        });
+        if (pulsOut) { pulsOut.textContent = String(Math.round(puls)); }
+        if (pivtOut) { pivtOut.textContent = String(Math.round(pivt)) + '°'; }
+      }
+
+      function stopBreath() {
+        if (vfLoops[group]) {
+          cancelAnimationFrame(vfLoops[group]);
+          vfLoops[group] = null;
+        }
+        if (breathBtn) {
+          breathBtn.classList.remove('active');
+          breathBtn.setAttribute('aria-pressed', 'false');
+          breathBtn.textContent = group === 'astrolabe' ? '▶ Calm Orbit (0.1 Hz)' : '▶ Calm Breath (0.1 Hz)';
+        }
+      }
+
+      pulsInput.addEventListener('input', function () {
+        stopBreath();
+        applyAxes(parseFloat(pulsInput.value), parseFloat(pivtInput.value));
+      });
+      pivtInput.addEventListener('input', function () {
+        stopBreath();
+        applyAxes(parseFloat(pulsInput.value), parseFloat(pivtInput.value));
+      });
+
+      if (breathBtn) {
+        breathBtn.addEventListener('click', function () {
+          if (vfLoops[group]) {
+            stopBreath();
+            return;
+          }
+          var maxPivt = parseFloat(pivtInput.max) || 45;
+          breathBtn.classList.add('active');
+          breathBtn.setAttribute('aria-pressed', 'true');
+          breathBtn.textContent = '■ Pause';
+          var t0 = performance.now();
+          function tick(now) {
+            var elapsed = (now - t0) / 1000.0;
+            // 0.1 Hz (10-second cycle) calm Mayer-wave oscillation
+            var phase = elapsed * 2.0 * Math.PI * 0.1;
+            var puls = 50 + 38 * Math.sin(phase);
+            var pivt = maxPivt * 0.85 * Math.sin(phase * 0.5);
+            pulsInput.value = String(Math.round(puls));
+            pivtInput.value = String(Math.round(pivt));
+            applyAxes(puls, pivt);
+            vfLoops[group] = requestAnimationFrame(tick);
+          }
+          vfLoops[group] = requestAnimationFrame(tick);
+        });
+      }
+    });
+
     // Post-Checkout Instant ZIP Delivery Handler (?paid=1&tier=...&session_id=...)
     var params = new URLSearchParams(window.location.search);
     if (params.get('paid') === '1') {

@@ -247,8 +247,9 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     .secession-stage {
-      font-family: 'PocketGull Secession', Georgia, serif;
-      font-palette: --secession-obsidian;
+      font-family: 'PocketGull Secession VF', 'PocketGull Secession', Georgia, serif;
+      font-palette: --secession-vf-obsidian;
+      font-variation-settings: 'PULS' 50, 'PIVT' 0;
       font-size: clamp(1.85rem, 3.2vw, 2.75rem);
       line-height: 1.25;
       padding: 0.75rem 0;
@@ -281,8 +282,9 @@
       margin-bottom: 0.25rem;
     }
     .kumiko-stage {
-      font-family: 'PocketGull Kumiko', monospace;
-      font-palette: --kumiko-hinoki;
+      font-family: 'PocketGull Kumiko VF', 'PocketGull Kumiko', monospace;
+      font-palette: --kumiko-vf-hinoki;
+      font-variation-settings: 'PULS' 50, 'PIVT' 0;
       font-size: clamp(1.2rem, 1.85vw, 1.6rem);
       line-height: 1;
       letter-spacing: 0;
@@ -291,6 +293,80 @@
       padding: 0.55rem 0;
       outline: none;
       border-bottom: 1px dashed rgba(158, 98, 48, 0.35);
+    }
+    .specimen-astrolabe {
+      background: #0b1426;
+      color: #f8fafc;
+      border: 2px solid #d9b253;
+      grid-column: 1 / -1;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .astrolabe-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem 1.25rem;
+      margin-top: 0.45rem;
+    }
+    @media (min-width: 820px) {
+      .astrolabe-pair { grid-template-columns: 1fr 1fr; }
+    }
+    .astrolabe-sub {
+      font-family: var(--mono-stack);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      margin-bottom: 0.25rem;
+    }
+    .astrolabe-stage {
+      font-family: 'PocketGull Astrolabe VF', monospace;
+      font-palette: --astrolabe-midnight;
+      font-variation-settings: 'PULS' 50, 'PIVT' 0;
+      font-size: clamp(1.25rem, 1.95vw, 1.75rem);
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: pre;
+      overflow-x: auto;
+      padding: 0.65rem 0;
+      outline: none;
+      border-bottom: 1px dashed rgba(217, 178, 83, 0.4);
+    }
+    .vf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      align-items: center;
+      margin: 0.65rem 0 0.2rem;
+      font-family: var(--mono-stack);
+      font-size: 0.72rem;
+    }
+    .vf-slider-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+    }
+    .vf-slider-label input[type="range"] {
+      width: 96px;
+      accent-color: #d97706;
+      cursor: pointer;
+    }
+    .vf-breath-btn {
+      font-family: var(--mono-stack);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.45rem;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .vf-breath-btn.active {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0b1426;
     }
     .kumiko-divider {
       font-family: 'PocketGull Kumiko', monospace;
@@ -645,9 +721,14 @@
       <article class="specimen-card specimen-secession">
         <div>
           <div class="eyebrow secession-eyebrow" style="color:#78531a;">3. PocketGull Secession™ &bull; 1897 Vienna Secession Carved Tile COLR/CPAL</div>
-          <div id="secessionTester" class="secession-stage" contenteditable="true" role="textbox" aria-multiline="false" spellcheck="false" aria-label="Type live in PocketGull Secession">POCKETGULL 2026</div>
-          <p class="secession-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.65rem;">
-            Click above to type live! Carved figure-ground letterpress tiles with locked uniform stem weight (<code>sx == sy</code>), aligned waist joinery notches, and 4 built-in <strong>OpenType COLR/CPAL</strong> palettes (<code>14.8 KB</code> WOFF2).
+          <div id="secessionTester" class="secession-stage" contenteditable="true" role="textbox" aria-multiline="false" spellcheck="false" aria-label="Type live in PocketGull Secession">PocketGull 2026</div>
+          <div class="vf-controls" data-vf-group="secession">
+            <label class="vf-slider-label">PULS <input type="range" min="0" max="100" value="50" data-axis="PULS" aria-label="Secession Pulse"><span data-val="PULS">50</span></label>
+            <label class="vf-slider-label">PIVT <input type="range" min="-15" max="15" value="0" data-axis="PIVT" aria-label="Secession Pivot"><span data-val="PIVT">0°</span></label>
+            <button type="button" class="vf-breath-btn" aria-pressed="false" data-breath="secession">▶ Calm Breath (0.1 Hz)</button>
+          </div>
+          <p class="secession-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.55rem;">
+            Type mixed-case! <strong>Shift / Caps Lock</strong> (<code>A&ndash;Z</code> vs <code>a&ndash;z</code>) flips figure-ground polarity &amp; counter-tilts each letter inside locked tiles (<code>0 CLS</code>).
           </p>
         </div>
 
@@ -656,10 +737,10 @@
             SWITCH BUILT-IN SECESSION CPAL PALETTE:
           </div>
           <div class="palette-bar">
-            <button type="button" class="pal-btn sec-pal-btn active" aria-pressed="true" data-palette="--secession-obsidian" data-bg="#f4efe3">0: Obsidian &amp; 24k Gold</button>
-            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-forest" data-bg="#f4efe3">1: Wiener Forest &amp; Cream</button>
-            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-terracotta" data-bg="#faf3e8">2: Terracotta &amp; Parchment</button>
-            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-cobalt" data-bg="#eef3f8">3: Secession Cobalt &amp; Brass</button>
+            <button type="button" class="pal-btn sec-pal-btn active" aria-pressed="true" data-palette="--secession-vf-obsidian" data-bg="#f4efe3">0: Obsidian &amp; 24k Gold</button>
+            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-vf-forest" data-bg="#f4efe3">1: Wiener Forest &amp; Cream</button>
+            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-vf-terracotta" data-bg="#faf3e8">2: Terracotta &amp; Parchment</button>
+            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-vf-cobalt" data-bg="#eef3f8">3: Secession Cobalt &amp; Brass</button>
           </div>
         </div>
       </article>
@@ -684,15 +765,20 @@
 {------}</div>
             </div>
             <div class="kumiko-span-full">
-              <div class="kumiko-sub">3. Kumiko &times; Secession &bull; Framed English</div>
+              <div class="kumiko-sub">3. Kumiko &times; Secession &bull; Embracing Quotes, Shift-Caps &amp; Opposing Shoji</div>
               <div id="kumikoTester3" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Type live framed English and Kumiko shoji">[----------]
-|78POCKET87|
-|87 GULL 78|
+|7~"Gull"~7|
+|8+ It's +8|
 {----------}</div>
             </div>
           </div>
-          <p class="kumiko-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.65rem;">
-            Type English (<code>A&ndash;Z</code>) + tap <code>1&ndash;0</code> for 10 Japanese Shoji lattices (<code>1</code> Asanoha, <code>2</code> Diamond, <code>3</code> Shoji, <code>4</code> Kikko, <code>5</code> Sakura, <code>6</code> Hishi, <code>7</code> Seigaiha, <code>8</code> Shippo, <code>9</code> Koushi, <code>0</code> Yoko) &amp; frame with <code>[ ] { } &lt; &gt; - | *</code>.
+          <div class="vf-controls" data-vf-group="kumiko">
+            <label class="vf-slider-label">PULS <input type="range" min="0" max="100" value="50" data-axis="PULS" aria-label="Kumiko Pulse"><span data-val="PULS">50</span></label>
+            <label class="vf-slider-label">PIVT <input type="range" min="-45" max="45" value="0" data-axis="PIVT" aria-label="Kumiko Pivot"><span data-val="PIVT">0°</span></label>
+            <button type="button" class="vf-breath-btn" aria-pressed="false" data-breath="kumiko">▶ Calm Breath (0.1 Hz)</button>
+          </div>
+          <p class="kumiko-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.55rem;">
+            <strong>Words stay stationary</strong> while <code>"..."</code> auto-flips into embracing curved quotes (<code>calt</code>), <strong>Shift / Caps Lock</strong> turns <code>A&ndash;Z</code> into solid-block initials, and <code>1&ndash;0</code> vs <code>!@#$%^~+()</code> counter-rotate.
           </p>
         </div>
 
@@ -701,10 +787,58 @@
             SWITCH BUILT-IN KUMIKO WOOD &amp; WASHI PALETTE:
           </div>
           <div class="palette-bar">
-            <button type="button" class="pal-btn kum-pal-btn active" aria-pressed="true" data-palette="--kumiko-hinoki" data-bg="#f8f3e8">0: Hinoki Cedar &amp; Washi</button>
-            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-shousugiban" data-bg="#1c1917">1: Shou Sugi Ban &amp; 24k Gold</button>
-            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-cedar" data-bg="#12271e">2: Red Cedar &amp; Forest Moss</button>
-            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-aizome" data-bg="#eef3f8">3: Aizome Indigo &amp; Linen</button>
+            <button type="button" class="pal-btn kum-pal-btn active" aria-pressed="true" data-palette="--kumiko-vf-hinoki" data-bg="#f8f3e8">0: Hinoki Cedar &amp; Washi</button>
+            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-vf-shousugiban" data-bg="#1c1917">1: Shou Sugi Ban &amp; 24k Gold</button>
+            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-vf-cedar" data-bg="#12271e">2: Red Cedar &amp; Forest Moss</button>
+            <button type="button" class="pal-btn kum-pal-btn" aria-pressed="false" data-palette="--kumiko-vf-aizome" data-bg="#eef3f8">3: Aizome Indigo &amp; Linen</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Astrolabe 3-Color Celestial Orrery VF Card -->
+      <article class="specimen-card specimen-astrolabe">
+        <div>
+          <div class="eyebrow astrolabe-eyebrow" style="color:#fbbf24;">5. PocketGull Astrolabe™ VF &bull; 3-Color Brass Orrery &amp; Celestial Tiles (PULS &times; PIVT)</div>
+          <div class="astrolabe-pair">
+            <div>
+              <div class="astrolabe-sub">1. Normal Static Specimen &bull; Manual PULS &times; PIVT</div>
+              <div id="astrolabeTester" class="astrolabe-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Compose live static Astrolabe celestial banner">[123456789012]
+|12"Pocket"21|
+|34 "Gull" 43|
+|56  It's? 65|
+{210987654321}</div>
+              <div class="vf-controls" data-vf-group="astrolabe">
+                <label class="vf-slider-label">PULS <input type="range" min="0" max="100" value="50" data-axis="PULS" aria-label="Astrolabe Pulse"><span data-val="PULS">50</span></label>
+                <label class="vf-slider-label">PIVT <input type="range" min="-45" max="45" value="0" data-axis="PIVT" aria-label="Astrolabe Pivot"><span data-val="PIVT">0°</span></label>
+              </div>
+            </div>
+            <div>
+              <div class="astrolabe-sub">2. Animated Kinetic Orrery &bull; Steady Words + Embracing Quotes &amp; Celestial Surround</div>
+              <div id="astrolabeAnimated" class="astrolabe-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Animated Astrolabe interlocking gear banner">[4$1!2@3#5%6^]
+|3#"Pocket"#3|
+|4$ "Gull" $4|
+|2@  It's? @2|
+{6^5%3#2@1!4$}</div>
+              <div class="vf-controls">
+                <button type="button" id="astrolabeAutoBtn" class="vf-breath-btn active" aria-pressed="true">■ Pause Orbit (0.1 Hz)</button>
+                <span id="astrolabeAutoReadout" style="opacity:0.85;">PULS 50 &middot; PIVT 0°</span>
+              </div>
+            </div>
+          </div>
+          <p class="astrolabe-desc" style="font-size:0.86rem; color:#cbd5e1; margin-top:0.55rem;">
+            <strong>Calm-Text Selective Kinetic VF:</strong> English words stay <strong>100% stationary</strong> for effortless reading while quotes (<code>" '</code>), <code>?</code>, and counter-rotating Orrery gears (<code>4$4$</code>) breathe &amp; spin around them.
+          </p>
+        </div>
+
+        <div>
+          <div class="astrolabe-pal-title" style="font-family:var(--mono-stack); font-size:0.72rem; font-weight:700; color:#fde68a; margin-bottom:0.45rem;">
+            SWITCH BUILT-IN 3-COLOR OBSERVATORY PALETTE:
+          </div>
+          <div class="palette-bar">
+            <button type="button" class="pal-btn ast-pal-btn active" aria-pressed="true" data-palette="--astrolabe-midnight" data-bg="#0b1426">0: Midnight Observatory &amp; Brass</button>
+            <button type="button" class="pal-btn ast-pal-btn" aria-pressed="false" data-palette="--astrolabe-greenwich" data-bg="#f5efe2">1: Greenwich Parchment &amp; Copper</button>
+            <button type="button" class="pal-btn ast-pal-btn" aria-pressed="false" data-palette="--astrolabe-lapis" data-bg="#102b4e">2: Persian Lapis &amp; 24k Gold</button>
+            <button type="button" class="pal-btn ast-pal-btn" aria-pressed="false" data-palette="--astrolabe-obsidian" data-bg="#121214">3: Obsidian &amp; Lunar Silver</button>
           </div>
         </div>
       </article>

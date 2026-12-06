@@ -2858,6 +2858,46 @@ body.eco-dark-canopy {
   base-palette: 3; /* 3: Aizome Indigo & Unbleached Linen */
 }
 
+/* Kinetic Variable-COLR Editions (PULS + PIVT axes) */
+@font-face {
+  font-family: 'PocketGull Secession VF';
+  src: url('fonts/foundry/PocketGull-Secession-VF.woff2?v=4.0.0') format('woff2'),
+       url('fonts/foundry/PocketGull-Secession-VF.ttf?v=4.0.0') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-palette-values --secession-vf-obsidian   { font-family: 'PocketGull Secession VF'; base-palette: 0; }
+@font-palette-values --secession-vf-forest     { font-family: 'PocketGull Secession VF'; base-palette: 1; }
+@font-palette-values --secession-vf-terracotta { font-family: 'PocketGull Secession VF'; base-palette: 2; }
+@font-palette-values --secession-vf-cobalt     { font-family: 'PocketGull Secession VF'; base-palette: 3; }
+
+@font-face {
+  font-family: 'PocketGull Kumiko VF';
+  src: url('fonts/foundry/PocketGull-Kumiko-VF.woff2?v=4.0.0') format('woff2'),
+       url('fonts/foundry/PocketGull-Kumiko-VF.ttf?v=4.0.0') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-palette-values --kumiko-vf-hinoki      { font-family: 'PocketGull Kumiko VF'; base-palette: 0; }
+@font-palette-values --kumiko-vf-shousugiban { font-family: 'PocketGull Kumiko VF'; base-palette: 1; }
+@font-palette-values --kumiko-vf-cedar       { font-family: 'PocketGull Kumiko VF'; base-palette: 2; }
+@font-palette-values --kumiko-vf-aizome      { font-family: 'PocketGull Kumiko VF'; base-palette: 3; }
+
+@font-face {
+  font-family: 'PocketGull Astrolabe VF';
+  src: url('fonts/foundry/PocketGull-Astrolabe-VF.woff2?v=4.0.0') format('woff2'),
+       url('fonts/foundry/PocketGull-Astrolabe-VF.ttf?v=4.0.0') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-palette-values --astrolabe-midnight  { font-family: 'PocketGull Astrolabe VF'; base-palette: 0; }
+@font-palette-values --astrolabe-greenwich { font-family: 'PocketGull Astrolabe VF'; base-palette: 1; }
+@font-palette-values --astrolabe-lapis     { font-family: 'PocketGull Astrolabe VF'; base-palette: 2; }
+@font-palette-values --astrolabe-obsidian  { font-family: 'PocketGull Astrolabe VF'; base-palette: 3; }
+
 /* Global Anti-Aliasing, Text-Rendering & Subpixel Smoothing Invariants */
 :root, html, body {
   -webkit-font-smoothing: antialiased;
