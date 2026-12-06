@@ -368,6 +368,111 @@
       border-color: #f59e0b;
       color: #0b1426;
     }
+    .composer-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #38bdf8;
+      grid-column: 1 / -1;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .composer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.6rem;
+    }
+    .composer-input {
+      flex: 1 1 280px;
+      font-family: var(--sans-stack);
+      font-size: 0.95rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.55rem;
+      border: 1px solid #475569;
+      background: #070b12;
+      color: #f8fafc;
+    }
+    .composer-select {
+      font-family: var(--mono-stack);
+      font-size: 0.78rem;
+      padding: 0.62rem 0.75rem;
+      border-radius: 0.55rem;
+      border: 1px solid #475569;
+      background: #070b12;
+      color: #fde68a;
+      cursor: pointer;
+    }
+    .composer-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      margin-top: 0.75rem;
+      font-family: var(--mono-stack);
+      font-size: 0.76rem;
+    }
+    .composer-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .composer-checks input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+    .composer-stage-wrap {
+      position: relative;
+      margin-top: 0.9rem;
+    }
+    .composer-output {
+      padding: 1.15rem 0.75rem 0.9rem;
+      border-radius: 0.65rem;
+      background: rgba(7, 11, 18, 0.45);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      font-family: 'PocketGull Astrolabe VF', monospace;
+      font-palette: --astrolabe-lapis;
+      font-variation-settings: 'PULS' 50, 'PIVT' 0;
+      font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: pre;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .composer-tile {
+      display: inline-block;
+      cursor: pointer;
+      transition: filter 0.18s ease;
+    }
+    .composer-tile.composer-hit {
+      filter: brightness(1.38) drop-shadow(0 0 8px rgba(251, 191, 36, 0.8));
+    }
+    .composer-tile.composer-hit-cyan {
+      filter: brightness(1.38) drop-shadow(0 0 8px rgba(56, 189, 248, 0.85));
+    }
+    .composer-ball {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b 65%, #b45309);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.9), 0 0 24px rgba(56, 189, 248, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.2s ease;
+      z-index: 3;
+    }
+    .composer-ball.cyan {
+      background: radial-gradient(circle at 35% 35%, #e0f2fe, #38bdf8 65%, #0284c7);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9), 0 0 22px rgba(94, 234, 212, 0.55);
+    }
+    .composer-ball.active {
+      opacity: 1;
+    }
     .kumiko-divider {
       font-family: 'PocketGull Kumiko', monospace;
       font-palette: --kumiko-shousugiban;
@@ -840,6 +945,44 @@
             <button type="button" class="pal-btn ast-pal-btn" aria-pressed="false" data-palette="--astrolabe-lapis" data-bg="#102b4e">2: Persian Lapis &amp; 24k Gold</button>
             <button type="button" class="pal-btn ast-pal-btn" aria-pressed="false" data-palette="--astrolabe-obsidian" data-bg="#121214">3: Obsidian &amp; Lunar Silver</button>
           </div>
+        </div>
+      </article>
+
+      <!-- Interactive Sentence Composer (Type any sentence + checkboxes!) -->
+      <article class="specimen-card composer-card" aria-label="Interactive Kinetic Sentence Composer">
+        <div>
+          <div class="eyebrow" style="color:#38bdf8;">6. Interactive Sentence Composer &bull; Type Plain English &amp; Check Your Style</div>
+          <div class="composer-row">
+            <input type="text" id="composerInput" class="composer-input" maxlength="80" value="Quiet craft, Pocket Gull" aria-label="Type any sentence to typeset in PocketGull Kinetic fonts" placeholder="Type any sentence (e.g. Stay calm, Pocket Gull)...">
+            <select id="composerFont" class="composer-select" aria-label="Choose Kinetic Font Instrument">
+              <option value="astrolabe">Astrolabe Orrery VF (Brass Celesta)</option>
+              <option value="kumiko">Kumiko Shoji VF (Hinoki Marimba)</option>
+              <option value="secession">Secession 1897 VF (Vienna Harp)</option>
+            </select>
+            <select id="composerSoundMode" class="composer-select" aria-label="Choose Musical Experiment Mode">
+              <option value="off">Sound: Off</option>
+              <option value="type">Type &amp; Click to Play</option>
+              <option value="single">Animusic Ball Drop (88 BPM)</option>
+              <option value="poly">Dual-Ball Polyrhythm (3:2)</option>
+              <option value="drone">0.1 Hz Breath Drone + Typing</option>
+            </select>
+            <button type="button" id="composerCopyBtn" class="vf-breath-btn">Copy Typeset Text</button>
+            <a href="kinetic_laboratory.html" class="vf-breath-btn" style="text-decoration:none;">Kinetic Lab &rarr;</a>
+          </div>
+          <div class="composer-checks">
+            <label><input type="checkbox" id="chkFrame" checked> Ornate Surround Frame</label>
+            <label><input type="checkbox" id="chkAnim" checked> Animated (0.1 Hz)</label>
+            <label><input type="checkbox" id="chkDropCaps" checked> Shift-Cap Initials</label>
+            <label><input type="checkbox" id="chkQuotes" checked> Embracing Quotes (&ldquo;&hellip;&rdquo;)</label>
+          </div>
+          <div class="composer-stage-wrap">
+            <div id="composerBall" class="composer-ball" aria-hidden="true"></div>
+            <div id="composerBallCyan" class="composer-ball cyan" aria-hidden="true"></div>
+            <div id="composerOutput" class="composer-output" role="region" aria-live="polite" aria-label="Live typeset preview"></div>
+          </div>
+          <p id="composerSoundHint" style="font-size:0.78rem; color:#94a3b8; margin-top:0.5rem;">
+            Pick a Sound Mode, then <strong>type or click any tile</strong>: Shift-Caps boom an octave lower, <code>?</code> plays a rising two-note question, <code>"</code> shimmers in fifths, and <strong>Dual-Ball (3:2)</strong> pairs Gold melody on words with Cyan clockwork on the frame.
+          </p>
         </div>
       </article>
     </section>

@@ -193,6 +193,501 @@
       }
     }
 
+    // Interactive Sentence Composer (Plain English -> Framed Kinetic Typesetting + Musical Experiments)
+    var compInput = document.getElementById('composerInput');
+    var compFont = document.getElementById('composerFont');
+    var compSoundMode = document.getElementById('composerSoundMode');
+    var compOut = document.getElementById('composerOutput');
+    var compBall = document.getElementById('composerBall');
+    var compBallCyan = document.getElementById('composerBallCyan');
+    var compCopy = document.getElementById('composerCopyBtn');
+    var chkFrame = document.getElementById('chkFrame');
+    var chkAnim = document.getElementById('chkAnim');
+    var chkDropCaps = document.getElementById('chkDropCaps');
+    var chkQuotes = document.getElementById('chkQuotes');
+
+    if (compInput && compFont && compOut && chkFrame && chkAnim && chkDropCaps && chkQuotes) {
+      var compRaf = null;
+      var ballRaf = null;
+      var compAudioCtx = null;
+      var droneNodes = null;
+      var activeTiles = [];
+      var wordTiles = [];
+      var frameTiles = [];
+      var activePlainText = '';
+      var compReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (compReduced) {
+        chkAnim.checked = false;
+      }
+
+      var fontMeta = {
+        astrolabe: {
+          family: "'PocketGull Astrolabe VF', monospace",
+          palette: '--astrolabe-lapis',
+          lineHeight: '1',
+          topSeq: '4$1!2@3#5%6^4$1!2@3#5%6^',
+          sides: [['3#', '#3'], ['4$', '$4'], ['2@', '@2'], ['1!', '!1']],
+          maxPivt: 38,
+          scale: [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99],
+          droneHz: [146.83, 220.00], // D3 + A3 brass fifth
+          timbre: 'celesta'
+        },
+        kumiko: {
+          family: "'PocketGull Kumiko VF', monospace",
+          palette: '--kumiko-vf-shousugiban',
+          lineHeight: '1',
+          topSeq: '7~8+1!2@5%6^7~8+1!2@5%6^',
+          sides: [['7~', '~7'], ['8+', '+8'], ['1!', '!1'], ['2@', '@2']],
+          maxPivt: 38,
+          scale: [293.66, 311.13, 392.00, 440.00, 523.25, 587.33, 622.25, 783.99],
+          droneHz: [146.83, 220.00], // Kyoto D + A fifth
+          timbre: 'marimba'
+        },
+        secession: {
+          family: "'PocketGull Secession VF', Georgia, serif",
+          palette: '--secession-vf-obsidian',
+          lineHeight: '1.28',
+          topSeq: '',
+          sides: [],
+          maxPivt: 12,
+          scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25],
+          droneHz: [130.81, 196.00], // C3 + G3 chamber fifth
+          timbre: 'harp'
+        }
+      };
+
+      function ensureComposerAudio() {
+        if (!compAudioCtx) {
+          var Ctor = window.AudioContext || window.webkitAudioContext;
+          if (Ctor) { compAudioCtx = new Ctor(); }
+        }
+        if (compAudioCtx && compAudioCtx.state === 'suspended') {
+          compAudioCtx.resume();
+        }
+        return compAudioCtx;
+      }
+
+      function playTone(freq, mode, opts) {
+        var ctx = ensureComposerAudio();
+        if (!ctx) { return; }
+        var cfg = fontMeta[mode] || fontMeta.astrolabe;
+        var now = ctx.currentTime + ((opts && opts.delay) || 0);
+        var gainPeak = (opts && opts.gain) || 0.10;
+        var dur = (opts && opts.dur) || 0.50;
+        var isPerc = !!(opts && opts.perc);
+
+        var master = ctx.createGain();
+        master.connect(ctx.destination);
+
+        if (cfg.timbre === 'celesta') {
+          var o1 = ctx.createOscillator();
+          var o2 = ctx.createOscillator();
+          var g2 = ctx.createGain();
+          o1.type = 'sine';
+          o2.type = 'sine';
+          o1.frequency.setValueAtTime(freq, now);
+          o2.frequency.setValueAtTime(freq * 2.756, now);
+          g2.gain.setValueAtTime(isPerc ? 0.16 : 0.08, now);
+          g2.gain.exponentialRampToValueAtTime(0.0008, now + Math.min(0.35, dur));
+          o1.connect(master); o2.connect(g2); g2.connect(master);
+          master.gain.setValueAtTime(0.001, now);
+          master.gain.linearRampToValueAtTime(gainPeak, now + 0.01);
+          master.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+          o1.start(now); o2.start(now);
+          o1.stop(now + dur + 0.05); o2.stop(now + Math.min(0.4, dur + 0.05));
+        } else if (cfg.timbre === 'marimba') {
+          var m1 = ctx.createOscillator();
+          var m2 = ctx.createOscillator();
+          var mg2 = ctx.createGain();
+          m1.type = 'triangle';
+          m2.type = 'sine';
+          m1.frequency.setValueAtTime(freq, now);
+          m2.frequency.setValueAtTime(freq * 4.0, now);
+          mg2.gain.setValueAtTime(isPerc ? 0.20 : 0.10, now);
+          mg2.gain.exponentialRampToValueAtTime(0.0008, now + 0.06);
+          m1.connect(master); m2.connect(mg2); mg2.connect(master);
+          master.gain.setValueAtTime(0.001, now);
+          master.gain.linearRampToValueAtTime(gainPeak, now + 0.006);
+          master.gain.exponentialRampToValueAtTime(0.0008, now + (isPerc ? 0.22 : dur));
+          m1.start(now); m2.start(now);
+          m1.stop(now + dur + 0.05); m2.stop(now + 0.08);
+        } else {
+          var h1 = ctx.createOscillator();
+          var filt = ctx.createBiquadFilter();
+          h1.type = 'triangle';
+          h1.frequency.setValueAtTime(freq, now);
+          filt.type = 'lowpass';
+          filt.frequency.setValueAtTime(freq * 3.5, now);
+          filt.frequency.exponentialRampToValueAtTime(freq * 1.1, now + dur);
+          h1.connect(filt); filt.connect(master);
+          master.gain.setValueAtTime(0.001, now);
+          master.gain.linearRampToValueAtTime(gainPeak, now + 0.012);
+          master.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+          h1.start(now); h1.stop(now + dur + 0.05);
+        }
+      }
+
+      function playTileVoice(ch, mode) {
+        var cfg = fontMeta[mode] || fontMeta.astrolabe;
+        if (ch === ' ') {
+          // Soft breath-rest harmonic on Spacebar
+          playTone(cfg.scale[0] * 0.5, mode, { gain: 0.05, dur: 0.35 });
+          return;
+        }
+        if (ch === 'Backspace') {
+          playTone(cfg.scale[2] * 0.5, mode, { gain: 0.05, dur: 0.14, perc: true });
+          return;
+        }
+        if (ch === '?') {
+          // Rising two-note musical question
+          playTone(cfg.scale[3], mode, { gain: 0.10, dur: 0.30 });
+          playTone(cfg.scale[5], mode, { gain: 0.11, dur: 0.55, delay: 0.09 });
+          return;
+        }
+        if (ch === ',') {
+          // Suspended rising fourth musical comma
+          playTone(cfg.scale[2], mode, { gain: 0.09, dur: 0.35 });
+          return;
+        }
+        var code = ch.charCodeAt(0);
+        var isUpper = ch >= 'A' && ch <= 'Z';
+        var isLower = ch >= 'a' && ch <= 'z';
+        var isQuote = ch === '"' || ch === "'" || ch === '“' || ch === '”' || ch === '‘' || ch === '’';
+        var baseFreq = cfg.scale[code % cfg.scale.length];
+        if (isUpper) {
+          // Deep bass Shift-Cap medallion + gentle fifth bloom
+          playTone(baseFreq * 0.5, mode, { gain: 0.14, dur: 0.80 });
+          playTone(baseFreq * 0.75, mode, { gain: 0.06, dur: 0.55, delay: 0.02 });
+        } else if (isQuote) {
+          // Shimmering embracing fifth chime
+          playTone(baseFreq * 1.5, mode, { gain: 0.09, dur: 0.55 });
+        } else if (isLower) {
+          playTone(baseFreq, mode, { gain: 0.10, dur: 0.48 });
+        } else {
+          // Crisp frame gear / Shoji woodblock percussion
+          playTone(baseFreq * 1.25, mode, { gain: 0.08, dur: 0.25, perc: true });
+        }
+      }
+
+      function stopDrone() {
+        if (!droneNodes) { return; }
+        try {
+          var now = droneNodes.ctx.currentTime;
+          droneNodes.gain.gain.cancelScheduledValues(now);
+          droneNodes.gain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+          var refs = droneNodes;
+          setTimeout(function () {
+            try { refs.o1.stop(); refs.o2.stop(); } catch (_) {}
+          }, 300);
+        } catch (_) {}
+        droneNodes = null;
+      }
+
+      function startDrone() {
+        stopDrone();
+        var ctx = ensureComposerAudio();
+        if (!ctx) { return; }
+        var cfg = fontMeta[compFont.value] || fontMeta.astrolabe;
+        var o1 = ctx.createOscillator();
+        var o2 = ctx.createOscillator();
+        var filt = ctx.createBiquadFilter();
+        var gain = ctx.createGain();
+        o1.type = 'sine';
+        o2.type = 'triangle';
+        o1.frequency.setValueAtTime(cfg.droneHz[0], ctx.currentTime);
+        o2.frequency.setValueAtTime(cfg.droneHz[1], ctx.currentTime);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(280, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.045, ctx.currentTime + 0.6);
+        o1.connect(filt); o2.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+        o1.start(); o2.start();
+        droneNodes = { ctx: ctx, o1: o1, o2: o2, filt: filt, gain: gain };
+      }
+
+      function strikeTileObj(tile, isCyan) {
+        var mode = compFont.value || 'astrolabe';
+        playTileVoice(tile.ch, mode);
+        var cls = isCyan ? 'composer-hit-cyan' : 'composer-hit';
+        tile.el.classList.add(cls);
+        tile.pulse = 1.0;
+        var cfg = fontMeta[mode] || fontMeta.astrolabe;
+        tile.pivt = (isCyan ? -1 : 1) * cfg.maxPivt;
+        setTimeout(function () { tile.el.classList.remove(cls); }, 220);
+      }
+
+      function wrapWords(str, maxCols) {
+        var words = str.split(/\s+/).filter(Boolean);
+        if (!words.length) { return ['']; }
+        var lines = [];
+        var cur = '';
+        words.forEach(function (w) {
+          if (!cur) { cur = w; }
+          else if ((cur + ' ' + w).length <= maxCols) { cur += ' ' + w; }
+          else { lines.push(cur); cur = w; }
+        });
+        if (cur) { lines.push(cur); }
+        return lines;
+      }
+
+      function formatCase(text, titleCaps) {
+        var cleaned = text.replace(/[^A-Za-z0-9 &,;:'"=?_-]/g, '').trim() || 'Pocket Gull';
+        if (!titleCaps) { return cleaned.toLowerCase(); }
+        return cleaned.toLowerCase().replace(/(^|[\s"'(\[])([a-z])/g, function (_, pfx, ch) {
+          return pfx + ch.toUpperCase();
+        });
+      }
+
+      function setComposerTiles(text, isFramed) {
+        activePlainText = text;
+        activeTiles = [];
+        wordTiles = [];
+        frameTiles = [];
+        while (compOut.firstChild) {
+          compOut.removeChild(compOut.firstChild);
+        }
+        var lines = text.split('\n');
+        lines.forEach(function (line, lineIdx) {
+          var isBorderRow = isFramed && (lineIdx === 0 || lineIdx === lines.length - 1);
+          for (var i = 0; i < line.length; i++) {
+            var ch = line[i];
+            var displayCh = ch;
+            if (ch === '"' || ch === "'") {
+              var prevIsWord = i > 0 && /[A-Za-z?,;:&]/.test(line[i - 1]);
+              if (ch === '"') { displayCh = prevIsWord ? '”' : '“'; }
+              else { displayCh = prevIsWord ? '’' : '‘'; }
+            }
+            var sp = document.createElement('span');
+            sp.className = 'composer-tile';
+            sp.textContent = displayCh;
+            compOut.appendChild(sp);
+            if (ch !== ' ') {
+              var isSideBorder = isFramed && (i < 3 || i >= line.length - 3);
+              var tileObj = { el: sp, ch: displayCh, pulse: 0, pivt: 0 };
+              (function (tObj, borderFlag) {
+                sp.addEventListener('click', function () {
+                  ensureComposerAudio();
+                  strikeTileObj(tObj, borderFlag);
+                });
+              })(tileObj, isBorderRow || isSideBorder);
+              activeTiles.push(tileObj);
+              if (isBorderRow || isSideBorder) {
+                frameTiles.push(tileObj);
+              } else {
+                wordTiles.push(tileObj);
+              }
+            }
+          }
+          if (lineIdx < lines.length - 1) {
+            compOut.appendChild(document.createTextNode('\n'));
+          }
+        });
+      }
+
+      function renderComposer() {
+        var mode = compFont.value || 'astrolabe';
+        var cfg = fontMeta[mode] || fontMeta.astrolabe;
+        compOut.style.fontFamily = cfg.family;
+        compOut.style.fontPalette = cfg.palette;
+        compOut.style.lineHeight = cfg.lineHeight;
+
+        var phrase = formatCase(compInput.value, chkDropCaps.checked);
+        if (chkQuotes.checked) {
+          phrase = '"' + phrase + '"';
+        }
+
+        if (!chkFrame.checked || mode === 'secession') {
+          setComposerTiles(phrase, false);
+          return;
+        }
+
+        var lines = wrapWords(phrase, 14);
+        var innerW = Math.max(8, lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0));
+        if (innerW % 2 !== 0) { innerW += 1; }
+        var totalInner = innerW + 4;
+        var topFrieze = '[' + cfg.topSeq.slice(0, totalInner) + ']';
+        var botFrieze = '{' + cfg.topSeq.slice(0, totalInner).split('').reverse().join('') + '}';
+        var framed = [topFrieze];
+        lines.forEach(function (line, idx) {
+          var pad = innerW - line.length;
+          var padL = Math.floor(pad / 2);
+          var padR = pad - padL;
+          var side = cfg.sides[idx % cfg.sides.length];
+          framed.push('|' + side[0] + ' '.repeat(padL) + line + ' '.repeat(padR) + side[1] + '|');
+        });
+        framed.push(botFrieze);
+        setComposerTiles(framed.join('\n'), true);
+      }
+
+      function syncCompAnim() {
+        if (compRaf) {
+          cancelAnimationFrame(compRaf);
+          compRaf = null;
+        }
+        if (!chkAnim.checked) {
+          compOut.style.fontVariationSettings = '"PULS" 50, "PIVT" 0';
+          return;
+        }
+        var t0 = performance.now();
+        function tick(now) {
+          var cfg = fontMeta[compFont.value] || fontMeta.astrolabe;
+          var elapsed = (now - t0) / 1000.0;
+          var phase = elapsed * 2.0 * Math.PI * 0.1;
+          var s = Math.sin(phase);
+          var puls = 50 + 36 * s;
+          var pivt = cfg.maxPivt * Math.sin(phase * 0.5);
+          compOut.style.fontVariationSettings = '"PULS" ' + puls.toFixed(1) + ', "PIVT" ' + pivt.toFixed(1);
+          // Modulate 0.1 Hz Breath Drone filter in lockstep with PULS!
+          if (droneNodes) {
+            droneNodes.filt.frequency.setTargetAtTime(220 + 260 * (0.5 + 0.5 * s), droneNodes.ctx.currentTime, 0.08);
+          }
+          // Decay any clicked/typed tile impulses
+          activeTiles.forEach(function (t) {
+            if (t.pulse > 0.02) {
+              t.pulse *= 0.88;
+              t.el.style.fontVariationSettings = '"PULS" ' + (50 + 46 * t.pulse).toFixed(1) + ', "PIVT" ' + (t.pivt * t.pulse).toFixed(1);
+            } else if (t.pulse > 0) {
+              t.pulse = 0;
+              t.el.style.fontVariationSettings = '';
+            }
+          });
+          compRaf = requestAnimationFrame(tick);
+        }
+        compRaf = requestAnimationFrame(tick);
+      }
+
+      function placeBall(ballEl, wrap, t1, t2, prog) {
+        var wRect = wrap.getBoundingClientRect();
+        var r1 = t1.el.getBoundingClientRect();
+        var r2 = t2.el.getBoundingClientRect();
+        var x1 = (r1.left - wRect.left) + r1.width * 0.5;
+        var y1 = (r1.top - wRect.top) + r1.height * 0.15;
+        var x2 = (r2.left - wRect.left) + r2.width * 0.5;
+        var y2 = (r2.top - wRect.top) + r2.height * 0.15;
+        var lift = Math.sin(prog * Math.PI) * 26;
+        ballEl.style.left = (x1 + (x2 - x1) * prog).toFixed(1) + 'px';
+        ballEl.style.top = (y1 + (y2 - y1) * prog - lift).toFixed(1) + 'px';
+      }
+
+      function syncSoundMode() {
+        if (ballRaf) {
+          cancelAnimationFrame(ballRaf);
+          ballRaf = null;
+        }
+        stopDrone();
+        if (compBall) { compBall.classList.remove('active'); }
+        if (compBallCyan) { compBallCyan.classList.remove('active'); }
+
+        var sMode = compSoundMode ? compSoundMode.value : 'off';
+        if (sMode === 'off' || sMode === 'type') {
+          if (sMode === 'type') { ensureComposerAudio(); }
+          return;
+        }
+        if (sMode === 'drone') {
+          startDrone();
+          if (!chkAnim.checked) {
+            chkAnim.checked = true;
+            syncCompAnim();
+          }
+          return;
+        }
+
+        ensureComposerAudio();
+        var isPoly = sMode === 'poly' && frameTiles.length > 0 && wordTiles.length > 0;
+        var goldList = isPoly ? wordTiles : activeTiles;
+        var cyanList = isPoly ? frameTiles : [];
+        if (compBall && goldList.length) { compBall.classList.add('active'); }
+        if (compBallCyan && cyanList.length) { compBallCyan.classList.add('active'); }
+
+        var gStepMs = isPoly ? 450 : 340; // Gold melody
+        var cStepMs = 300;                // Cyan frame (3:2 polyrhythm!)
+        var gIdx = 0;
+        var cIdx = 0;
+        var now0 = performance.now();
+        var gLast = now0;
+        var cLast = now0;
+        var wrap = compBall.parentElement;
+
+        if (goldList.length) { strikeTileObj(goldList[0], false); }
+        if (cyanList.length) { strikeTileObj(cyanList[0], true); }
+
+        function ballTick(now) {
+          var curMode = compSoundMode ? compSoundMode.value : 'off';
+          if (curMode !== 'single' && curMode !== 'poly') { return; }
+          var gList = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? wordTiles : activeTiles;
+          var cList = (curMode === 'poly' && frameTiles.length && wordTiles.length) ? frameTiles : [];
+          if (!gList.length) { return; }
+
+          var gDt = now - gLast;
+          if (gDt >= gStepMs) {
+            gLast = now;
+            gIdx = (gIdx + 1) % gList.length;
+            strikeTileObj(gList[gIdx], false);
+            gDt = 0;
+          }
+          placeBall(compBall, wrap, gList[gIdx % gList.length], gList[(gIdx + 1) % gList.length], Math.min(1, gDt / gStepMs));
+
+          if (cList.length && compBallCyan) {
+            var cDt = now - cLast;
+            if (cDt >= cStepMs) {
+              cLast = now;
+              cIdx = (cIdx + 1) % cList.length;
+              strikeTileObj(cList[cIdx], true);
+              cDt = 0;
+            }
+            placeBall(compBallCyan, wrap, cList[cIdx % cList.length], cList[(cIdx + 1) % cList.length], Math.min(1, cDt / cStepMs));
+          }
+
+          ballRaf = requestAnimationFrame(ballTick);
+        }
+        ballRaf = requestAnimationFrame(ballTick);
+      }
+
+      // Live Typing Synthesizer: every keystroke plays its musical note & illuminates the newly typed tile!
+      compInput.addEventListener('keydown', function (ev) {
+        var sMode = compSoundMode ? compSoundMode.value : 'off';
+        if (sMode === 'off') { return; }
+        if (ev.key === 'Backspace' || ev.key === ' ' || ev.key.length === 1) {
+          playTileVoice(ev.key, compFont.value || 'astrolabe');
+          setTimeout(function () {
+            if (wordTiles.length) {
+              var lastT = wordTiles[wordTiles.length - 1];
+              lastT.el.classList.add('composer-hit');
+              lastT.pulse = 1.0;
+              setTimeout(function () { lastT.el.classList.remove('composer-hit'); }, 220);
+            }
+          }, 15);
+        }
+      });
+
+      [compInput, compFont, chkFrame, chkDropCaps, chkQuotes].forEach(function (el) {
+        el.addEventListener('input', renderComposer);
+        el.addEventListener('change', renderComposer);
+      });
+      chkAnim.addEventListener('change', syncCompAnim);
+      compFont.addEventListener('change', function () {
+        syncCompAnim();
+        if (compSoundMode && compSoundMode.value === 'drone') { startDrone(); }
+      });
+      if (compSoundMode) {
+        compSoundMode.addEventListener('change', syncSoundMode);
+      }
+
+      if (compCopy) {
+        compCopy.addEventListener('click', function () {
+          if (navigator.clipboard && activePlainText) {
+            navigator.clipboard.writeText(activePlainText).then(function () {
+              compCopy.textContent = '✓ Copied!';
+              setTimeout(function () { compCopy.textContent = 'Copy Typeset Text'; }, 1600);
+            });
+          }
+        });
+      }
+
+      renderComposer();
+      syncCompAnim();
+    }
+
     // Variable-COLR PULS & PIVT Live Sliders + Opt-in 0.1 Hz Calm Breath/Orbit
     var vfTargets = {
       secession: secStage ? [secStage] : [],
