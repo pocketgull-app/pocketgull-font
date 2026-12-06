@@ -2861,8 +2861,8 @@ body.eco-dark-canopy {
 /* Kinetic Variable-COLR Editions (PULS + PIVT axes) */
 @font-face {
   font-family: 'PocketGull Secession VF';
-  src: url('fonts/foundry/PocketGull-Secession-VF.woff2?v=4.0.0') format('woff2'),
-       url('fonts/foundry/PocketGull-Secession-VF.ttf?v=4.0.0') format('truetype');
+  src: url('fonts/foundry/PocketGull-Secession-VF.woff2?v=4.0.1') format('woff2'),
+       url('fonts/foundry/PocketGull-Secession-VF.ttf?v=4.0.1') format('truetype');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -2874,8 +2874,8 @@ body.eco-dark-canopy {
 
 @font-face {
   font-family: 'PocketGull Kumiko VF';
-  src: url('fonts/foundry/PocketGull-Kumiko-VF.woff2?v=4.0.0') format('woff2'),
-       url('fonts/foundry/PocketGull-Kumiko-VF.ttf?v=4.0.0') format('truetype');
+  src: url('fonts/foundry/PocketGull-Kumiko-VF.woff2?v=4.0.1') format('woff2'),
+       url('fonts/foundry/PocketGull-Kumiko-VF.ttf?v=4.0.1') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -2887,8 +2887,8 @@ body.eco-dark-canopy {
 
 @font-face {
   font-family: 'PocketGull Astrolabe VF';
-  src: url('fonts/foundry/PocketGull-Astrolabe-VF.woff2?v=4.0.0') format('woff2'),
-       url('fonts/foundry/PocketGull-Astrolabe-VF.ttf?v=4.0.0') format('truetype');
+  src: url('fonts/foundry/PocketGull-Astrolabe-VF.woff2?v=4.0.1') format('woff2'),
+       url('fonts/foundry/PocketGull-Astrolabe-VF.ttf?v=4.0.1') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
