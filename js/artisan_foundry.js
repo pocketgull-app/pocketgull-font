@@ -676,11 +676,15 @@
         var seq = cfg.topSeq || '4$1!2@3#5%6^';
         while (seq.length < friezeCols) { seq += (cfg.topSeq || '4$1!2@3#5%6^'); }
 
+        var box = document.createElement('div');
+        box.className = 'composer-script-box';
         if (chkFrame.checked && cfg.topSeq) {
+          box.style.width = (friezeCols + 2) + 'em';
           var topRow = document.createElement('div');
+          topRow.className = 'composer-script-frieze';
           var topStr = '[' + seq.slice(0, friezeCols) + ']';
           for (var i = 0; i < topStr.length; i++) { topRow.appendChild(makeTileSpan(topStr[i], true)); }
-          compOut.appendChild(topRow);
+          box.appendChild(topRow);
         }
 
         rawLines.forEach(function (line, idx) {
@@ -688,9 +692,12 @@
           row.className = 'composer-script-row';
           var side = (cfg.sides && cfg.sides.length) ? cfg.sides[idx % cfg.sides.length] : null;
           if (chkFrame.checked && side) {
-            row.appendChild(makeTileSpan('|', true));
-            row.appendChild(makeTileSpan(side[0][0], true));
-            row.appendChild(makeTileSpan(side[0][1], true));
+            var leftS = document.createElement('span');
+            leftS.className = 'composer-script-side';
+            leftS.appendChild(makeTileSpan('|', true));
+            leftS.appendChild(makeTileSpan(side[0][0], true));
+            leftS.appendChild(makeTileSpan(side[0][1], true));
+            row.appendChild(leftS);
           }
           var txt = document.createElement('span');
           txt.className = isJp ? 'composer-script-text jp' : 'composer-script-text';
@@ -709,19 +716,24 @@
           activeTiles.push(wObj);
           row.appendChild(txt);
           if (chkFrame.checked && side) {
-            row.appendChild(makeTileSpan(side[1][0], true));
-            row.appendChild(makeTileSpan(side[1][1], true));
-            row.appendChild(makeTileSpan('|', true));
+            var rightS = document.createElement('span');
+            rightS.className = 'composer-script-side';
+            rightS.appendChild(makeTileSpan(side[1][0], true));
+            rightS.appendChild(makeTileSpan(side[1][1], true));
+            rightS.appendChild(makeTileSpan('|', true));
+            row.appendChild(rightS);
           }
-          compOut.appendChild(row);
+          box.appendChild(row);
         });
 
         if (chkFrame.checked && cfg.topSeq) {
           var botRow = document.createElement('div');
+          botRow.className = 'composer-script-frieze';
           var botStr = '{' + seq.slice(0, friezeCols).split('').reverse().join('') + '}';
           for (var j = 0; j < botStr.length; j++) { botRow.appendChild(makeTileSpan(botStr[j], true)); }
-          compOut.appendChild(botRow);
+          box.appendChild(botRow);
         }
+        compOut.appendChild(box);
       }
 
       function renderComposer() {

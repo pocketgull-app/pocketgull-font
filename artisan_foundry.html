@@ -473,25 +473,55 @@
       filter: brightness(1.38) drop-shadow(0 0 8px rgba(56, 189, 248, 0.85));
       transform: translateY(2.5px) scale(0.985);
     }
+    .composer-script-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      line-height: 1;
+      margin: 0 auto;
+    }
+    .composer-script-frieze {
+      display: flex;
+      line-height: 1;
+      margin: 0;
+    }
     .composer-script-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45em;
-      margin: 0.12em 0;
+      align-items: stretch;
+      justify-content: space-between;
+      line-height: 1;
+      margin: 0;
+      gap: 0;
+    }
+    .composer-script-side {
+      display: inline-flex;
+      line-height: 1;
+      flex-shrink: 0;
     }
     .composer-script-text {
+      flex: 1 1 auto;
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.55em;
       font-family: 'PocketGull Soft', 'PocketGull', 'Hiragino Sans', 'Yu Gothic', 'Vazirmatn', system-ui, sans-serif;
+      font-size: 0.56em;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.35;
-      padding: 0.15em 0.65em;
+      line-height: 1;
       color: #5eead4;
+      background: #102b4e;
       white-space: nowrap;
+      overflow: hidden;
+      border-top: 1px solid rgba(232, 192, 90, 0.28);
+      border-bottom: 1px solid rgba(232, 192, 90, 0.28);
     }
     .composer-script-text.jp {
-      color: #f4ede0;
-      letter-spacing: 0.14em;
+      font-size: 0.64em;
+      color: #d8b252;
+      background: #181614;
+      letter-spacing: 0.16em;
+      border-color: rgba(216, 178, 82, 0.25);
     }
     .composer-ripple {
       position: absolute;
