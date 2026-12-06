@@ -562,8 +562,18 @@
         });
       }
 
+      function fitComposerSize(text) {
+        var lines = text.split('\n');
+        var maxCols = Math.max(8, lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0));
+        var avail = Math.max(240, compOut.clientWidth - 28);
+        // Fixed-pitch 1000x1000 tiles: 1 tile = 1em, so avail / maxCols guarantees zero horizontal scroll!
+        var px = Math.max(12, Math.min(34, Math.floor(avail / maxCols)));
+        compOut.style.fontSize = px + 'px';
+      }
+
       function setComposerTiles(text, isFramed) {
         activePlainText = text;
+        fitComposerSize(text);
         activeTiles = [];
         wordTiles = [];
         frameTiles = [];
@@ -954,6 +964,9 @@
 
       renderComposer();
       syncCompAnim();
+      window.addEventListener('resize', function () {
+        if (activePlainText) { fitComposerSize(activePlainText); }
+      });
     }
 
     // Variable-COLR PULS & PIVT Live Sliders + Opt-in 0.1 Hz Calm Breath/Orbit
