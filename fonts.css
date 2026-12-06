@@ -2806,6 +2806,32 @@ body.eco-dark-canopy {
   base-palette: 3;
 }
 
+@font-face {
+  font-family: 'PocketGull Secession';
+  src: url('fonts/foundry/PocketGull-Secession.woff2?v=4.0.0') format('woff2'),
+       url('fonts/foundry/PocketGull-Secession.ttf?v=4.0.0') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-palette-values --secession-obsidian {
+  font-family: 'PocketGull Secession';
+  base-palette: 0; /* 0: Obsidian & 24k Gold */
+}
+@font-palette-values --secession-forest {
+  font-family: 'PocketGull Secession';
+  base-palette: 1; /* 1: Wiener Forest & Cream */
+}
+@font-palette-values --secession-terracotta {
+  font-family: 'PocketGull Secession';
+  base-palette: 2; /* 2: Terracotta & Parchment */
+}
+@font-palette-values --secession-cobalt {
+  font-family: 'PocketGull Secession';
+  base-palette: 3; /* 3: Secession Cobalt & Brass */
+}
+
 /* Global Anti-Aliasing, Text-Rendering & Subpixel Smoothing Invariants */
 :root, html, body {
   -webkit-font-smoothing: antialiased;

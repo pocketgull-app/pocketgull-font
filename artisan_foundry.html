@@ -222,6 +222,22 @@
       border: 2px solid rgba(245, 158, 11, 0.6);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    .specimen-secession {
+      background: #f4efe3;
+      color: #1c1917;
+      border: 2px solid #b89448;
+      grid-column: 1 / -1;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .secession-stage {
+      font-family: 'PocketGull Secession', Georgia, serif;
+      font-palette: --secession-obsidian;
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1.25;
+      padding: 0.75rem 0;
+      outline: none;
+      border-bottom: 1px dashed rgba(120, 92, 42, 0.4);
+    }
 
     .eyebrow {
       font-family: var(--mono-stack);
@@ -538,19 +554,44 @@
           </div>
         </div>
       </article>
+
+      <!-- Secession Carved Tile COLR Card -->
+      <article class="specimen-card specimen-secession">
+        <div>
+          <div class="eyebrow secession-eyebrow" style="color:#78531a;">3. PocketGull Secession™ &bull; 1897 Vienna Secession Carved Tile COLR/CPAL</div>
+          <div id="secessionTester" class="secession-stage" contenteditable="true" role="textbox" aria-multiline="false" spellcheck="false" aria-label="Type live in PocketGull Secession">POCKETGULL 2026</div>
+          <p class="secession-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.65rem;">
+            Click above to type live! Carved figure-ground letterpress tiles with locked uniform stem weight (<code>sx == sy</code>), aligned waist joinery notches, and 4 built-in <strong>OpenType COLR/CPAL</strong> palettes (<code>14.8 KB</code> WOFF2).
+          </p>
+        </div>
+
+        <div>
+          <div class="secession-pal-title" style="font-family:var(--mono-stack); font-size:0.72rem; font-weight:700; color:#78350f; margin-bottom:0.45rem;">
+            SWITCH BUILT-IN SECESSION CPAL PALETTE:
+          </div>
+          <div class="palette-bar">
+            <button type="button" class="pal-btn sec-pal-btn active" aria-pressed="true" data-palette="--secession-obsidian" data-bg="#f4efe3">0: Obsidian &amp; 24k Gold</button>
+            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-forest" data-bg="#f4efe3">1: Wiener Forest &amp; Cream</button>
+            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-terracotta" data-bg="#faf3e8">2: Terracotta &amp; Parchment</button>
+            <button type="button" class="pal-btn sec-pal-btn" aria-pressed="false" data-palette="--secession-cobalt" data-bg="#eef3f8">3: Secession Cobalt &amp; Brass</button>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- Open Core Monochrome Downloads -->
     <section class="open-core-strip" aria-label="Open-Core Monochrome SIL OFL Downloads">
       <div>
         <div style="font-weight:700; font-size:0.98rem;">Open-Core Monochrome Cuts (SIL OFL 1.1 &bull; Free Forever)</div>
-        <div style="font-size:0.84rem; color:var(--muted);">Grab the standard single-color Botanica v3 &amp; Kintsugi v2 eco-ink fonts right here, or upgrade below for the 4-Palette <strong>PocketGull Kinpaku™</strong> 24k Gold COLR font, standalone Herbarium SVGs &amp; Commercial Warranty.</div>
+        <div style="font-size:0.84rem; color:var(--muted);">Grab the standard single-color Botanica v3, Kintsugi v2 eco-ink, and Secession COLR cuts right here, or upgrade below for the 4-Palette <strong>PocketGull Kinpaku™</strong> 24k Gold COLR font, standalone Herbarium SVGs &amp; Commercial Warranty.</div>
       </div>
       <div class="dl-pill-row">
         <a href="fonts/woff2/PocketGull-Botanica.woff2?v=4.0.0" download class="dl-pill">⬇ Botanica .WOFF2</a>
         <a href="fonts/ttf/PocketGull-Botanica.ttf?v=4.0.0" download class="dl-pill">⬇ Botanica .TTF</a>
         <a href="fonts/woff2/PocketGull-Kintsugi.woff2?v=4.0.0" download class="dl-pill">⬇ Kintsugi .WOFF2</a>
         <a href="fonts/ttf/PocketGull-Kintsugi.ttf?v=4.0.0" download class="dl-pill">⬇ Kintsugi .TTF</a>
+        <a href="fonts/foundry/PocketGull-Secession.woff2?v=4.0.0" download class="dl-pill">⬇ Secession .WOFF2</a>
+        <a href="fonts/foundry/PocketGull-Secession.ttf?v=4.0.0" download class="dl-pill">⬇ Secession .TTF</a>
       </div>
     </section>
 

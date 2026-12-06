@@ -8,7 +8,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var stage = document.getElementById('kintsugiTester');
     var card = stage ? stage.closest('.specimen-kintsugi') : null;
-    var btns = document.querySelectorAll('.pal-btn');
+    var btns = document.querySelectorAll('.specimen-kintsugi .pal-btn');
 
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -36,6 +36,29 @@
           if (palTitle) {
             palTitle.style.color = isLight ? '#78350f' : '#fde68a';
           }
+        }
+      });
+    });
+
+    // PocketGull Secession CPAL Palette Switcher
+    var secStage = document.getElementById('secessionTester');
+    var secCard = secStage ? secStage.closest('.specimen-secession') : null;
+    var secBtns = document.querySelectorAll('.sec-pal-btn');
+    secBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        secBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        var pal = btn.getAttribute('data-palette');
+        var bg = btn.getAttribute('data-bg');
+        if (secStage && pal) {
+          secStage.style.fontPalette = pal;
+        }
+        if (secCard && bg) {
+          secCard.style.background = bg;
         }
       });
     });
