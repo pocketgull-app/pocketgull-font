@@ -63,9 +63,9 @@
       });
     });
 
-    // PocketGull Kumiko CPAL Palette Switcher
-    var kumStage = document.getElementById('kumikoTester');
-    var kumCard = kumStage ? kumStage.closest('.specimen-kumiko') : null;
+    // PocketGull Kumiko CPAL Palette Switcher (syncs both v1 & v2 side-by-side testers)
+    var kumStages = document.querySelectorAll('.kumiko-stage');
+    var kumCard = document.querySelector('.specimen-kumiko');
     var kumBtns = document.querySelectorAll('.kum-pal-btn');
     kumBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -77,8 +77,10 @@
         btn.setAttribute('aria-pressed', 'true');
         var pal = btn.getAttribute('data-palette');
         var bg = btn.getAttribute('data-bg');
-        if (kumStage && pal) {
-          kumStage.style.fontPalette = pal;
+        if (pal) {
+          kumStages.forEach(function (st) {
+            st.style.fontPalette = pal;
+          });
         }
         if (kumCard && bg) {
           kumCard.style.background = bg;
@@ -92,6 +94,9 @@
           if (palTitle) {
             palTitle.style.color = isDark ? '#fde68a' : '#78350f';
           }
+          kumCard.querySelectorAll('.kumiko-sub').forEach(function (sub) {
+            sub.style.color = isDark ? '#fde68a' : '#78350f';
+          });
         }
       });
     });

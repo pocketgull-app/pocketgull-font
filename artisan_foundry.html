@@ -261,15 +261,33 @@
       border: 2px solid #9e6230;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    .kumiko-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+    @media (min-width: 640px) {
+      .kumiko-pair { grid-template-columns: 1fr 1fr; }
+    }
+    .kumiko-sub {
+      font-family: var(--mono-stack);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #78350f;
+      margin-bottom: 0.25rem;
+    }
     .kumiko-stage {
       font-family: 'PocketGull Kumiko', monospace;
       font-palette: --kumiko-hinoki;
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-size: clamp(1.35rem, 2vw, 1.85rem);
       line-height: 1;
       letter-spacing: 0;
       white-space: pre;
       overflow-x: auto;
-      padding: 0.75rem 0;
+      padding: 0.55rem 0;
       outline: none;
       border-bottom: 1px dashed rgba(158, 98, 48, 0.35);
     }
@@ -649,10 +667,22 @@
       <article class="specimen-card specimen-kumiko">
         <div>
           <div class="eyebrow" style="color:#854d0e;">4. PocketGull Kumiko™ (組子) &bull; 1000&times;1000 UPM Seamless Japanese Lattice COLR/CPAL</div>
-          <div id="kumikoTester" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko wood lattice">1--------2
-|~@+SS+@~|
-|@~D++D~@|
-3--------4</div>
+          <div class="kumiko-pair">
+            <div>
+              <div class="kumiko-sub">Kumiko v1 &bull; Rosette &amp; Shoji</div>
+              <div id="kumikoTester" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko v1 shoji lattice">*------*
+|+X+O+X|
+|X#S+S#|
+*------*</div>
+            </div>
+            <div>
+              <div class="kumiko-sub">Kumiko v2 &bull; Seigaiha, Shippo &amp; Miter</div>
+              <div id="kumikoTester2" class="kumiko-stage" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Weave live Kumiko v2 wave lattice">1------2
+|~@SS@~|
+|@~DD~@|
+3------4</div>
+            </div>
+          </div>
           <p class="kumiko-desc" style="font-size:0.86rem; color:#44403c; margin-top:0.65rem;">
             Type plain ASCII to weave seamless Japanese shoji lattices live! Keys: <code>~</code> Seigaiha Wave, <code>@</code> Shippo, <code>+</code> Asanoha, <code>X</code> Diamond, <code>#</code> Shoji, <code>O</code> Kikko, <code>S</code> Sakura, <code>D</code> Hishi, <code>1 2 3 4</code> Mitered Corners, <code>* - |</code> Rails (<code>3.0 KB</code> WOFF2).
           </p>
