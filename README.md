@@ -11,7 +11,7 @@
 [![W3C OTS Validated](https://img.shields.io/badge/W3C_OTS-100%25_Valid-emerald.svg?style=flat-square)](https://github.com/googlefonts/ots)
 [![WCAG 2.1 AAA](https://img.shields.io/badge/WCAG_2.1-AAA_100%25-emerald.svg?style=flat-square)](index.html)
 
-**[🧭 3-Minute Walkthrough](TUTORIAL.md)** &nbsp;•&nbsp; **[🌐 Live Specimen](https://font.pocketgull.app)** &nbsp;•&nbsp; **[💾 Download v4.0.0 (.ZIP)](https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.0/pocketgull-typeface-v4.0.0.zip)** &nbsp;•&nbsp; **[🌿 Artisan Pro Packs ($29–$199)](https://font.pocketgull.app/artisan_foundry.html)** &nbsp;•&nbsp; **[🏥 Commercial &amp; Enterprise Store ($49–$499)](https://font.pocketgull.app/commercial.html)** &nbsp;•&nbsp; **[💓 Philocardia Lab](philocardia_tactile_lab.html)** &nbsp;•&nbsp; **[🤟 Sign Studio](asl_studio.html)** &nbsp;•&nbsp; **[🛠️ STEM Studio](stem_studio.html)** &nbsp;•&nbsp; **[🎼 Music Studio](music_studio.html)** &nbsp;•&nbsp; **[📺 Caption &amp; Sinus Studio](closed_caption_studio.html)**
+**[🧭 3-Minute Walkthrough](TUTORIAL.md)** &nbsp;•&nbsp; **[🌐 Live Specimen](https://font.pocketgull.app)** &nbsp;•&nbsp; **[💾 Download v4.0.0 (.ZIP)](https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.0/pocketgull-typeface-v4.0.0.zip)** &nbsp;•&nbsp; **[🌿 Artisan Foundry 5-Edition Suite ($29–$199)](https://font.pocketgull.app/artisan_foundry.html)** &nbsp;•&nbsp; **[🏥 Commercial &amp; Enterprise Store ($49–$499)](https://font.pocketgull.app/commercial.html)** &nbsp;•&nbsp; **[💓 Philocardia Lab](https://font.pocketgull.app/philocardia_tactile_lab.html)** &nbsp;•&nbsp; **[🤟 Sign Studio](https://font.pocketgull.app/asl_studio.html)** &nbsp;•&nbsp; **[🛠️ STEM Studio](https://font.pocketgull.app/stem_studio.html)** &nbsp;•&nbsp; **[🎼 Music Studio](https://font.pocketgull.app/music_studio.html)** &nbsp;•&nbsp; **[📺 Caption &amp; Sinus Studio](https://font.pocketgull.app/closed_caption_studio.html)**
 
 <br/>
 
@@ -111,7 +111,7 @@ Add the global, high-performance webfont stylesheet directly to your `<head>`:
 <p align="center">
   <img src="documentation/images/philocardia_realtime_72bpm.svg" alt="PocketGull Philocardia Real-Time 72 BPM Heart-Tittle Motion Specimen" width="100%" style="border-radius: 12px;" />
   <br/>
-  <sub><strong>Real-Time <code>1.0×</code> Cardiac Sinus Entrainment (<code>72.0 BPM</code> · <code>0.833s</code> Lub-Dub cycle):</strong> Authentic <code>PocketGull v4.0</code> OpenType <code>"cv09"</code> / <code>"ss07"</code> heart tittles on <code>i</code> and <code>j</code> awaken in phase with a live P-QRS-T trace while base stems hold a strict <code>0.000</code> Cumulative Layout Shift (honors <code>prefers-reduced-motion</code>). &nbsp;•&nbsp; <a href="documentation/images/philocardia_realtime_72bpm.webp">🎞️ Open 50fps Real-Time WebP Video</a> &nbsp;•&nbsp; <a href="philocardia_tactile_lab.html">💓 Launch Interactive Philocardia Tactile Lab</a></sub>
+  <sub><strong>Real-Time <code>1.0×</code> Cardiac Sinus Entrainment (<code>72.0 BPM</code> · <code>0.833s</code> Lub-Dub cycle):</strong> Authentic <code>PocketGull v4.0</code> OpenType <code>"cv09"</code> / <code>"ss07"</code> heart tittles on <code>i</code> and <code>j</code> awaken in phase with a live P-QRS-T trace while base stems hold a strict <code>0.000</code> Cumulative Layout Shift (honors <code>prefers-reduced-motion</code>). &nbsp;•&nbsp; <a href="documentation/images/philocardia_realtime_72bpm.webp">🎞️ Open 50fps Real-Time WebP Video</a> &nbsp;•&nbsp; <a href="https://font.pocketgull.app/philocardia_tactile_lab.html">💓 Launch Interactive Philocardia Tactile Lab</a></sub>
 </p>
 
 ---
@@ -121,6 +121,7 @@ Add the global, high-performance webfont stylesheet directly to your `<head>`:
 | Platform | Command | Notes |
 | :--- | :--- | :--- |
 | **macOS (Homebrew Tap)** | `brew install --cask pocketgull-app/tap/font-pocketgull` | 39-style TrueType superfamily cask |
+| **Apple (SwiftPM &amp; MDM)** | `distribution/apple/swift/` &amp; `build_apple_bundle.py` | Zero-dep `PocketGullFont` + watchOS `PocketGullClinicalCore` Swift Package &amp; signed `.mobileconfig` ([Guide](distribution/apple/README.md)) |
 | **Windows (Winget)** | `winget install PocketGull.Font` | Native Windows NSIS font installer ([PR #451307](https://github.com/microsoft/winget-pkgs/pull/451307)) |
 | **Web (NPM)** | `npm install @pocketgull/font` | Official lean WOFF2 package with granular CSS exports ([npmjs](https://www.npmjs.com/package/@pocketgull/font)) |
 | **Fontsource (NPM)** | `npm install @fontsource/pocketgull` | Live via [fontsource/font-files#229](https://github.com/fontsource/font-files/pull/229) — also `@fontsource/pocketgull-mono`, `-slab`, `-inline` ([Fontsource](https://fontsource.org/fonts/pocketgull)) |
@@ -153,7 +154,7 @@ PocketGull `v4.0.0` is engineered on a standardized `1000 UPM` em-square across 
 | Subfamily | PostScript Name | Weight / Style | Glyphs | Primary Use Case |
 | :--- | :--- | :---: | ---: | :--- |
 | **PocketGull Regular &amp; Bold** | `PocketGull-Regular` / `-Bold` | 400–900 + Italics | `7,918–8,190` | Primary clinical EHR UI, patient discharge, Bionic anchors |
-| **PocketGull VF (16-Axis)** | `PocketGull-VF` | 100–900 Variable | `8,687` | Continuous 16-axis optical, acuity &amp; somatic tuning |
+| **PocketGull VF (16-Axis)** | `PocketGull-VF` | 100–900 Variable | `8,687` | Continuous 16-axis optical/acuity tuning with `BASE` v1.0, 0-CLS `MVAR`, `calt`→`tnum` &amp; `ss01` |
 | **PocketGull Fineliner &amp; Chiseltip** | `PocketGull-Fineliner` / `-Chiseltip` | 400 / 900 | `8,188` / `8,176` | Cardstock felt-marker warmth &amp; high-contrast wayfinding |
 | **PocketGull Serif &amp; Serif VF** | `PocketGull-Serif-Regular` / `-VF` | 400–700 + VF | `9,718–9,722` | Long-form academic journals, pharmacopoeia, hospital signage |
 | **PocketGull Slab &amp; Soft** | `PocketGull-Slab-*` / `-Soft-*` | 400 / 700 | `9,718` | Humanist slab editorial &amp; cushioned pediatric/sensory UI |
@@ -170,13 +171,13 @@ PocketGull `v4.0.0` is engineered on a standardized `1000 UPM` em-square across 
 <summary><strong>🌐 Universal No-Tofu World Scripts &amp; Multi-Script Case Studies (Click to expand)</strong></summary>
 <br/>
 
-PocketGull provides native vector coverage across **27+ global and Indigenous healthcare writing systems**, paired with transparent zero-CLS specialist routing where dedicated shaping engines are required (see [`RESPONSIBLE_TYPOGRAPHY.md`](RESPONSIBLE_TYPOGRAPHY.md)):
-* **Latin, Cyrillic &amp; Greek**: Extended Latin (`536` CPs), Cyrillic (`256`), Greek (`121`), Vietnamese stacked diacritics, Salishan combining marks (`GPOS` Mark/MKMK), and ICU telemetry.
+PocketGull provides native vector coverage across **27+ global and Indigenous healthcare writing systems**, backed by **52 self-hosted, zero-fallback OFL WOFF2 companions** (`fonts/woff2/companions/` — pure TrueType `glyf`, zero bytecode/Wasm, zero external CDN fetches) for complex shaping engines (see [`RESPONSIBLE_TYPOGRAPHY.md`](RESPONSIBLE_TYPOGRAPHY.md)):
+* **Latin, Cyrillic &amp; Greek**: Extended Latin (`536` CPs), Cyrillic (`256`), Greek (`121`), Vietnamese stacked diacritics, Salishan combining marks (`GPOS` Mark/MKMK on `DFLT`+`latn`), and ICU telemetry.
 * **Tactile Braille**: Full 256-cell ISO/TR 11548 8-dot matrix (`U+2800`–`U+28FF`) across all 41 cuts.
-* **RTL, Semitic &amp; Ancient Clinical**: Native Hebrew (`88` CPs) and `1,234` Sumero-Akkadian Cuneiform medical codex signs (`U+12000`–`U+12543`) in core masters; Arabic (`256`), Syriac (`77`), and Thaana (`50`) in extended cuts, with connected Arabic Naskh routed via zero-CLS metric-matched Noto Sans Arabic (`fonts.css` Expert I).
-* **South &amp; Southeast Asian**: Devanagari, Bengali, Tamil, Telugu, Gurmukhi, Gujarati, Oriya, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burmese (Myanmar), Tibetan.
-* **East Asian (CJK)**: Transparent zero-CLS metric-matched routing (`fonts.css` Expert J) to Google Noto Sans CJK rather than unverified synthetic Hanzi/Kana glyphs.
-* **Indigenous &amp; African Sovereign Scripts**: Canadian Syllabics / Inuktitut (`640`), Duployan / Chinuk Pipa (`143`), Neo-Tifinagh (`59`), Cherokee (`92`), Ethiopic / Geʻez (`358`), Adlam (`88`), Vai (`300`).
+* **RTL, Semitic &amp; Ancient Clinical**: Native Hebrew (`88` CPs) and `1,234` Sumero-Akkadian Cuneiform medical codex signs (`U+12000`–`U+12543`) in core masters; Arabic (`256`), Syriac (`77`), and Thaana (`50`) in extended cuts, with self-hosted metric-matched Arabic/Hebrew/Syriac/Thaana companions (`fonts.css` Experts I–J).
+* **South &amp; Southeast Asian**: Devanagari, Bengali, Tamil, Telugu, Gurmukhi, Gujarati, Oriya, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burmese (Myanmar), Tibetan — with native Noto conjunct/script shaping merged into core UI cuts and `usWinDescent=1107` zero-clipping across all 10 Sans cuts.
+* **East Asian (CJK)**: Transparent zero-CLS metric-matched routing (`fonts.css` Expert L) to system/Noto Sans CJK rather than unverified synthetic Hanzi/Kana glyphs.
+* **Indigenous &amp; African Sovereign Scripts**: Canadian Syllabics / Inuktitut (`640`), Duployan / Chinuk Pipa (`143`), Neo-Tifinagh (`59`), Cherokee (`92`), Ethiopic / Geʻez (`358`), Adlam (`88`, with cursive RTL shaping), Vai (`300`), Osage (`72`).
 
 **Case Studies**:
 - Case Study 01: [`CASE_STUDY_01_INUKTITUT_SYLLABICS.md`](documentation/case_studies/CASE_STUDY_01_INUKTITUT_SYLLABICS.md) (Arctic Telehealth)
@@ -193,9 +194,10 @@ PocketGull provides native vector coverage across **27+ global and Indigenous he
 <summary><strong>🏛️ Foundry Governance &amp; v4.0.0 Binary Safety (Click to expand)</strong></summary>
 <br/>
 
-* **Rust `fontspector v1.9.0` Perfection**: `0` `WARN` / `0` `FAIL` across `39/39` superfamily binaries + `5/5` `ISO 15008` ergonomic telemetry pass (`unreachable_glyphs == 0`).
-* **2-Byte Word Alignment &amp; Zero Bytecode VM**: Every glyph record is padded to 2-byte alignment (`loca[i] % 2 == 0`) with `fpgm` bytecode cleared (`0` bytes) for 100% W3C OTS memory safety.
-* **Zero Duplicate Nodes &amp; Bit-7 Masking**: Bézier contours are purged of co-located points and flag bit 7 (`0x80`) is strictly cleared across all glyph records.
+* **Rust `fontspector v1.9.0` Perfection**: `0` `WARN` / `0` `FAIL` across `39/39` core superfamily binaries + `5/5` `ISO 15008` ergonomic telemetry pass (`unreachable_glyphs == 0`, `usWinDescent=1107` zero-clipping across all 10 Sans cuts).
+* **OpenType 1.9 Variable &amp; CoreText Architecture**: `BASE` v1.0 (12-script baseline coordination), zero-CLS `MVAR` v1.0 (locks external line-box `hasc`/`hdsc`/`hlgp`), ordered `calt`/`zero`→`tnum` tabular slashed-zero composition, `ss01` Spore Trap, `STAT` Format 3 Bold linking (`400`→`700`), Apple `meta` (`dlng`/`slng`) tables, and `@media print` 203 DPI thermal wristband pre-compensation (`--pg-thrm: 0.85`).
+* **2-Byte Word Alignment, Zero Bytecode VM &amp; Wasm Shaper Isolation**: Every glyph record is padded to 2-byte alignment (`loca[i] % 2 == 0`) with `fpgm`/`prep`/`cvt ` bytecode cleared (`0` bytes) and HarfBuzz `Wasm` shaper tables explicitly blocked across all 41 cuts and 52 WOFF2 companions (`npm run qa:vf`).
+* **Cryptographic Integrity &amp; Zero Duplicate Nodes**: Bézier contours are purged of co-located points with flag bit 7 (`0x80`) cleared; every production TTF and WOFF2 binary is pinned with W3C SHA-384 SRI (`fonts/sri-hashes.json`) and `fonts/SHA256SUMS`.
 * **Upstream Specification Parity**: Full compliance with OpenType 1.9, ISO/IEC 14496-22, `head.fontRevision == 4.0`, and `nameID 5 == "Version 4.000; The PocketGull Project Authors; OFL 1.1"`.
 
 </details>
@@ -252,8 +254,8 @@ See **[THANKS.md](THANKS.md)** for our full community and sovereign language kee
 Free for personal, academic, clinical, and commercial use.
 
 ### ✨ Commercial Studio Pro Packs &amp; Enterprise Indemnification
-While all 39 open-core clinical, Braille, and Indigenous fonts remain 100% free forever under SIL OFL 1.1, studios and health systems can sustain the project and unlock exclusive assets via our direct storefronts:
-* **[🌿 Artisan Foundry Pro Packs ($29–$199 via Stripe)](https://font.pocketgull.app/artisan_foundry.html)**: Includes the 4-Palette **PocketGull Kinpaku™ (金箔) 24k Gold COLR** font, **Botanica™ v3** Living Herbarium Initials, 6 standalone SVG vector plates, and the Wrigley `-45.8%` Eco-Ink Print Certificate.
+While all 41 open-core clinical, Braille, Artisan OFL, and Indigenous fonts remain 100% free forever under SIL OFL 1.1, studios and health systems can sustain the project and unlock exclusive craft editions via our direct storefronts:
+* **[🌿 Artisan Foundry 5-Edition Kinetic COLR Suite ($29/pack · $49 Complete Suite · $199 Unlimited Agency via Stripe)](https://font.pocketgull.app/artisan_foundry.html)**: Includes **Botanica™ v3** Living Herbarium Initials (+ 6 standalone SVG plates), **Kinpaku™ (金箔) 24k Gold COLR** (+ Wrigley `-45.8%` Eco-Ink Print Certificate), plus three 12–19 KB Kinetic Variable-COLR editions — **Secession 1897 VF**, **Kumiko Shoji VF**, and **Astrolabe 3-Color Orrery VF** — delivered with `v4_pro_kit` Emily Post collector folios and the interactive Poetry Composer (Japanese 5-7-5 Haiku, Joined Persian RTL Rubaiyat &amp; Stroke Trace audio).
 * **[🏥 Commercial &amp; Hospital Enterprise Suite ($49–$499)](https://font.pocketgull.app/commercial.html)**: Perpetual Studio, Agency, EHR, and medical device hardware firmware licenses with counter-signed legal IP indemnification.
 
 **Copyright (c) 2026 The PocketGull Project Authors** ([GitHub Repository](https://github.com/pocketgull-app/pocketgull-font)).  

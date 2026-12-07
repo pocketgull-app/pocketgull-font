@@ -5,6 +5,38 @@ All notable changes to the **PocketGull Font Superfamily** will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`v4.0.0`).
 
+## [Unreleased]
+
+### Added
+- **OpenType 1.9 Variable Font Engineering & Multi-DPI QA (`7a9b2136`)**:
+  - Added `BASE` v1.0 (12-script baseline coordination), zero-CLS `MVAR` v1.0 (locking external `hasc`/`hdsc`/`hlgp`), ordered `calt`/`zero`→`tnum` tabular slashed-zero composition, `ss01` Spore Trap, `cv11` crossbar `Z`, 240-pair kinematic kerning matrix, and `@media print` 203 DPI thermal wristband bleed pre-compensation (`--pg-thrm: 0.85`).
+  - Added interactive CSP-clean VF controls (`js/vf_opentype_controls.js`) and automated W3C SHA-384 SRI + HarfBuzz `Wasm` shaper isolation verification (`npm run qa:vf`).
+- **Artisan Foundry 5-Edition Kinetic COLR Suite & Interactive Poetry Composer (`6f28ac2d`–`099d0549`)**:
+  - Shipped **PocketGull Botanica v3** (living Bézier vine arbor + 6 herbarium specimens), **PocketGull Kintsugi** (`-45.8%` eco-ink), **PocketGull Kinpaku** (4-palette 24k Gold COLR), and three 12–19 KB Kinetic Variable-COLR editions (**Secession 1897 VF**, **Kumiko Shoji VF**, **Astrolabe 3-Color Orrery VF**) with Stripe Managed Payments and `v4_pro_kit` Emily Post collector folios.
+  - Built the WCAG AAA Interactive Poetry Composer featuring Japanese 5-7-5 Haiku, Joined Persian RTL Rubaiyat, 5 time signatures, Stroke Trace cardstock/cedar-chisel/brass-burin audio, and 4 anti-fatigue audio safeguards.
+- **Apple Ecosystem Distribution & CoreText OpenType 1.9 Polish (`91e18ee2`)**:
+  - Added zero-dependency Swift Package (`distribution/apple/swift/`: `PocketGullFont` + watchOS/WidgetKit `PocketGullClinicalCore`) and deterministic `.mobileconfig` builder/signer (`distribution/apple/build_apple_bundle.py`).
+  - Applied 41-cut CoreText polish: `STAT` Format 3 Bold linking (`400`→`700`), Apple `meta` (`dlng`/`slng`) tables, live VF `opsz`/`BRLS` half-axes, and Salishan `GPOS` `mark`/`mkmk` on `DFLT`+`latn`.
+- **52 Self-Hosted Zero-Fallback OFL WOFF2 Companions & Multi-Script Shaping (`c767dd0a`, `bed9f40d`–`f6321185`)**:
+  - Added 52 hardened pure-`glyf` OFL WOFF2 companions (`fonts/woff2/companions/`, zero bytecode/Wasm/CFF/Graphite) enforced by `test/facts_coverage_invariants.test.mjs`.
+  - Merged native Noto conjunct and cursive shaping for Devanagari, Bengali, Gujarati, Gurmukhi, Dravidian, Oriya, Sinhala, Khmer, Myanmar, Thai, Tibetan, Lao, Syriac, and Adlam RTL into core UI cuts.
+- **Lean `@pocketgull/font` npm Package, Fontsource & WinGet v4.0.0 (`b277cbe3`, `bf259ddf`, `90f802b7`)**:
+  - Published 7.8 MB WOFF2-only `@pocketgull/font` with granular CSS exports (`core.css`, `sans.css`, `slab.css`, `mono.css`, `serif.css`) via OIDC trusted publishing, documented live `@fontsource/pocketgull*` packages, and staged the `PocketGull.Font` v4.0.0 NSIS WinGet manifest (retiring legacy `PocketGull.Typeface`).
+- **Closed Caption Sinus Studio, Prosody Gemma & Offline AAC Voices (`a9f80154`–`8ed9887e`, `cd05be5d`)**:
+  - Added 60fps phosphor-sweep sinus engine, WST Teletext P888, WebVTT exporter, 10-axis emotional VF morphing, loopback `127.0.0.1` screenplay table-read importer, PocketGull Prosody Gemma 3-1B QLoRA kit, and 12-language offline neural AAC voices with Bilingual Bridge and local Elder voice recorder.
+
+### Changed
+- Mapped default `PocketGull` 400/500 UI weight to `PocketGull-Regular` (replacing `Fineliner`), upgraded `PocketGull-Antigravity.woff2` to `v4.000`, unified `OS/2.achVendID` to `PKGL`, and achieved `0 WARN / 0 FAIL` across all 39 core binaries in Rust `fontspector v1.9.0`.
+- Added `.mailmap`, `CITATION.cff`, `llms.txt` provenance, and cross-linked PocketGull LLC JSON-LD schema across storefront pages.
+
+### Fixed
+- Synced `OS/2.usWinDescent=1107` across all 10 Sans cuts (and Apple bundle SHA-256 manifest) for zero vertical clipping across Tibetan, Khmer, and Myanmar stacks (`064e79d1`, `741ae226`).
+- Eliminated 390px mobile overflow, Japanese/Persian 1000 UPM flush alignment drift, Botanica duplicate contour nodes, and Chiseltip 900-weight `G` proportions.
+- Excluded 392 MB of duplicate `public/` and `article/` assets from GitHub Pages `_site` builds, eliminated Pages deploy artifact race conditions, pruned 310 MB of stale `v3.1.0` `.zip`/`.nupkg` archives from Git, and repointed `index.html`, `commercial-success.html`, and `api/server.mjs` downloads to the `v4.0.0` GitHub Release asset.
+
+### Security
+- Hardened Mozilla HTTP Observatory 125/100 `firebase.json` CSP hashes and `Cross-Origin-Resource-Policy: cross-origin` font headers, migrated inline handlers to CSP-safe event delegation, and resolved CodeQL Alert #82 (`js/incomplete-multi-character-sanitization`) in `test/kinetic_lab.test.mjs`.
+
 ## [4.0.0] - 2026-11-09
 
 ### Added

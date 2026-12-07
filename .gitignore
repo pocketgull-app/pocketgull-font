@@ -8,6 +8,12 @@ __pycache__/
 .venv/
 venv/
 env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv/
+*.whl
+*.egg
 
 # Node.js
 node_modules/
@@ -50,16 +56,38 @@ autosave.glyphs
 
 # QA, Proofing & Testing Reports
 fontbakery-report.*
+fontspector-report*
+fontspector-reports/
 proof/
 diffenator/
 diffbrowsers/
 test_report*.txt
+playwright-report/
+.playwright/
+coverage/
+*.lcov
+*.log
+npm-debug.log*
 
 # Tooling & Agent Workspaces
 bin/
 .agents/
 .antigravity/
 .gemini/
+.gsd/
+.claude/
+.cursor/
+
+# Swift / Xcode Build Artifacts (distribution/apple/swift/)
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+
+# Compiled Package Archives (publish via registries & GitHub Releases)
+*.nupkg
+*.snupkg
+*.tar.gz
 # Web & Flutter Build Artifacts
 *.map
 *.deps
@@ -121,8 +149,25 @@ public/
 # Workspace Settings
 *.code-workspace
 
-# Local & Private
+# Editor Swap & Backup Files
+*.swp
+*.swo
+*~
+*.bak
+
+# Local, Firebase & Secret Material
+.firebase/
 .firebaserc
+firebase-debug*.log
+firestore-debug*.log
+ui-debug*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*.mobileprovision
 private/
 local/
 temp/

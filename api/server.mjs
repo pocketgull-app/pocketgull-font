@@ -26,7 +26,9 @@ import { handlePayPalWebhook } from './paypal_webhook.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const ZIP_PATH = path.join(ROOT_DIR, 'PocketGull-v3.1.0-Superfamily.zip');
+const RELEASE_ZIP_NAME = 'pocketgull-typeface-v4.0.0.zip';
+const RELEASE_DOWNLOAD_URL = `https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.0/${RELEASE_ZIP_NAME}`;
+const ZIP_PATH = path.join(ROOT_DIR, RELEASE_ZIP_NAME);
 
 const PORT = process.env.PORT || 8780;
 const ENV = {
@@ -184,8 +186,11 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (!fs.existsSync(ZIP_PATH)) {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      res.end('Font superfamily package not found on server.');
+      res.writeHead(302, {
+        'Location': RELEASE_DOWNLOAD_URL,
+        'Cache-Control': 'no-store, no-cache, must-revalidate'
+      });
+      res.end();
       return;
     }
 
@@ -193,7 +198,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, {
       'Content-Type': 'application/zip',
       'Content-Length': stat.size,
-      'Content-Disposition': 'attachment; filename="PocketGull-v3.1.0-Superfamily.zip"',
+      'Content-Disposition': `attachment; filename="${RELEASE_ZIP_NAME}"`,
       'Cache-Control': 'no-store, no-cache, must-revalidate'
     });
 
