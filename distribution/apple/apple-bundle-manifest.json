@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "packageVersion": "4.0.0",
+  "packageVersion": "4.0.1",
   "license": "OFL-1.1",
   "codeLicense": "Apache-2.0",
   "zeroReservedFontNames": true,
@@ -54,7 +54,7 @@
       "postScriptName": "PocketGull-VF",
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
-      "glyphCount": 8726,
+      "glyphCount": 8750,
       "sizeBytes": 19371632,
       "sha256": "fd7193e0ea35f4148cead052d6d160890794f4ed0b62818d184f3486022136d4",
       "isVariable": true,
@@ -64,8 +64,8 @@
   "profiles": [
     {
       "path": "distribution/apple/PocketGull.mobileconfig",
-      "payloadIdentifier": "app.pocketgull.font.profile.clinical.v4.0.0",
-      "payloadUUID": "DD32667F-0E7F-560F-B814-D5717252391F",
+      "payloadIdentifier": "app.pocketgull.font.profile.clinical.v4.0.1",
+      "payloadUUID": "CEFF215D-7271-57EF-A720-07A6DE0EE0D0",
       "embeddedFonts": [
         "PocketGull-Regular.ttf",
         "PocketGull-Bold.ttf",
@@ -73,21 +73,7 @@
         "PocketGullMono-Regular.ttf"
       ],
       "sizeBytes": 18806362,
-      "sha256": "64d37f8036a157e1f54c14f5f28d79afc3f3ef27de808ffa04a30bdda60091bd"
-    },
-    {
-      "path": "distribution/apple/PocketGull-Full-VF.mobileconfig",
-      "payloadIdentifier": "app.pocketgull.font.profile.full-vf.v4.0.0",
-      "payloadUUID": "331BFA7C-284E-5C06-B557-C7B96C39696E",
-      "embeddedFonts": [
-        "PocketGull-Regular.ttf",
-        "PocketGull-Bold.ttf",
-        "PocketGull-Micro.ttf",
-        "PocketGullMono-Regular.ttf",
-        "PocketGull-VF.ttf"
-      ],
-      "sizeBytes": 44479655,
-      "sha256": "2ad1b7c4ad550c392ac440a7cee97812c0ada953c90f333004b20a60675242ef"
+      "sha256": "3f78acf076d16a164374f0ecb23f3491e4386a5397773ba7d4e01ae3a3acd06b"
     }
   ]
 }

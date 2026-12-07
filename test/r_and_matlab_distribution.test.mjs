@@ -12,9 +12,11 @@ test('R Package: DESCRIPTION and theme_pocketgull.R integrity', () => {
   assert.ok(fs.existsSync(rThemePath), 'R theme_pocketgull.R must exist');
   assert.ok(fs.existsSync(readmePath), 'R README.md must exist');
 
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  const escapedVer = pkg.version.replace(/\./g, '\\.');
   const descContent = fs.readFileSync(descPath, 'utf8');
   assert.match(descContent, /Package:\s*pocketgullr/, 'Package name must be pocketgullr');
-  assert.match(descContent, /Version:\s*4\.0\.0/, 'Version must match SemVer 4.0.0');
+  assert.match(descContent, new RegExp(`Version:\\s*${escapedVer}`), `Version must match SemVer ${pkg.version}`);
   assert.match(descContent, /Imports:\s*[\r\n]+\s*ggplot2/, 'Must import ggplot2');
 
   const rThemeContent = fs.readFileSync(rThemePath, 'utf8');

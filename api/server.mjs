@@ -26,8 +26,8 @@ import { handlePayPalWebhook } from './paypal_webhook.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const RELEASE_ZIP_NAME = 'pocketgull-typeface-v4.0.0.zip';
-const RELEASE_DOWNLOAD_URL = `https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.0/${RELEASE_ZIP_NAME}`;
+const RELEASE_ZIP_NAME = 'pocketgull-typeface-v4.0.1.zip';
+const RELEASE_DOWNLOAD_URL = `https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.1/${RELEASE_ZIP_NAME}`;
 const ZIP_PATH = path.join(ROOT_DIR, RELEASE_ZIP_NAME);
 
 const PORT = process.env.PORT || 8780;

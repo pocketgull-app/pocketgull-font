@@ -247,7 +247,7 @@ export function generateSignedLicensePayload({
     email: customerEmail,
     issuedAt,
     expiresAt,
-    asset: 'pocketgull-typeface-v4.0.0.zip'
+    asset: 'pocketgull-typeface-v4.0.1.zip'
   };
 
   const serialized = Buffer.from(JSON.stringify(payload)).toString('base64url');

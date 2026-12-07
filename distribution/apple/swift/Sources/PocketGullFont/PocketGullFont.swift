@@ -78,8 +78,8 @@ public enum PocketGullVariationAxis: String, CaseIterable, Hashable, Sendable {
 /// Primary entry point for the full 5-cut `PocketGullFont` Apple package
 /// (`PocketGull-Regular`, `PocketGull-Bold`, `PocketGull-Micro`, `PocketGullMono-Regular`, `PocketGull-VF`).
 public enum PocketGullFont {
-    /// Semantic version matching root `package.json` SSOT (`4.0.0`).
-    public static let version = "4.0.0"
+    /// Semantic version matching root `package.json` SSOT (`4.0.1`).
+    public static let version = "4.0.1"
 
     /// Exact PostScript name (`nameID 6`) for the 16-axis variable master.
     public static let variablePostScriptName = "PocketGull-VF"

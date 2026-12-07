@@ -13,7 +13,7 @@
 [![W3C OTS Validated](https://img.shields.io/badge/W3C_OTS-100%25_Valid-emerald.svg?style=flat-square)](https://github.com/googlefonts/ots)
 [![WCAG 2.1 AAA](https://img.shields.io/badge/WCAG_2.1-AAA_100%25-emerald.svg?style=flat-square)](https://font.pocketgull.app)
 
-**[🧭 3-Minute Walkthrough](TUTORIAL.md)** &nbsp;•&nbsp; **[🌐 Live Specimen](https://font.pocketgull.app)** &nbsp;•&nbsp; **[💾 Download v4.0.0 (.ZIP)](https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.0/pocketgull-typeface-v4.0.0.zip)** &nbsp;•&nbsp; **[🌿 Artisan Foundry 5-Edition Suite ($29–$199)](https://font.pocketgull.app/artisan_foundry.html)** &nbsp;•&nbsp; **[🏥 Commercial &amp; Enterprise Store ($49–$499)](https://font.pocketgull.app/commercial.html)** &nbsp;•&nbsp; **[💓 Philocardia Lab](https://font.pocketgull.app/philocardia_tactile_lab.html)** &nbsp;•&nbsp; **[🤟 Sign Studio](https://font.pocketgull.app/asl_studio.html)** &nbsp;•&nbsp; **[🛠️ STEM Studio](https://font.pocketgull.app/stem_studio.html)** &nbsp;•&nbsp; **[🎼 Music Studio](https://font.pocketgull.app/music_studio.html)** &nbsp;•&nbsp; **[📺 Caption &amp; Sinus Studio](https://font.pocketgull.app/closed_caption_studio.html)**
+**[🧭 3-Minute Walkthrough](TUTORIAL.md)** &nbsp;•&nbsp; **[🌐 Live Specimen](https://font.pocketgull.app)** &nbsp;•&nbsp; **[💾 Download v4.0.1 (.ZIP)](https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.1/pocketgull-typeface-v4.0.1.zip)** &nbsp;•&nbsp; **[🌿 Artisan Foundry 5-Edition Suite ($29–$199)](https://font.pocketgull.app/artisan_foundry.html)** &nbsp;•&nbsp; **[🏥 Commercial &amp; Enterprise Store ($49–$499)](https://font.pocketgull.app/commercial.html)** &nbsp;•&nbsp; **[💓 Philocardia Lab](https://font.pocketgull.app/philocardia_tactile_lab.html)** &nbsp;•&nbsp; **[🤟 Sign Studio](https://font.pocketgull.app/asl_studio.html)** &nbsp;•&nbsp; **[🛠️ STEM Studio](https://font.pocketgull.app/stem_studio.html)** &nbsp;•&nbsp; **[🎼 Music Studio](https://font.pocketgull.app/music_studio.html)** &nbsp;•&nbsp; **[📺 Caption &amp; Sinus Studio](https://font.pocketgull.app/closed_caption_studio.html)**
 
 <br/>
 
@@ -77,7 +77,7 @@ import '@pocketgull/font/serif.css';
 ### Public Edge CDN (jsDelivr)
 Add the global, high-performance webfont stylesheet directly to your `<head>`:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css">
 ```
 *(Or from the official specimen domain: `https://font.pocketgull.app/fonts.css`)*
 

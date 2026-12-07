@@ -30,7 +30,7 @@ To maintain mathematical vector determinism, binary safety, and upstream open-so
   * **Sloan Acuity & ISMP Disambiguation**: Louise Sloan 5:1 optotypes, mandatory `cv08` slashed zero, `cv05` curved l, `ss02` serifed I, `cv11` slashed Z.
   * **Pure Dart 3.11 Toolchain**: Deterministic SFNT compilation, 0 duplicate nodes, hermetic table layout.
 * **🌐 Google Fonts Parity & Upstream Harmony**:
-  * **Minimalist Versioning**: `head.fontRevision == 3.1`, `nameID 5 == 'Version 3.100; The PocketGull Project Authors; OFL 1.1'`.
+  * **Minimalist Versioning**: `head.fontRevision == 4.0`, `nameID 5 == 'Version 4.000; The PocketGull Project Authors; OFL 1.1'`.
   * **Zero RFN Debt**: SIL Open Font License 1.1 with no Reserved Font Name restriction (see [TRADEMARKS.md](TRADEMARKS.md) for brand coexistence policy).
   * **Full CFF & Zenodo DOI Sync**: Permanent DOI `10.5281/zenodo.22309379` mapped to CERN open science index.
   * **Pre-Flight Checks**: Complete fontbakery check-googlefonts compliance, WOFF2 Brotli 11, designer profile dossier.

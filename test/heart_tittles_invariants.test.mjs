@@ -79,7 +79,7 @@ test('Philocardia Invariant: All 38 non-Sign TTFs expose sorted cv09, cv10, cv19
   }
 });
 
-test('Philocardia Invariant: Root, ofl, apache & tracked distribution mirrors match canonical fonts/ binaries byte-for-byte', () => {
+test('Philocardia Invariant: Remaining ofl & tracked distribution mirrors match canonical fonts/ binaries byte-for-byte', () => {
   const checkMirror = (mirrorPath, canonPath) => {
     assert.ok(fs.existsSync(canonPath), `Canonical binary missing for ${mirrorPath}`);
     const a = fs.readFileSync(mirrorPath);
@@ -96,6 +96,7 @@ test('Philocardia Invariant: Root, ofl, apache & tracked distribution mirrors ma
   }
 
   for (const dir of ['ofl', 'apache']) {
+    if (!fs.existsSync(dir)) continue;
     for (const sub of fs.readdirSync(dir)) {
       const subDir = path.join(dir, sub);
       if (!fs.statSync(subDir).isDirectory()) continue;

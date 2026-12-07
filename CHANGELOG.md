@@ -3,9 +3,9 @@
 All notable changes to the **PocketGull Font Superfamily** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`v4.0.0`).
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`v4.0.1`).
 
-## [Unreleased]
+## [4.0.1] - 2026-12-07
 
 ### Added
 - **OpenType 1.9 Variable Font Engineering & Multi-DPI QA (`7a9b2136`)**:
@@ -32,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Synced `OS/2.usWinDescent=1107` across all 10 Sans cuts (and Apple bundle SHA-256 manifest) for zero vertical clipping across Tibetan, Khmer, and Myanmar stacks (`064e79d1`, `741ae226`).
 - Eliminated 390px mobile overflow, Japanese/Persian 1000 UPM flush alignment drift, Botanica duplicate contour nodes, and Chiseltip 900-weight `G` proportions.
-- Excluded 392 MB of duplicate `public/` and `article/` assets from GitHub Pages `_site` builds, eliminated Pages deploy artifact race conditions, pruned 310 MB of stale `v3.1.0` `.zip`/`.nupkg` archives from Git, and repointed `index.html`, `commercial-success.html`, and `api/server.mjs` downloads to the `v4.0.0` GitHub Release asset.
+- Excluded 392 MB of duplicate `public/` and `article/` assets from GitHub Pages `_site` builds, eliminated Pages deploy artifact race conditions, pruned ~420 MB of stale `v3.1.0` `.zip`/`.nupkg` archives plus duplicate `article/`, `apache/`, and 26 root-level font copies from Git, stripped 103 redundant root fallback lines from `fonts.css`, and repointed `index.html`, `commercial-success.html`, and `api/server.mjs` downloads to the `v4.0.1` GitHub Release asset.
+- Added repository governance and contributor infrastructure: `.gitattributes` (LF/binary normalization + clean Linguist stats), `.github/FUNDING.yml`, `.github/CODEOWNERS`, structured YAML Issue Forms, `.github/PULL_REQUEST_TEMPLATE.md`, hardened `.gitignore`, live CI/OpenSSF Scorecard badges, and updated `SECURITY.md`/`GOVERNANCE.md` for `4.0.x`.
 
 ### Security
 - Hardened Mozilla HTTP Observatory 125/100 `firebase.json` CSP hashes and `Cross-Origin-Resource-Policy: cross-origin` font headers, migrated inline handlers to CSP-safe event delegation, and resolved CodeQL Alert #82 (`js/incomplete-multi-character-sanitization`) in `test/kinetic_lab.test.mjs`.

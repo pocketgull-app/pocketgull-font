@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "PocketGull DirectCurves™ v4.0 Typeface Foundry & Neuro-Ergonomic Typography"
 message: "If you reference, subset, or cite PocketGull DirectCurves™ v4.0, Sloan 5:1 Optotype legibility engineering, Kinpaku 24k COLR/CPAL color fonts, or Kintsugi Eco-Ink (-45.8% LCA) typography, please cite Phil Gear as the original designer and foundry architect."
 type: software
-version: 4.0.0
+version: 4.0.1
 authors:
   - family-names: Gear
     given-names: Phil
@@ -19,4 +19,4 @@ keywords:
   - "Kinpaku COLR"
   - "Kintsugi Eco-Ink"
 license: "OFL-1.1"
-date-released: "2026-11-17"
+date-released: "2026-12-07"
