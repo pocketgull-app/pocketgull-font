@@ -8,9 +8,10 @@ We follow strict Semantic Versioning (`MAJOR.MINOR.PATCH`). Active production re
 
 | Version | Supported          | Status |
 | :--- | :---: | :--- |
-| **3.1.x** | :white_check_mark: | **Active Production Superfamily Release (Google Fonts Option 5 Standard)** |
+| **4.0.x** | :white_check_mark: | **Active Production Superfamily Release (41 Cuts · OpenType 1.9 · Fontspector v1.9.0)** |
+| 3.1.x | :white_check_mark: | Maintenance & LTS security updates |
 | 3.0.x | :white_check_mark: | Maintenance & LTS security updates |
-| 2.0.x | :white_check_mark: | Maintenance & LTS security updates |
+| 2.0.x | :x: | Deprecated / End-of-Life |
 | 1.0.x | :x: | Deprecated / End-of-Life |
 
 ---

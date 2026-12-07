@@ -1,0 +1,54 @@
+# Normalize line endings across Windows, macOS, and Linux
+* text=auto eol=lf
+
+# Windows scripts retain CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary font, media, and archive assets
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.mobileconfig binary
+*.nupkg binary
+*.whl binary
+
+# Keep GitHub language stats and PR diffs focused on authored foundry code
+sources/**/*.glif linguist-generated=true
+fonts/opentype-manifest.json linguist-generated=true
+fonts/sri-hashes.json linguist-generated=true
+fonts/SHA256SUMS linguist-generated=true
+fonts/** linguist-vendored
+distribution/** linguist-vendored
+audio/** linguist-vendored
+article/** linguist-vendored
+ofl/** linguist-vendored
+apache/** linguist-vendored
+
+# Exclude repo meta/test/draft files from GitHub source archive downloads
+.github export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+.aiignore export-ignore
+.antigravityignore export-ignore
+.copilotignore export-ignore
+.geminignore export-ignore
+.mailmap export-ignore
+.sandbox.json export-ignore
+GEMINI.md export-ignore
+test export-ignore
+documentation/drafts export-ignore

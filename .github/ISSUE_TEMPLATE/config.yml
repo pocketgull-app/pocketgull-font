@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Interactive Specimen & Variable Font Lab
+    url: https://font.pocketgull.app
+    about: Test all 16 axes, ISMP disambiguation, Braille, and world scripts directly in your browser.
+  - name: Commercial Licensing & Hospital Enterprise Indemnification
+    url: https://font.pocketgull.app/commercial.html
+    about: Perpetual Studio, Agency, EHR, and medical hardware firmware licenses with IP warranty.
+  - name: Artisan Foundry 5-Edition Pro Packs
+    url: https://font.pocketgull.app/artisan_foundry.html
+    about: License Botanica v3, Kinpaku 24k Gold COLR, Secession VF, Kumiko Shoji VF, and Astrolabe VF.
+  - name: Report a Security Vulnerability (Private Advisory)
+    url: https://github.com/pocketgull-app/pocketgull-font/security/advisories/new
+    about: Please report OTS/FreeType/HarfBuzz/BiDi security issues privately rather than in public issues.

@@ -1,0 +1,40 @@
+name: Glyph, Shaping, or Binary Bug
+description: Report a glyph rendering glitch, clipping issue, OpenType feature bug, or OTS/CoreText/DirectWrite failure.
+title: "[Bug]: "
+labels: ["bug", "typography"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep PocketGull clinically accurate and memory-safe across every OS and browser.
+  - type: input
+    id: font_cut
+    attributes:
+      label: Font Cut & Version
+      description: Exact font file(s) and version (e.g., PocketGull-VF.woff2 v4.0.0, PocketGullMono-Regular.ttf).
+      placeholder: "PocketGull-VF.woff2 v4.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Browser, or App Environment
+      description: Operating system, rendering engine, or application (e.g., macOS CoreText, Windows DirectWrite, Chrome 132, Typst, LaTeX).
+      placeholder: "Windows 11 / Chrome 132 / DirectWrite"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Sample Text & Unicode Codepoints
+      description: Paste the exact string, OpenType features (`zero`, `cv09`, `calt`, `tnum`), and any CSS `font-variation-settings`.
+      placeholder: "500 mg IL-6 · U+0030 U+006C U+0049"
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: Describe what happened (screenshots or fontspector/OTS logs are welcome).
+    validations:
+      required: true

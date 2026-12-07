@@ -6,10 +6,12 @@
 
 [![Fonts: SIL OFL 1.1](https://img.shields.io/badge/Fonts-SIL_OFL_1.1-blue.svg?style=flat-square)](OFL.txt)
 [![Code: Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-teal.svg?style=flat-square)](LICENSE-APACHE-2.0.txt)
-[![SemVer 4.0.0](https://img.shields.io/badge/SemVer-4.0.0-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Release](https://img.shields.io/github/v/release/pocketgull-app/pocketgull-font?style=flat-square&color=blue)](https://github.com/pocketgull-app/pocketgull-font/releases/latest)
 [![npm @pocketgull/font](https://img.shields.io/npm/v/@pocketgull/font.svg?style=flat-square&color=emerald)](https://www.npmjs.com/package/@pocketgull/font)
+[![Superfamily QA](https://github.com/pocketgull-app/pocketgull-font/actions/workflows/validate.yml/badge.svg)](https://github.com/pocketgull-app/pocketgull-font/actions/workflows/validate.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/pocketgull-app/pocketgull-font/badge)](https://scorecard.dev/viewer/?uri=github.com/pocketgull-app/pocketgull-font)
 [![W3C OTS Validated](https://img.shields.io/badge/W3C_OTS-100%25_Valid-emerald.svg?style=flat-square)](https://github.com/googlefonts/ots)
-[![WCAG 2.1 AAA](https://img.shields.io/badge/WCAG_2.1-AAA_100%25-emerald.svg?style=flat-square)](index.html)
+[![WCAG 2.1 AAA](https://img.shields.io/badge/WCAG_2.1-AAA_100%25-emerald.svg?style=flat-square)](https://font.pocketgull.app)
 
 **[🧭 3-Minute Walkthrough](TUTORIAL.md)** &nbsp;•&nbsp; **[🌐 Live Specimen](https://font.pocketgull.app)** &nbsp;•&nbsp; **[💾 Download v4.0.0 (.ZIP)](https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.0/pocketgull-typeface-v4.0.0.zip)** &nbsp;•&nbsp; **[🌿 Artisan Foundry 5-Edition Suite ($29–$199)](https://font.pocketgull.app/artisan_foundry.html)** &nbsp;•&nbsp; **[🏥 Commercial &amp; Enterprise Store ($49–$499)](https://font.pocketgull.app/commercial.html)** &nbsp;•&nbsp; **[💓 Philocardia Lab](https://font.pocketgull.app/philocardia_tactile_lab.html)** &nbsp;•&nbsp; **[🤟 Sign Studio](https://font.pocketgull.app/asl_studio.html)** &nbsp;•&nbsp; **[🛠️ STEM Studio](https://font.pocketgull.app/stem_studio.html)** &nbsp;•&nbsp; **[🎼 Music Studio](https://font.pocketgull.app/music_studio.html)** &nbsp;•&nbsp; **[📺 Caption &amp; Sinus Studio](https://font.pocketgull.app/closed_caption_studio.html)**
 

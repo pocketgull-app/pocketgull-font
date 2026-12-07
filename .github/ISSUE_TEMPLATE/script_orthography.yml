@@ -1,0 +1,37 @@
+name: Script & Sovereign Orthography Request
+description: Request a new character, diacritic anchor, or script refinement in alignment with our UNDRIP Typographic Accord.
+title: "[Script]: "
+labels: ["enhancement", "orthography"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PocketGull adheres to the **UNDRIP Typographic Accord** and **OCAP® principles**: authentic non-Latin geometry, zero forced Latinization, and zero inclusion of sacred or restricted insignia without explicit community consent.
+  - type: input
+    id: script_name
+    attributes:
+      label: Language / Script Name
+      placeholder: "e.g., Lushootseed, Plains Cree Syllabics, Cherokee, Malayalam"
+    validations:
+      required: true
+  - type: textarea
+    id: codepoints
+    attributes:
+      label: Target Unicode Codepoints & Combining Sequences
+      description: List the exact Unicode scalar values or sequences needed (e.g., `U+019B + U+0313`).
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Authoritative Orthographic References & Community Context
+      description: Link to tribal language department guides, Unicode proposals, dictionaries, or native calligraphic exemplars.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ethics
+    attributes:
+      label: Cultural Integrity Confirmation
+      options:
+        - label: I confirm these characters belong to public written orthography and do not request restricted sacred motifs without community authorization.
+          required: true
