@@ -33,8 +33,9 @@ jobs:
 
       - name: Verify Package Manifest & Tarball
         run: |
+          node -v && npm -v
           node -e "const pkg = JSON.parse(require('fs').readFileSync('package.json', 'utf8')); if (pkg.name !== '@pocketgull/font') throw new Error('Unexpected package name'); console.log('Version:', pkg.version);"
           npm pack --dry-run
 
-      - name: Stage Package to npm with OIDC Provenance
-        run: npm stage publish --provenance --access public
+      - name: Publish Package to npm with OIDC Provenance
+        run: npm publish --provenance --access public

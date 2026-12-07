@@ -1,6 +1,6 @@
 cask "font-pocketgull" do
-  version "4.0.0"
-  sha256 "c7bb00b64c64ffa5a79da866c1ccdbb52dac0bbfc28f8001c039941723c3eca5"
+  version "4.0.1"
+  sha256 "2f0d9342f436d92a36681a4136a9c6d407e3ceec74306f5517043af5df8d6ab6"
 
   url "https://github.com/pocketgull-app/pocketgull-font/releases/download/v#{version}/pocketgull-typeface-v#{version}.zip"
   name "PocketGull"
