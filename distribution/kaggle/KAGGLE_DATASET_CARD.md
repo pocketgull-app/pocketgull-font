@@ -1,4 +1,4 @@
-# 🕊️ PocketGull Clinical, Mathematical & Telemetry Font Superfamily (`v4.0.0`)
+# 🕊️ PocketGull Clinical, Mathematical & Telemetry Font Superfamily (`v4.0.1`)
 
 **Canonical Kaggle Dataset Slug**: [`https://www.kaggle.com/datasets/philgear/pocketgull-font`](https://www.kaggle.com/datasets/philgear/pocketgull-font)  
 **Subtitle** *(80 chars max for Kaggle)*:  
@@ -22,7 +22,7 @@
 | Field | Value | Rationale |
 | :--- | :--- | :--- |
 | **Temporal Coverage Start Date** | `2026-05-01` | Original `v1.0.0` cardstock vector digitization & CERN Zenodo archival release (`10.5281/zenodo.18879500`). |
-| **Temporal Coverage End Date** | `2026-11-11` | Current `v4.0.0` production superfamily + Botanica v3 / Kintsugi v2 release (`10.5281/zenodo.22309379`). |
+| **Temporal Coverage End Date** | `2026-12-07` | Current `v4.0.1` production superfamily (OpenType 1.9 `BASE`/`MVAR`/`STAT`, native multi-script shaping, `0 WARN / 0 FAIL` in Rust `fontspector v1.9.0`, `10.5281/zenodo.22309379`). |
 | **Geospatial Coverage** | `Global (Pacific Northwest, USA; Pan-Tribal North America; Arctic Inuktitut; Global Clinical & Astronomical Observatories)` | Select **`Global` / `World`** (engineered in **Washington State / Pacific Northwest, USA**; covers 20+ world scripts including Salishan, Osage, Chinuk Pipa, Inuktitut Syllabics, Cherokee, Neo-Tifinagh, Ethiopic Ge'ez, Adlam, and Vai). |
 
 ---
@@ -36,14 +36,12 @@
 
 ---
 
-## 2. What's New in `v4.0.0` (Dataset Highlights)
+## 2. What's New in `v4.0.1` (Dataset Highlights)
 
-1. **Out-of-the-Box `Il1` Disambiguation in Base `cmap`**: Proportional humanist cuts and `PocketGull-VF.ttf` now feature a rightward curved clinical foot on base `U+006C` (`l`) and bilateral serifs on base `U+0049` (`I`)—eliminating `1 / l / I` collisions automatically in Matplotlib, R `ggplot2`, and Seaborn without requiring OpenType CSS feature flags.
-2. **41 Audited TrueType Cuts + Tabular Data Explorer (`fonts/pocketgull_v4_sfnt_telemetry.csv`)**: Includes all 39 core superfamily cuts (`PocketGull`, `Serif`, `Slab`, `Soft`, `Mono`, `Math`, `Chem`, `Lab`, `Genome`, `Algo`, `Music`, `ASL`/`Sign`, `VF`) plus **2 Circular-Economy Upcycled Cuts**:
-   - **`PocketGull-Botanica.ttf` (v3)**: Living Bézier vine arbors, acuminate phyllotaxis leaves, and 6 herbarium specimens.
-   - **`PocketGull-Kintsugi.ttf` (v2)**: Avian trabecular bone biomimicry achieving **`-45.8%` eco-ink conservation**.
-3. **16-Axis Variable Font (`PocketGull-VF`) & Z-Layered Anatomical `ASL`/`Sign`**: Restored `8,603` live 16-axis `gvar` + `O(1)` `HVAR` tuples and rebuilt all 36 manual alphabet/numeral handshapes (`A–Z`, `0–9`) via 2D Z-buffered Signed Distance Fields.
-4. **Native `liga`, `tnum`, & `GPOS` PairPos Kerning**: Standard `fi`/`fl` ligatures, 600 UPM tabular numerals (`tnum` + `zero.slash.tnum`), and GID-sorted kerning across technical cuts.
+1. **OpenType 1.9 Variable Font Engineering & Multi-Script Shaping**: Added `BASE` v1.0 (12-script baseline coordination), zero-CLS `MVAR` v1.0, `STAT` Format 3 bold linking (`400`→`700`), Apple `meta` (`dlng`/`slng`) tables, ordered `calt`/`zero`→`tnum` tabular slashed-zero composition, `ss01` Spore Trap, `cv11` crossbar `Z`, `usWinDescent=1107` vertical-stack fixes, and merged native Indic/Southeast Asian/Syriac/Adlam shaping into core UI cuts (`0 WARN / 0 FAIL` across all 39 core cuts in Rust `fontspector v1.9.0`, unified `OS/2.achVendID = PKGL`).
+2. **Out-of-the-Box `Il1` Disambiguation in Base `cmap` (`PocketGull-Regular` Body Default)**: `PocketGull-Regular` is the canonical 400/500 UI & reading font with a rightward curved clinical foot on base `U+006C` (`l`) and bilateral serifs on base `U+0049` (`I`)—eliminating `1 / l / I` collisions automatically in Matplotlib, R `ggplot2`, and Seaborn without OpenType CSS flags.
+3. **Audited TrueType Superfamily + Tabular Data Explorer (`fonts/pocketgull_v4_sfnt_telemetry.csv`)**: Includes all 39 core cuts (`PocketGull`, `Serif`, `Slab`, `Soft`, `Mono`, `Math`, `Chem`, `Lab`, `Genome`, `Algo`, `Music`, `ASL`/`Sign`, `VF`) plus circular-economy upcycled display cuts (**`PocketGull-Botanica.ttf` v3** & **`PocketGull-Kintsugi.ttf` v2** `-45.8%` eco-ink) and the lean `@pocketgull/font` npm package.
+4. **16-Axis Variable Font (`PocketGull-VF`) & Z-Layered Anatomical `ASL`/`Sign`**: Live 16-axis `gvar` + `O(1)` `HVAR` tuples and 36 manual alphabet/numeral handshapes (`A–Z`, `0–9`) built via 2D Z-buffered Signed Distance Fields.
 
 ---
 
@@ -51,7 +49,7 @@
 
 The companion notebook (`pocketgull_kaggle_showcase.ipynb`) uses **Progressive Disclosure** (honoring Nelson Cowan's **4-item working memory limit**) to demonstrate four empirical pillars:
 1. **Level 1 — Pre-Attentive Vision (`< 200 ms`) & Separating Equilibrium**: Eliminates `0 / O`, `1 / l / I`, and `2 / Z` collisions (*Spence Signaling*) out of the box in base `cmap` so the reader's eye never makes backward *regressive saccades* (*Karl Friston*).
-2. **Level 2 — Defeating Hick's Law & 650nm Scotopic Night Vision**: Reduces 41 font files to **3 core archetypes** (`PocketGullMono-Regular.ttf` for fixed `600 UPM` telemetry/code, `PocketGull-Fineliner.ttf` for reading/plots, `PocketGull-VF.woff2` for web) and demonstrates a `650nm` rhodopsin-preserving ICU ECG plot.
+2. **Level 2 — Defeating Hick's Law & 650nm Scotopic Night Vision**: Reduces the superfamily to **3 core archetypes** (`PocketGullMono-Regular.ttf` for fixed `600 UPM` telemetry/code, `PocketGull-Regular.ttf` for clinical reading/plots, `PocketGull-VF.woff2` for web) and demonstrates a `650nm` rhodopsin-preserving ICU ECG plot.
 3. **Level 3 — Bottom-Up Salience Gating (`[!]`)**: Converts invisible *Trojan Source* (`U+202E`) and fake spaces (`U+3164`) into a visible `600 UPM` `[!]` badge (`uni202E.guard`) to prevent silent OS font fallback, while keeping multilingual joiners (`U+200C` / `U+200D`) clean.
 4. **Level 4 — Cognitive Offloading & Zero-VM Memory Safety**: Loads `pocketgull_v4_sfnt_telemetry.csv` and live-audits all 41 `.ttf` binaries (`loca[i] % 2 == 0`, `0` `fpgm`/`cvt ` bytecode VM bytes, `head.fontRevision == 4.0`).
 
