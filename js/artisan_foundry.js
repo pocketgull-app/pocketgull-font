@@ -1224,6 +1224,11 @@
           zip: 'fonts/foundry/PocketGull-Kumiko-Pro-v4.0.0.zip',
           btn: '⬇ Download Kumiko Lattice Pro Pack (.ZIP)'
         },
+        v4_pro_kit: {
+          title: 'PocketGull™ v4.0 Pro Web & Desktop Kit (All 39 Fonts + CSS) Ready!',
+          zip: 'fonts/foundry/PocketGull-v4-Pro-Web-Desktop-Kit-v4.0.0.zip',
+          btn: '⬇ Download Complete v4.0 Pro Web & Desktop Kit (.ZIP)'
+        },
         artisan_duo_patron: {
           title: 'PocketGull Artisan Duo™ & Patron Pass Ready!',
           zip: 'fonts/foundry/PocketGull-Artisan-Pro-Pack-v4.0.0.zip',

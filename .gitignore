@@ -89,6 +89,8 @@ scratch*
 test-results/
 *.zip
 !fonts/foundry/*.zip
+fonts/foundry/PocketGull-v4-Pro-Web-Desktop-Kit-*.zip
+fonts/foundry/*.tmp.zip
 
 # Python lockfile
 uv.lock
