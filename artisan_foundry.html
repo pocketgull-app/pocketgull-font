@@ -144,6 +144,38 @@
       min-height: 100vh;
     }
     a { color: inherit; }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [contenteditable="true"]:focus-visible {
+      outline: 2px solid #fbbf24;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .specimen-botanica :focus-visible,
+    .specimen-secession :focus-visible,
+    .specimen-kumiko :focus-visible {
+      outline-color: #111827;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 50;
+      padding: 0.6rem 1rem;
+      background: #fbbf24;
+      color: #070b12;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 1rem;
+    }
 
     header.topbar {
       max-width: 1180px;
@@ -442,6 +474,32 @@
       height: 15px;
       accent-color: #f59e0b;
       cursor: pointer;
+    }
+    .composer-audio-drawer {
+      margin-top: 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 0.55rem;
+      background: rgba(7, 11, 18, 0.35);
+      padding: 0.5rem 0.75rem;
+    }
+    .composer-audio-drawer summary {
+      font-family: var(--mono-stack);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .composer-audio-drawer summary::-webkit-details-marker { display: none; }
+    .composer-audio-drawer[open] summary {
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.3);
     }
     .composer-stage-wrap {
       position: relative;
@@ -821,13 +879,19 @@
       border-top: 1px solid var(--border);
       padding: 2rem 1.5rem;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       line-height: 2.1;
-      color: var(--muted);
+      color: #e2e8f0;
+    }
+    #pro-packs {
+      margin-top: 3.5rem;
+      padding-top: 2.75rem;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
+  <a href="#composerInput" class="skip-link">Skip to Poetry &amp; Haiku Composer &darr;</a>
   <header class="topbar">
     <a href="index.html" class="brand">
       <span>🕊️</span>
@@ -1051,61 +1115,72 @@
       <!-- Interactive Sentence & Haiku Composer -->
       <article class="specimen-card composer-card" aria-label="Interactive Kinetic Poetry and Sentence Composer">
         <div>
-          <div class="eyebrow" style="color:#38bdf8;">6. Interactive Poetry &amp; Haiku Composer &bull; Write 1&ndash;3 Lines &amp; Hear Your Meter</div>
+          <div class="eyebrow" style="color:#7dd3fc;">6. Interactive Poetry &amp; Haiku Composer &bull; Write 1&ndash;3 Lines &amp; Hear Your Meter</div>
           <div class="composer-row">
             <textarea id="composerInput" class="composer-input" rows="3" maxlength="120" aria-label="Type a poem, haiku, or sentence to typeset in PocketGull Kinetic fonts" placeholder="Write a 3-line haiku or sentence...">Warm cedar lantern
 Hush, listen to the quiet
 Where does starlight rest?</textarea>
             <div style="display:flex; flex-direction:column; gap:0.5rem;">
-              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
                 <select id="composerFont" class="composer-select" aria-label="Choose Kinetic Font Instrument">
                   <option value="astrolabe">Astrolabe Orrery VF (Brass Celesta)</option>
                   <option value="kumiko">Kumiko Shoji VF (Hinoki Marimba)</option>
                   <option value="secession">Secession 1897 VF (Vienna Harp)</option>
                 </select>
-                <select id="composerSoundMode" class="composer-select" aria-label="Choose Musical Experiment Mode">
-                  <option value="off">Sound: Off</option>
-                  <option value="trace">Stroke Trace (Cardstock &amp; Cedar)</option>
-                  <option value="type">Type &amp; Click Chimes</option>
-                  <option value="jam">Frame Beat + Live Jam</option>
-                  <option value="step">Manual Beat-Step (Your Pace)</option>
-                  <option value="single">Animusic Ball Drop</option>
-                  <option value="poly">Dual-Ball Polyrhythm (3:2)</option>
-                  <option value="drone">0.1 Hz Breath Drone + Typing</option>
-                </select>
-                <select id="composerMeter" class="composer-select" aria-label="Choose Musical Time Signature">
-                  <option value="4/4">4/4 Common</option>
-                  <option value="3/4">3/4 Waltz</option>
-                  <option value="5/4">5/4 Haiku (3+2)</option>
-                  <option value="6/8">6/8 Ocean Wave</option>
-                  <option value="7/8">7/8 Orrery (2+2+3)</option>
-                </select>
+                <span id="composerSyllables" class="syllable-pill" role="status" aria-live="polite">Syllables: 5 &middot; 7 &middot; 5</span>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
-                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="haiku">Haiku (5-7-5)</button>
-                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="jp_haiku">日本語 Haiku</button>
-                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="rubaiyat">فارسی Rub&aacute;iy&aacute;t</button>
-                <button type="button" class="vf-breath-btn comp-preset-btn" data-preset="comedy">Comedy (Rule of 3)</button>
-                <button type="button" id="composerStepBtn" class="vf-breath-btn" style="display:none;">⬇ Step Beat</button>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;" role="radiogroup" aria-label="Poetry and Comedy Presets">
+                <button type="button" class="vf-breath-btn comp-preset-btn active" role="radio" aria-checked="true" tabindex="0" data-preset="haiku">Haiku (5-7-5)</button>
+                <button type="button" class="vf-breath-btn comp-preset-btn" role="radio" aria-checked="false" tabindex="-1" data-preset="jp_haiku">日本語 Haiku</button>
+                <button type="button" class="vf-breath-btn comp-preset-btn" role="radio" aria-checked="false" tabindex="-1" data-preset="rubaiyat">فارسی Rub&aacute;iy&aacute;t</button>
+                <button type="button" class="vf-breath-btn comp-preset-btn" role="radio" aria-checked="false" tabindex="-1" data-preset="comedy">Comedy (Rule of 3)</button>
                 <button type="button" id="composerCopyBtn" class="vf-breath-btn">Copy Text</button>
-                <a href="kinetic_laboratory.html" class="vf-breath-btn" style="text-decoration:none;">Kinetic Lab &rarr;</a>
               </div>
             </div>
           </div>
-          <div class="composer-checks">
-            <label><input type="checkbox" id="chkFrame" checked> Ornate Surround Frame</label>
-            <label><input type="checkbox" id="chkAnim" checked> Animated (0.1 Hz)</label>
-            <label><input type="checkbox" id="chkDropCaps" checked> Shift-Cap Initials</label>
-            <label><input type="checkbox" id="chkQuotes" checked> Embracing Quotes (&ldquo;&hellip;&rdquo;)</label>
-            <span id="composerSyllables" class="syllable-pill" aria-live="polite">Syllables: 5 &middot; 7 &middot; 5</span>
-          </div>
+
           <div class="composer-stage-wrap">
             <div id="composerBall" class="composer-ball" aria-hidden="true"></div>
             <div id="composerBallCyan" class="composer-ball cyan" aria-hidden="true"></div>
             <div id="composerOutput" class="composer-output" role="region" aria-live="polite" aria-label="Live typeset preview"></div>
           </div>
-          <p id="composerSoundHint" style="font-size:0.78rem; color:#94a3b8; margin-top:0.5rem;">
-            Pick a Sound Mode, then <strong>type or click any tile</strong>: Shift-Caps boom an octave lower, <code>?</code> plays a rising two-note question, <code>"</code> shimmers in fifths, and <strong>Dual-Ball (3:2)</strong> pairs Gold melody on words with Cyan clockwork on the frame.
+
+          <details class="composer-audio-drawer">
+            <summary>
+              <span>🎛️ Audio, Rhythm &amp; Frame Controls (Optional &mdash; Stroke Trace, Time Signatures &amp; Toggles)</span>
+              <span style="color:#7dd3fc;">Expand &darr;</span>
+            </summary>
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+              <select id="composerSoundMode" class="composer-select" aria-label="Choose Musical Experiment Mode">
+                <option value="off">Sound: Off</option>
+                <option value="trace">Stroke Trace (Cardstock &amp; Cedar)</option>
+                <option value="type">Type &amp; Click Chimes</option>
+                <option value="jam">Frame Beat + Live Jam</option>
+                <option value="step">Manual Beat-Step (Your Pace)</option>
+                <option value="single">Animusic Ball Drop</option>
+                <option value="poly">Dual-Ball Polyrhythm (3:2)</option>
+                <option value="drone">0.1 Hz Breath Drone + Typing</option>
+              </select>
+              <select id="composerMeter" class="composer-select" aria-label="Choose Musical Time Signature">
+                <option value="4/4">4/4 Common</option>
+                <option value="3/4">3/4 Waltz</option>
+                <option value="5/4">5/4 Haiku (3+2)</option>
+                <option value="6/8">6/8 Ocean Wave</option>
+                <option value="7/8">7/8 Orrery (2+2+3)</option>
+              </select>
+              <button type="button" id="composerStepBtn" class="vf-breath-btn" style="display:none;">⬇ Step Beat</button>
+              <a href="kinetic_laboratory.html" class="vf-breath-btn" style="text-decoration:none;">Kinetic Lab &rarr;</a>
+            </div>
+            <div class="composer-checks">
+              <label><input type="checkbox" id="chkFrame" checked> Ornate Surround Frame</label>
+              <label><input type="checkbox" id="chkAnim" checked> Animated (0.1 Hz)</label>
+              <label><input type="checkbox" id="chkDropCaps" checked> Shift-Cap Initials</label>
+              <label><input type="checkbox" id="chkQuotes" checked> Embracing Quotes (&ldquo;&hellip;&rdquo;)</label>
+            </div>
+          </details>
+
+          <p id="composerSoundHint" style="font-size:0.82rem; color:#e2e8f0; margin-top:0.6rem;">
+            Type plain text above to frame it live in <strong>12&ndash;19 KB Variable Color Fonts</strong> &mdash; expand <em>Audio &amp; Rhythm Controls</em> for cardstock stroke-tracing or musical meter playback.
             <a href="#pro-packs" style="color:#fde68a; font-weight:700; margin-left:0.5rem;">License All 3 Kinetic VFs in the $49 Suite &darr;</a>
           </p>
         </div>
@@ -1213,6 +1288,6 @@ Where does starlight rest?</textarea>
     <a href="https://pocketgull.com/foundry">pocketgull.com/foundry</a>
   </footer>
 
-  <script src="js/artisan_foundry.js?v=4.0.1"></script>
+  <script src="js/artisan_foundry.js?v=4.0.2"></script>
 </body>
 </html>

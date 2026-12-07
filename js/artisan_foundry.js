@@ -1053,26 +1053,47 @@
         rubaiyat: 'در کارگه کوزه‌گری رفتم دوش\nدیدم دو هزار کوزه گویا و خموش',
         comedy: 'i bought a smart clock,\nit judges my bedtime:\nstill LATE?'
       };
-      document.querySelectorAll('.comp-preset-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var key = btn.getAttribute('data-preset');
-          if (poetryPresets[key]) {
-            compInput.value = poetryPresets[key];
-            if (key === 'haiku' || key === 'jp_haiku') {
-              compFont.value = 'kumiko';
-              chkDropCaps.checked = true;
-              if (compMeter) { compMeter.value = '5/4'; }
-            } else if (key === 'rubaiyat') {
-              compFont.value = 'astrolabe';
-              chkDropCaps.checked = false;
-              if (compMeter) { compMeter.value = '7/8'; }
-            } else if (key === 'comedy') {
-              compFont.value = 'astrolabe';
-              chkDropCaps.checked = false; // Preserve manual ALL-CAPS punch word!
-              if (compMeter) { compMeter.value = '3/4'; }
-            }
-            renderComposer();
-            syncCompAnim();
+      var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.comp-preset-btn'));
+      function activatePreset(btn) {
+        var key = btn.getAttribute('data-preset');
+        presetBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-checked', on ? 'true' : 'false');
+          b.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        if (poetryPresets[key]) {
+          compInput.value = poetryPresets[key];
+          if (key === 'haiku' || key === 'jp_haiku') {
+            compFont.value = 'kumiko';
+            chkDropCaps.checked = true;
+            if (compMeter) { compMeter.value = '5/4'; }
+          } else if (key === 'rubaiyat') {
+            compFont.value = 'astrolabe';
+            chkDropCaps.checked = false;
+            if (compMeter) { compMeter.value = '7/8'; }
+          } else if (key === 'comedy') {
+            compFont.value = 'astrolabe';
+            chkDropCaps.checked = false; // Preserve manual ALL-CAPS punch word!
+            if (compMeter) { compMeter.value = '3/4'; }
+          }
+          renderComposer();
+          syncCompAnim();
+        }
+      }
+      presetBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () { activatePreset(btn); });
+        btn.addEventListener('keydown', function (ev) {
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+            ev.preventDefault();
+            var next = presetBtns[(idx + 1) % presetBtns.length];
+            activatePreset(next);
+            next.focus();
+          } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            var prev = presetBtns[(idx - 1 + presetBtns.length) % presetBtns.length];
+            activatePreset(prev);
+            prev.focus();
           }
         });
       });
