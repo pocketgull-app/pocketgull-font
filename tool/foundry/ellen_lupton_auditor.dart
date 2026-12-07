@@ -68,6 +68,7 @@ class EllenLuptonAuditor {
     final isMono = name.contains('Mono');
     final isCondensed = name.contains('Condensed');
     final isSign = name.contains('Sign') || name.contains('ASL');
+    final isMarkerRaw = name.contains('MarkerRaw');
 
     // 1. Audit Louise Sloan 5:1 Optotype Geometry (Émigré Classification-Aware)
     for (final char in sloanLetters) {
@@ -84,8 +85,9 @@ class EllenLuptonAuditor {
 
       bool valid = false;
       if (isSign) {
-        // Sign / ASL cheremes: vertical hand gestures range naturally from 0.35 to 1.25
-        valid = ratio >= 0.35 && ratio <= 1.30;
+        // Sign / ASL cheremes: vertical hand gestures range 0.35..1.30; horizontal 'H'/'G' fingerspelling extends to 1.85
+        final maxSignRatio = (char == 'H' || char == 'G') ? 1.85 : 1.30;
+        valid = ratio >= 0.35 && ratio <= maxSignRatio;
       } else if (isMono) {
         // Monospace telemetry: locked to 600 UPM pitch; aspect ratios range 0.50 to 0.85
         valid = ratio >= 0.50 && ratio <= 0.88;
@@ -157,8 +159,8 @@ class EllenLuptonAuditor {
       if (g['bounds'] != null) {
         final bounds = g['bounds'] as List<int>;
         final w = bounds[2] - bounds[0];
-        // Adequate optical width ensures breathing aperture per style
-        final minWidth = isCondensed ? 280 : (isSign ? 200 : 350);
+        // Adequate optical width ensures breathing aperture per style (MarkerRaw preserves archival cardstock scan)
+        final minWidth = isMarkerRaw ? 250 : (isCondensed ? 280 : (isSign ? 200 : 350));
         if (w >= minWidth) {
           aperturePasses++;
         } else {

@@ -179,6 +179,95 @@
       return 0;
     }
 
+    // Parse GSUB SingleSubst (LookupType 1 & Extension LookupType 7) for live feature-aware glyph inspection
+    const gsubRules = []; // Array of { tag, lookupIdx, map: Map<srcGid, dstGid> }
+    if (tables.GSUB) {
+      const gs = tables.GSUB.offset;
+      const featListOff = gs + dv.getUint16(gs + 6);
+      const lkpListOff = gs + dv.getUint16(gs + 8);
+      const lkpCount = dv.getUint16(lkpListOff);
+
+      function parseSingleSubstAt(stOff) {
+        const fmt = dv.getUint16(stOff);
+        const covOff = stOff + dv.getUint16(stOff + 2);
+        const covFmt = dv.getUint16(covOff);
+        const covGids = [];
+        if (covFmt === 1) {
+          const cnt = dv.getUint16(covOff + 2);
+          for (let i = 0; i < cnt; i++) covGids.push(dv.getUint16(covOff + 4 + i * 2));
+        } else if (covFmt === 2) {
+          const rCnt = dv.getUint16(covOff + 2);
+          for (let r = 0; r < rCnt; r++) {
+            const s = dv.getUint16(covOff + 4 + r * 6);
+            const e = dv.getUint16(covOff + 6 + r * 6);
+            for (let g = s; g <= e; g++) covGids.push(g);
+          }
+        }
+        const m = new Map();
+        if (fmt === 1) {
+          const delta = dv.getInt16(stOff + 4);
+          for (const g of covGids) m.set(g, (g + delta) & 0xFFFF);
+        } else if (fmt === 2) {
+          const gCnt = dv.getUint16(stOff + 4);
+          for (let i = 0; i < Math.min(covGids.length, gCnt); i++) {
+            m.set(covGids[i], dv.getUint16(stOff + 6 + i * 2));
+          }
+        }
+        return m;
+      }
+
+      const lookupMaps = new Map();
+      for (let li = 0; li < lkpCount; li++) {
+        const lo = lkpListOff + dv.getUint16(lkpListOff + 2 + li * 2);
+        let lType = dv.getUint16(lo);
+        const stCnt = dv.getUint16(lo + 4);
+        const merged = new Map();
+        for (let si = 0; si < stCnt; si++) {
+          let stOff = lo + dv.getUint16(lo + 6 + si * 2);
+          let curType = lType;
+          if (curType === 7) {
+            curType = dv.getUint16(stOff + 2);
+            stOff = stOff + dv.getUint32(stOff + 4);
+          }
+          if (curType === 1) {
+            for (const [k, v] of parseSingleSubstAt(stOff)) merged.set(k, v);
+          }
+        }
+        if (merged.size > 0) lookupMaps.set(li, merged);
+      }
+
+      const fCnt = dv.getUint16(featListOff);
+      for (let fi = 0; fi < fCnt; fi++) {
+        const ro = featListOff + 2 + fi * 6;
+        let fTag = '';
+        for (let k = 0; k < 4; k++) fTag += String.fromCharCode(u8[ro + k]);
+        const fo = featListOff + dv.getUint16(ro + 4);
+        const lc = dv.getUint16(fo + 2);
+        for (let k = 0; k < lc; k++) {
+          const li = dv.getUint16(fo + 4 + k * 2);
+          if (lookupMaps.has(li)) {
+            gsubRules.push({ tag: fTag, lookupIdx: li, map: lookupMaps.get(li) });
+          }
+        }
+      }
+      gsubRules.sort((a, b) => a.lookupIdx - b.lookupIdx);
+    }
+
+    function resolveFeatureGid(baseGid, activeFeatures) {
+      if (!activeFeatures || activeFeatures.size === 0 || gsubRules.length === 0) return baseGid;
+      let gid = baseGid;
+      const effective = new Set(activeFeatures);
+      // In single-glyph binary inspection, contextual 'calt' previews the slashed-zero lookup on '0'
+      if (effective.has('calt')) effective.add('zero');
+      const appliedLookups = new Set();
+      for (const rule of gsubRules) {
+        if (!effective.has(rule.tag) || appliedLookups.has(rule.lookupIdx)) continue;
+        appliedLookups.add(rule.lookupIdx);
+        if (rule.map.has(gid)) gid = rule.map.get(gid);
+      }
+      return gid;
+    }
+
     // Parse fvar
     const axes = [];
     if (tables.fvar) {
@@ -233,10 +322,14 @@
       return norm;
     }
 
-    function inspectGlyph(charOrGid, axisValues) {
-      const gid = typeof charOrGid === 'number'
+    function inspectGlyph(charOrGid, axisValues, featureTags) {
+      const rawGid = typeof charOrGid === 'number'
         ? charOrGid
         : codepointToGid(charOrGid.codePointAt(0));
+      const activeSet = featureTags instanceof Set
+        ? featureTags
+        : (root.PocketGullActiveFeatures instanceof Set ? root.PocketGullActiveFeatures : null);
+      const gid = resolveFeatureGid(rawGid, activeSet);
       const lStart = loca[gid] || 0;
       const lEnd = loca[gid + 1] || lStart;
       const byteLen = lEnd - lStart;
@@ -584,10 +677,11 @@
       ctx.fillText(`${label} (${yUpm})`, 20, cy - 4);
     }
 
-    drawGuide(780, 'sTypoAscender', isWashi ? 'rgba(2, 132, 199, 0.7)' : (isPbm ? 'rgba(239, 68, 68, 0.5)' : 'rgba(56, 189, 248, 0.4)'));
-    drawGuide(540, 'x-Height', isWashi ? 'rgba(124, 58, 237, 0.7)' : (isPbm ? 'rgba(220, 38, 38, 0.5)' : 'rgba(167, 139, 250, 0.4)'));
-    drawGuide(0, 'Baseline', isWashi ? 'rgba(15, 118, 110, 0.9)' : (isPbm ? 'rgba(239, 68, 68, 0.9)' : 'rgba(45, 212, 191, 0.8)'));
-    drawGuide(-180, 'sTypoDescender', isWashi ? 'rgba(185, 28, 28, 0.65)' : (isPbm ? 'rgba(153, 27, 27, 0.5)' : 'rgba(248, 113, 113, 0.35)'));
+    drawGuide(714, 'CapHeight', isWashi ? 'rgba(2, 132, 199, 0.7)' : (isPbm ? 'rgba(239, 68, 68, 0.5)' : 'rgba(56, 189, 248, 0.45)'));
+    drawGuide(536, 'x-Height', isWashi ? 'rgba(124, 58, 237, 0.7)' : (isPbm ? 'rgba(220, 38, 38, 0.5)' : 'rgba(167, 139, 250, 0.45)'));
+    drawGuide(268, 'BASE math', isWashi ? 'rgba(16, 185, 129, 0.5)' : (isPbm ? 'rgba(220, 38, 38, 0.35)' : 'rgba(52, 211, 153, 0.3)'));
+    drawGuide(0, 'romn Baseline', isWashi ? 'rgba(15, 118, 110, 0.9)' : (isPbm ? 'rgba(239, 68, 68, 0.9)' : 'rgba(45, 212, 191, 0.85)'));
+    drawGuide(-293, 'sTypoDescender', isWashi ? 'rgba(185, 28, 28, 0.65)' : (isPbm ? 'rgba(153, 27, 27, 0.5)' : 'rgba(248, 113, 113, 0.4)'));
 
     // Side-bearing / Advance-Width rails
     const awX = ox + glyphInfo.variedAw * scale;
@@ -682,7 +776,7 @@
   let cachedEnginePromise = null;
   function loadDefaultVfEngine(url) {
     if (!cachedEnginePromise) {
-      const targetUrl = url || 'fonts/ttf/PocketGull-VF.ttf';
+      const targetUrl = url || 'fonts/ttf/PocketGull-VF.ttf?v=4.0.1';
       cachedEnginePromise = fetch(targetUrl)
         .then((res) => {
           if (!res.ok) throw new Error('HTTP ' + res.status);

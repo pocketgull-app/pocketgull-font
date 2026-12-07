@@ -53,6 +53,7 @@
     "audit": "dart run tool/pocketgull_foundry.dart audit",
     "validate": "node scripts/run-font-validator.mjs",
     "checksums": "node scripts/generate_checksums.mjs",
+    "qa:vf": "node --test test/vf_opentype_and_sri_qa.test.mjs",
     "serve": "dart run tool/pocketgull_foundry.dart serve 8770",
     "test:unit": "node --test test/*.test.mjs",
     "test:e2e": "node --test test/specimen_interactions_playwright.test.mjs",

@@ -14,13 +14,15 @@
     "versionString": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
     "fontRevision": 4.0,
     "unitsPerEm": 1000,
-    "numGlyphs": 8726,
+    "numGlyphs": 8750,
     "mappedCodepoints": 8717,
     "sfntTables": [
+      "BASE",
       "GDEF",
       "GPOS",
       "GSUB",
       "HVAR",
+      "MVAR",
       "OS/2",
       "STAT",
       "avar",
@@ -34,6 +36,7 @@
       "hmtx",
       "loca",
       "maxp",
+      "meta",
       "name",
       "post"
     ],
@@ -1149,7 +1152,7 @@
           "elidable": false
         },
         {
-          "format": 1,
+          "format": 3,
           "axisTag": "wght",
           "name": "Regular",
           "value": 400.0,
@@ -1434,11 +1437,16 @@
       "majorVersion": 1,
       "minorVersion": 0,
       "axisCount": 16,
-      "sharedTupleCount": 17,
-      "glyphCount": 8726,
+      "sharedTupleCount": 19,
+      "glyphCount": 8750,
       "offsetSizeBytes": 4
     },
     "gsubFeatures": [
+      {
+        "tag": "calt",
+        "description": "OpenType Typographic Feature (calt)",
+        "cssSnippet": "font-feature-settings: \"calt\" 1;"
+      },
       {
         "tag": "cv05",
         "description": "ISMP Curved Terminal Foot Lowercase l",
@@ -1460,6 +1468,11 @@
         "cssSnippet": "font-feature-settings: \"cv10\" 1;"
       },
       {
+        "tag": "cv11",
+        "description": "ISMP Crossbar Capital Z (2/Z disambiguation)",
+        "cssSnippet": "font-feature-settings: \"cv11\" 1;"
+      },
+      {
         "tag": "cv12",
         "description": "Open-Counter Clinical Numeral Four",
         "cssSnippet": "font-feature-settings: \"cv12\" 1;"
@@ -1473,6 +1486,11 @@
         "tag": "liga",
         "description": "Standard Humanist Ligature Composition",
         "cssSnippet": "font-feature-settings: \"liga\" 1;"
+      },
+      {
+        "tag": "ss01",
+        "description": "OpenType Typographic Feature (ss01)",
+        "cssSnippet": "font-feature-settings: \"ss01\" 1;"
       },
       {
         "tag": "ss02",
@@ -1517,9 +1535,29 @@
     ],
     "gposFeatures": [
       {
+        "tag": "abvm",
+        "description": "OpenType Typographic Feature (abvm)",
+        "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+      },
+      {
+        "tag": "blwm",
+        "description": "OpenType Typographic Feature (blwm)",
+        "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+      },
+      {
         "tag": "kern",
         "description": "Optical Pairwise Kerning",
         "cssSnippet": "font-feature-settings: \"kern\" 1;"
+      },
+      {
+        "tag": "mark",
+        "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
+        "cssSnippet": "font-feature-settings: \"mark\" 1;"
+      },
+      {
+        "tag": "mkmk",
+        "description": "Stacked Diacritic Mark-to-Mark Elevation (>= 110 UPM)",
+        "cssSnippet": "font-feature-settings: \"mkmk\" 1;"
       }
     ]
   },
@@ -1550,14 +1588,64 @@
       "subfamilyName": "Regular",
       "versionString": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "unitsPerEm": 1000,
-      "numGlyphs": 8229,
-      "mappedCodepoints": 8207,
+      "numGlyphs": 16477,
+      "mappedCodepoints": 8319,
       "wordAligned2Byte": true,
       "gsubFeatures": [
+        {
+          "tag": "aalt",
+          "description": "OpenType Typographic Feature (aalt)",
+          "cssSnippet": "font-feature-settings: \"aalt\" 1;"
+        },
+        {
+          "tag": "abvf",
+          "description": "OpenType Typographic Feature (abvf)",
+          "cssSnippet": "font-feature-settings: \"abvf\" 1;"
+        },
+        {
+          "tag": "abvs",
+          "description": "OpenType Typographic Feature (abvs)",
+          "cssSnippet": "font-feature-settings: \"abvs\" 1;"
+        },
+        {
+          "tag": "akhn",
+          "description": "OpenType Typographic Feature (akhn)",
+          "cssSnippet": "font-feature-settings: \"akhn\" 1;"
+        },
+        {
+          "tag": "blwf",
+          "description": "OpenType Typographic Feature (blwf)",
+          "cssSnippet": "font-feature-settings: \"blwf\" 1;"
+        },
+        {
+          "tag": "blws",
+          "description": "OpenType Typographic Feature (blws)",
+          "cssSnippet": "font-feature-settings: \"blws\" 1;"
+        },
+        {
+          "tag": "calt",
+          "description": "OpenType Typographic Feature (calt)",
+          "cssSnippet": "font-feature-settings: \"calt\" 1;"
+        },
+        {
+          "tag": "case",
+          "description": "OpenType Typographic Feature (case)",
+          "cssSnippet": "font-feature-settings: \"case\" 1;"
+        },
         {
           "tag": "ccmp",
           "description": "OpenType Typographic Feature (ccmp)",
           "cssSnippet": "font-feature-settings: \"ccmp\" 1;"
+        },
+        {
+          "tag": "cjct",
+          "description": "OpenType Typographic Feature (cjct)",
+          "cssSnippet": "font-feature-settings: \"cjct\" 1;"
+        },
+        {
+          "tag": "clig",
+          "description": "OpenType Typographic Feature (clig)",
+          "cssSnippet": "font-feature-settings: \"clig\" 1;"
         },
         {
           "tag": "cv05",
@@ -1595,9 +1683,114 @@
           "cssSnippet": "font-feature-settings: \"cv19\" 1;"
         },
         {
+          "tag": "dlig",
+          "description": "OpenType Typographic Feature (dlig)",
+          "cssSnippet": "font-feature-settings: \"dlig\" 1;"
+        },
+        {
+          "tag": "fin2",
+          "description": "OpenType Typographic Feature (fin2)",
+          "cssSnippet": "font-feature-settings: \"fin2\" 1;"
+        },
+        {
+          "tag": "fin3",
+          "description": "OpenType Typographic Feature (fin3)",
+          "cssSnippet": "font-feature-settings: \"fin3\" 1;"
+        },
+        {
+          "tag": "fina",
+          "description": "OpenType Typographic Feature (fina)",
+          "cssSnippet": "font-feature-settings: \"fina\" 1;"
+        },
+        {
+          "tag": "half",
+          "description": "OpenType Typographic Feature (half)",
+          "cssSnippet": "font-feature-settings: \"half\" 1;"
+        },
+        {
+          "tag": "haln",
+          "description": "OpenType Typographic Feature (haln)",
+          "cssSnippet": "font-feature-settings: \"haln\" 1;"
+        },
+        {
+          "tag": "init",
+          "description": "OpenType Typographic Feature (init)",
+          "cssSnippet": "font-feature-settings: \"init\" 1;"
+        },
+        {
           "tag": "liga",
           "description": "Standard Humanist Ligature Composition",
           "cssSnippet": "font-feature-settings: \"liga\" 1;"
+        },
+        {
+          "tag": "locl",
+          "description": "OpenType Typographic Feature (locl)",
+          "cssSnippet": "font-feature-settings: \"locl\" 1;"
+        },
+        {
+          "tag": "med2",
+          "description": "OpenType Typographic Feature (med2)",
+          "cssSnippet": "font-feature-settings: \"med2\" 1;"
+        },
+        {
+          "tag": "medi",
+          "description": "OpenType Typographic Feature (medi)",
+          "cssSnippet": "font-feature-settings: \"medi\" 1;"
+        },
+        {
+          "tag": "nukt",
+          "description": "OpenType Typographic Feature (nukt)",
+          "cssSnippet": "font-feature-settings: \"nukt\" 1;"
+        },
+        {
+          "tag": "pref",
+          "description": "OpenType Typographic Feature (pref)",
+          "cssSnippet": "font-feature-settings: \"pref\" 1;"
+        },
+        {
+          "tag": "pres",
+          "description": "OpenType Typographic Feature (pres)",
+          "cssSnippet": "font-feature-settings: \"pres\" 1;"
+        },
+        {
+          "tag": "pstf",
+          "description": "OpenType Typographic Feature (pstf)",
+          "cssSnippet": "font-feature-settings: \"pstf\" 1;"
+        },
+        {
+          "tag": "psts",
+          "description": "OpenType Typographic Feature (psts)",
+          "cssSnippet": "font-feature-settings: \"psts\" 1;"
+        },
+        {
+          "tag": "rclt",
+          "description": "OpenType Typographic Feature (rclt)",
+          "cssSnippet": "font-feature-settings: \"rclt\" 1;"
+        },
+        {
+          "tag": "rkrf",
+          "description": "OpenType Typographic Feature (rkrf)",
+          "cssSnippet": "font-feature-settings: \"rkrf\" 1;"
+        },
+        {
+          "tag": "rlig",
+          "description": "OpenType Typographic Feature (rlig)",
+          "cssSnippet": "font-feature-settings: \"rlig\" 1;"
+        },
+        {
+          "tag": "rphf",
+          "description": "OpenType Typographic Feature (rphf)",
+          "cssSnippet": "font-feature-settings: \"rphf\" 1;"
+        },
+        {
+          "tag": "salt",
+          "description": "OpenType Typographic Feature (salt)",
+          "cssSnippet": "font-feature-settings: \"salt\" 1;"
+        },
+        {
+          "tag": "ss01",
+          "description": "OpenType Typographic Feature (ss01)",
+          "cssSnippet": "font-feature-settings: \"ss01\" 1;"
         },
         {
           "tag": "ss02",
@@ -1630,9 +1823,19 @@
           "cssSnippet": "font-feature-settings: \"ss11\" 1;"
         },
         {
+          "tag": "stch",
+          "description": "OpenType Typographic Feature (stch)",
+          "cssSnippet": "font-feature-settings: \"stch\" 1;"
+        },
+        {
           "tag": "tnum",
           "description": "Tabular Fixed-Pitch Numerals (0px telemetry jitter)",
           "cssSnippet": "font-feature-settings: \"tnum\" 1;"
+        },
+        {
+          "tag": "vatu",
+          "description": "OpenType Typographic Feature (vatu)",
+          "cssSnippet": "font-feature-settings: \"vatu\" 1;"
         },
         {
           "tag": "zero",
@@ -1642,6 +1845,26 @@
       ],
       "gposFeatures": [
         {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
+        {
+          "tag": "curs",
+          "description": "OpenType Typographic Feature (curs)",
+          "cssSnippet": "font-feature-settings: \"curs\" 1;"
+        },
+        {
+          "tag": "dist",
+          "description": "OpenType Typographic Feature (dist)",
+          "cssSnippet": "font-feature-settings: \"dist\" 1;"
+        },
+        {
           "tag": "kern",
           "description": "Optical Pairwise Kerning",
           "cssSnippet": "font-feature-settings: \"kern\" 1;"
@@ -1650,6 +1873,11 @@
           "tag": "mark",
           "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
           "cssSnippet": "font-feature-settings: \"mark\" 1;"
+        },
+        {
+          "tag": "mkmk",
+          "description": "Stacked Diacritic Mark-to-Mark Elevation (>= 110 UPM)",
+          "cssSnippet": "font-feature-settings: \"mkmk\" 1;"
         }
       ]
     },
@@ -1660,14 +1888,64 @@
       "subfamilyName": "Bold",
       "versionString": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "unitsPerEm": 1000,
-      "numGlyphs": 8229,
-      "mappedCodepoints": 8207,
+      "numGlyphs": 16477,
+      "mappedCodepoints": 8319,
       "wordAligned2Byte": true,
       "gsubFeatures": [
+        {
+          "tag": "aalt",
+          "description": "OpenType Typographic Feature (aalt)",
+          "cssSnippet": "font-feature-settings: \"aalt\" 1;"
+        },
+        {
+          "tag": "abvf",
+          "description": "OpenType Typographic Feature (abvf)",
+          "cssSnippet": "font-feature-settings: \"abvf\" 1;"
+        },
+        {
+          "tag": "abvs",
+          "description": "OpenType Typographic Feature (abvs)",
+          "cssSnippet": "font-feature-settings: \"abvs\" 1;"
+        },
+        {
+          "tag": "akhn",
+          "description": "OpenType Typographic Feature (akhn)",
+          "cssSnippet": "font-feature-settings: \"akhn\" 1;"
+        },
+        {
+          "tag": "blwf",
+          "description": "OpenType Typographic Feature (blwf)",
+          "cssSnippet": "font-feature-settings: \"blwf\" 1;"
+        },
+        {
+          "tag": "blws",
+          "description": "OpenType Typographic Feature (blws)",
+          "cssSnippet": "font-feature-settings: \"blws\" 1;"
+        },
+        {
+          "tag": "calt",
+          "description": "OpenType Typographic Feature (calt)",
+          "cssSnippet": "font-feature-settings: \"calt\" 1;"
+        },
+        {
+          "tag": "case",
+          "description": "OpenType Typographic Feature (case)",
+          "cssSnippet": "font-feature-settings: \"case\" 1;"
+        },
         {
           "tag": "ccmp",
           "description": "OpenType Typographic Feature (ccmp)",
           "cssSnippet": "font-feature-settings: \"ccmp\" 1;"
+        },
+        {
+          "tag": "cjct",
+          "description": "OpenType Typographic Feature (cjct)",
+          "cssSnippet": "font-feature-settings: \"cjct\" 1;"
+        },
+        {
+          "tag": "clig",
+          "description": "OpenType Typographic Feature (clig)",
+          "cssSnippet": "font-feature-settings: \"clig\" 1;"
         },
         {
           "tag": "cv05",
@@ -1705,9 +1983,114 @@
           "cssSnippet": "font-feature-settings: \"cv19\" 1;"
         },
         {
+          "tag": "dlig",
+          "description": "OpenType Typographic Feature (dlig)",
+          "cssSnippet": "font-feature-settings: \"dlig\" 1;"
+        },
+        {
+          "tag": "fin2",
+          "description": "OpenType Typographic Feature (fin2)",
+          "cssSnippet": "font-feature-settings: \"fin2\" 1;"
+        },
+        {
+          "tag": "fin3",
+          "description": "OpenType Typographic Feature (fin3)",
+          "cssSnippet": "font-feature-settings: \"fin3\" 1;"
+        },
+        {
+          "tag": "fina",
+          "description": "OpenType Typographic Feature (fina)",
+          "cssSnippet": "font-feature-settings: \"fina\" 1;"
+        },
+        {
+          "tag": "half",
+          "description": "OpenType Typographic Feature (half)",
+          "cssSnippet": "font-feature-settings: \"half\" 1;"
+        },
+        {
+          "tag": "haln",
+          "description": "OpenType Typographic Feature (haln)",
+          "cssSnippet": "font-feature-settings: \"haln\" 1;"
+        },
+        {
+          "tag": "init",
+          "description": "OpenType Typographic Feature (init)",
+          "cssSnippet": "font-feature-settings: \"init\" 1;"
+        },
+        {
           "tag": "liga",
           "description": "Standard Humanist Ligature Composition",
           "cssSnippet": "font-feature-settings: \"liga\" 1;"
+        },
+        {
+          "tag": "locl",
+          "description": "OpenType Typographic Feature (locl)",
+          "cssSnippet": "font-feature-settings: \"locl\" 1;"
+        },
+        {
+          "tag": "med2",
+          "description": "OpenType Typographic Feature (med2)",
+          "cssSnippet": "font-feature-settings: \"med2\" 1;"
+        },
+        {
+          "tag": "medi",
+          "description": "OpenType Typographic Feature (medi)",
+          "cssSnippet": "font-feature-settings: \"medi\" 1;"
+        },
+        {
+          "tag": "nukt",
+          "description": "OpenType Typographic Feature (nukt)",
+          "cssSnippet": "font-feature-settings: \"nukt\" 1;"
+        },
+        {
+          "tag": "pref",
+          "description": "OpenType Typographic Feature (pref)",
+          "cssSnippet": "font-feature-settings: \"pref\" 1;"
+        },
+        {
+          "tag": "pres",
+          "description": "OpenType Typographic Feature (pres)",
+          "cssSnippet": "font-feature-settings: \"pres\" 1;"
+        },
+        {
+          "tag": "pstf",
+          "description": "OpenType Typographic Feature (pstf)",
+          "cssSnippet": "font-feature-settings: \"pstf\" 1;"
+        },
+        {
+          "tag": "psts",
+          "description": "OpenType Typographic Feature (psts)",
+          "cssSnippet": "font-feature-settings: \"psts\" 1;"
+        },
+        {
+          "tag": "rclt",
+          "description": "OpenType Typographic Feature (rclt)",
+          "cssSnippet": "font-feature-settings: \"rclt\" 1;"
+        },
+        {
+          "tag": "rkrf",
+          "description": "OpenType Typographic Feature (rkrf)",
+          "cssSnippet": "font-feature-settings: \"rkrf\" 1;"
+        },
+        {
+          "tag": "rlig",
+          "description": "OpenType Typographic Feature (rlig)",
+          "cssSnippet": "font-feature-settings: \"rlig\" 1;"
+        },
+        {
+          "tag": "rphf",
+          "description": "OpenType Typographic Feature (rphf)",
+          "cssSnippet": "font-feature-settings: \"rphf\" 1;"
+        },
+        {
+          "tag": "salt",
+          "description": "OpenType Typographic Feature (salt)",
+          "cssSnippet": "font-feature-settings: \"salt\" 1;"
+        },
+        {
+          "tag": "ss01",
+          "description": "OpenType Typographic Feature (ss01)",
+          "cssSnippet": "font-feature-settings: \"ss01\" 1;"
         },
         {
           "tag": "ss02",
@@ -1740,9 +2123,19 @@
           "cssSnippet": "font-feature-settings: \"ss11\" 1;"
         },
         {
+          "tag": "stch",
+          "description": "OpenType Typographic Feature (stch)",
+          "cssSnippet": "font-feature-settings: \"stch\" 1;"
+        },
+        {
           "tag": "tnum",
           "description": "Tabular Fixed-Pitch Numerals (0px telemetry jitter)",
           "cssSnippet": "font-feature-settings: \"tnum\" 1;"
+        },
+        {
+          "tag": "vatu",
+          "description": "OpenType Typographic Feature (vatu)",
+          "cssSnippet": "font-feature-settings: \"vatu\" 1;"
         },
         {
           "tag": "zero",
@@ -1752,6 +2145,26 @@
       ],
       "gposFeatures": [
         {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
+        {
+          "tag": "curs",
+          "description": "OpenType Typographic Feature (curs)",
+          "cssSnippet": "font-feature-settings: \"curs\" 1;"
+        },
+        {
+          "tag": "dist",
+          "description": "OpenType Typographic Feature (dist)",
+          "cssSnippet": "font-feature-settings: \"dist\" 1;"
+        },
+        {
           "tag": "kern",
           "description": "Optical Pairwise Kerning",
           "cssSnippet": "font-feature-settings: \"kern\" 1;"
@@ -1760,6 +2173,11 @@
           "tag": "mark",
           "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
           "cssSnippet": "font-feature-settings: \"mark\" 1;"
+        },
+        {
+          "tag": "mkmk",
+          "description": "Stacked Diacritic Mark-to-Mark Elevation (>= 110 UPM)",
+          "cssSnippet": "font-feature-settings: \"mkmk\" 1;"
         }
       ]
     },
@@ -1770,14 +2188,64 @@
       "subfamilyName": "Fineliner",
       "versionString": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "unitsPerEm": 1000,
-      "numGlyphs": 8227,
-      "mappedCodepoints": 8205,
+      "numGlyphs": 16475,
+      "mappedCodepoints": 8317,
       "wordAligned2Byte": true,
       "gsubFeatures": [
+        {
+          "tag": "aalt",
+          "description": "OpenType Typographic Feature (aalt)",
+          "cssSnippet": "font-feature-settings: \"aalt\" 1;"
+        },
+        {
+          "tag": "abvf",
+          "description": "OpenType Typographic Feature (abvf)",
+          "cssSnippet": "font-feature-settings: \"abvf\" 1;"
+        },
+        {
+          "tag": "abvs",
+          "description": "OpenType Typographic Feature (abvs)",
+          "cssSnippet": "font-feature-settings: \"abvs\" 1;"
+        },
+        {
+          "tag": "akhn",
+          "description": "OpenType Typographic Feature (akhn)",
+          "cssSnippet": "font-feature-settings: \"akhn\" 1;"
+        },
+        {
+          "tag": "blwf",
+          "description": "OpenType Typographic Feature (blwf)",
+          "cssSnippet": "font-feature-settings: \"blwf\" 1;"
+        },
+        {
+          "tag": "blws",
+          "description": "OpenType Typographic Feature (blws)",
+          "cssSnippet": "font-feature-settings: \"blws\" 1;"
+        },
+        {
+          "tag": "calt",
+          "description": "OpenType Typographic Feature (calt)",
+          "cssSnippet": "font-feature-settings: \"calt\" 1;"
+        },
+        {
+          "tag": "case",
+          "description": "OpenType Typographic Feature (case)",
+          "cssSnippet": "font-feature-settings: \"case\" 1;"
+        },
         {
           "tag": "ccmp",
           "description": "OpenType Typographic Feature (ccmp)",
           "cssSnippet": "font-feature-settings: \"ccmp\" 1;"
+        },
+        {
+          "tag": "cjct",
+          "description": "OpenType Typographic Feature (cjct)",
+          "cssSnippet": "font-feature-settings: \"cjct\" 1;"
+        },
+        {
+          "tag": "clig",
+          "description": "OpenType Typographic Feature (clig)",
+          "cssSnippet": "font-feature-settings: \"clig\" 1;"
         },
         {
           "tag": "cv05",
@@ -1815,9 +2283,114 @@
           "cssSnippet": "font-feature-settings: \"cv19\" 1;"
         },
         {
+          "tag": "dlig",
+          "description": "OpenType Typographic Feature (dlig)",
+          "cssSnippet": "font-feature-settings: \"dlig\" 1;"
+        },
+        {
+          "tag": "fin2",
+          "description": "OpenType Typographic Feature (fin2)",
+          "cssSnippet": "font-feature-settings: \"fin2\" 1;"
+        },
+        {
+          "tag": "fin3",
+          "description": "OpenType Typographic Feature (fin3)",
+          "cssSnippet": "font-feature-settings: \"fin3\" 1;"
+        },
+        {
+          "tag": "fina",
+          "description": "OpenType Typographic Feature (fina)",
+          "cssSnippet": "font-feature-settings: \"fina\" 1;"
+        },
+        {
+          "tag": "half",
+          "description": "OpenType Typographic Feature (half)",
+          "cssSnippet": "font-feature-settings: \"half\" 1;"
+        },
+        {
+          "tag": "haln",
+          "description": "OpenType Typographic Feature (haln)",
+          "cssSnippet": "font-feature-settings: \"haln\" 1;"
+        },
+        {
+          "tag": "init",
+          "description": "OpenType Typographic Feature (init)",
+          "cssSnippet": "font-feature-settings: \"init\" 1;"
+        },
+        {
           "tag": "liga",
           "description": "Standard Humanist Ligature Composition",
           "cssSnippet": "font-feature-settings: \"liga\" 1;"
+        },
+        {
+          "tag": "locl",
+          "description": "OpenType Typographic Feature (locl)",
+          "cssSnippet": "font-feature-settings: \"locl\" 1;"
+        },
+        {
+          "tag": "med2",
+          "description": "OpenType Typographic Feature (med2)",
+          "cssSnippet": "font-feature-settings: \"med2\" 1;"
+        },
+        {
+          "tag": "medi",
+          "description": "OpenType Typographic Feature (medi)",
+          "cssSnippet": "font-feature-settings: \"medi\" 1;"
+        },
+        {
+          "tag": "nukt",
+          "description": "OpenType Typographic Feature (nukt)",
+          "cssSnippet": "font-feature-settings: \"nukt\" 1;"
+        },
+        {
+          "tag": "pref",
+          "description": "OpenType Typographic Feature (pref)",
+          "cssSnippet": "font-feature-settings: \"pref\" 1;"
+        },
+        {
+          "tag": "pres",
+          "description": "OpenType Typographic Feature (pres)",
+          "cssSnippet": "font-feature-settings: \"pres\" 1;"
+        },
+        {
+          "tag": "pstf",
+          "description": "OpenType Typographic Feature (pstf)",
+          "cssSnippet": "font-feature-settings: \"pstf\" 1;"
+        },
+        {
+          "tag": "psts",
+          "description": "OpenType Typographic Feature (psts)",
+          "cssSnippet": "font-feature-settings: \"psts\" 1;"
+        },
+        {
+          "tag": "rclt",
+          "description": "OpenType Typographic Feature (rclt)",
+          "cssSnippet": "font-feature-settings: \"rclt\" 1;"
+        },
+        {
+          "tag": "rkrf",
+          "description": "OpenType Typographic Feature (rkrf)",
+          "cssSnippet": "font-feature-settings: \"rkrf\" 1;"
+        },
+        {
+          "tag": "rlig",
+          "description": "OpenType Typographic Feature (rlig)",
+          "cssSnippet": "font-feature-settings: \"rlig\" 1;"
+        },
+        {
+          "tag": "rphf",
+          "description": "OpenType Typographic Feature (rphf)",
+          "cssSnippet": "font-feature-settings: \"rphf\" 1;"
+        },
+        {
+          "tag": "salt",
+          "description": "OpenType Typographic Feature (salt)",
+          "cssSnippet": "font-feature-settings: \"salt\" 1;"
+        },
+        {
+          "tag": "ss01",
+          "description": "OpenType Typographic Feature (ss01)",
+          "cssSnippet": "font-feature-settings: \"ss01\" 1;"
         },
         {
           "tag": "ss02",
@@ -1850,9 +2423,19 @@
           "cssSnippet": "font-feature-settings: \"ss11\" 1;"
         },
         {
+          "tag": "stch",
+          "description": "OpenType Typographic Feature (stch)",
+          "cssSnippet": "font-feature-settings: \"stch\" 1;"
+        },
+        {
           "tag": "tnum",
           "description": "Tabular Fixed-Pitch Numerals (0px telemetry jitter)",
           "cssSnippet": "font-feature-settings: \"tnum\" 1;"
+        },
+        {
+          "tag": "vatu",
+          "description": "OpenType Typographic Feature (vatu)",
+          "cssSnippet": "font-feature-settings: \"vatu\" 1;"
         },
         {
           "tag": "zero",
@@ -1862,6 +2445,26 @@
       ],
       "gposFeatures": [
         {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
+        {
+          "tag": "curs",
+          "description": "OpenType Typographic Feature (curs)",
+          "cssSnippet": "font-feature-settings: \"curs\" 1;"
+        },
+        {
+          "tag": "dist",
+          "description": "OpenType Typographic Feature (dist)",
+          "cssSnippet": "font-feature-settings: \"dist\" 1;"
+        },
+        {
           "tag": "kern",
           "description": "Optical Pairwise Kerning",
           "cssSnippet": "font-feature-settings: \"kern\" 1;"
@@ -1870,6 +2473,11 @@
           "tag": "mark",
           "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
           "cssSnippet": "font-feature-settings: \"mark\" 1;"
+        },
+        {
+          "tag": "mkmk",
+          "description": "Stacked Diacritic Mark-to-Mark Elevation (>= 110 UPM)",
+          "cssSnippet": "font-feature-settings: \"mkmk\" 1;"
         }
       ]
     },
@@ -1967,6 +2575,16 @@
       ],
       "gposFeatures": [
         {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
+        {
           "tag": "kern",
           "description": "Optical Pairwise Kerning",
           "cssSnippet": "font-feature-settings: \"kern\" 1;"
@@ -1975,6 +2593,11 @@
           "tag": "mark",
           "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
           "cssSnippet": "font-feature-settings: \"mark\" 1;"
+        },
+        {
+          "tag": "mkmk",
+          "description": "Stacked Diacritic Mark-to-Mark Elevation (>= 110 UPM)",
+          "cssSnippet": "font-feature-settings: \"mkmk\" 1;"
         }
       ]
     },
@@ -2087,6 +2710,16 @@
       ],
       "gposFeatures": [
         {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
+        {
           "tag": "mark",
           "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
           "cssSnippet": "font-feature-settings: \"mark\" 1;"
@@ -2145,9 +2778,34 @@
           "cssSnippet": "font-feature-settings: \"cv19\" 1;"
         },
         {
+          "tag": "fina",
+          "description": "OpenType Typographic Feature (fina)",
+          "cssSnippet": "font-feature-settings: \"fina\" 1;"
+        },
+        {
+          "tag": "init",
+          "description": "OpenType Typographic Feature (init)",
+          "cssSnippet": "font-feature-settings: \"init\" 1;"
+        },
+        {
+          "tag": "isol",
+          "description": "OpenType Typographic Feature (isol)",
+          "cssSnippet": "font-feature-settings: \"isol\" 1;"
+        },
+        {
           "tag": "liga",
           "description": "Standard Humanist Ligature Composition",
           "cssSnippet": "font-feature-settings: \"liga\" 1;"
+        },
+        {
+          "tag": "medi",
+          "description": "OpenType Typographic Feature (medi)",
+          "cssSnippet": "font-feature-settings: \"medi\" 1;"
+        },
+        {
+          "tag": "rlig",
+          "description": "OpenType Typographic Feature (rlig)",
+          "cssSnippet": "font-feature-settings: \"rlig\" 1;"
         },
         {
           "tag": "ss02",
@@ -2192,9 +2850,29 @@
       ],
       "gposFeatures": [
         {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
+        {
           "tag": "kern",
           "description": "Optical Pairwise Kerning",
           "cssSnippet": "font-feature-settings: \"kern\" 1;"
+        },
+        {
+          "tag": "mark",
+          "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
+          "cssSnippet": "font-feature-settings: \"mark\" 1;"
+        },
+        {
+          "tag": "mkmk",
+          "description": "Stacked Diacritic Mark-to-Mark Elevation (>= 110 UPM)",
+          "cssSnippet": "font-feature-settings: \"mkmk\" 1;"
         }
       ]
     },
@@ -2245,9 +2923,34 @@
           "cssSnippet": "font-feature-settings: \"cv19\" 1;"
         },
         {
+          "tag": "fina",
+          "description": "OpenType Typographic Feature (fina)",
+          "cssSnippet": "font-feature-settings: \"fina\" 1;"
+        },
+        {
+          "tag": "init",
+          "description": "OpenType Typographic Feature (init)",
+          "cssSnippet": "font-feature-settings: \"init\" 1;"
+        },
+        {
+          "tag": "isol",
+          "description": "OpenType Typographic Feature (isol)",
+          "cssSnippet": "font-feature-settings: \"isol\" 1;"
+        },
+        {
           "tag": "liga",
           "description": "Standard Humanist Ligature Composition",
           "cssSnippet": "font-feature-settings: \"liga\" 1;"
+        },
+        {
+          "tag": "medi",
+          "description": "OpenType Typographic Feature (medi)",
+          "cssSnippet": "font-feature-settings: \"medi\" 1;"
+        },
+        {
+          "tag": "rlig",
+          "description": "OpenType Typographic Feature (rlig)",
+          "cssSnippet": "font-feature-settings: \"rlig\" 1;"
         },
         {
           "tag": "ss02",
@@ -2292,9 +2995,29 @@
       ],
       "gposFeatures": [
         {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
+        {
           "tag": "kern",
           "description": "Optical Pairwise Kerning",
           "cssSnippet": "font-feature-settings: \"kern\" 1;"
+        },
+        {
+          "tag": "mark",
+          "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",
+          "cssSnippet": "font-feature-settings: \"mark\" 1;"
+        },
+        {
+          "tag": "mkmk",
+          "description": "Stacked Diacritic Mark-to-Mark Elevation (>= 110 UPM)",
+          "cssSnippet": "font-feature-settings: \"mkmk\" 1;"
         }
       ]
     },
@@ -2361,6 +3084,16 @@
         }
       ],
       "gposFeatures": [
+        {
+          "tag": "abvm",
+          "description": "OpenType Typographic Feature (abvm)",
+          "cssSnippet": "font-feature-settings: \"abvm\" 1;"
+        },
+        {
+          "tag": "blwm",
+          "description": "OpenType Typographic Feature (blwm)",
+          "cssSnippet": "font-feature-settings: \"blwm\" 1;"
+        },
         {
           "tag": "mark",
           "description": "Pan-Tribal & Salishan Combining Mark-to-Base Positioning",

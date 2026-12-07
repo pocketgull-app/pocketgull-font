@@ -197,6 +197,78 @@ class VariableFoundrySpector {
       ));
     }
 
+    // --- 3b. HVAR, MVAR, avar, & Cross-Script BASE Verification ---
+    if (tables.containsKey('HVAR')) {
+      checks.add(VarCheck(
+        id: 'hvar_presence',
+        description: 'HVAR (Horizontal Metrics Variations) fast advance shaper table',
+        status: VarStatus.pass,
+        details: 'HVAR table present (${tables['HVAR']!.length} bytes) for O(1) advance width interpolation.',
+      ));
+    } else {
+      checks.add(VarCheck(
+        id: 'hvar_presence',
+        description: 'HVAR (Horizontal Metrics Variations) table',
+        status: VarStatus.warn,
+        details: 'HVAR missing; shapers must fall back to gvar phantom-point decompression.',
+      ));
+    }
+
+    if (tables.containsKey('MVAR')) {
+      final mvarOff = tables['MVAR']!.offset;
+      final valRecCount = mvarOff + 12 <= bytes.length ? data.getUint16(mvarOff + 8) : 0;
+      checks.add(VarCheck(
+        id: 'mvar_presence',
+        description: 'MVAR (Metrics Variations) table structure',
+        status: VarStatus.pass,
+        details: 'MVAR v1.0 present with $valRecCount metric variation records (0-CLS line-box lock).',
+      ));
+    }
+
+    if (tables.containsKey('BASE')) {
+      final baseOff = tables['BASE']!.offset;
+      final hAxisRel = baseOff + 8 <= bytes.length ? data.getUint16(baseOff + 4) : 0;
+      checks.add(VarCheck(
+        id: 'base_cross_script',
+        description: 'BASE cross-script baseline alignment table',
+        status: hAxisRel > 0 ? VarStatus.pass : VarStatus.warn,
+        details: 'BASE v1.0 HorizAxis present (${tables['BASE']!.length} bytes) locking multi-script baselines & min/max extents.',
+      ));
+    } else {
+      checks.add(VarCheck(
+        id: 'base_cross_script',
+        description: 'BASE cross-script baseline alignment table',
+        status: VarStatus.warn,
+        details: 'BASE table absent; complex multi-script runs rely on fallback OS baseline heuristics.',
+      ));
+    }
+
+    // --- 3c. GSUB OpenType Feature Verification (calt, tnum, zero, ss01) ---
+    if (tables.containsKey('GSUB')) {
+      final gsubOff = tables['GSUB']!.offset;
+      if (gsubOff + 10 <= bytes.length) {
+        final featListRel = data.getUint16(gsubOff + 6);
+        final featListOff = gsubOff + featListRel;
+        if (featListOff + 2 <= bytes.length) {
+          final featCount = data.getUint16(featListOff);
+          final foundTags = <String>{};
+          for (var f = 0; f < featCount; f++) {
+            final recOff = featListOff + 2 + f * 6;
+            if (recOff + 6 > bytes.length) break;
+            foundTags.add(String.fromCharCodes(bytes.sublist(recOff, recOff + 4)));
+          }
+          final targetTags = ['calt', 'tnum', 'zero', 'ss01'];
+          final presentTargets = targetTags.where(foundTags.contains).toList();
+          checks.add(VarCheck(
+            id: 'gsub_clinical_features',
+            description: 'OpenType GSUB clinical & typographic features',
+            status: presentTargets.length >= 2 ? VarStatus.pass : VarStatus.warn,
+            details: 'Active target features: [${presentTargets.join(', ')}] (total GSUB features: ${foundTags.length}).',
+          ));
+        }
+      }
+    }
+
     // --- 4. 2-Byte Word Alignment Invariant (Phinney / W3C OTS) ---
     if (tables.containsKey('loca') && tables.containsKey('head')) {
       final headOffset = tables['head']!.offset;

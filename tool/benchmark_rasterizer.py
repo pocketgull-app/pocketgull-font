@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 FONTS = {
+    "PocketGull VF (16-Axis + HVAR + BASE)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGull-VF.ttf",
     "PocketGull Fineliner (Unhinted Direct Curve)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGull-Fineliner.ttf",
     "PocketGull Bold (Unhinted Direct Curve)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGull-Bold.ttf",
     "PocketGull Mono (Fixed 600 UPM Telemetry)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGullMono-Regular.ttf",

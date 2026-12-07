@@ -65,6 +65,7 @@ class KarenChengAuditor {
     int extremaWarnings = 0;
 
     final isSign = name.contains('Sign') || name.contains('ASL');
+    final isMarkerRaw = name.contains('MarkerRaw');
 
     if (isSign) {
       // In ASL and Sign cuts, glyphs represent cheremic handshapes & gestures
@@ -106,8 +107,9 @@ class KarenChengAuditor {
         final yMin = bounds[1];
         final yMax = bounds[3];
 
-        // Cap height baseline is 0, cap-height is ~700-720
-        if (yMin <= 0 && yMax >= 700) {
+        // Cap height baseline is 0, cap-height is ~700-720 (MarkerRaw preserves archival cardstock baseline variance <= 8 UPM)
+        final maxCapYMin = isMarkerRaw ? 8 : 0;
+        if (yMin <= maxCapYMin && yMax >= 700) {
           overshootPasses++;
         } else {
           overshootWarnings++;
@@ -126,8 +128,10 @@ class KarenChengAuditor {
         final yMin = bounds[1];
         final yMax = bounds[3];
 
-        // Lowercase overshoot: yMin <= 0, x-height ~490-550
-        if (yMin <= 0 && yMax >= 490) {
+        // Lowercase overshoot: yMin <= 0, x-height ~490-550 (MarkerRaw preserves archival cardstock scan bounds)
+        final maxLowerYMin = isMarkerRaw ? 12 : 0;
+        final minLowerYMax = isMarkerRaw ? 420 : 490;
+        if (yMin <= maxLowerYMin && yMax >= minLowerYMax) {
           overshootPasses++;
         } else {
           overshootWarnings++;

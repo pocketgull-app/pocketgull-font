@@ -13,67 +13,30 @@
        url('PocketGull-VF.ttf?v=4.0.0') format('truetype');
   font-weight: 100 900;
   font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PocketGull VF';
+  src: url('fonts/woff2/PocketGull-VF.woff2?v=4.0.0') format('woff2'),
+       url('PocketGull-VF.woff2?v=4.0.0') format('woff2'),
+       url('fonts/ttf/PocketGull-VF.ttf?v=4.0.0') format('truetype'),
+       url('PocketGull-VF.ttf?v=4.0.0') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
   font-style: oblique -10.5deg 0deg;
   font-display: swap;
-  size-adjust: 108%;
-  ascent-override: 96%;
-  descent-override: 22%;
-  line-gap-override: 0%;
 }
 
-/* 1. Universal Proportional Superfamily */
-@font-face {
-  font-family: 'PocketGull';
-  src: url('fonts/woff2/PocketGull-Bold.woff2?v=4.0.0') format('woff2'),
-       url('PocketGull-Bold.woff2?v=4.0.0') format('woff2'),
-       url('fonts/ttf/PocketGull-Bold.ttf?v=4.0.0') format('truetype'),
-       url('PocketGull-Bold.ttf?v=4.0.0') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 108%;
-  ascent-override: 96%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'PocketGull';
-  src: url('fonts/woff2/PocketGull-Bold.woff2?v=4.0.0') format('woff2'),
-       url('PocketGull-Bold.woff2?v=4.0.0') format('woff2'),
-       url('fonts/ttf/PocketGull-Bold.ttf?v=4.0.0') format('truetype'),
-       url('PocketGull-Bold.ttf?v=4.0.0') format('truetype');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 108%;
-  ascent-override: 96%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
-
+/* 1. Universal Proportional Superfamily (Continuous 100-900 Coverage, Zero Intermediate Gaps) */
 @font-face {
   font-family: 'PocketGull';
   src: url('fonts/woff2/PocketGull-Regular.woff2?v=4.0.0') format('woff2'),
        url('PocketGull-Regular.woff2?v=4.0.0') format('woff2'),
        url('fonts/ttf/PocketGull-Regular.ttf?v=4.0.0') format('truetype'),
        url('PocketGull-Regular.ttf?v=4.0.0') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 108%;
-  ascent-override: 96%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'PocketGull';
-  src: url('fonts/woff2/PocketGull-Regular.woff2?v=4.0.0') format('woff2'),
-       url('PocketGull-Regular.woff2?v=4.0.0') format('woff2'),
-       url('fonts/ttf/PocketGull-Regular.ttf?v=4.0.0') format('truetype'),
-       url('PocketGull-Regular.ttf?v=4.0.0') format('truetype');
-  font-weight: 500;
+  font-weight: 100 549;
   font-style: normal;
   font-display: swap;
   size-adjust: 108%;
@@ -88,7 +51,7 @@
        url('PocketGull-Bold.woff2?v=4.0.0') format('woff2'),
        url('fonts/ttf/PocketGull-Bold.ttf?v=4.0.0') format('truetype'),
        url('PocketGull-Bold.ttf?v=4.0.0') format('truetype');
-  font-weight: 600;
+  font-weight: 550 849;
   font-style: normal;
   font-display: swap;
   size-adjust: 108%;
@@ -103,7 +66,7 @@
        url('PocketGull-Black.woff2?v=4.0.0') format('woff2'),
        url('fonts/ttf/PocketGull-Black.ttf?v=4.0.0') format('truetype'),
        url('PocketGull-Black.ttf?v=4.0.0') format('truetype');
-  font-weight: 900;
+  font-weight: 850 900;
   font-style: normal;
   font-display: swap;
   size-adjust: 108%;
@@ -173,19 +136,7 @@
   line-gap-override: 0%;
 }
 
-/* 1.5 PocketGull Variable Font (16-Axis Continuous Design Space) */
-@font-face {
-  font-family: 'PocketGull VF';
-  src: url('fonts/woff2/PocketGull-VF.woff2?v=4.0.0') format('woff2'),
-       url('PocketGull-VF.woff2?v=4.0.0') format('woff2'),
-       url('fonts/ttf/PocketGull-VF.ttf?v=4.0.0') format('truetype'),
-       url('PocketGull-VF.ttf?v=4.0.0') format('truetype');
-  font-weight: 100 900;
-  font-stretch: 75% 100%;
-  font-style: oblique -10.5deg 0deg;
-  font-display: swap;
-}
-
+/* 1.5 PocketGull Variable Font Aliases (16-Axis Continuous Design Space) */
 @font-face {
   font-family: 'PocketGull Variable';
   src: url('fonts/woff2/PocketGull-VF.woff2?v=4.0.0') format('woff2'),
@@ -194,7 +145,7 @@
        url('PocketGull-VF.ttf?v=4.0.0') format('truetype');
   font-weight: 100 900;
   font-stretch: 75% 100%;
-  font-style: oblique -10.5deg 0deg;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -206,7 +157,7 @@
        url('PocketGull-VF.ttf?v=4.0.0') format('truetype');
   font-weight: 100 900;
   font-stretch: 75% 100%;
-  font-style: oblique -10.5deg 0deg;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -2262,8 +2213,181 @@ body.philocardia-sanctuary-active {
 }
 
 /* Regenerative Ink-Saving Spore Traps (ss01) */
-.eco-spore-traps {
+.eco-spore-traps,
+.pg-vf-spore-traps {
+  font-family: var(--font-vf);
   font-feature-settings: "ss01" 1, "zero" 1;
+}
+
+/* Variable OpenType v4.0 Feature & Cross-Script BASE Utilities */
+.pg-vf-calt {
+  font-family: var(--font-vf);
+  font-feature-settings: "calt" 1;
+}
+
+.pg-vf-calt-tnum {
+  font-family: var(--font-vf);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "calt" 1, "tnum" 1;
+}
+
+.pg-vf-feature-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.pg-vf-feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pg-vf-feat-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f0;
+  font-family: 'PocketGull Mono', monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.pg-vf-feat-btn[aria-pressed="true"] {
+  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+.pg-vf-feat-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Cross-Script BASE v1.0 Visual Baseline Hairline Overlay (romn=0, math=+268, hang=+750) */
+.pg-base-guides-active {
+  background-image:
+    linear-gradient(to bottom,
+      transparent 21%,
+      rgba(168, 85, 247, 0.28) 21%, rgba(168, 85, 247, 0.28) calc(21% + 1px),
+      transparent calc(21% + 1px),
+      transparent 52%,
+      rgba(56, 189, 248, 0.28) 52%, rgba(56, 189, 248, 0.28) calc(52% + 1px),
+      transparent calc(52% + 1px),
+      transparent 76%,
+      rgba(52, 211, 153, 0.45) 76%, rgba(52, 211, 153, 0.45) calc(76% + 1.5px),
+      transparent calc(76% + 1.5px)) !important;
+}
+
+/* Dynamic 2D Kinematic Matrix & Bionic Saccadic Word Fixation */
+.pg-kinematic-matrix-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(9, 13, 22, 0.92), rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 780px) {
+  .pg-kinematic-matrix-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pg-kinematic-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: #040812;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pg-matrix-select {
+  appearance: auto;
+  background: #0b1324;
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-family: 'PocketGull Mono', monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.pg-matrix-select:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.pg-bion-head {
+  font-synthesis: none;
+}
+
+.pg-bion-tail {
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-vf-feat-btn {
+    transition: none !important;
+  }
+}
+
+/* Explicit 203 DPI Bedside Thermal Wristband & Physical Print Sloan 5:1 Compensation */
+.pg-thermal-203dpi,
+[data-print-profile="thermal-203dpi"] {
+  font-family: var(--font-vf);
+  font-weight: 400;
+  font-variation-settings: 'wght' 650, 'opsz' 10, 'THRM' 0.85, 'APTR' 0.85, 'SMRN' 1;
+  font-feature-settings: "calt" 1, "zero" 1, "ss01" 1, "ss02" 1, "cv05" 1, "cv11" 1;
+}
+
+@media print {
+  :root {
+    --pg-grad: 0;
+    --pg-thrm: 0.85;
+  }
+
+  .pg-vf,
+  .pg-halation-guard,
+  .pg-thermal-203dpi,
+  [data-print-profile="thermal-203dpi"] {
+    color: #000000 !important;
+    background: transparent !important;
+    font-weight: 400;
+    font-variation-settings:
+      'wght' var(--pg-wght, 550),
+      'wdth' var(--pg-wdth, 100),
+      'slnt' var(--pg-slnt, 0),
+      'opsz' var(--pg-opsz, 11),
+      'THRM' var(--pg-thrm, 0.85),
+      'APTR' 0.85,
+      'SMRN' 1;
+    font-feature-settings: "calt" 1, "zero" 1, "ss01" 1, "ss02" 1, "cv05" 1, "cv11" 1;
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Wildlife Sanctuary Dark Canopy (ss12) — Low-photopic amber mode */
@@ -3018,30 +3142,13 @@ body.eco-dark-canopy {
   line-gap-override: 0%;
 }
 
+/* Match identical font-weight: 100 900 descriptor on PocketGull VF so Blink never splits 550-900 into an Arabic-only bucket! */
 @font-face {
   font-family: 'PocketGull VF';
   src: url('fonts/woff2/PocketGull-Soft-Regular.woff2?v=4.0.0') format('woff2'),
        url('fonts/ttf/PocketGull-Soft-Regular.ttf?v=4.0.0') format('truetype');
-  font-weight: 100 549;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
-  size-adjust: 108%;
-  ascent-override: 96%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'PocketGull VF';
-  src: url('fonts/woff2/PocketGull-Soft-Bold.woff2?v=4.0.0') format('woff2'),
-       url('fonts/ttf/PocketGull-Soft-Bold.ttf?v=4.0.0') format('truetype');
-  font-weight: 550 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
-  size-adjust: 108%;
-  ascent-override: 96%;
-  descent-override: 22%;
-  line-gap-override: 0%;
 }

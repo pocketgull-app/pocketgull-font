@@ -93,6 +93,7 @@
   </script>
   <script src="js/sinus_telemetry_engine.js?v=4.0.0" defer></script>
   <script src="js/binary_gvar_inspector.js?v=4.0.0" defer></script>
+  <script src="js/vf_opentype_controls.js?v=4.0.0" defer></script>
   <style>
     /* Critical Above-the-Fold Optotypes (Zero-Render-Blocking Initial Paint) */
     @font-face {
@@ -1223,6 +1224,13 @@
       }
     }
 
+    @media (max-width: 1024px) {
+      .btn-nav-shop,
+      .theme-toggle-btn {
+        display: none;
+      }
+    }
+
     /* Clean Top Navbar Dropdown */
     .nav-dropdown {
       position: relative;
@@ -1377,6 +1385,13 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1440px) {
+      .nav-links > .nav-link {
+        display: none;
+      }
     }
 
     .theme-toggle-btn {
@@ -1399,6 +1414,7 @@
     }
 
     .btn-nav-dl {
+      white-space: nowrap;
       background: var(--cyan);
       color: #000 !important;
       font-family: 'PocketGull Bold';
@@ -2471,12 +2487,18 @@
       line-height: 1.15;
     }
 
-    /* Architectural Pillars */
+    /* Architectural Pillars (1-col mobile, 3x3 balanced grid on desktop) */
     .pillar-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1fr;
       gap: 16px;
       margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .pillar-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .pillar-item {
@@ -2566,6 +2588,7 @@
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 16px;
+      min-width: 0;
     }
 
     .cli-label {
@@ -2583,6 +2606,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       background: var(--terminal-bg);
       border: 1px solid var(--card-border);
       border-radius: 6px;
@@ -2590,9 +2614,19 @@
       font-family: 'PocketGull Mono';
       font-size: 12px;
       color: #38bdf8;
+      min-width: 0;
+    }
+
+    .cli-cmd-box code {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .cli-copy-btn {
+      flex-shrink: 0;
       background: var(--btn-bg-subtle);
       border: 1px solid var(--btn-border-subtle);
       color: var(--text-main);
@@ -2626,6 +2660,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      min-width: 0;
     }
 
     .dl-card.highlight {
@@ -2750,13 +2785,15 @@
 
     .dl-btn-row {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
     .dl-btn {
-      flex: 1;
+      flex: 1 1 96px;
       text-align: center;
-      padding: 9px 12px;
+      padding: 9px 10px;
+      box-sizing: border-box;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
@@ -5000,6 +5037,7 @@
           <a href="#scripts" data-onclick="toggleStudioDrawer('scripts', true)">🌐 Universal World Scripts (SMoE)</a>
           <a href="#ecological" data-onclick="toggleStudioDrawer('ecological', true)">🌿 Eco &amp; Battery Calculator</a>
           <a href="#raster-benchmark" data-onclick="toggleStudioDrawer('raster-benchmark', true)">⚡ 30.8× Speed Benchmark</a>
+          <a href="#themeToggleBtn" id="navMenuThemeToggle">◐ Switch Theme (Dark / Washi / Light)</a>
         </div>
       </div>
       <a href="#docDrillPanel" data-onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')" class="nav-link" style="color: var(--cyan); font-weight: 600;" title="Evidence-Backed Socratic Tutor">🔬 Doc Drill</a>
@@ -5258,14 +5296,84 @@
         <small>Continuous OpenType interpolation across the 1000 UPM em-square</small>
       </h2>
 
+      <!-- Interactive 2D Kinematic Design-Space Matrix & Live Continuum Orbit -->
+      <div id="vfKinematicMatrixPanel" class="pg-kinematic-matrix-panel" role="region" aria-label="2D Kinematic Typography Design Space Matrix">
+        <div>
+          <canvas id="vfKinematicPad" class="pg-kinematic-canvas" width="356" height="192" aria-label="Drag crosshair to interpolate selected X and Y OpenType variation axes simultaneously"></canvas>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #38bdf8;">Kinematic 2D Design-Space Matrix (240 Axis Pairs)</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Choose an orthogonal X &times; Y lens or pair any two of the 16 OpenType axes below.</div>
+            </div>
+            <button type="button" id="vfOrbitToggleBtn" class="pg-vf-feat-btn" aria-pressed="false" style="border-color: #38bdf8; color: #7dd3fc; padding: 7px 13px;">&#9654; Live Kinematic Orbit</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+            <span style="font-size: 11px; font-family: 'PocketGull Mono', monospace; color: var(--text-muted); margin-right: 2px;">Lenses:</span>
+            <button type="button" class="pg-vf-feat-btn vf-matrix-lens-btn" data-lens="geararts" aria-pressed="true">GearArts (CHIS &times; SOFT)</button>
+            <button type="button" class="pg-vf-feat-btn vf-matrix-lens-btn" data-lens="frutiger" aria-pressed="false">Frutiger (wght &times; wdth)</button>
+            <button type="button" class="pg-vf-feat-btn vf-matrix-lens-btn" data-lens="optics" aria-pressed="false">Clinical Optics (opsz &times; THRM)</button>
+            <button type="button" class="pg-vf-feat-btn vf-matrix-lens-btn" data-lens="neuro" aria-pressed="false">Neuro-Reading (BOUM &times; BION)</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <label for="vfMatrixSelectX" style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-family: 'PocketGull Mono', monospace; color: #38bdf8;">
+              <span>X-Axis:</span>
+              <select id="vfMatrixSelectX" class="pg-matrix-select" aria-label="Matrix Horizontal X Axis">
+                <option value="wght">wght &bull; Weight (100&ndash;900)</option>
+                <option value="wdth">wdth &bull; Width (75&ndash;100%)</option>
+                <option value="slnt">slnt &bull; Slant (-10.5&ndash;0&deg;)</option>
+                <option value="opsz">opsz &bull; Optical Size (6&ndash;72pt)</option>
+                <option value="SOFT">SOFT &bull; Felt Cushion (0&ndash;1)</option>
+                <option value="HLNG">HLNG &bull; Healing Tone (0&ndash;1)</option>
+                <option value="APTR">APTR &bull; Sloan Aperture (0&ndash;1)</option>
+                <option value="SMRN">SMRN &bull; ISMP Safety (0&ndash;1)</option>
+                <option value="THRM">THRM &bull; Thermal Inset (0&ndash;1)</option>
+                <option value="BION">BION &bull; Bionic Fixation (0&ndash;1)</option>
+                <option value="GRAV">GRAV &bull; Dyslexia Gravity (0&ndash;1)</option>
+                <option value="BOUM">BOUM &bull; Bouma Margin (0&ndash;1)</option>
+                <option value="CHIS" selected>CHIS &bull; Chisel Nib (0&ndash;45&deg;)</option>
+                <option value="NUQT">NUQT &bull; Arabic Nuqta (0&ndash;1)</option>
+                <option value="INUK">INUK &bull; Inuktitut Apex (0&ndash;1)</option>
+                <option value="BRLS">BRLS &bull; Braille Dome (40&ndash;96)</option>
+              </select>
+            </label>
+            <label for="vfMatrixSelectY" style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-family: 'PocketGull Mono', monospace; color: #fbbf24;">
+              <span>Y-Axis:</span>
+              <select id="vfMatrixSelectY" class="pg-matrix-select" aria-label="Matrix Vertical Y Axis">
+                <option value="wght">wght &bull; Weight (100&ndash;900)</option>
+                <option value="wdth">wdth &bull; Width (75&ndash;100%)</option>
+                <option value="slnt">slnt &bull; Slant (-10.5&ndash;0&deg;)</option>
+                <option value="opsz">opsz &bull; Optical Size (6&ndash;72pt)</option>
+                <option value="SOFT" selected>SOFT &bull; Felt Cushion (0&ndash;1)</option>
+                <option value="HLNG">HLNG &bull; Healing Tone (0&ndash;1)</option>
+                <option value="APTR">APTR &bull; Sloan Aperture (0&ndash;1)</option>
+                <option value="SMRN">SMRN &bull; ISMP Safety (0&ndash;1)</option>
+                <option value="THRM">THRM &bull; Thermal Inset (0&ndash;1)</option>
+                <option value="BION">BION &bull; Bionic Fixation (0&ndash;1)</option>
+                <option value="GRAV">GRAV &bull; Dyslexia Gravity (0&ndash;1)</option>
+                <option value="BOUM">BOUM &bull; Bouma Margin (0&ndash;1)</option>
+                <option value="CHIS">CHIS &bull; Chisel Nib (0&ndash;45&deg;)</option>
+                <option value="NUQT">NUQT &bull; Arabic Nuqta (0&ndash;1)</option>
+                <option value="INUK">INUK &bull; Inuktitut Apex (0&ndash;1)</option>
+                <option value="BRLS">BRLS &bull; Braille Dome (40&ndash;96)</option>
+              </select>
+            </label>
+          </div>
+          <div id="vfMatrixCoordReadout" style="font-family: 'PocketGull Mono', monospace; font-size: 11px; color: #fbbf24; background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.22); border-radius: 6px; padding: 6px 10px;">
+            GearArts Studio [X: CHIS 0&deg; &bull; Y: SOFT 0.00] &bull; Drag pad or click Live Kinematic Orbit
+          </div>
+        </div>
+      </div>
+
             <!-- Style Presets (16-Axis Studio & Healing Presets) -->
       <div id="vfPresetControls" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; justify-content: flex-start;">
-        <button type="button" class="preset-pill active" data-preset="healing">🌿 Happy &amp; Healing Sanctuary</button>
+        <button type="button" class="preset-pill" data-preset="healing">🌿 Happy &amp; Healing Sanctuary</button>
         <button type="button" class="preset-pill" data-preset="heading_home">🌱 Heading Home (72 bpm)</button>
         <button type="button" class="preset-pill" data-preset="philocardia">💚 The Healer Font (Heart 'i's)</button>
         <button type="button" class="preset-pill" data-preset="hairline">Hairline 100</button>
         <button type="button" class="preset-pill" data-preset="thin">Thin 200</button>
-        <button type="button" class="preset-pill" data-preset="fineliner">Fineliner 400</button>
+        <button type="button" class="preset-pill active" data-preset="fineliner">Fineliner 400</button>
         <button type="button" class="preset-pill" data-preset="regular">Regular 500</button>
         <button type="button" class="preset-pill" data-preset="bold">Bold 700</button>
         <button type="button" class="preset-pill" data-preset="chiseltip">Chiseltip 900</button>
@@ -5441,7 +5549,7 @@
       <div style="background: var(--surface-inner); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; text-align: left;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
           <span style="font-size: 12px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em;">Interactive Specimen</span>
-          <span id="vf-playground-readout" style="font-family: 'PocketGull Mono'; font-size: 11px; color: #34d399; background: rgba(52, 211, 153, 0.1); padding: 3px 8px; border-radius: 4px;">font-variation-settings: 'wght' 600, 'wdth' 100, 'slnt' 0, 'opsz' 36</span>
+          <span id="vf-playground-readout" style="font-family: 'PocketGull Mono'; font-size: 11px; color: #34d399; background: rgba(52, 211, 153, 0.1); padding: 3px 8px; border-radius: 4px;">font-variation-settings: 'wght' 400, 'wdth' 100, 'slnt' 0, 'opsz' 36</span>
         </div>
                 <!-- Quick Domain Sample Text Chips -->
         <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center;">
@@ -5454,12 +5562,24 @@
           <button type="button" class="vf-chip vf-chip-blue" data-onclick="setVfSample('inuktitut')">ᐃ Inuktitut Syllabics</button>
           <button type="button" class="vf-chip vf-chip-amber" data-onclick="setVfSample('arabic')">نقطة Arabic Nuqta</button>
         </div>
-        <div id="vf-playground-text" contenteditable="true" spellcheck="false" style="font-family: var(--font-vf-family, 'PocketGull VF'); font-size: 36px; line-height: 1.3; color: var(--sample-text); font-variation-settings: 'wght' 600, 'wdth' 100, 'slnt' 0, 'opsz' 36; padding: 20px; background: var(--surface-inner); border-radius: 8px; border: 1px dashed var(--card-border); outline: none; min-height: 80px; text-align: left;">
+        <div id="vf-playground-text" contenteditable="true" spellcheck="false" style="font-family: var(--font-vf-family, 'PocketGull VF'); font-size: 36px; line-height: 1.3; color: var(--sample-text); font-variation-settings: 'wght' 400, 'wdth' 100, 'slnt' 0, 'opsz' 36; padding: 20px; background: var(--surface-inner); border-radius: 8px; border: 1px dashed var(--card-border); outline: none; min-height: 80px; text-align: left;">
           Vitals Restored: Peaceful Sinus Rhythm 72 bpm • Amoxicillin 500 mg Completed • BP 120/80 mmHg
         </div>
         <div style="margin-top: 10px; font-size: 11px; color: var(--text-muted); font-family: 'PocketGull Mono'; display: flex; justify-content: space-between;">
           <span>Type anywhere above to test variable interpolation across the 1000 UPM em-square.</span>
           <span style="color: var(--sky-accent, #38bdf8);">Variable OpenType Engine</span>
+        </div>
+
+        <!-- Live v4.0 OpenType GSUB (calt, tnum, ss01) & Cross-Script BASE / Zero-CLS MVAR Bar -->
+        <div id="vfOpentypeFeatureBar" class="pg-vf-feature-bar" role="region" aria-label="Variable Font OpenType Features and Cross-Script Baseline Controls">
+          <div class="pg-vf-feature-pills">
+            <span style="font-size: 11px; color: var(--text-muted); font-family: 'PocketGull Mono', monospace; margin-right: 2px;">OpenType &amp; BASE:</span>
+            <button type="button" id="vfFeatCalt" class="pg-vf-feat-btn" aria-pressed="true" title="Contextual Alternates: promotes 0 to slashed zero inside clinical dosages &amp; ratios">calt Dosage 0̸</button>
+            <button type="button" id="vfFeatTnum" class="pg-vf-feat-btn" aria-pressed="false" title="Composes calt + tnum into 600 UPM tabular slashed numerals">tnum 600 UPM</button>
+            <button type="button" id="vfFeatSs01" class="pg-vf-feat-btn" aria-pressed="false" title="Regenerative Ink-Saving Spore Traps (22 interior stem cavities, 0.00px reflow)">ss01 Spore Traps</button>
+            <button type="button" id="vfFeatBase" class="pg-vf-feat-btn" aria-pressed="false" title="Overlay OpenType BASE v1.0 multi-script baselines (hang 750, math 268, romn 0)">BASE Multi-Script</button>
+          </div>
+          <span id="vf-feature-readout" style="font-family: 'PocketGull Mono', monospace; font-size: 11px; color: #34d399;">font-feature-settings: "calt" 1, "tnum" 0, "ss01" 0 • ss01 Δw: 0.00px</span>
         </div>
 
         <!-- Live Binary loca + glyf + gvar Delta-Vector Telemetry Drawer -->
@@ -5472,6 +5592,8 @@
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center;">
               <span style="font-size: 11px; color: var(--text-muted); font-family: 'PocketGull Mono', monospace; margin-right: 4px;">Inspect Binary Glyph:</span>
               <button type="button" class="vf-chip vf-chip-cyan upm-inspector-glyph-btn active" data-glyph="0" data-name="zero (ISMP dosage)" aria-selected="true">0 Slashed/Base</button>
+              <button type="button" class="vf-chip vf-chip-emerald upm-inspector-glyph-btn" data-glyph="H" data-name="H (ss01 Spore Trap stem)" aria-selected="false">H Spore Trap</button>
+              <button type="button" class="vf-chip vf-chip-cyan upm-inspector-glyph-btn" data-glyph="Z" data-name="Z (cv11 ISMP Slashed Z)" aria-selected="false">Z Slashed/Base</button>
               <button type="button" class="vf-chip vf-chip-emerald upm-inspector-glyph-btn" data-glyph="e" data-name="e (aperture &amp; halation)" aria-selected="false">e Aperture</button>
               <button type="button" class="vf-chip vf-chip-emerald upm-inspector-glyph-btn" data-glyph="a" data-name="a (double-storey)" aria-selected="false">a Counter</button>
               <button type="button" class="vf-chip vf-chip-cyan upm-inspector-glyph-btn" data-glyph="l" data-name="l (ISMP curved foot)" aria-selected="false">l Curved Foot</button>
@@ -7129,7 +7251,7 @@
           </button>
         </div>
 
-        <div id="ecoComparatorText" contenteditable="true" spellcheck="false" style="font-family: 'PocketGull Fineliner'; font-size: 22px; line-height: 1.5; color: #f8fafc; padding: 18px; background: #050811; border-radius: 8px; border: 1px dashed var(--card-border); outline: none; transition: all 0.25s ease;">
+        <div id="ecoComparatorText" contenteditable="true" spellcheck="false" style="font-family: 'PocketGull VF', 'PocketGull Fineliner', sans-serif; font-size: 22px; line-height: 1.5; color: #f8fafc; padding: 18px; background: #050811; border-radius: 8px; border: 1px dashed var(--card-border); outline: none; transition: all 0.25s ease;">
           Restorative Vitals: O2 Sat 99% • Blood Pressure 120/80 mmHg • Amoxicillin 500 mg Completed • Sinus Rhythm 72 bpm
         </div>
 
@@ -8352,7 +8474,7 @@
       </h2>
 
       <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; max-width: 920px;">
-        In June 2026, Apple published <a href="https://www.swift.org/blog/migrating-truetype-hinting-to-swift/" target="_blank" style="color: var(--cyan); text-decoration: underline;"><em>Migrating the TrueType Hinting Interpreter to Swift</em></a>, documenting how they rewrote their 30-year-old C bytecode interpreter in memory-safe Swift to mitigate security-critical font parser attack surfaces, achieving a 13% speedup. <strong>PocketGull takes a fundamentally faster and safer architectural path: eliminating the bytecode virtual machine entirely.</strong>
+        In June 2026, Apple published <a href="https://www.swift.org/blog/migrating-truetype-hinting-to-swift/" target="_blank" style="color: var(--cyan); text-decoration: underline;"><em>Migrating the TrueType Hinting Interpreter to Swift</em></a>, documenting how they rewrote their 30-year-old C bytecode interpreter in memory-safe Swift to mitigate security-critical font parser attack surfaces, achieving a 13% speedup. <strong>PocketGull takes a fundamentally faster and safer architectural path: shipping clean direct quadratic contours with zero TrueType bytecode tables (<code>fpgm</code>/<code>prep</code>/<code>glyf</code> instructions).</strong> While modern browsers (Chromium/Skia, DirectWrite, FreeType v40) already ignore or heavily restrict legacy delta-hinting on high-DPI displays (<code>GASP_SYMMETRIC_SMOOTHING</code>), PocketGull's throughput advantage comes from simpler quadratic contour point counts and zero <code>gasp</code>/hint-grid snapping overhead—while completely eliminating the bytecode VM parser attack surface.
       </p>
 
       <!-- 3 Key Metric Cards -->
@@ -8520,6 +8642,9 @@
             </tr>
           </tbody>
         </table>
+        <p style="font-size: 11px; color: var(--text-muted); margin: 12px 0 0 0; line-height: 1.5; font-family: 'PocketGull Mono', monospace;">
+          * Reference baseline measured on a local workstation DirectWrite/Skia rasterization pass (14 pt &amp; 24 pt Latin clinical corpus). Absolute glyphs/sec vary by CPU architecture, OS rasterizer, and browser build—run the <strong>Live In-Browser Rasterization Stress Test</strong> above to benchmark your current device and browser engine directly.
+        </p>
       </div>
 
       <!-- Architectural Deep Dive -->
@@ -8531,7 +8656,7 @@
           TrueType hinting was created in 1989 for monochrome CRT monitors with 72 DPI resolutions, where a letter stem was only 1 or 2 physical pixels wide. In 2026, healthcare devices feature Retina, OLED, and 4K displays (264 to 450+ PPI). On modern high-density screens, subpixel antialiasing (ClearType, DirectWrite, FreeType v40) renders quadratic Bézier curves with surgical fidelity without manual pixel grid-snapping.
         </p>
         <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: 0;">
-          By declaring a Version 1 <code>gasp</code> table (<code>0xFFFF = GASP_DOGRAY | GASP_SYMMETRIC_SMOOTHING</code>) and passing all curves through clean quadratic conversion without bytecode instructions, PocketGull delivers <strong>instant zero-latency rasterization</strong>, eliminates font parser security vulnerabilities, and cuts display rendering battery consumption across mobile medical carts.
+          By declaring a Version 1 <code>gasp</code> table (<code>0xFFFF = GASP_DOGRAY | GASP_SYMMETRIC_SMOOTHING</code>) and passing all curves through clean quadratic conversion without <code>fpgm</code>/<code>prep</code>/<code>glyf</code> bytecode instructions, PocketGull reduces contour point complexity and eliminates hint-grid snapping overhead—delivering <strong>low-latency rasterization</strong>, removing bytecode parser attack surfaces, and lowering display rendering overhead on mobile medical carts.
         </p>
       </div>
     </section>
@@ -8682,16 +8807,37 @@
 &lt;!-- 2. Load Optimized Stylesheet with Metric Overrides &amp; Fallbacks --&gt;
 &lt;link rel="stylesheet" href="https://font.pocketgull.app/fonts.css?v=4.0.0"&gt;
 
-&lt;!-- 3. Production CSS Variables &amp; Anti-Aliasing Best Practices --&gt;
+&lt;!-- 3. Zero-CLS Fallback @font-face &amp; Production CSS Rules --&gt;
 &lt;style&gt;
+  @font-face {
+    font-family: 'PocketGull Fallback';
+    src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');
+    font-display: swap;
+    ascent-override: 96%;
+    descent-override: 24%;
+    line-gap-override: 10%;
+    size-adjust: 100%;
+  }
+  @font-face {
+    font-family: 'PocketGull Mono Fallback';
+    src: local('Cascadia Code'), local('Segoe UI Mono'), local('Consolas'), local('SFMono-Regular'), local('Menlo');
+    font-display: swap;
+    ascent-override: 96%;
+    descent-override: 24%;
+    line-gap-override: 10%;
+    size-adjust: 100%;
+  }
   body {
     font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
   .clinical-display {
-    font-family: 'PocketGull Bold', 'PocketGull', 'PocketGull Fallback', -apple-system, sans-serif;
+    /* fonts.css maps weights 400, 700, 900 under 'PocketGull' (no faux-bolding) */
+    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, sans-serif;
+    font-weight: 700;
     font-feature-settings: "zero" 1, "cv05" 1, "ss02" 1, "cv11" 1;
   }
   .telemetry-mono {
@@ -8707,10 +8853,10 @@
       <div class="section-label" style="color: var(--cyan);">Chapter 8 • Foundry Governance</div>
       <h2 class="section-title">
         <span>Plate 8.1 • Production Binaries &amp; Memory Safety Certification</span>
-        <small>Apache License 2.0 • SIL OFL 1.1 • Version 3.1.0 Release • Thomas Phinney loca%2==0 Audit</small>
+        <small>Fonts (TTF/WOFF2): SIL OFL 1.1 &bull; Specimen, CSS &amp; Tooling: Apache License 2.0 &bull; Version 4.0.0 Release &bull; Thomas Phinney loca%2==0 Audit</small>
       </h2>
       <p style="font-size: 15px; color: var(--text-muted); max-width: 860px; line-height: 1.6; margin-bottom: 24px;">
-        Standardized 1000 UPM OpenType binaries with full Braille coverage, optotypic clarity, and disambiguated numerals. 100% open source, offline-ready, and free for personal and commercial use.
+        Standardized 1000 UPM OpenType binaries with full Braille coverage, optotypic clarity, and disambiguated numerals. OpenType font binaries (<code>.ttf</code> / <code>.woff2</code>) are licensed under <strong>SIL OFL 1.1</strong>; web specimen code, CSS, and build scripts are licensed under <strong>Apache 2.0</strong>.
       </p>
 
       <!-- Main Zip Bundles -->
@@ -8992,7 +9138,7 @@
     <footer class="site-footer">
       <div class="footer-top">
         <div>
-          <strong>PocketGull Font Superfamily</strong> &bull; Engineered by Phil Gear &bull; Apache License 2.0
+          <strong>PocketGull Font Superfamily</strong> &bull; Engineered by Phil Gear &bull; Fonts: SIL OFL 1.1 &bull; Specimen &amp; Tooling: Apache 2.0
         </div>
         <div class="footer-links">
           <a href="https://github.com/pocketgull-app/pocketgull-font" target="_blank" rel="noopener">GitHub Repository</a>
@@ -9109,6 +9255,13 @@
           const idx = themes.indexOf(currentTheme);
           currentTheme = themes[(idx + 1) % themes.length];
           applyTheme(currentTheme);
+        });
+      }
+      const navMenuThemeToggle = document.getElementById('navMenuThemeToggle');
+      if (navMenuThemeToggle && themeBtn) {
+        navMenuThemeToggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          themeBtn.click();
         });
       }
 
@@ -9941,7 +10094,7 @@
       const btnCopySnippet = document.getElementById('btnCopySnippet');
       if (btnCopySnippet) {
         btnCopySnippet.addEventListener('click', () => {
-          const code = `<!-- 1. Preload Primary Webfont Assets in <head> -->\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Bold.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>\n\n<!-- 2. Load Optimized Stylesheet with Metric Overrides & Fallbacks -->\n<link rel="stylesheet" href="https://font.pocketgull.app/fonts.css?v=4.0.0">\n\n<!-- 3. Production CSS Variables & Anti-Aliasing Best Practices -->\n<style>\n  body {\n    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n    font-synthesis: none;\n    text-rendering: optimizeLegibility;\n    -webkit-font-smoothing: antialiased;\n  }\n  .clinical-display {\n    font-family: 'PocketGull Bold', 'PocketGull', 'PocketGull Fallback', -apple-system, sans-serif;\n    font-feature-settings: "zero" 1, "cv05" 1, "ss02" 1, "cv11" 1;\n  }\n  .telemetry-mono {\n    font-family: 'PocketGull Mono', 'PocketGull Mono Fallback', ui-monospace, Consolas, monospace;\n    font-variant-numeric: tabular-nums lining-nums slashed-zero;\n  }\n</style>`;
+          const code = `<!-- 1. Preload Primary Webfont Assets in <head> -->\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Bold.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>\n\n<!-- 2. Load Optimized Stylesheet with Metric Overrides & Fallbacks -->\n<link rel="stylesheet" href="https://font.pocketgull.app/fonts.css?v=4.0.0">\n\n<!-- 3. Zero-CLS Fallback @font-face & Production CSS Rules -->\n<style>\n  @font-face {\n    font-family: 'PocketGull Fallback';\n    src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');\n    font-display: swap;\n    ascent-override: 96%;\n    descent-override: 24%;\n    line-gap-override: 10%;\n    size-adjust: 100%;\n  }\n  @font-face {\n    font-family: 'PocketGull Mono Fallback';\n    src: local('Cascadia Code'), local('Segoe UI Mono'), local('Consolas'), local('SFMono-Regular'), local('Menlo');\n    font-display: swap;\n    ascent-override: 96%;\n    descent-override: 24%;\n    line-gap-override: 10%;\n    size-adjust: 100%;\n  }\n  body {\n    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n    font-weight: 400;\n    font-synthesis: none;\n    text-rendering: optimizeLegibility;\n    -webkit-font-smoothing: antialiased;\n  }\n  .clinical-display {\n    /* fonts.css maps weights 400, 700, 900 under 'PocketGull' (no faux-bolding) */\n    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, sans-serif;\n    font-weight: 700;\n    font-feature-settings: "zero" 1, "cv05" 1, "ss02" 1, "cv11" 1;\n  }\n  .telemetry-mono {\n    font-family: 'PocketGull Mono', 'PocketGull Mono Fallback', ui-monospace, Consolas, monospace;\n    font-variant-numeric: tabular-nums lining-nums slashed-zero;\n  }\n</style>`;
           navigator.clipboard.writeText(code).then(() => {
             const orig = btnCopySnippet.innerHTML;
             btnCopySnippet.innerHTML = '<span>✓</span> Copied!';
@@ -14573,7 +14726,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             langTag: country.langTag,
             scriptFamily: country.scriptFamily,
             undripSovereign: country.region === 'indigenous' || country.id === 'can' || country.id === 'mex' || country.id === 'aus',
-            version: '3.1.0',
+            version: '4.0.0',
             license: 'OFL-1.1',
             fontFamily: [
               'PocketGull VF',
