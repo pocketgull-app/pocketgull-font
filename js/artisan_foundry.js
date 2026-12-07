@@ -580,9 +580,9 @@
       function fitComposerSize(text) {
         var lines = text.split('\n');
         var maxCols = Math.max(8, lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0));
-        var avail = Math.max(240, compOut.clientWidth - 28);
+        var avail = Math.max(240, compOut.clientWidth - 20);
         // Fixed-pitch 1000x1000 tiles: 1 tile = 1em, so avail / maxCols guarantees zero horizontal scroll!
-        var px = Math.max(15, Math.min(48, Math.floor(avail / maxCols)));
+        var px = Math.max(18, Math.min(56, Math.floor(avail / maxCols)));
         compOut.style.fontSize = px + 'px';
       }
 
