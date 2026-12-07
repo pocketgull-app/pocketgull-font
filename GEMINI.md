@@ -93,7 +93,7 @@ PocketGull maintains independent typefoundry distribution governed by Phil Gear:
   - **Windows Package Manager (Winget)**: `distribution/winget/PocketGull.Font/` (`winget install PocketGull.Font`)
   - **Fontsource (NPM)**: `distribution/fontsource/metadata.json` (`npm install @fontsource/pocketgull`)
   - **Adobe Fonts Partner Portfolio**: `distribution/adobe/ADOBE_FONTS_PORTFOLIO.md`
-- **Minimalist Versioning (`nameID 5`)**: `Version 3.1.0; The PocketGull Project Authors; OFL 1.1`. `head.fontRevision` locked to exact float `3.1`.
+- **Minimalist Versioning (`nameID 5`)**: `Version 4.000; The PocketGull Project Authors; OFL 1.1`. `head.fontRevision` locked to exact float `4.0` (with repository SemVer `4.0.1` governed by `package.json`).
 - **Copyright & License**: `nameID 0` matches `OFL.txt` (`Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)`).
 - **Zero Reserved Font Names (RFN)**: SIL Open Font License 1.1 with no RFN restriction.
 - **Brotli Compression**: WOFF2 binaries compressed at Brotli quality 11.
@@ -131,25 +131,30 @@ dart run tool/pocketgull_foundry.dart sync
 ## 📦 Distribution, Supply Chain & Repository Hygiene Invariants
 
 1. **Multi-Channel Distribution Baseline**:
-   - **Homebrew Tap**: `pocketgull-app/tap/font-pocketgull` (32 styles).
+   - **Homebrew Tap**: `pocketgull-app/tap/font-pocketgull` (39 core styles).
    - **Windows Package Manager**: `PocketGull.Font` (manifests in `distribution/winget/PocketGull.Font/`).
-   - **Global Edge CDN (jsDelivr)**: `https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@3.1.0/fonts.css` (CORS-enabled, zero-quota edge delivery).
+   - **Apple Ecosystem (SwiftPM & MDM)**: `distribution/apple/swift/` (`PocketGullFont` + `PocketGullClinicalCore`) and signed `.mobileconfig` via `distribution/apple/build_apple_bundle.py`.
+   - **npm (`@pocketgull/font`) & Fontsource**: Lean WOFF2-only package published via OIDC trusted publishing (`publish-npm.yml`) plus `@fontsource/pocketgull*`.
+   - **Global Edge CDN (jsDelivr)**: `https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css` (CORS-enabled, zero-quota edge delivery).
+   - **Firebase Hosting (`font.pocketgull.app`)**: Deploys under owning Firebase project `gen-lang-client-0540208645` (`firebase deploy --only hosting --project gen-lang-client-0540208645`).
 2. **Dependabot & CI Python Environment Lock**:
    - CI environment is pinned to Python 3.11. Never merge dependency bumps that require Python >= 3.12 (e.g. `networkx >= 3.7`) without migrating the CI runner first.
    - Respect strict peer constraints (e.g. `fontbakery 1.1.0` pins `freetype-py < 2.4.0`). Keep conflicting major/minor bumps ignored in `.github/dependabot.yml`.
-3. **Repository Cleanliness (Google Fonts Project Template Standard)**:
-   - Public repository strictly contains open-source code, fonts, build sources, and specimen documentation.
-   - Internal business memos, email pitches, legal assignments, and patent disclosures MUST reside in `private/` or `local/` and are strictly ignored by `.gitignore`.
-   - Never leave dirty or experimental font binary re-exports in the working tree (`fonts/ttf/`, `fonts/woff2/`).
+3. **Repository Cleanliness & Anti-Bloat Invariant**:
+   - Public repository strictly contains open-source code, canonical fonts (`fonts/ttf/`, `fonts/woff2/`), UFO/Glyphs build sources, and specimen documentation.
+   - **Zero Duplicate Vaults or Release Archives in Git**: Never commit root-level duplicate `.ttf`/`.woff2` binaries, legacy `apache/` mirrors, duplicate `article/` image directories, or release `.zip`/`.nupkg` archives (distribute archives via GitHub Releases; stage `article/` only on upstream `google/fonts` PR forks).
+   - Experimental R&D builders live in gitignored `experiments/`; internal business memos, drafts, and legal disclosures reside in `private/` or `local/`.
+   - **Issue Forms Invariant**: Keep `blank_issues_enabled: true` in `.github/ISSUE_TEMPLATE/config.yml` so `asl_studio.html` and `sign_studio.html` pre-filled `?title=&body=` issue URLs continue to work seamlessly.
 
 ---
 
 ## 🌐 Universal Adoption & Single-Source-of-Truth (SSOT) Versioning Rules
 
 1. **Single Source of Truth (SSOT) SemVer Invariant**:
-   - `package.json` (`version: "X.Y.Z"`) is the single source of truth for repository SemVer.
-   - OpenType `head.fontRevision` MUST be derived programmatically as decimal float $X + \frac{Y}{10} + \frac{Z}{100}$ (e.g. `3.1.0` $\to$ `3.1`, `nameID 5` $\to$ `"Version 3.100; ..."`).
-   - In `fonts.css` and HTML specimens, asset cache-busting query strings (`?v=...`) MUST always match the active package SemVer (`?v=3.1.0`) to eliminate version confusion between OpenType fixed-point floats and SemVer strings.
+   - `package.json` (`version: "X.Y.Z"`) is the single source of truth for repository SemVer (currently `4.0.1`).
+   - Major/minor binary releases align OpenType `head.fontRevision` to `X.Y` (e.g. `4.0`, `nameID 5` $\to$ `"Version 4.000; The PocketGull Project Authors; OFL 1.1"`); patch releases (`4.0.x`) without glyph binary changes preserve `head.fontRevision = 4.0` while synchronizing all manifests below.
+   - Every SemVer bump MUST synchronize `CHANGELOG.md`, `CITATION.cff`, `fonts/opentype-manifest.json`, `data/pocketgull_labs_atlas.json`, `distribution/apple/swift/Sources/PocketGullFont/PocketGullFont.swift`, `distribution/quarto/_extension.yml`, `distribution/r/DESCRIPTION`, and re-run `python distribution/apple/build_apple_bundle.py` (which updates `apple-bundle-manifest.json` and `.mobileconfig` `PayloadIdentifier`).
+   - Update `distribution/homebrew/font-pocketgull.rb` with the verified `SHA256SUMS.txt` digest after the GitHub Release workflow publishes `pocketgull-typeface-vX.Y.Z.zip`.
 2. **Unified Variable Font (VF) Default for Web**:
    - Web applications, specimen pages, and CDN integrations MUST prioritize `PocketGull-VF.woff2` (weight 100..900) as the primary font face to prevent loading multi-megabyte cascades of static fonts.
    - Always declare zero-CLS font-metric overrides (`ascent-override`, `descent-override`, `size-adjust: 108%`) to eliminate layout shifts against system fallback optotypes.
