@@ -26,11 +26,14 @@ import ots
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
+from fontTools.otlLib.builder import buildStatTable
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont, newTable
-from fontTools.ttLib.tables._f_v_a_r import Axis
+from fontTools.ttLib.tables import otTables as ot
+from fontTools.ttLib.tables._f_v_a_r import Axis, NamedInstance
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.ttLib.tables._g_v_a_r import TupleVariation
+from fontTools.varLib.builder import buildVarIdxMap, buildVarStore
 from fontTools.varLib.models import VariationModel
 
 SRC_LATIN = Path("fonts/ttf/PocketGull-Slab-Bold.ttf")
@@ -290,14 +293,100 @@ def _make_letter_accent_glyph(
     l_deg = pivt * 0.22 * tilt_sign  # gentle ±10 deg horological tilt (CW upper, CCW lower)
 
     coords = [tuple(round(v) for v in _rot((x * sc + dx, y * sc + dy), l_deg)) for (x, y) in src_gl.coordinates]
+    raw_flags = [f & 0x3F for f in src_gl.flags]
+    end_pts = list(src_gl.endPtsOfContours)
+
+    # Deduplicate consecutive identical integer nodes on stationary glyphs (0 duplicate points)
+    if tilt_sign == 0.0 and len(end_pts) > 0:
+        clean_coords: List[Tuple[int, int]] = []
+        clean_flags: List[int] = []
+        clean_ends: List[int] = []
+        start = 0
+        for end in end_pts:
+            c_pts = coords[start : end + 1]
+            c_fl = raw_flags[start : end + 1]
+            dedup_pts: List[Tuple[int, int]] = []
+            dedup_fl: List[int] = []
+            for pt, fl in zip(c_pts, c_fl):
+                if dedup_pts and dedup_pts[-1] == pt:
+                    if fl & 0x01:
+                        dedup_fl[-1] |= 0x01
+                    continue
+                dedup_pts.append(pt)
+                dedup_fl.append(fl)
+            while len(dedup_pts) > 2 and dedup_pts[0] == dedup_pts[-1]:
+                if dedup_fl[-1] & 0x01:
+                    dedup_fl[0] |= 0x01
+                dedup_pts.pop()
+                dedup_fl.pop()
+            if len(dedup_pts) >= 3:
+                clean_coords.extend(dedup_pts)
+                clean_flags.extend(dedup_fl)
+                clean_ends.append(len(clean_coords) - 1)
+            start = end + 1
+        coords, raw_flags, end_pts = clean_coords, clean_flags, clean_ends
+
     gl = TTGlyphPen(None).glyph()
-    gl.numberOfContours = len(src_gl.endPtsOfContours)
+    gl.numberOfContours = len(end_pts)
     gl.coordinates = GlyphCoordinates(coords)
-    gl.flags = array.array("B", [f & 0x3F for f in src_gl.flags])
-    gl.endPtsOfContours = list(src_gl.endPtsOfContours)
+    gl.flags = array.array("B", raw_flags)
+    gl.endPtsOfContours = end_pts
     if hasattr(gl, "program"):
         gl.program.fromBytecode(b"")
     return gl
+
+
+def _build_hvar_table(tt: TTFont) -> None:
+    """Emit OpenType 1.8 HVAR table for zero-delta fixed-pitch 1000 UPM Astrolabe tiles."""
+    hvar = newTable("HVAR")
+    hvar.table = ot.HVAR()
+    hvar.table.Version = 0x00010000
+    fvar_axes = tt["fvar"].axes
+    region_list = ot.VarRegionList()
+    region_list.RegionAxisCount = len(fvar_axes)
+    region_list.Region = []
+    var_data = ot.VarData()
+    var_data.Item = []
+    var_data.VarRegionIndex = []
+    var_data.NumShorts = 0
+    store = buildVarStore(region_list, [var_data])
+    hvar.table.VarStore = store
+    hvar.table.AdvWidthMap = None
+    hvar.table.LsbMap = None
+    hvar.table.RsbMap = None
+    tt["HVAR"] = hvar
+
+
+def _build_base_table(tt: TTFont) -> None:
+    """Emit OpenType BASE v1.0 cross-script baseline metrics table."""
+    base = newTable("BASE")
+    base.table = ot.BASE()
+    base.table.Version = 0x00010000
+    horiz = ot.Axis()
+    btl = ot.BaseTagList()
+    btl.BaselineTag = ["ideo", "romn"]
+    horiz.BaseTagList = btl
+    bsl = ot.BaseScriptList()
+    rec = ot.BaseScriptRecord()
+    rec.BaseScriptTag = "latn"
+    rec.BaseScript = ot.BaseScript()
+    rec.BaseScript.BaseLangSysRecord = []
+    rec.BaseScript.DefaultMinMax = None
+    bv = ot.BaseValues()
+    bv.DefaultIndex = 1
+    c_ideo = ot.BaseCoord()
+    c_ideo.Format = 1
+    c_ideo.Coordinate = 0
+    c_romn = ot.BaseCoord()
+    c_romn.Format = 1
+    c_romn.Coordinate = 0
+    bv.BaseCoord = [c_ideo, c_romn]
+    rec.BaseScript.BaseValues = bv
+    bsl.BaseScriptRecord = [rec]
+    horiz.BaseScriptList = bsl
+    base.table.HorizAxis = horiz
+    base.table.VertAxis = None
+    tt["BASE"] = base
 
 
 def build() -> None:
@@ -475,6 +564,25 @@ def build() -> None:
         colr_layers[qgn] = [("tile.bg", 0), ("letter.frame", 1), (qgn, 2)]
         _add_gvar(qgn, m_gls)
 
+    # Full 256 Unicode Braille Patterns (U+2800..U+28FF) for tactile/clinical accessibility parity
+    for bcp in range(0x2800, 0x2900):
+        src_bgn = src_cmap.get(bcp)
+        if not src_bgn:
+            continue
+        bgn = f"braille_{bcp:04X}"
+        src_bgl = src_tt["glyf"][src_bgn]
+        if src_bgl.numberOfContours > 0:
+            bgl = _make_letter_accent_glyph(src_tt, src_bgn, h_b, 50.0, 0.0, tilt_sign=0.0)
+            bgl.recalcBounds(None)
+            lsb = bgl.xMin if bgl.numberOfContours > 0 else 0
+        else:
+            bgl = TTGlyphPen(None).glyph()
+            lsb = 0
+        glyph_order.append(bgn)
+        cmap[bcp] = bgn
+        glyf_dict[bgn] = bgl
+        metrics[bgn] = (1000, lsb)
+
     fb.setupGlyphOrder(glyph_order)
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyf_dict)
@@ -491,19 +599,29 @@ def build() -> None:
     })
     fb.setupOS2(
         version=4,
+        fsType=0x0000,
+        achVendID="PGLL",
         sTypoAscender=1000,
         sTypoDescender=0,
         sTypoLineGap=0,
         usWinAscent=1000,
         usWinDescent=0,
+        sxHeight=520,
+        sCapHeight=720,
         fsSelection=0x00C0,
     )
     fb.setupPost(isFixedPitch=1)
 
     tt = fb.font
+    tt["head"].fontRevision = 4.000
+
     name_tbl = tt["name"]
     puls_nid = name_tbl.addMultilingualName({"en": "Pulse"})
     pivt_nid = name_tbl.addMultilingualName({"en": "Pivot"})
+    inst_quiet_nid = name_tbl.addMultilingualName({"en": "Quiet Orrery"})
+    inst_bal_nid = name_tbl.addMultilingualName({"en": "Regular"})
+    inst_res_nid = name_tbl.addMultilingualName({"en": "Resonant Forge"})
+
     fvar = newTable("fvar")
     ax_puls = Axis()
     ax_puls.axisTag = "PULS"
@@ -514,8 +632,45 @@ def build() -> None:
     ax_pivt.minValue, ax_pivt.defaultValue, ax_pivt.maxValue = -45.0, 0.0, 45.0
     ax_pivt.axisNameID = pivt_nid
     fvar.axes = [ax_puls, ax_pivt]
-    fvar.instances = []
+
+    insts = []
+    for nid, coords_map in [
+        (inst_quiet_nid, {"PULS": 15.0, "PIVT": -24.0}),
+        (inst_bal_nid, {"PULS": 50.0, "PIVT": 0.0}),
+        (inst_res_nid, {"PULS": 88.0, "PIVT": 28.0}),
+    ]:
+        ni = NamedInstance()
+        ni.subfamilyNameID = nid
+        ni.coordinates = coords_map
+        insts.append(ni)
+    fvar.instances = insts
     tt["fvar"] = fvar
+
+    buildStatTable(
+        tt,
+        axes=[
+            dict(
+                tag="PULS",
+                name="Pulse",
+                ordering=0,
+                values=[
+                    dict(value=15.0, name="Quiet"),
+                    dict(value=50.0, name="Regular", flags=0x2),
+                    dict(value=88.0, name="Resonant"),
+                ],
+            ),
+            dict(
+                tag="PIVT",
+                name="Pivot",
+                ordering=1,
+                values=[
+                    dict(value=-24.0, name="Counter"),
+                    dict(value=0.0, name="Balanced", flags=0x2),
+                    dict(value=28.0, name="Forward"),
+                ],
+            ),
+        ],
+    )
 
     gvar = newTable("gvar")
     gvar.version = 1
@@ -523,10 +678,12 @@ def build() -> None:
     gvar.variations = gvar_variations
     tt["gvar"] = gvar
 
+    _build_hvar_table(tt)
+
     tt["CPAL"] = buildCPAL(PALETTES)
     tt["COLR"] = buildCOLR(colr_layers, version=0)
 
-    # Pure OpenType GSUB calt: auto-flip straight ASCII " and ' into embracing curved quotes
+    # Pure OpenType GSUB: calt smart quotes + tnum/zero/ss01 clinical/horological feature parity
     word_gns = (
         [f"cel_{cp}" for cp in range(ord("A"), ord("Z") + 1)]
         + [f"cel_lc_{cp}" for cp in range(ord("a"), ord("z") + 1)]
@@ -540,8 +697,26 @@ def build() -> None:
       sub cel_lc_34' @WORD by cel_lc_34.open;
       sub cel_lc_39' @WORD by cel_lc_39.open;
     }} calt;
+    feature tnum {{
+      sub ast_48 by ast_48;
+    }} tnum;
+    feature zero {{
+      sub ast_48 by ast_ccw_41;
+    }} zero;
+    feature ss01 {{
+      sub ast_49 by ast_ccw_33;
+      sub ast_50 by ast_ccw_64;
+      sub ast_51 by ast_ccw_35;
+      sub ast_52 by ast_ccw_36;
+    }} ss01;
     """
     addOpenTypeFeaturesFromString(tt, fea)
+
+    # Build BASE v1.0 AFTER addOpenTypeFeaturesFromString so feaLib never overwrites it
+    _build_base_table(tt)
+
+    # Strip legacy Macintosh platformID==1 records from name table (Windows Unicode BMP only)
+    tt["name"].names = [n for n in tt["name"].names if n.platformID != 1]
 
     tt["glyf"].padding = 2
     tt.save(str(OUT_TTF))

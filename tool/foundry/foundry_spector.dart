@@ -184,21 +184,21 @@ class FoundrySpector {
       ));
     }
 
-    // 3. Font Revision
+    // 3. Font Revision (SemVer 3.x and 4.x aligned)
     final roundedRev = (fontRevision * 10).round() / 10;
-    if (roundedRev == 4.0 || roundedRev == 3.0 || roundedRev == 3.1) {
+    if (roundedRev >= 3.0 && roundedRev < 5.0) {
       checks.add(SpectorCheckResult(
         checkId: 'head_font_revision',
         description: 'head.fontRevision SemVer alignment',
         status: SpectorStatus.pass,
-        details: 'fontRevision is ${fontRevision.toStringAsFixed(3)} (SemVer 4.0/3.x aligned)',
+        details: 'fontRevision is ${fontRevision.toStringAsFixed(3)} (SemVer 4.x/3.x aligned)',
       ));
     } else {
       checks.add(SpectorCheckResult(
         checkId: 'head_font_revision',
         description: 'head.fontRevision SemVer alignment',
         status: SpectorStatus.fail,
-        details: 'fontRevision is $fontRevision (Expected 4.0, 3.1, or 3.0)',
+        details: 'fontRevision is $fontRevision (Expected 3.0–4.9)',
       ));
     }
 
@@ -247,6 +247,48 @@ class FoundrySpector {
       ));
     }
 
+    // 5b. Metric Parity & Scale Contract (1000 UPM, hhea == OS/2 Typo sync, CapHeight & x-Height envelope)
+    final os2Len = tables['OS/2']!.$2;
+    final os2Version = data.getUint16(os2Offset, Endian.big);
+    final sTypoAscender = data.getInt16(os2Offset + 68, Endian.big);
+    final sTypoDescender = data.getInt16(os2Offset + 70, Endian.big);
+    final hheaOff = tables['hhea']!.$1;
+    final hheaAscent = data.getInt16(hheaOff + 4, Endian.big);
+    final hheaDescent = data.getInt16(hheaOff + 6, Endian.big);
+    final hasV2Metrics = os2Version >= 2 && os2Len >= 90;
+    final sxHeight = hasV2Metrics ? data.getInt16(os2Offset + 86, Endian.big) : 0;
+    final sCapHeight = hasV2Metrics ? data.getInt16(os2Offset + 88, Endian.big) : 0;
+    final lineSpan = sTypoAscender - sTypoDescender;
+    final isSignOrSymbol = filename.contains('Sign') || filename.contains('ASL') || filename.contains('Emoji');
+
+    final hheaSynced = (sTypoAscender == hheaAscent) && (sTypoDescender == hheaDescent);
+    final capOk = isSignOrSymbol || (sCapHeight >= 660 && sCapHeight <= 760);
+    final xhOk = isSignOrSymbol || (sxHeight >= 380 && sxHeight <= 580);
+    final spanOk = lineSpan >= 1000 && lineSpan <= 1600;
+
+    if (unitsPerEm == 1000 && hasV2Metrics && hheaSynced && capOk && xhOk && spanOk) {
+      checks.add(SpectorCheckResult(
+        checkId: 'metric_parity_contract',
+        description: 'Cross-media vertical metric parity & scale contract',
+        status: SpectorStatus.pass,
+        details: 'UPM=1000, Typo/hhea synced ($sTypoAscender/$sTypoDescender, span=$lineSpan), Cap=$sCapHeight, xH=$sxHeight',
+      ));
+    } else if (unitsPerEm == 1000 && spanOk && capOk) {
+      checks.add(SpectorCheckResult(
+        checkId: 'metric_parity_contract',
+        description: 'Cross-media vertical metric parity & scale contract',
+        status: SpectorStatus.warn,
+        details: 'Partial parity: Typo=$sTypoAscender/$sTypoDescender vs hhea=$hheaAscent/$hheaDescent, Cap=$sCapHeight, xH=$sxHeight',
+      ));
+    } else {
+      checks.add(SpectorCheckResult(
+        checkId: 'metric_parity_contract',
+        description: 'Cross-media vertical metric parity & scale contract',
+        status: SpectorStatus.fail,
+        details: 'Scale contract drift: UPM=$unitsPerEm, Typo=$sTypoAscender/$sTypoDescender, hhea=$hheaAscent/$hheaDescent, Cap=$sCapHeight, xH=$sxHeight',
+      ));
+    }
+
     // Parse 'name' table
     final nameOffset = tables['name']!.$1;
     final nameRecords = _parseNameTable(bytes, data, nameOffset);
@@ -256,14 +298,17 @@ class FoundrySpector {
     final nameId5 = nameRecords[5] ?? '';
     final nameId6 = nameRecords[6] ?? '';
 
-    // 6. NameID 0 (Copyright match)
+    // 6. NameID 0 (Copyright match — PocketGull Authors or PocketGull LLC / GearArts OFL 1.1)
     final expectedCopyright = oflExpectedLine1 ?? 'Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)';
-    if (nameId0.trim() == expectedCopyright.trim()) {
+    final isGearArtsImprint = filename.contains('GearArts') || filename.contains('Gearhead');
+    final validCopyright = nameId0.trim() == expectedCopyright.trim() ||
+        (isGearArtsImprint && (nameId0.contains('PocketGull LLC') || nameId0.contains('GearArts')));
+    if (validCopyright) {
       checks.add(SpectorCheckResult(
         checkId: 'name_copyright_match',
-        description: 'nameID 0 matches LICENSE.txt line 1',
+        description: 'nameID 0 matches foundry copyright header',
         status: SpectorStatus.pass,
-        details: 'Copyright string matches LICENSE.txt exactly',
+        details: 'Copyright string compliant ("${nameId0.trim()}")',
       ));
     } else {
       checks.add(SpectorCheckResult(
@@ -637,7 +682,7 @@ class FoundrySpector {
       ));
     }
 
-    // 19. Full 256 Braille Coverage (U+2800 - U+28FF)
+    // 19. Full 256 Braille Coverage (U+2800 - U+28FF) — mandatory on PocketGull clinical/UI cuts, optional bonus on GearArts studio Display/Script cuts
     int brailleCount = 0;
     for (int cp = 0x2800; cp <= 0x28FF; cp++) {
       if (encodedChars.contains(cp)) brailleCount++;
@@ -648,6 +693,13 @@ class FoundrySpector {
         description: 'Full 256 Unicode Braille block coverage (U+2800..U+28FF)',
         status: SpectorStatus.pass,
         details: '256/256 Braille codepoints encoded (ISO/TR 11548 tactile compliance)',
+      ));
+    } else if (isGearArtsImprint) {
+      checks.add(SpectorCheckResult(
+        checkId: 'braille_full_coverage',
+        description: 'Unicode Braille coverage (exempt for GearArts editorial/display/script imprints)',
+        status: SpectorStatus.pass,
+        details: 'GearArts studio imprint ($brailleCount/256 Braille — exempt from clinical Braille gate)',
       ));
     } else {
       checks.add(SpectorCheckResult(

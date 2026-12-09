@@ -24,6 +24,7 @@ import 'foundry/osv_auditor.dart';
 import 'foundry/master_superfamily_compiler.dart';
 import 'foundry/font_scaffolder.dart';
 import 'foundry/opentype_manifest_emitter.dart';
+import 'foundry/web_font_site_auditor.dart';
 
 const fontStems = [
   'PocketGull-Regular',
@@ -72,6 +73,10 @@ Directory findTypefaceDir() {
     final candidate = Directory('${dir.path}${Platform.pathSeparator}pocketgull-typeface');
     if (candidate.existsSync()) return candidate;
     dir = dir.parent;
+  }
+  final scriptRoot = File.fromUri(Platform.script).parent.parent;
+  if (scriptRoot.path.endsWith('pocketgull-typeface') && scriptRoot.existsSync()) {
+    return scriptRoot;
   }
   return Directory.current;
 }
@@ -968,6 +973,69 @@ Future<void> main(List<String> args) async {
           print(audit.passed ? '[PASS] ${audit.message}' : '[FAIL] ${audit.message}');
         }
       }
+      break;
+    case 'site':
+    case 'horizons':
+      final url = args.length > 1 ? args[1] : 'http://127.0.0.1:4324/';
+      final jsonOut = args.length > 2
+          ? args[2]
+          : r'C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\dart_font_quality_report.json';
+      final ok = await WebFontSiteAuditor.auditSite(
+        baseUrl: url,
+        typefaceRoot: findProjectRoot(),
+        extraPages: const ['/', '/almanac.html'],
+        localPublicFontsDir: r'C:\Users\philg\Dev\horizons.philgear.dev\public\fonts',
+        jsonOutPath: jsonOut,
+      );
+      if (!ok) exitCode = 1;
+      break;
+    case 'vault':
+      WebFontSiteAuditor.auditVaultCandidates(typefaceRoot: findProjectRoot());
+      break;
+    case 'sixtype':
+    case '6type':
+      final tfRoot = findProjectRoot();
+      final gearArtsDir = r'C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts';
+      final sixCanonical = <(String, File, bool)>[
+        ('1. Serif (Garalde)', File('$gearArtsDir${Platform.pathSeparator}GearArts-Garalde-VF.ttf'), true),
+        ('2. Slab Serif', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGull-Slab-Bold.ttf'), false),
+        ('3. Sans Serif', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGull-VF.ttf'), true),
+        ('4. Script (Copperplate)', File('$gearArtsDir${Platform.pathSeparator}GearArts-Script-VF.ttf'), true),
+        ('5. Display (Gearhead)', File('$tfRoot${Platform.pathSeparator}experiments${Platform.pathSeparator}geararts-2k26${Platform.pathSeparator}GearheadGroovy${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}GearheadGroovy-Regular.ttf'), true),
+        ('6. Monospace', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGullMono-Regular.ttf'), false),
+      ];
+      print('\n==========================================================================');
+      print('  POCKETGULL x GEARARTS: 6-CANONICAL-TYPE COMMERCIAL FOUNDRY MATRIX AUDIT');
+      print('==========================================================================\n');
+      var allGreen = true;
+      for (final (label, f, isVar) in sixCanonical) {
+        final fs = FoundrySpector.auditFont(f);
+        final tp = ThomasPhinneyAuditor.audit(f);
+        final kc = KarenChengAuditor.audit(f);
+        final el = EllenLuptonAuditor.audit(f);
+        final vs = isVar ? VariableFoundrySpector.audit(f) : null;
+        final ok = fs.passed && tp.passed && kc.passed && el.passed && (vs == null || vs.passed);
+        if (!ok) allGreen = false;
+        final vsStr = vs != null ? ' | VarSpector=${vs.passCount}/${vs.checks.length}(w:${vs.warnCount})' : '';
+        print('  [${ok ? "PASS" : "FAIL"}] $label -> ${f.uri.pathSegments.last}');
+        print('         Spector=${fs.passCount}/${fs.checks.length}(w:${fs.warnCount},f:${fs.failCount})$vsStr | Phinney=${tp.passed} | Cheng=${kc.passed} | Lupton=${el.passed}');
+        for (final c in fs.checks.where((x) => !x.isPass)) {
+          print('           [Spector ${c.status.name.toUpperCase()}] ${c.checkId}: ${c.details}');
+        }
+        if (vs != null) {
+          for (final c in vs.checks.where((x) => !x.isPass)) {
+            print('           [VarSpector ${c.status.name.toUpperCase()}] ${c.id}: ${c.details}');
+          }
+        }
+        for (final d in kc.details) {
+          if (!kc.passed) print('           [Cheng] $d');
+        }
+        for (final d in el.details) {
+          if (!el.passed) print('           [Lupton] $d');
+        }
+      }
+      print('\n  OVERALL 6-CANONICAL-TYPE GATE: ${allGreen ? "6/6 PASS (0 WARN, 0 FAIL)" : "NEEDS ATTENTION"}\n');
+      if (!allGreen) exitCode = 1;
       break;
     case 'varspector':
     case 'var':

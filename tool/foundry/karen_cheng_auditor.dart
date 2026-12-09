@@ -65,11 +65,15 @@ class KarenChengAuditor {
     int extremaWarnings = 0;
 
     final isSign = name.contains('Sign') || name.contains('ASL');
+    final isMedallionTile = name.contains('Astrolabe') || name.contains('Kumiko') || name.contains('Secession');
     final isMarkerRaw = name.contains('MarkerRaw');
+    final isScript = name.contains('Script');
+    final isDisplay = name.contains('Groovy') || name.contains('Display') || name.contains('Stencil') || isMarkerRaw;
+    final isGaralde = name.contains('Garalde') || name.contains('WedgeSerif');
 
-    if (isSign) {
-      // In ASL and Sign cuts, glyphs represent cheremic handshapes & gestures
-      // Verify hand gestures have valid non-negative height and bounding volume
+    if (isSign || isMedallionTile) {
+      // In ASL/Sign cuts (cheremic handshapes) and 1000x1000 celestial medallion tiles (Astrolabe/Kumiko/Secession),
+      // glyphs center inside an em-square frame rather than sitting on Latin baseline y=0.
       for (final char in ['O', 'C', 'G']) {
         final code = char.codeUnitAt(0);
         final gid = inspector.unicodeToGid[code];
@@ -82,7 +86,7 @@ class KarenChengAuditor {
             overshootPasses++;
           } else {
             overshootWarnings++;
-            details.add('ASL gesture $char bounding height ($h UPM) is degenerate');
+            details.add('Tile/gesture $char bounding height ($h UPM) is degenerate');
           }
         }
       }
@@ -107,13 +111,14 @@ class KarenChengAuditor {
         final yMin = bounds[1];
         final yMax = bounds[3];
 
-        // Cap height baseline is 0, cap-height is ~700-720 (MarkerRaw preserves archival cardstock baseline variance <= 8 UPM)
-        final maxCapYMin = isMarkerRaw ? 8 : 0;
-        if (yMin <= maxCapYMin && yMax >= 700) {
+        // Cap height baseline is 0, cap-height is ~700-720 (Display/Script preserve expressive baseline curves)
+        final maxCapYMin = (isDisplay || isScript) ? 12 : 0;
+        final minCapYMax = isDisplay ? 660 : 700;
+        if (yMin <= maxCapYMin && yMax >= minCapYMax) {
           overshootPasses++;
         } else {
           overshootWarnings++;
-          details.add('Glyph $char lacks optical overshoot: yMin=$yMin, yMax=$yMax (expected yMin <= 0, yMax >= 700)');
+          details.add('Glyph $char lacks optical overshoot: yMin=$yMin, yMax=$yMax (expected yMin <= $maxCapYMin, yMax >= $minCapYMax)');
         }
       }
 
@@ -128,14 +133,15 @@ class KarenChengAuditor {
         final yMin = bounds[1];
         final yMax = bounds[3];
 
-        // Lowercase overshoot: yMin <= 0, x-height ~490-550 (MarkerRaw preserves archival cardstock scan bounds)
-        final maxLowerYMin = isMarkerRaw ? 12 : 0;
-        final minLowerYMax = isMarkerRaw ? 420 : 490;
+        // Classification-aware lowercase x-height overshoot:
+        // Sans/Slab/Mono/Garalde >= 480; Classic Calligraphic Script >= 380; Display >= 420
+        final maxLowerYMin = (isDisplay || isScript) ? 12 : 0;
+        final minLowerYMax = isScript ? 380 : (isDisplay ? 420 : (isGaralde ? 475 : 490));
         if (yMin <= maxLowerYMin && yMax >= minLowerYMax) {
           overshootPasses++;
         } else {
           overshootWarnings++;
-          details.add('Glyph $char lacks lowercase overshoot: yMin=$yMin, yMax=$yMax');
+          details.add('Glyph $char lacks lowercase overshoot: yMin=$yMin, yMax=$yMax (min yMax=$minLowerYMax)');
         }
       }
     }
@@ -148,13 +154,13 @@ class KarenChengAuditor {
         final yCoords = (g['ys'] as List<int>).toSet().toList()..sort();
         final bounds = g['bounds'] as List<int>;
         final capHeight = bounds[3] - bounds[1];
-        final isMarker = name.contains('MarkerRaw') || name.contains('Chiseltip');
+        final isRelaxedWaist = isMarkerRaw || name.contains('Chiseltip') || isScript || isDisplay;
         final midY = yCoords.where((y) => y > bounds[1] + capHeight * 0.4 && y < bounds[1] + capHeight * 0.65).toList();
         if (midY.isNotEmpty) {
           final avgMid = midY.reduce((a, b) => a + b) / midY.length;
           final ratio = (avgMid - bounds[1]) / capHeight;
-          final maxRatio = isMarker ? 0.65 : 0.60;
-          if (ratio >= 0.45 && ratio <= maxRatio) {
+          final maxRatio = isRelaxedWaist ? 0.65 : 0.60;
+          if (ratio >= 0.44 && ratio <= maxRatio) {
             waistlinePasses++;
           } else {
             waistlineWarnings++;

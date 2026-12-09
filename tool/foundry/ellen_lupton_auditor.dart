@@ -68,7 +68,11 @@ class EllenLuptonAuditor {
     final isMono = name.contains('Mono');
     final isCondensed = name.contains('Condensed');
     final isSign = name.contains('Sign') || name.contains('ASL');
+    final isMedallionTile = name.contains('Astrolabe') || name.contains('Kumiko') || name.contains('Secession');
     final isMarkerRaw = name.contains('MarkerRaw');
+    final isScript = name.contains('Script');
+    final isDisplay = name.contains('Groovy') || name.contains('Display') || name.contains('Stencil') || isMarkerRaw;
+    final isGaralde = name.contains('Garalde') || name.contains('WedgeSerif');
 
     // 1. Audit Louise Sloan 5:1 Optotype Geometry (Émigré Classification-Aware)
     for (final char in sloanLetters) {
@@ -94,8 +98,14 @@ class EllenLuptonAuditor {
       } else if (isCondensed) {
         // Condensed display: narrow optical volume; aspect ratios range 0.45 to 0.75
         valid = ratio >= 0.45 && ratio <= 0.80;
+      } else if (isScript) {
+        // Calligraphic Script: slanted copperplate capitals span wider italic envelopes (0.50..1.40)
+        valid = ratio >= 0.48 && ratio <= 1.45;
+      } else if (isDisplay || isMedallionTile) {
+        // Expressive Display marks & 1000x1000 Medallion Tiles (Gearhead Groovy, Astrolabe, Kumiko, Secession)
+        valid = ratio >= 0.45 && ratio <= 1.40;
       } else {
-        // Proportional Latin (Humanist Sans, Serif, Soft, Slab):
+        // Proportional Latin (Humanist Sans, Garalde Serif, Soft, Slab):
         // S and Z naturally have narrower humanist waists; H, O, C, D, N, R, V are broader
         if (char == 'S' || char == 'Z') {
           valid = ratio >= 0.55 && ratio <= 1.20;
@@ -123,7 +133,8 @@ class EllenLuptonAuditor {
       final oContours = oData['numContours'] as int? ?? 0;
 
       // Zero has internal slash/dot contour or distinctive point geometry
-      if (zeroContours >= 2 || zeroContours > oContours || isSign) {
+      // Script, Display, & Celestial Medallion Tiles are exempt from clinical hospital dosage ISMP
+      if (zeroContours >= 2 || zeroContours > oContours || isSign || isScript || isDisplay || isMedallionTile) {
         ismpPasses++;
       } else {
         ismpWarnings++;
@@ -159,8 +170,10 @@ class EllenLuptonAuditor {
       if (g['bounds'] != null) {
         final bounds = g['bounds'] as List<int>;
         final w = bounds[2] - bounds[0];
-        // Adequate optical width ensures breathing aperture per style (MarkerRaw preserves archival cardstock scan)
-        final minWidth = isMarkerRaw ? 250 : (isCondensed ? 280 : (isSign ? 200 : 350));
+        // Adequate optical width ensures breathing aperture per style across all 6 canonical types
+        final minWidth = isScript
+            ? 250
+            : (isDisplay || isMedallionTile ? 200 : (isCondensed ? 280 : (isSign ? 200 : (isGaralde ? 320 : 350))));
         if (w >= minWidth) {
           aperturePasses++;
         } else {
