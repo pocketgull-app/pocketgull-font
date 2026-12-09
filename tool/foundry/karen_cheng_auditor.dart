@@ -183,29 +183,37 @@ class KarenChengAuditor {
       }
     }
 
-    // 4. Audit Zenith & Nadir Extrema on 'O'
+    // 4. Audit 4-Way ATypI Extrema (Top, Bottom, Left, Right) on 'O'
     final oGid = inspector.unicodeToGid['O'.codeUnitAt(0)];
     if (oGid != null && !isSign) {
       final g = inspector.getGlyphData(oGid);
-      if (g['ys'] != null && g['flags'] != null) {
+      if (g['xs'] != null && g['ys'] != null && g['flags'] != null) {
+        final xCoords = g['xs'] as List<int>;
         final yCoords = g['ys'] as List<int>;
         final flags = g['flags'] as List<int>;
         final bounds = g['bounds'] as List<int>;
+        final xMin = bounds[0];
         final yMin = bounds[1];
+        final xMax = bounds[2];
         final yMax = bounds[3];
 
         bool hasTopOnCurve = false;
         bool hasBottomOnCurve = false;
+        bool hasLeftOnCurve = false;
+        bool hasRightOnCurve = false;
         for (int i = 0; i < yCoords.length; i++) {
-          if (yCoords[i] == yMax && (flags[i] & 0x01) != 0) hasTopOnCurve = true;
-          if (yCoords[i] == yMin && (flags[i] & 0x01) != 0) hasBottomOnCurve = true;
+          if ((flags[i] & 0x01) == 0) continue;
+          if (yCoords[i] == yMax) hasTopOnCurve = true;
+          if (yCoords[i] == yMin) hasBottomOnCurve = true;
+          if (xCoords[i] == xMin) hasLeftOnCurve = true;
+          if (xCoords[i] == xMax) hasRightOnCurve = true;
         }
 
-        if (hasTopOnCurve && hasBottomOnCurve) {
+        if (hasTopOnCurve && hasBottomOnCurve && hasLeftOnCurve && hasRightOnCurve) {
           extremaPasses++;
         } else {
           extremaWarnings++;
-          details.add("Letter O missing explicit on-curve extremum anchor at zenith ($yMax) or nadir ($yMin)");
+          details.add("Letter O missing explicit on-curve extremum anchor (T=$hasTopOnCurve B=$hasBottomOnCurve L=$hasLeftOnCurve R=$hasRightOnCurve)");
         }
       }
     } else {
