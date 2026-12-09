@@ -134,17 +134,65 @@ def _frame(x0: float, y0: float, x1: float, y1: float, w: float) -> List[pathops
 
 
 def _ring(cx: float, cy: float, r_mid: float, w: float, steps: int = 36) -> pathops.Path:
+    """Exact 4-quadrant cubic Bezier annulus (even-odd hole safe for standalone use)."""
     ro = r_mid + w * 0.5
     ri = max(4.0, r_mid - w * 0.5)
-    outer = _poly_path([(cx + ro * math.cos(2 * math.pi * i / steps), cy + ro * math.sin(2 * math.pi * i / steps)) for i in range(steps)])
-    inner = _poly_path([(cx + ri * math.cos(2 * math.pi * i / steps), cy + ri * math.sin(2 * math.pi * i / steps)) for i in range(steps)])
+    outer = _disc(cx, cy, ro)
+    inner = _disc(cx, cy, ri)
     res = pathops.Path()
     pathops.difference([outer], [inner], res.getPen())
     return res
 
 
 def _disc(cx: float, cy: float, r: float, steps: int = 24) -> pathops.Path:
-    return _poly_path([(cx + r * math.cos(2 * math.pi * i / steps), cy + r * math.sin(2 * math.pi * i / steps)) for i in range(steps)])
+    """Exact ATypI 4-quadrant cubic Bezier circle (k = 0.5522847498) with on-curve T/B/L/R extrema."""
+    k = 0.5522847498307936
+    p = pathops.Path()
+    pen = p.getPen()
+    pen.moveTo((cx + r, cy))
+    pen.curveTo((cx + r, cy + r * k), (cx + r * k, cy + r), (cx, cy + r))
+    pen.curveTo((cx - r * k, cy + r), (cx - r, cy + r * k), (cx - r, cy))
+    pen.curveTo((cx - r, cy - r * k), (cx - r * k, cy - r), (cx, cy - r))
+    pen.curveTo((cx + r * k, cy - r), (cx + r, cy - r * k), (cx + r, cy))
+    pen.closePath()
+    return p
+
+
+def _frame_center(x0: float, y0: float, x1: float, y1: float, w: float) -> List[pathops.Path]:
+    """4 miter-flush bars centered +-w/2 around the exact centerline rectangle [x0, x1] x [y0, y1]."""
+    hw = w * 0.5
+    return [
+        _rect(x0 - hw, y0 - hw, x1 + hw, y0 + hw),
+        _rect(x0 - hw, y1 - hw, x1 + hw, y1 + hw),
+        _rect(x0 - hw, y0 - hw, x0 + hw, y1 + hw),
+        _rect(x1 - hw, y0 - hw, x1 + hw, y1 + hw),
+    ]
+
+
+def _cubic_stroke(
+    segs: List[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float], Tuple[float, float]]],
+    w: float = 38.0,
+    steps: int = 16,
+) -> pathops.Path:
+    """Smooth monoline cubic Bezier ribbon built from convex bars + circular joint discs (zero bow-ties)."""
+    pts: List[Tuple[float, float]] = []
+    for s_idx, (p0, p1, p2, p3) in enumerate(segs):
+        start_k = 0 if s_idx == 0 else 1
+        for k in range(start_k, steps + 1):
+            t = k / float(steps)
+            mt = 1.0 - t
+            x = (mt ** 3) * p0[0] + 3.0 * (mt ** 2) * t * p1[0] + 3.0 * mt * (t ** 2) * p2[0] + (t ** 3) * p3[0]
+            y = (mt ** 3) * p0[1] + 3.0 * (mt ** 2) * t * p1[1] + 3.0 * mt * (t ** 2) * p2[1] + (t ** 3) * p3[1]
+            pts.append((x, y))
+    parts: List[pathops.Path] = []
+    r = w * 0.5
+    for idx, pt in enumerate(pts):
+        parts.append(_disc(pt[0], pt[1], r))
+        if idx < len(pts) - 1:
+            parts.append(_bar(pt, pts[idx + 1], w))
+    out = pathops.Path()
+    pathops.union(parts, out.getPen())
+    return out
 
 
 def _clean_ttglyph(gl) -> object:
@@ -193,10 +241,13 @@ def _clean_ttglyph(gl) -> object:
     return out
 
 
-def _union_to_ttglyph(shapes: List[pathops.Path]) -> object:
+def _union_to_ttglyph(shapes: List[pathops.Path], holes: List[pathops.Path] | None = None) -> object:
     builder = pathops.OpBuilder()
     for sh in shapes:
         builder.add(sh, pathops.PathOp.UNION)
+    if holes:
+        for hl in holes:
+            builder.add(hl, pathops.PathOp.DIFFERENCE)
     merged = builder.resolve()
     tt_pen = TTGlyphPen(None)
     cu2qu = Cu2QuPen(tt_pen, max_err=0.75, reverse_direction=True)
@@ -245,35 +296,45 @@ def _build_calibration_glyphs() -> Dict[str, Tuple[int, int, object]]:
         ]
         out[gname] = (0xE402 + idx, 680, _union_to_ttglyph(shapes))
 
-    # U+E407: Printer's Registration Crosshair + Concentric Bullseye
-    out["target.reg"] = (0xE407, 860, _union_to_ttglyph([
-        _ring(430, 360, 230, 26, 36),
-        _ring(430, 360, 105, 22, 28),
-        _disc(430, 360, 28, 16),
-        _rect(60, 349, 800, 371),
-        _rect(419, -10, 441, 730),
-    ]))
+    # U+E407: Printer's Registration Bullseye & Precision Loupe Crosshairs
+    reg_ring2 = _ring(430, 360, 115, 20)
+    reg_ring3 = _ring(430, 360, 42, 14)
+    reg_pos = pathops.Path()
+    pathops.union([
+        _ring(430, 360, 240, 24),
+        reg_ring2,
+        reg_ring3,
+        _rect(60, 350, 800, 370),
+        _rect(420, -10, 440, 730),
+    ], reg_pos.getPen())
+    reg_final = pathops.Path()
+    pathops.difference([reg_pos], [_disc(430, 360, 22)], reg_final.getPen())
+    tt_reg = TTGlyphPen(None)
+    reg_final.draw(Cu2QuPen(tt_reg, max_err=0.75, reverse_direction=True))
+    out["target.reg"] = (0xE407, 860, _clean_ttglyph(tt_reg.glyph()))
 
-    # U+E408: 12-Ray Optical Resolution Star Target (Dot-Gain & 203 DPI Thermal Blur Detector)
-    star_shapes: List[pathops.Path] = [_ring(430, 360, 330, 22, 36)]
-    cx, cy, r_in, r_out = 430.0, 360.0, 42.0, 320.0
+    # U+E408: 12-Ray Optical Resolution Star Target (clean Bezier outer ring - single star-spoke cutout, 0 micro-slivers)
+    cx, cy = 430.0, 360.0
     n_rays = 12
+    star_holes: List[pathops.Path] = [_disc(cx, cy, 46.0)]
     for i in range(n_rays):
-        a0 = 2.0 * math.pi * i / n_rays
-        a1 = a0 + math.pi / n_rays
+        a0 = 2.0 * math.pi * i / n_rays + math.pi / n_rays
+        a1 = 2.0 * math.pi * (i + 1) / n_rays
+        r1_c, r2_c = 42.0, 318.0
         pts = [
-            (cx + r_in * math.cos(a0), cy + r_in * math.sin(a0)),
-            (cx + r_out * math.cos(a0), cy + r_out * math.sin(a0)),
-            (cx + r_out * math.cos(a1), cy + r_out * math.sin(a1)),
-            (cx + r_in * math.cos(a1), cy + r_in * math.sin(a1)),
+            (cx + r1_c * math.cos(a0), cy + r1_c * math.sin(a0)),
+            (cx + r2_c * math.cos(a0), cy + r2_c * math.sin(a0)),
+            (cx + r2_c * math.cos((a0 + a1) * 0.5), cy + r2_c * math.sin((a0 + a1) * 0.5)),
+            (cx + r2_c * math.cos(a1), cy + r2_c * math.sin(a1)),
+            (cx + r1_c * math.cos(a1), cy + r1_c * math.sin(a1)),
         ]
-        star_shapes.append(_poly_path(pts))
-    out["target.star"] = (0xE408, 860, _union_to_ttglyph(star_shapes))
+        star_holes.append(_poly_path(pts))
+    out["target.star"] = (0xE408, 860, _union_to_ttglyph([_disc(cx, cy, 342.0)], holes=star_holes))
 
-    # U+E409: Acute V-Junction vs Inktrapped V-Junction Proof (1979 Coldset / 2032 Newsprint)
+    # U+E409: Acute V-Junction vs Open Inktrapped V-Junction Proof (1979 Coldset / 2032 Newsprint)
     right_v = pathops.Path()
     pathops.union([_bar((480, 680), (620, 40), 56), _bar((760, 680), (620, 40), 56)], right_v.getPen())
-    notch = _poly_path([(585, 220), (655, 220), (620, 60)])
+    notch = _poly_path([(572, 295), (668, 295), (620, 62)])
     right_trapped = pathops.Path()
     pathops.difference([right_v], [notch], right_trapped.getPen())
     out["target.inktrap"] = (0xE409, 860, _union_to_ttglyph([
@@ -282,14 +343,19 @@ def _build_calibration_glyphs() -> Dict[str, Tuple[int, int, object]]:
         right_trapped,
     ]))
 
-    # U+E40A: Gutenberg / Villard de Honnecourt 2:3:4:6 Classical Book Page Canon
+    # U+E40A: Exact 9-Division Villard de Honnecourt / Tschichold 2:3 Recto Book Page Canon
+    # Outer 2:3 centerline: W=450 (9*50), H=675 (9*75); inner block: 1/9 inner, 1/9 top, 2/9 outer, 2/9 bottom
+    diags = pathops.Path()
+    pathops.union([
+        _bar((155.0, 697.0), (605.0, 22.0), 14.0),    # page diagonal (exact through TL & BR inner corners)
+        _bar((155.0, 359.5), (605.0, 697.0), 14.0),   # recto spread diagonal (exact through TR inner corner)
+    ], diags.getPen())
+    diags_clipped = pathops.Path()
+    pathops.intersection([diags], [_rect(144.0, 11.0, 616.0, 708.0)], diags_clipped.getPen())
     out["canon.villard"] = (0xE40A, 760, _union_to_ttglyph(
-        _frame(80, 0, 680, 720, 24)
-        + _frame(180, 160, 560, 620, 20)
-        + [
-            _bar((80, 0), (680, 720), 16),
-            _bar((680, 0), (80, 720), 16),
-        ]
+        _frame_center(155.0, 22.0, 605.0, 697.0, 22.0)
+        + _frame_center(205.0, 172.0, 505.0, 622.0, 18.0)
+        + [diags_clipped]
     ))
 
     # U+E40B: 1958 Swiss 4x3 Modular Typographic Grid (Josef Muller-Brockmann)
@@ -309,12 +375,12 @@ def _build_calibration_glyphs() -> Dict[str, Tuple[int, int, object]]:
         ]
     ))
 
-    # U+E40D: Golden Section (phi = 1.618) Proportion Frame
+    # U+E40D: Exact Golden Section (phi = 1.615 -> 840x520 -> 520 + 320, 320 + 200)
     out["canon.golden"] = (0xE40D, 940, _union_to_ttglyph(
         _frame(50, 110, 890, 630, 24) + [
-            _rect(558, 110, 580, 630),       # phi split (520x520 square + 320x520)
-            _rect(570, 420, 890, 442),       # nested square split
-            _rect(680, 110, 702, 430),       # inner golden ratio split
+            _rect(558, 110, 580, 630),       # vertical phi split (520x520 square + 320x520 rect)
+            _rect(570, 300, 890, 322),       # horizontal square split (320x320 top-right + 320x200 bottom-right)
+            _rect(680, 110, 702, 322),       # inner square split (200x200 bottom-right + 120x200 rect)
         ]
     ))
 
@@ -324,36 +390,53 @@ def _build_calibration_glyphs() -> Dict[str, Tuple[int, int, object]]:
         + _frame(150, 170, 810, 545, 18)     # inner 4:3 title-safe
     ))
 
-    # U+E40F: Trim, Bleed & Fold Corner Crop Mark
-    out["mark.crop"] = (0xE40F, 720, _union_to_ttglyph([
-        _rect(80, 520, 280, 544),
-        _rect(340, 580, 364, 740),
-        _rect(440, 176, 640, 200),
-        _rect(356, -20, 380, 140),
-        *_frame(200, 200, 520, 520, 20),
+    # U+E40F: Symmetric Prepress Trim Frame & Bleed Standoff Corner Crop Marks
+    out["mark.crop"] = (0xE40F, 720, _union_to_ttglyph(
+        _frame(180, 180, 540, 540, 20) + [
+            # Top-left corner crop ticks
+            _rect(50, 530, 144, 550),
+            _rect(170, 576, 190, 670),
+            # Top-right corner crop ticks
+            _rect(576, 530, 670, 550),
+            _rect(530, 576, 550, 670),
+            # Bottom-left corner crop ticks
+            _rect(50, 170, 144, 190),
+            _rect(170, 50, 190, 144),
+            # Bottom-right corner crop ticks
+            _rect(576, 170, 670, 190),
+            _rect(530, 50, 550, 144),
+        ]
+    ))
+
+    # U+E410: ISO 5776 Proofreader's Dele (Deleatur) Continuous Calligraphic Delete Loop
+    dele_path = _cubic_stroke([
+        ((395.0, 330.0), (225.0, 415.0), (105.0, 325.0), (105.0, 200.0)),
+        ((105.0, 200.0), (105.0, 75.0),  (220.0, 45.0),  (335.0, 120.0)),
+        ((335.0, 120.0), (405.0, 165.0), (445.0, 390.0), (415.0, 600.0)),
+        ((415.0, 600.0), (395.0, 700.0), (255.0, 690.0), (250.0, 560.0)),
+        ((250.0, 560.0), (245.0, 420.0), (385.0, 230.0), (545.0, 260.0)),
+    ], w=38.0, steps=16)
+    tt_dele = TTGlyphPen(None)
+    dele_path.draw(Cu2QuPen(tt_dele, max_err=0.75, reverse_direction=True))
+    out["mark.dele"] = (0xE410, 640, _clean_ttglyph(tt_dele.glyph()))
+
+    # U+E411: ISO 5776 Proofreader's Transpose Horizontal S-Reversal Ribbon
+    trans_path = _cubic_stroke([
+        ((80.0,  375.0), (80.0,  575.0), (265.0, 635.0), (380.0, 360.0)),
+        ((380.0, 360.0), (495.0, 85.0),  (680.0, 145.0), (680.0, 345.0)),
+    ], w=38.0, steps=18)
+    out["mark.transpose"] = (0xE411, 760, _union_to_ttglyph([
+        trans_path,
+        _rect(61.0,  325.0, 99.0,  390.0),   # crisp left downward terminal hook
+        _rect(661.0, 330.0, 699.0, 395.0),   # crisp right upward terminal hook
     ]))
 
-    # U+E410: Editorial Proofreader's Dele (Delete) Mark
-    out["mark.dele"] = (0xE410, 640, _union_to_ttglyph([
-        _ring(280, 250, 150, 46, 32),
-        _bar((395, 680), (190, 40), 46),
-        _bar((150, 390), (490, 280), 42),
-    ]))
-
-    # U+E411: Editorial Proofreader's Transpose Mark
-    out["mark.transpose"] = (0xE411, 740, _union_to_ttglyph([
-        *_frame(60, 360, 390, 650, 36),
-        *_frame(350, 60, 680, 350, 36),
-        _bar((370, 500), (370, 200), 36),
-    ]))
-
-    # U+E412: Editorial Insertion Caret + Em-Quad Box
+    # U+E412: ISO 5776 Insertion Caret + Connected Stem & Top Proofreading Flag
     out["mark.caret"] = (0xE412, 680, _union_to_ttglyph([
-        _bar((110, 40), (340, 440), 44),
-        _bar((570, 40), (340, 440), 44),
-        _rect(120, 520, 560, 552),
-        _rect(120, 520, 152, 660),
-        _rect(528, 520, 560, 660),
+        _bar((135.0, 60.0),  (340.0, 385.0), 40.0),
+        _bar((545.0, 60.0),  (340.0, 385.0), 40.0),
+        _rect(320.0, 355.0, 360.0, 650.0),
+        _rect(200.0, 622.0, 480.0, 660.0),
     ]))
 
     # U+E413: 4-Step Modular Type-Scale Bar (1.125 / 1.250 / 1.333 / 1.618)
