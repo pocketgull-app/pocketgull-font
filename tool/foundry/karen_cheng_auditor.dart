@@ -111,8 +111,8 @@ class KarenChengAuditor {
         final yMin = bounds[1];
         final yMax = bounds[3];
 
-        // Cap height baseline is 0, cap-height is ~700-720 (Display/Script preserve expressive baseline curves)
-        final maxCapYMin = (isDisplay || isScript) ? 12 : 0;
+        // Cap height baseline is 0, cap-height is ~700-720 (Display preserves expressive baseline curves; Script grounded <= 0)
+        final maxCapYMin = isDisplay ? 12 : 0;
         final minCapYMax = isDisplay ? 660 : 700;
         if (yMin <= maxCapYMin && yMax >= minCapYMax) {
           overshootPasses++;
@@ -122,7 +122,16 @@ class KarenChengAuditor {
         }
       }
 
-      // 2. Audit Optical Overshoot on Round Lowercase (o, c, e)
+      // 2. Audit Optical Overshoot & Relative Baseline Grounding on Round Lowercase (o, c, e)
+      int? xBaselineYMin;
+      final xGid = inspector.unicodeToGid['x'.codeUnitAt(0)];
+      if (xGid != null) {
+        final xg = inspector.getGlyphData(xGid);
+        if (xg['bounds'] != null) {
+          xBaselineYMin = (xg['bounds'] as List<int>)[1];
+        }
+      }
+
       for (final char in ['o', 'c', 'e']) {
         final code = char.codeUnitAt(0);
         final gid = inspector.unicodeToGid[code];
@@ -134,14 +143,16 @@ class KarenChengAuditor {
         final yMax = bounds[3];
 
         // Classification-aware lowercase x-height overshoot:
-        // Sans/Slab/Mono/Garalde >= 480; Classic Calligraphic Script >= 380; Display >= 420
-        final maxLowerYMin = (isDisplay || isScript) ? 12 : 0;
+        // Sans/Slab/Mono/Garalde >= 475/490; Classic Calligraphic Script >= 380; Display >= 420
+        // Round bowls must also stay grounded relative to flat lowercase 'x' (never float > 8u above xYMin).
+        final maxLowerYMin = isDisplay ? 12 : 0;
+        final groundedToX = xBaselineYMin == null || isDisplay || yMin <= xBaselineYMin + 8;
         final minLowerYMax = isScript ? 380 : (isDisplay ? 420 : (isGaralde ? 475 : 490));
-        if (yMin <= maxLowerYMin && yMax >= minLowerYMax) {
+        if (yMin <= maxLowerYMin && groundedToX && yMax >= minLowerYMax) {
           overshootPasses++;
         } else {
           overshootWarnings++;
-          details.add('Glyph $char lacks lowercase overshoot: yMin=$yMin, yMax=$yMax (min yMax=$minLowerYMax)');
+          details.add('Glyph $char lacks lowercase overshoot/grounding: yMin=$yMin, xYMin=$xBaselineYMin, yMax=$yMax (expected yMin <= $maxLowerYMin & <= xYMin+8, min yMax=$minLowerYMax)');
         }
       }
     }
