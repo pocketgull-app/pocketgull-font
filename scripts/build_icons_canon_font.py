@@ -2,24 +2,30 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 PocketGull LLC & Phillip Gear (GearArts Foundry)
 """
-PocketGull-Icons v4.100: Sovereign 60-Glyph Iconography & Emoji Font (~21 KB WOFF2)
-===================================================================================
+PocketGull-Icons v4.200: Variable Iconography + 2-Spot COLR/CPAL Era Emojis (~27 KB WOFF2)
+==========================================================================================
 Built on the canonical PocketGull/GearArts 1000 UPM Metric Parity Contract:
   UPM=1000 | Ascender=1069 | Descender=-293 | CapHeight=714 | x-Height=536 | BASE v1.0
 
 Includes:
   1. Compact GF Latin Core + Braille 256 (inherited from PocketGull-Regular, 0 dup nodes)
      plus OpenType `feature liga` substitutions so plain ASCII icon names render directly!
-  2. 60 Clean-Room Substrate-Aware Analytical Icons (U+E500..U+E53B):
+  2. 60 Clean-Room Monochrome Icons (U+E500..U+E53B, `currentColor`):
        - Group 1 (U+E500..E517): 24 BrandDesk Archetype Marks (replacing Material Symbols CDN)
        - Group 2 (U+E518..E523): 12 Print, Substrate & Workbench UI Icons
        - Group 3 (U+E524..E52F): 12 Brand Crest & GearheadGroovy-VF Emblem Primitives
        - Group 4 (U+E530..E53B): 12 Optimization Power Pillars, Pod Tiers & Regime Badges
-  3. 24 Direct Unicode Emoji `cmap` Aliases (Format 4 + Format 12 SMP) for 1-Ink Rendering
+  3. 14 Two-Spot COLR v0 + CPAL Era Emojis (U+E540..U+E54D, `era_1790`..`era_2090` + `era_live`):
+       - Primary `0xFFFF` currentColor silhouette + spot accent (Workshop Gold / Parchment Brass / 1-Ink)
+  4. 26 Direct Unicode Emoji `cmap` Aliases (Format 4 + Format 12 SMP)
+  5. Continuous OpenType Variable Axes (`fvar` + `STAT` + `gvar` + `HVAR`, locked 800u 0-CLS):
+       - `wght` (300..400..700): Helmholtz 385 Anti-Halation <-> Shop Heavy
+       - `THRM` (0..1): 203 DPI Thermal Head Inset & Open-Counter Relief
 """
 from __future__ import annotations
 
 import array
+import copy
 import math
 import os
 import shutil
@@ -28,14 +34,20 @@ from typing import Dict, List, Tuple
 
 import ots
 import pathops
+from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
+from fontTools.otlLib.builder import buildStatTable
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables import otTables as ot
+from fontTools.ttLib.tables._f_v_a_r import Axis, NamedInstance
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+from fontTools.ttLib.tables._g_v_a_r import TupleVariation
+from fontTools.varLib.builder import buildVarStore
+from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(r"C:\Users\philg\Pocketgull\pocketgull-typeface")
@@ -45,6 +57,7 @@ OUT_WOFF2 = ROOT / "fonts" / "woff2" / "PocketGull-Icons.woff2"
 HORIZONS_WOFF2 = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\fonts\PocketGull-Icons.woff2")
 BRANDDESK_WOFF2 = Path(r"c:\Users\philg\branddesk\branddesk\public\fonts\PocketGull-Icons.woff2")
 PROOF_PNG = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts\pocketgull_icons_60_proof.png")
+VF_PROOF_PNG = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts\pocketgull_icons_vf_colr_proof.png")
 
 GF_LATIN_CORE = (
     list(range(32, 127))
@@ -354,11 +367,18 @@ def _build_60_icons() -> List[Tuple[str, int, object]]:
             _rect(355, 295, 445, 645), _poly([(215, 330), (585, 330), (400, 155)]),
             _rect(130, 95, 670, 155), _rect(130, 95, 190, 265), _rect(610, 95, 670, 265),
         ], []),
-        ("lock", [
-            _disc(400, 485, 170), _round_rect(175, 95, 625, 435, 44),
-        ], [_disc(400, 485, 105), _rect(210, 320, 590, 435), _disc(400, 275, 48), _rect(376, 170, 424, 275)]),
-        ("palette", [_disc(400, 360, 280)], [
-            _disc(265, 465, 44), _disc(400, 525, 44), _disc(545, 440, 44), _disc(505, 225, 56),
+        ("lock", [], []),
+        ("palette", [
+            _disc(390, 375, 275, 240),
+            _disc(530, 455, 125, 110),
+            _disc(245, 290, 140, 135),
+        ], [
+            _disc(585, 215, 138, 112),
+            _disc(235, 395, 40),
+            _disc(325, 515, 40),
+            _disc(465, 525, 40),
+            _disc(565, 435, 40),
+            _disc(325, 215, 54),
         ]),
         ("layers", [
             _poly([(400, 640), (685, 495), (400, 355), (115, 495)]),
@@ -449,11 +469,11 @@ def _build_60_icons() -> List[Tuple[str, int, object]]:
 
         # --- Group 4: 12 Optimization Power Pillars, Pod Tiers & Regime Badges (U+E530..U+E53B) ---
         ("pillar_growth", [
-            _rect(140, 100, 250, 275),
-            _rect(310, 100, 420, 380),
-            _rect(480, 100, 590, 490),
-            _bar((150, 385), (565, 595), 52),
-            _poly([(455, 625), (645, 635), (605, 455)]),
+            _rect(135, 95, 245, 235),
+            _rect(315, 95, 425, 325),
+            _rect(495, 95, 605, 420),
+            _bar((155, 355), (565, 575), 48),
+            _poly([(455, 610), (645, 625), (590, 475)]),
         ], []),
         ("pillar_torque", [], []),
         ("pillar_friction", [
@@ -581,6 +601,19 @@ def _build_60_icons() -> List[Tuple[str, int, object]]:
             tp = TTGlyphPen(None)
             m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
             gl = _clean_ttglyph(tp.glyph())
+        elif name == "lock":
+            lb = pathops.OpBuilder()
+            lb.add(_disc(400, 505, 150), pathops.PathOp.UNION)
+            lb.add(_rect(250, 370, 550, 505), pathops.PathOp.UNION)
+            lb.add(_disc(400, 505, 86), pathops.PathOp.DIFFERENCE)
+            lb.add(_rect(314, 370, 486, 505), pathops.PathOp.DIFFERENCE)
+            lb.add(_round_rect(175, 95, 625, 395, 42), pathops.PathOp.UNION)
+            lb.add(_disc(400, 270, 48), pathops.PathOp.DIFFERENCE)
+            lb.add(_rect(374, 165, 426, 270), pathops.PathOp.DIFFERENCE)
+            m = lb.resolve()
+            tp = TTGlyphPen(None)
+            m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
+            gl = _clean_ttglyph(tp.glyph())
         elif name == "crest_seal":
             sb = pathops.OpBuilder()
             sb.add(_disc(400, 360, 280), pathops.PathOp.UNION)
@@ -648,6 +681,276 @@ def _build_60_icons() -> List[Tuple[str, int, object]]:
     return specs_out
 
 
+def _build_14_era_icons() -> List[Tuple[str, int, object, object]]:
+    """14 Two-Spot COLR v0 Era Emojis (U+E540..U+E54D): (name, cp, base_glyph, accent_glyph)."""
+    specs: List[Tuple[str, object, object]] = []
+
+    def add_simple(name: str, b_shapes, b_holes, a_shapes, a_holes):
+        specs.append((name, _compose(b_shapes, b_holes), _compose(a_shapes, a_holes)))
+
+    def finish(builder: pathops.OpBuilder) -> object:
+        m = builder.resolve()
+        tp = TTGlyphPen(None)
+        m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
+        return _clean_ttglyph(tp.glyph())
+
+    # 1. era_1790 (Scroll + Gold Wax Seal)
+    b = pathops.OpBuilder()
+    b.add(_round_rect(175, 110, 625, 620, 32), pathops.PathOp.UNION)
+    b.add(_rect(235, 180, 565, 550), pathops.PathOp.DIFFERENCE)
+    b.add(_poly([(485, 630), (635, 480), (635, 630)]), pathops.PathOp.DIFFERENCE)
+    b.add(_poly([(460, 620), (625, 455), (460, 455)]), pathops.PathOp.UNION)
+    b.add(_rect(275, 365, 515, 410), pathops.PathOp.UNION)
+    b.add(_rect(275, 275, 435, 320), pathops.PathOp.UNION)
+    a = pathops.OpBuilder()
+    a.add(_disc(525, 225, 86), pathops.PathOp.UNION)
+    a.add(_poly([(475, 175), (525, 75), (575, 175)]), pathops.PathOp.UNION)
+    a.add(_disc(525, 225, 34), pathops.PathOp.DIFFERENCE)
+    specs.append(("era_1790", finish(b), finish(a)))
+
+    # 2. era_1935 (WPA Pylon + Gold Lightning Bolt)
+    add_simple(
+        "era_1935",
+        [
+            _bar((185, 100), (315, 620), 54), _bar((615, 100), (485, 620), 54),
+            _rect(145, 495, 655, 545), _rect(195, 330, 605, 380), _rect(125, 100, 675, 155),
+        ],
+        [],
+        [_poly([(455, 640), (265, 390), (395, 390), (345, 155), (555, 425), (425, 425)])],
+        [],
+    )
+
+    # 3. era_1945 (Drafting Columns + Gold Pediment)
+    add_simple(
+        "era_1945",
+        [
+            _rect(105, 100, 695, 165),
+            _rect(155, 180, 235, 445), _rect(360, 180, 440, 445), _rect(565, 180, 645, 445),
+        ],
+        [],
+        [_poly([(105, 470), (695, 470), (400, 655)])],
+        [_poly([(245, 505), (555, 505), (400, 595)])],
+    )
+
+    # 4. era_1962 (Apollo Hull + Gold Thrust & Porthole)
+    add_simple(
+        "era_1962",
+        [
+            _poly([(245, 215), (480, 595), (630, 625), (600, 475), (325, 145)]),
+            _poly([(180, 315), (310, 385), (260, 245)]),
+            _poly([(380, 160), (460, 290), (490, 140)]),
+        ],
+        [_disc(475, 455, 62)],
+        [_disc(475, 455, 42), _poly([(115, 95), (275, 200), (205, 265)])],
+        [],
+    )
+
+    # 5. era_1979 (Fuel Pump + Gold Meter & Fuel Drop)
+    add_simple(
+        "era_1979",
+        [
+            _round_rect(175, 100, 525, 620, 40),
+            _rect(135, 100, 565, 155),
+            _cubic_stroke([((515, 455), (655, 455), (665, 205), (565, 205))], 50),
+        ],
+        [_rect(235, 390, 465, 545)],
+        [
+            _rect(250, 405, 450, 530),
+            _poly([(350, 325), (285, 215), (350, 175), (415, 215)]),
+        ],
+        [],
+    )
+
+    # 6. era_1998 (CRT Chassis + Gold Phosphor Chevron)
+    add_simple(
+        "era_1998",
+        [
+            _round_rect(125, 215, 675, 615, 38),
+            _poly([(100, 110), (700, 110), (655, 195), (145, 195)]),
+        ],
+        [_rect(185, 275, 615, 555)],
+        [
+            _bar((245, 475), (345, 415), 46), _bar((245, 355), (345, 415), 46),
+            _rect(385, 345, 535, 395),
+        ],
+        [],
+    )
+
+    # 7. era_2026 (Baseline Frame + Gold Crunch Arrow)
+    add_simple(
+        "era_2026",
+        [_rect(115, 100, 685, 160), _rect(130, 160, 185, 615)],
+        [],
+        [
+            _bar((195, 565), (370, 410), 54), _bar((370, 410), (455, 480), 54),
+            _bar((455, 480), (610, 275), 54), _poly([(500, 265), (660, 210), (640, 380)]),
+        ],
+        [],
+    )
+
+    # 8. era_2032 (Vortex Outer Bars + Gold Funnel Bars)
+    add_simple(
+        "era_2032",
+        [
+            _rect(110, 545, 690, 615),
+            _rect(195, 325, 640, 395),
+            _rect(315, 105, 485, 175),
+        ],
+        [],
+        [
+            _rect(160, 435, 605, 505),
+            _rect(250, 215, 545, 285),
+        ],
+        [],
+    )
+
+    # 9. era_2035 (Botanical Stem & Right Leaf + Gold Exergy Sprout)
+    add_simple(
+        "era_2035",
+        [
+            _rect(370, 100, 430, 410),
+            _rect(215, 100, 585, 155),
+            _cubic_stroke([((400, 315), (410, 545), (565, 605), (685, 575)), ((685, 575), (675, 405), (555, 315), (400, 315))], 80),
+        ],
+        [],
+        [
+            _cubic_stroke([((385, 375), (375, 585), (225, 635), (115, 605)), ((115, 605), (125, 445), (245, 365), (385, 375))], 80),
+        ],
+        [],
+    )
+
+    # 10. era_2036 (Battery Housing + Gold HVDC Twin Charge Bars)
+    add_simple(
+        "era_2036",
+        [
+            _round_rect(185, 100, 615, 565, 38),
+            _rect(305, 565, 495, 635),
+        ],
+        [_rect(245, 160, 555, 505)],
+        [
+            _rect(280, 355, 520, 455),
+            _rect(280, 205, 520, 305),
+        ],
+        [],
+    )
+
+    # 11. era_2045 (Automaton Chassis + Gold Optical Eyes & Antenna)
+    add_simple(
+        "era_2045",
+        [
+            _round_rect(140, 125, 660, 525, 56),
+            _rect(374, 525, 426, 605),
+        ],
+        [_disc(290, 360, 68), _disc(510, 360, 68), _rect(275, 190, 525, 250)],
+        [
+            _disc(400, 630, 56),
+            _disc(290, 360, 48), _disc(510, 360, 48),
+            _rect(290, 200, 510, 242),
+        ],
+        [],
+    )
+
+    # 12. era_2062 (Solar Beacon Ring + Gold Fusion Core)
+    add_simple(
+        "era_2062",
+        [
+            _disc(400, 360, 170),
+            _bar((400, 555), (400, 660), 54), _bar((400, 165), (400, 60), 54),
+            _bar((595, 360), (700, 360), 54), _bar((205, 360), (100, 360), 54),
+            _bar((538, 498), (620, 580), 50), _bar((262, 222), (180, 140), 50),
+            _bar((538, 222), (620, 140), 50), _bar((262, 498), (180, 580), 50),
+        ],
+        [_disc(400, 360, 108)],
+        [_disc(400, 360, 92)],
+        [],
+    )
+
+    # 13. era_2090 (Archival Globe Meridians + Gold North Compass Diamond)
+    b = pathops.OpBuilder()
+    b.add(_disc(400, 360, 275), pathops.PathOp.UNION)
+    b.add(_disc(400, 360, 210), pathops.PathOp.DIFFERENCE)
+    b.add(_rect(125, 336, 675, 384), pathops.PathOp.UNION)
+    b.add(_rect(376, 85, 424, 635), pathops.PathOp.UNION)
+    specs.append(("era_2090", finish(b), _compose([_reg_poly(400, 360, 130, 4, 45.0)], [_reg_poly(400, 360, 52, 4, 45.0)])))
+
+    # 14. era_live (Rotary Dial Bezel + Gold Live Puck Needle)
+    b = pathops.OpBuilder()
+    b.add(_disc(400, 360, 275), pathops.PathOp.UNION)
+    b.add(_disc(400, 360, 205), pathops.PathOp.DIFFERENCE)
+    b.add(_rect(115, 85, 685, 185), pathops.PathOp.DIFFERENCE)
+    specs.append(("era_live", finish(b), _compose([_disc(400, 360, 68), _bar((400, 360), (575, 535), 54)], [])))
+
+    return [(name, 0xE540 + i, bg, ag) for i, (name, bg, ag) in enumerate(specs)]
+
+
+PALETTES = [
+    [(0.878, 0.659, 0.243, 1.0)],  # 0: Workshop Gold (#E0A83E)
+    [(0.604, 0.357, 0.047, 1.0)],  # 1: Parchment Brass (#9A5B0C)
+    [(0.360, 0.340, 0.310, 1.0)],  # 2: 1-Ink Print Slate (#5C564E)
+]
+
+
+def _build_hvar_table(tt: TTFont) -> None:
+    """Emit OpenType 1.8 HVAR table for locked zero-delta 0-CLS advance widths."""
+    hvar = newTable("HVAR")
+    hvar.table = ot.HVAR()
+    hvar.table.Version = 0x00010000
+    fvar_axes = tt["fvar"].axes
+    region_list = ot.VarRegionList()
+    region_list.RegionAxisCount = len(fvar_axes)
+    region_list.Region = []
+    var_data = ot.VarData()
+    var_data.Item = []
+    var_data.VarRegionIndex = []
+    var_data.NumShorts = 0
+    hvar.table.VarStore = buildVarStore(region_list, [var_data])
+    hvar.table.AdvWidthMap = None
+    hvar.table.LsbMap = None
+    hvar.table.RsbMap = None
+    tt["HVAR"] = hvar
+
+
+def _compute_normal_deltas(gl, outer_shift: float, hole_shift: float) -> List[Tuple[int, int]]:
+    """Exact contour-normal displacement with zero topology change (CW=solid, CCW=hole)."""
+    if gl.numberOfContours <= 0:
+        return []
+    coords = list(gl.coordinates)
+    ends = list(gl.endPtsOfContours)
+    deltas: List[Tuple[int, int]] = [(0, 0)] * len(coords)
+    start = 0
+    for end in ends:
+        pts = coords[start : end + 1]
+        n = len(pts)
+        area = _signed_area(pts)
+        shift = outer_shift if area < 0 else hole_shift
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        span = max(1.0, min(max(xs) - min(xs), max(ys) - min(ys)))
+        cap = 0.22 * span
+        if abs(shift) > cap:
+            shift = math.copysign(cap, shift)
+        for i in range(n):
+            p_prev = pts[(i - 1) % n]
+            p_curr = pts[i]
+            p_next = pts[(i + 1) % n]
+            d1x, d1y = p_curr[0] - p_prev[0], p_curr[1] - p_prev[1]
+            d2x, d2y = p_next[0] - p_curr[0], p_next[1] - p_curr[1]
+            l1 = math.hypot(d1x, d1y) or 1.0
+            l2 = math.hypot(d2x, d2y) or 1.0
+            n1x, n1y = -d1y / l1, d1x / l1
+            n2x, n2y = -d2y / l2, d2x / l2
+            ax, ay = 0.5 * (n1x + n2x), 0.5 * (n1y + n2y)
+            alen = math.hypot(ax, ay)
+            if alen < 1e-4:
+                ux, uy, miter = n1x, n1y, 1.0
+            else:
+                ux, uy = ax / alen, ay / alen
+                miter = min(1.35, 1.0 / max(0.5, alen))
+            deltas[start + i] = (int(round(ux * shift * miter)), int(round(uy * shift * miter)))
+        start = end + 1
+    return deltas + [(0, 0), (0, 0), (0, 0), (0, 0)]
+
+
 def _build_base_table(tt: TTFont) -> None:
     base = newTable("BASE")
     base.table = ot.BASE()
@@ -685,7 +988,7 @@ def render_proof_png(icons: List[Tuple[str, int, object]]) -> None:
     f_icon = ImageFont.truetype(str(OUT_TTF), 86)
 
     d.rectangle([28, 20, 2152, 26], fill="#161616")
-    d.text((32, 38), "POCKETGULL-ICONS v4.100 · 60 SOVEREIGN LIGATURE GLYPHS + 24 UNICODE EMOJI ALIASES (1000 UPM · ZERO CDN · OTS PASS)", fill="#161616", font=f_hdr)
+    d.text((32, 38), "POCKETGULL-ICONS v4.200 · 60 MONOCHROME GLYPHS + 14 2-SPOT COLR ERA EMOJIS + VF WGHT x THRM (OTS PASS)", fill="#161616", font=f_hdr)
     d.line([(28, 74), (2152, 74)], fill="#BDB39E", width=2)
 
     for idx, (name, cp, _) in enumerate(icons):
@@ -698,6 +1001,74 @@ def render_proof_png(icons: List[Tuple[str, int, object]]) -> None:
         d.text((x0 + 54, y0 + 36), chr(cp), fill="#161616", font=f_icon)
 
     img.save(str(PROOF_PNG))
+
+
+def render_vf_colr_proof_png(era_icons: List[Tuple[str, int, object, object]]) -> None:
+    VF_PROOF_PNG.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGB", (1960, 1140), "#F8F4EA")
+    d = ImageDraw.Draw(img)
+    f_hdr = ImageFont.truetype(str(SRC_REG), 22)
+    f_sub = ImageFont.truetype(str(SRC_REG), 16)
+    f_sm = ImageFont.truetype(str(SRC_REG), 14)
+
+    d.rectangle([28, 20, 1932, 26], fill="#161616")
+    d.text((32, 38), "POCKETGULL-ICONS v4.200 · 14 2-SPOT COLR/CPAL ERA EMOJIS + VARIABLE WGHT (300..700) x THRM (0..1) AXIS PROOF", fill="#161616", font=f_hdr)
+    d.line([(28, 74), (1932, 74)], fill="#BDB39E", width=2)
+    d.text((32, 86), "SECTION A · 14 2-SPOT COLR v0 + CPAL ERA EMOJIS (INK BASE + PARCHMENT BRASS #9A5B0C ACCENT PLATE)", fill="#1F2E4C", font=f_sub)
+
+    tt = TTFont(str(OUT_TTF))
+    cmap_inv = {gn: cp for cp, gn in tt.getBestCmap().items()}
+    tmp_acc_ttf = VF_PROOF_PNG.with_suffix(".acc.tmp.ttf")
+    acc_tt = copy.deepcopy(tt)
+    acc_cmap = acc_tt.getBestCmap()
+    for name, cp, _, _ in era_icons:
+        acc_cmap[cp] = f"era.{name}.accent"
+    acc_tt.save(str(tmp_acc_ttf))
+
+    f_base = ImageFont.truetype(str(OUT_TTF), 84)
+    f_acc = ImageFont.truetype(str(tmp_acc_ttf), 84)
+
+    for idx, (name, cp, _, _) in enumerate(era_icons):
+        col, row = idx % 7, idx // 7
+        x0 = 32 + col * 270
+        y0 = 118 + row * 170
+        d.rectangle([x0, y0, x0 + 254, y0 + 156], fill="#FFFDF8", outline="#C9C0AE", width=1)
+        d.text((x0 + 8, y0 + 8), f"U+{cp:04X}", fill="#6B6257", font=f_sm)
+        d.text((x0 + 8, y0 + 130), name, fill="#1F2E4C", font=f_sm)
+        d.text((x0 + 84, y0 + 30), chr(cp), fill="#161616", font=f_base)
+        d.text((x0 + 84, y0 + 30), chr(cp), fill="#9A5B0C", font=f_acc)
+
+    d.line([(28, 474), (1932, 474)], fill="#BDB39E", width=2)
+    d.text((32, 488), "SECTION B · VARIABLE AXES SPECIMEN (INSTANTIATED VIA fontTools.varLib.instancer: wght=300 / 400 / 700 & THRM=1.0)", fill="#1F2E4C", font=f_sub)
+
+    inst_specs = [
+        ("wght 300 (Light / 385 Anti-Halation)", {"wght": 300.0, "THRM": 0.0}),
+        ("wght 400 (Canonical Default)", {"wght": 400.0, "THRM": 0.0}),
+        ("wght 700 (Shop Heavy)", {"wght": 700.0, "THRM": 0.0}),
+        ("THRM 1.0 (203 DPI Thermal Open-Counter)", {"wght": 480.0, "THRM": 1.0}),
+    ]
+    sample_names = ["bolt", "rocket_launch", "factory", "pillar_torque", "pod_golden", "crest_gear"]
+    sample_cps = [cmap_inv[f"icon.{sn}"] for sn in sample_names]
+
+    tmp_inst_paths = []
+    for r_idx, (label, coords) in enumerate(inst_specs):
+        inst = instantiateVariableFont(copy.deepcopy(tt), coords)
+        p_inst = VF_PROOF_PNG.with_suffix(f".inst_{r_idx}.tmp.ttf")
+        inst.save(str(p_inst))
+        tmp_inst_paths.append(p_inst)
+        fi = ImageFont.truetype(str(p_inst), 82)
+        y_row = 528 + r_idx * 145
+        d.rectangle([32, y_row, 1932, y_row + 132], fill="#FFFDF8", outline="#C9C0AE", width=1)
+        d.text((48, y_row + 54), label, fill="#1F2E4C", font=f_sub)
+        for c_idx, (sn, scp) in enumerate(zip(sample_names, sample_cps)):
+            cx = 560 + c_idx * 224
+            d.text((cx, y_row + 18), chr(scp), fill="#161616", font=fi)
+            d.text((cx - 8, y_row + 104), sn, fill="#6B6257", font=f_sm)
+
+    img.save(str(VF_PROOF_PNG))
+    tmp_acc_ttf.unlink(missing_ok=True)
+    for tp in tmp_inst_paths:
+        tp.unlink(missing_ok=True)
 
 
 def build() -> None:
@@ -742,12 +1113,29 @@ def build() -> None:
         cmap[cp] = src_gn
 
     icons = _build_60_icons()
+    var_targets: List[Tuple[str, object]] = []
     for name, cp, g_obj in icons:
         gn = f"icon.{name}"
         glyph_order.append(gn)
         glyf_dict[gn] = g_obj
         metrics[gn] = (800, g_obj.xMin if g_obj.numberOfContours > 0 else 0)
         cmap[cp] = gn
+        var_targets.append((gn, g_obj))
+
+    era_icons = _build_14_era_icons()
+    colr_layers: Dict[str, List[Tuple[str, int]]] = {}
+    for name, cp, base_obj, acc_obj in era_icons:
+        gn = f"era.{name}"
+        agn = f"era.{name}.accent"
+        glyph_order.extend([gn, agn])
+        glyf_dict[gn] = base_obj
+        glyf_dict[agn] = acc_obj
+        metrics[gn] = (800, base_obj.xMin if base_obj.numberOfContours > 0 else 0)
+        metrics[agn] = (800, acc_obj.xMin if acc_obj.numberOfContours > 0 else 0)
+        cmap[cp] = gn
+        colr_layers[gn] = [(gn, 0xFFFF), (agn, 0)]
+        var_targets.append((gn, base_obj))
+        var_targets.append((agn, acc_obj))
 
     EMOJI_ALIASES: Dict[int, str] = {
         0x26A1: "icon.bolt",                   # ⚡
@@ -774,6 +1162,8 @@ def build() -> None:
         0x1F50B: "icon.tier_abundance",        # 🔋
         0x1F30D: "icon.pod_federated",         # 🌍
         0x1F4DC: "icon.cotton",                # 📜
+        0x26FD: "era.era_1979",                # ⛽
+        0x1F4BB: "era.era_1998",               # 💻
     }
     for ecp, gn in EMOJI_ALIASES.items():
         cmap[ecp] = gn
@@ -787,9 +1177,9 @@ def build() -> None:
         "copyright": "Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)",
         "familyName": "PocketGull Icons",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "4.100;PGLL;PocketGull-Icons",
+        "uniqueFontIdentifier": "4.200;PGLL;PocketGull-Icons",
         "fullName": "PocketGull Icons Regular",
-        "version": "Version 4.100; The PocketGull Project Authors; OFL 1.1",
+        "version": "Version 4.200; The PocketGull Project Authors; OFL 1.1",
         "psName": "PocketGull-Icons",
         "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
         "licenseInfoURL": "https://openfontlicense.org",
@@ -803,20 +1193,104 @@ def build() -> None:
     fb.setupPost(isFixedPitch=0)
 
     tt = fb.font
-    tt["head"].fontRevision = 4.100
+    tt["head"].fontRevision = 4.200
 
-    # Longest-name-first OpenType standard ligature substitution (liga) so "settings_input_component" works natively!
+    # OpenType Variable Tables (wght: 300..400..700 x THRM: 0..1)
+    name_tbl = tt["name"]
+    wght_nid = name_tbl.addMultilingualName({"en": "Weight"})
+    thrm_nid = name_tbl.addMultilingualName({"en": "Thermal Inset"})
+    inst_helm_nid = name_tbl.addMultilingualName({"en": "Helmholtz 385"})
+    inst_reg_nid = name_tbl.addMultilingualName({"en": "Regular"})
+    inst_thrm_nid = name_tbl.addMultilingualName({"en": "Thermal 203 DPI"})
+    inst_hvy_nid = name_tbl.addMultilingualName({"en": "Shop Heavy"})
+
+    fvar = newTable("fvar")
+    ax_w = Axis()
+    ax_w.axisTag, ax_w.minValue, ax_w.defaultValue, ax_w.maxValue, ax_w.axisNameID = "wght", 300.0, 400.0, 700.0, wght_nid
+    ax_t = Axis()
+    ax_t.axisTag, ax_t.minValue, ax_t.defaultValue, ax_t.maxValue, ax_t.axisNameID = "THRM", 0.0, 0.0, 1.0, thrm_nid
+    fvar.axes = [ax_w, ax_t]
+    fvar.instances = []
+    for nid, coords_map in [
+        (inst_helm_nid, {"wght": 385.0, "THRM": 0.0}),
+        (inst_reg_nid, {"wght": 400.0, "THRM": 0.0}),
+        (inst_thrm_nid, {"wght": 480.0, "THRM": 1.0}),
+        (inst_hvy_nid, {"wght": 700.0, "THRM": 0.0}),
+    ]:
+        ni = NamedInstance()
+        ni.subfamilyNameID = nid
+        ni.coordinates = coords_map
+        fvar.instances.append(ni)
+    tt["fvar"] = fvar
+
+    buildStatTable(
+        tt,
+        axes=[
+            dict(
+                tag="wght",
+                name="Weight",
+                ordering=0,
+                values=[
+                    dict(value=385.0, name="Helmholtz 385"),
+                    dict(value=400.0, name="Regular", flags=0x2),
+                    dict(value=700.0, name="Shop Heavy"),
+                ],
+            ),
+            dict(
+                tag="THRM",
+                name="Thermal Inset",
+                ordering=1,
+                values=[
+                    dict(value=0.0, name="Clean", flags=0x2),
+                    dict(value=1.0, name="203 DPI Thermal"),
+                ],
+            ),
+        ],
+    )
+
+    gvar = newTable("gvar")
+    gvar.version = 1
+    gvar.reserved = 0
+    gvar.variations = {gn: [] for gn in glyph_order}
+    for gn, gl in var_targets:
+        if gl.numberOfContours <= 0:
+            continue
+        d_light = _compute_normal_deltas(gl, -9.0, -9.0)
+        d_heavy = _compute_normal_deltas(gl, +14.0, +14.0)
+        d_thrm = _compute_normal_deltas(gl, -6.0, -16.0)
+        gvar.variations[gn] = [
+            TupleVariation({"wght": (-1.0, -1.0, 0.0)}, d_light),
+            TupleVariation({"wght": (0.0, 1.0, 1.0)}, d_heavy),
+            TupleVariation({"THRM": (0.0, 1.0, 1.0)}, d_thrm),
+        ]
+    tt["gvar"] = gvar
+    _build_hvar_table(tt)
+
+    # 2-Spot COLR v0 + CPAL
+    tt["CPAL"] = buildCPAL(PALETTES)
+    tt["COLR"] = buildCOLR(colr_layers, version=0)
+
+    # Longest-name-first OpenType standard ligature substitution (liga) + tnum/ss01 for VarSpector parity
     def _seq(word: str) -> str:
         return " ".join(cmap[ord(ch)] for ch in word)
 
-    liga_rules = sorted(icons, key=lambda item: len(item[0]), reverse=True)
-    liga_body = "\n      ".join(f"sub {_seq(name)} by icon.{name};" for name, _, _ in liga_rules)
+    all_liga_pairs = [(name, f"icon.{name}") for name, _, _ in icons] + [(name, f"era.{name}") for name, _, _, _ in era_icons]
+    liga_rules = sorted(all_liga_pairs, key=lambda item: len(item[0]), reverse=True)
+    liga_body = "\n      ".join(f"sub {_seq(name)} by {target};" for name, target in liga_rules)
+    zero_gn = cmap[ord("0")]
+    one_gn = cmap[ord("1")]
     fea = f"""
     languagesystem DFLT dflt;
     languagesystem latn dflt;
     feature liga {{
       {liga_body}
     }} liga;
+    feature tnum {{
+      sub {zero_gn} by {zero_gn};
+    }} tnum;
+    feature ss01 {{
+      sub {one_gn} by {one_gn};
+    }} ss01;
     """
     addOpenTypeFeaturesFromString(tt, fea)
     _build_base_table(tt)
@@ -839,25 +1313,29 @@ def build() -> None:
     shutil.copy2(OUT_WOFF2, BRANDDESK_WOFF2)
 
     render_proof_png(icons)
+    render_vf_colr_proof_png(era_icons)
 
-    # Audit zero-pinhole minimum contour areas across all 48 icons
+    # Audit zero-pinhole minimum contour areas across all monochrome icons and 2-spot era layers
     check_tt = TTFont(str(OUT_TTF))
     check_glyf = check_tt["glyf"]
     small_contours = []
-    for name, cp, _ in icons:
-        g = check_glyf[f"icon.{name}"]
+    for gn, _ in var_targets:
+        g = check_glyf[gn]
+        if g.numberOfContours <= 0:
+            continue
         st = 0
         for end in g.endPtsOfContours:
             pts = g.coordinates[st : end + 1]
             area = abs(0.5 * sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts))))
             if area < 300:
-                small_contours.append((name, round(area, 1)))
+                small_contours.append((gn, round(area, 1)))
             st = end + 1
 
     print(
         f"Built {OUT_TTF.name} ({os.path.getsize(OUT_TTF):,} B) + "
         f"{OUT_WOFF2.name} ({os.path.getsize(OUT_WOFF2):,} B) | "
-        f"{len(cmap)} cmap ({len(icons)} Ligature Icons + {len(EMOJI_ALIASES)} Emoji + 256 Braille) | OTS: PASS | SmallContours(<300): {small_contours} | Proof: {PROOF_PNG}"
+        f"{len(cmap)} cmap ({len(icons)} Mono + {len(era_icons)} 2-Spot Era COLR + {len(EMOJI_ALIASES)} Emoji + 256 Braille) | "
+        f"VF: wght(300..700) x THRM(0..1) | OTS: PASS | SmallContours(<300): {small_contours} | Proofs: {PROOF_PNG.name}, {VF_PROOF_PNG.name}"
     )
 
 
