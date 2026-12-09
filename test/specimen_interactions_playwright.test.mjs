@@ -297,6 +297,39 @@ for (const { name: browserName, launcher } of BROWSERS) {
       await page.locator('#drillClose').evaluate(el => el.click());
       assert.ok(await docDrillPanel.evaluate(el => !el.classList.contains('open')), `[${browserName}] Doc Drill panel must close on #drillClose click`);
 
+      // 11c. Verify Calm Socratic Auto-Tour Pacing, Auto-Pause, and Clean Close
+      await page.evaluate(() => {
+        localStorage.removeItem('pg_tour_pace_ms');
+        window.toggleSocraticTour();
+      });
+      assert.ok(await docDrillPanel.evaluate(el => el.classList.contains('open')), `[${browserName}] toggleSocraticTour() must open Doc Drill panel`);
+      assert.equal(await page.locator('#drillTourBar').evaluate(el => getComputedStyle(el).display), 'block', `[${browserName}] #drillTourBar must display when tour is active`);
+      assert.match(await page.locator('#tourProgressText').textContent(), /Stop 1 of 12/, `[${browserName}] Tour must render 12 stops`);
+      assert.notEqual(await page.evaluate(() => document.activeElement?.id), 'drillInput', `[${browserName}] Auto-Tour render must not steal focus to #drillInput`);
+
+      await page.evaluate(() => window.setTourPace(25000));
+      assert.match(await page.locator('#tourCountdownLabel').textContent(), /25s/, `[${browserName}] setTourPace(25000) must update countdown to 25s`);
+
+      await page.locator('.doc-drill-discovery-details summary').first().evaluate(el => el.click());
+      assert.match(await page.locator('#tourCountdownLabel').textContent(), /Paused \(reading\)/, `[${browserName}] Opening architectural lesson must auto-pause tour`);
+
+      await page.evaluate(() => window.setTourPace(0));
+      assert.match(await page.locator('#tourCountdownLabel').textContent(), /Manual/, `[${browserName}] setTourPace(0) must switch to Manual mode`);
+
+      await page.locator('#drillClose').evaluate(el => el.click());
+      assert.equal(await page.locator('#drillTourBar').evaluate(el => getComputedStyle(el).display), 'none', `[${browserName}] Closing Doc Drill must stop active Auto-Tour`);
+
+      // 11d. Verify 3 Sovereign Offline World Map Studio Views & Instant Search Filter
+      assert.equal(await page.locator('#viewSwitchGoogleMap').count(), 0, `[${browserName}] Retired #viewSwitchGoogleMap must be absent`);
+      await page.locator('#viewSwitchWrittenLang').evaluate(el => el.click());
+      assert.equal(await page.locator('#viewSwitchWrittenLang').getAttribute('aria-pressed'), 'true', `[${browserName}] Written Language view must set aria-pressed=true`);
+      await page.locator('#atlasSearchInput').fill('Inuktitut');
+      await page.locator('#atlasSearchInput').dispatchEvent('input');
+      assert.ok((await page.locator('.flag-card').count()) >= 1, `[${browserName}] Atlas search must filter matching language cards`);
+      await page.locator('#atlasSearchInput').fill('');
+      await page.locator('#atlasSearchInput').dispatchEvent('input');
+      await page.locator('#viewSwitchMap').evaluate(el => el.click());
+
       // 12. Verify All Internal Anchor Links have Valid Targets
       const invalidAnchors = await page.evaluate(() => {
         const anchors = Array.from(document.querySelectorAll('a[href^="#"]'));

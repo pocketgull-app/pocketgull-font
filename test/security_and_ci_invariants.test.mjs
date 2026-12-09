@@ -183,21 +183,19 @@ test('Global Health Atlas & World Map Studio Invariants: Authentic Cree Syllabic
   assert.match(indexContent, /function buildCountryJson\(/, 'World Map studio must define deterministic JSON profile builder');
   assert.match(indexContent, /indigenous:\s*\{\s*x:\s*60,\s*y:\s*30,\s*w:\s*500,\s*h:\s*430\s*\}/, 'Indigenous region bounds must encompass South American and African sovereign scripts');
 
-  // 4. Zero vertical scroll-hijacking in World Map pill bar & Google Maps Platform Live compliance
+  // 4. Zero vertical scroll-hijacking & Sovereign 100% Offline 3-Mode World Map Architecture
   assert.ok(!indexContent.includes('pill.scrollIntoView'), 'selectCountry must not call pill.scrollIntoView (causes vertical viewport jump to Section 6/7)');
   assert.match(indexContent, /pillBar\.scrollTo\(/, 'selectCountry must scroll pillBar horizontally via pillBar.scrollTo');
-  assert.match(indexContent, /id="viewSwitchGoogleMap"/, 'World Map Studio must include Google Maps Live view toggle');
-  assert.match(indexContent, /id="googleMapCanvas"/, 'World Map Studio must include Google Maps canvas container');
-  assert.match(indexContent, /importLibrary\("maps"\)/, 'Google Maps integration must use dynamic importLibrary("maps")');
-  assert.match(indexContent, /importLibrary\("marker"\)/, 'Google Maps integration must use dynamic importLibrary("marker")');
-  assert.match(indexContent, /AdvancedMarkerElement/, 'Google Maps integration must use AdvancedMarkerElement');
-  assert.match(indexContent, /mapId:\s*'DEMO_MAP_ID'/, 'Google Maps integration must specify DEMO_MAP_ID for AdvancedMarkerElement');
-  assert.match(indexContent, /internalUsageAttributionIds:\s*\['gmp_git_agentskills_v1'\]/, 'Google Maps integration must include internalUsageAttributionIds');
+  assert.ok(!indexContent.includes('id="viewSwitchGoogleMap"'), 'World Map Studio must retire CSP-blocked Google Maps Live toggle');
+  assert.ok(!indexContent.includes('maps.googleapis.com/maps/api/js'), 'World Map Studio must operate 100% offline with zero third-party map script egress');
+  assert.match(indexContent, /id="viewSwitchMap"/, 'World Map Studio must include Vector Map view toggle');
+  assert.match(indexContent, /id="viewSwitchPavilion"/, 'World Map Studio must include By Country / Place view toggle');
+  assert.match(indexContent, /id="atlasSearchInput"/, 'World Map Studio must include instant offline script/place filter input');
+  assert.match(indexContent, /version:\s*'4\.0\.1'/, 'buildCountryJson must export v4.0.1 metadata');
 
-  // 4b. CodeQL Alert #81 Invariant (CWE-312): Zero cleartext API key storage in localStorage / sessionStorage
+  // 4b. Zero cleartext Google Maps API key sinks in index.html
   assert.ok(!indexContent.includes('GMAPS_STORAGE_KEY'), 'index.html must not define persistent GMAPS_STORAGE_KEY');
   assert.ok(!indexContent.includes('gmapsApiKeyInput'), 'index.html must not use password/apiKey sink naming that triggers CWE-312');
-  assert.match(indexContent, /let volatileGmapsToken = '';/, 'Google Maps token must be held exclusively in volatile session memory');
 
   // 5. Modular Written-Language Builder & Flag-Free Written Language Switcher
   assert.match(indexContent, /id="languagePackBuilder"/, 'Chapter 7 must include the interactive Mix Your Written Languages Builder');

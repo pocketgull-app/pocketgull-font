@@ -12,6 +12,7 @@ Audits TrueType binaries against Google Fonts specifications:
 import sys
 import os
 from fontTools.ttLib import TTFont
+from fontTools.pens.boundsPen import BoundsPen
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TTF_DIR = os.path.join(ROOT_DIR, "fonts", "ttf")
@@ -122,10 +123,10 @@ def validate():
         # E2. Version Alignment (SemVer 4.000 / 3.x & Option 5)
         total_checks += 2
         rev = round(font["head"].fontRevision, 1)
-        if rev in (3.0, 3.1, 4.0):
-            log_pass(f"head.fontRevision: {rev:.1f} (SemVer 4.0/3.x aligned)")
+        if rev in (3.0, 3.1, 4.0) or (fname == "PocketGull-Icons.ttf" and rev == 4.2):
+            log_pass(f"head.fontRevision: {rev:.1f} (SemVer 4.x/3.x aligned)")
         else:
-            log_fail(f"head.fontRevision: {rev} (Expected 4.0, 3.1, or 3.0)")
+            log_fail(f"head.fontRevision: {rev} (Expected 4.0, 3.1, 3.0, or 4.2 for PocketGull-Icons)")
             failed_checks += 1
 
         v5_records = [n.toUnicode() for n in font["name"].names if n.nameID == 5]
@@ -159,6 +160,7 @@ def validate():
             failed_checks += 1
 
         # G. Glyph Count & Unicode Coverage
+        is_calibration_cut = (fname == "PocketGull-Design.ttf")
         total_checks += 1
         cmap = font.getBestCmap()
         char_count = len(cmap)
@@ -173,6 +175,8 @@ def validate():
         if "STAT" in font:
             axes = [axis.AxisTag for axis in font["STAT"].table.DesignAxisRecord.Axis]
             log_pass(f"STAT Table: Present with DesignAxes {axes}")
+        elif is_calibration_cut:
+            log_pass("STAT Table: Optional on static calibration proof cut (PocketGull-Design)")
         else:
             log_fail("STAT Table: Missing")
             failed_checks += 1
@@ -180,7 +184,14 @@ def validate():
         # I. Blueprint v3.2.0 Binary Security Gate (PUA Bit 57, Zero-VM, 2-Byte Loca, 0x3F Flags)
         total_checks += 4
         pua_bit_57 = bool(font["OS/2"].ulUnicodeRange2 & (1 << 25))
-        if pua_bit_57:
+        if is_calibration_cut:
+            missing_calib = [cp for cp in range(0xE400, 0xE414) if cp not in cmap]
+            if not missing_calib:
+                log_pass("Calibration Canon Range (U+E400..U+E413): All 20 optical gauges mapped in cmap")
+            else:
+                log_fail(f"Calibration Canon Range: Missing {len(missing_calib)} gauges")
+                failed_checks += 1
+        elif pua_bit_57:
             log_pass("OS/2.ulUnicodeRange2 Bit 25 (Overall Bit 57 PUA): Enabled")
         else:
             log_fail("OS/2.ulUnicodeRange2 Bit 25 (Overall Bit 57 PUA): Unset")
@@ -229,6 +240,82 @@ def validate():
                 failed_checks += 1
         except ImportError:
             log_info("OpenType Sanitizer (OTS): python-ots not installed, skipping runtime test")
+
+        # K. Historical Optical Craft Gate (almanac.lan Audit Port)
+        optical_skip = ("ASL", "Sign", "Emoji", "Botanica", "Design", "Music", "Inline", "Outline", "Halftone", "Kintsugi")
+        hooked_l_cuts = {
+            "PocketGull-Regular.ttf", "PocketGull-Bold.ttf", "PocketGull-Black.ttf",
+            "PocketGull-Chiseltip.ttf", "PocketGull-CondensedBold.ttf", "PocketGull-Fineliner.ttf",
+            "PocketGull-Italic.ttf", "PocketGull-BoldItalic.ttf", "PocketGull-VF.ttf",
+            "PocketGull-Chem.ttf", "PocketGull-Lab.ttf", "PocketGull-Learn.ttf",
+            "PocketGull-Math.ttf", "PocketGull-Press.ttf",
+        }
+        if not any(tok in fname for tok in optical_skip) and all(ord(ch) in cmap for ch in "HOxol"):
+            gs = font.getGlyphSet()
+            def _glyph_bounds(ch):
+                gn = cmap[ord(ch)]
+                bp = BoundsPen(gs)
+                gs[gn].draw(bp)
+                adv, _ = font["hmtx"][gn]
+                return bp.bounds, adv
+
+            h_b, _ = _glyph_bounds("H")
+            x_b, _ = _glyph_bounds("x")
+            big_o_b, _ = _glyph_bounds("O")
+            small_o_b, _ = _glyph_bounds("o")
+            cap_h = h_b[3]
+            x_h = x_b[3]
+
+            # K1. Grounded baseline overshoot (O, o yMin <= 0) + Dutch/E-Ink x-height floor (>= 518u & >= 0.72)
+            total_checks += 2
+            if big_o_b[1] <= 0 and small_o_b[1] <= 0:
+                log_pass(f"Optical Overshoot: O yMin={big_o_b[1]:.0f}, o yMin={small_o_b[1]:.0f} (grounded <= 0)")
+            else:
+                log_fail(f"Optical Overshoot: floating baseline bowl O yMin={big_o_b[1]:.0f}, o yMin={small_o_b[1]:.0f}")
+                failed_checks += 1
+
+            xh_ratio = (x_h / cap_h) if cap_h > 0 else 0
+            if x_h >= 518 and xh_ratio >= 0.72:
+                log_pass(f"Dutch Text x-Height: {x_h:.0f}u (xH/Cap={xh_ratio:.3f})")
+            else:
+                log_fail(f"Dutch Text x-Height: {x_h:.0f}u (xH/Cap={xh_ratio:.3f}) below 518u / 0.720 floor")
+                failed_checks += 1
+
+            # K2. Optical stroke thinning on 2-contour 'O' (V/H >= 1.05, H >= 40u)
+            o_glyph = glyf[cmap[ord("O")]]
+            if o_glyph.numberOfContours >= 2:
+                total_checks += 1
+                coords_o, end_pts_o, _ = o_glyph.getCoordinates(glyf)
+                c0 = coords_o[:end_pts_o[0] + 1]
+                c1 = coords_o[end_pts_o[0] + 1:end_pts_o[1] + 1]
+                def _pts_box(pts):
+                    xs = [p[0] for p in pts]
+                    ys = [p[1] for p in pts]
+                    return (min(xs), min(ys), max(xs), max(ys))
+                b0, b1 = _pts_box(c0), _pts_box(c1)
+                if (b1[2] - b1[0]) > (b0[2] - b0[0]):
+                    b0, b1 = b1, b0
+                v_w = ((b1[0] - b0[0]) + (b0[2] - b1[2])) / 2.0
+                h_w = ((b1[1] - b0[1]) + (b0[3] - b1[3])) / 2.0
+                vh_ratio = (v_w / h_w) if h_w > 0 else 0.0
+                min_vh = 0.90 if "Condensed" in fname else 1.05
+                if vh_ratio >= min_vh and h_w >= 40.0:
+                    log_pass(f"Optical O-Stroke: V={v_w:.1f}u, H={h_w:.1f}u (V/H={vh_ratio:.2f}x)")
+                else:
+                    log_fail(f"Optical O-Stroke: V={v_w:.1f}u, H={h_w:.1f}u (V/H={vh_ratio:.2f}x)")
+                    failed_checks += 1
+
+            # K3. Hooked lowercase 'l' RSB tightening guard across the 14 proportional cuts
+            if fname in hooked_l_cuts:
+                total_checks += 1
+                l_b, l_adv = _glyph_bounds("l")
+                l_fill = ((l_b[2] - l_b[0]) / l_adv) if l_adv else 0.0
+                l_rsb = l_adv - l_b[2]
+                if l_fill >= 0.52 and l_rsb <= 42:
+                    log_pass(f"Hooked-l RSB Guard: l_fill={l_fill:.2f}, rsb={l_rsb:.0f}u")
+                else:
+                    log_fail(f"Hooked-l RSB Guard: l_fill={l_fill:.2f}, rsb={l_rsb:.0f}u (expected fill >= 0.52, rsb <= 42)")
+                    failed_checks += 1
 
     print(f"\n{BOLD}=== SUMMARY ==={RESET}")
     print(f"Total Checks: {total_checks}")

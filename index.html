@@ -777,9 +777,9 @@
       transition: all 0.15s ease;
     }
     .hud-format-btn.active {
-      background: rgba(6, 182, 212, 0.18);
+      background: rgba(6, 182, 212, 0.22);
       border-color: var(--cyan);
-      color: var(--cyan);
+      color: #67e8f9;
     }
     .map-pin {
       cursor: pointer;
@@ -855,6 +855,18 @@
       background: rgba(6, 182, 212, 0.2);
       border-color: var(--cyan);
       color: var(--cyan);
+    }
+    .map-filter-btn[data-region="indigenous"] {
+      border-color: rgba(251, 191, 36, 0.6);
+      color: #fbbf24;
+    }
+    [data-theme="washi"] .map-filter-btn[data-region="indigenous"],
+    [data-theme="light"] .map-filter-btn[data-region="indigenous"],
+    [data-theme="washi"] button[data-onclick*="UNDRIP Accord"],
+    [data-theme="light"] button[data-onclick*="UNDRIP Accord"] {
+      border-color: #b45309 !important;
+      color: #92400e !important;
+      background: #fffbeb !important;
     }
     .country-pill {
       background: #090e17;
@@ -2427,9 +2439,20 @@
       font-family: 'PocketGull Mono';
       color: #38bdf8;
       font-size: 14px;
-      line-height: 1.15;
+      line-height: 1.22;
       overflow-x: auto;
       white-space: pre;
+    }
+    .pl-cap-l { color: #38bdf8; }
+    .pl-seg-1 { background: #38bdf8; color: #05080e; }
+    .pl-tr-12 { background: #10b981; color: #38bdf8; }
+    .pl-seg-2 { background: #10b981; color: #05080e; }
+    .pl-tr-23 { background: #f59e0b; color: #10b981; }
+    .pl-seg-3 { background: #f59e0b; color: #05080e; }
+    .pl-tr-30 { color: #f59e0b; }
+    @media print {
+      .pl-seg-1, .pl-seg-2, .pl-seg-3 { background: #e2e8f0 !important; color: #000000 !important; }
+      .pl-cap-l, .pl-tr-12, .pl-tr-23, .pl-tr-30 { background: transparent !important; color: #000000 !important; }
     }
 
     .braille-strip {
@@ -2841,6 +2864,78 @@
     .trust-link:hover {
       border-color: var(--cyan);
       color: var(--cyan);
+    }
+
+    /* Live PocketGull-Design Optical Calibration Strip */
+    .almanac-calib-strip {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 10px;
+      background: var(--surface-inner);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .almanac-calib-line {
+      font-family: 'PocketGull Design', 'PocketGull', sans-serif;
+      font-feature-settings: "dlig" 1;
+      font-size: 1.42rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+    .calib-pair {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.14rem;
+    }
+    .calib-font-serif { font-family: 'PocketGull Serif VF', 'PocketGull Serif', serif; }
+    .calib-font-sans { font-family: 'PocketGull VF', 'PocketGull', sans-serif; }
+    .calib-font-slab { font-family: 'PocketGull Slab', 'PocketGull Bold', serif; font-weight: 700; }
+    .calib-font-mono { font-family: 'PocketGull Mono', monospace; }
+    .calib-sep {
+      color: var(--text-muted);
+      font-family: 'PocketGull Mono', monospace;
+      font-size: 0.9rem;
+    }
+    .calib-caption {
+      font-family: 'PocketGull Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .calib-caption a {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
+    [data-theme="washi"] .almanac-calib-strip,
+    [data-theme="light"] .almanac-calib-strip {
+      border-top-color: #0284c7;
+    }
+    [data-theme="washi"] .calib-caption a,
+    [data-theme="light"] .calib-caption a {
+      color: #075985;
+    }
+    @media print {
+      .almanac-calib-strip {
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        border-top: 3px solid #000000 !important;
+        break-inside: avoid;
+      }
+      .almanac-calib-line, .calib-caption, .calib-caption a, .calib-sep {
+        color: #000000 !important;
+      }
     }
 
     /* Footer */
@@ -4231,6 +4326,18 @@
       box-shadow: 0 0 8px #ef4444;
       background: #ff2222;
     }
+    .doc-drill-chip-action {
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+    .doc-drill-chip-action::before {
+      background: var(--emerald);
+      box-shadow: 0 0 4px rgba(16, 185, 129, 0.6);
+    }
+    .doc-drill-chip-action:hover {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.24) 0%, rgba(15, 23, 42, 0.98) 100%);
+    }
     .doc-drill-cta-bar {
       padding: 0.5rem 1rem;
       background: rgba(6, 182, 212, 0.08);
@@ -4337,6 +4444,71 @@
       background: rgba(16, 185, 129, 0.08);
       border-bottom: 1px solid rgba(16, 185, 129, 0.25);
     }
+    .tour-pace-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      font-family: 'PocketGull Mono', monospace;
+      font-size: 0.66rem;
+    }
+    .tour-countdown-label {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .tour-pace-group {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .tour-pace-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.64rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tour-pace-btn:hover {
+      border-color: var(--emerald);
+      color: var(--text-main);
+    }
+    .tour-pace-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+    .atlas-search-input {
+      font-family: 'PocketGull Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      min-width: 210px;
+      border-radius: 6px;
+      border: 1px solid var(--card-border);
+      background: rgba(6, 10, 18, 0.85);
+      color: var(--text-main);
+    }
+    .atlas-search-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+    .atlas-search-input:focus {
+      outline: 2px solid var(--cyan);
+      outline-offset: 1px;
+      border-color: var(--cyan);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .doc-drill-tour-btn.active {
+        animation: none;
+      }
+    }
     .tour-ctrl-btn {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -4440,6 +4612,42 @@
       background: #ffffff !important;
       border-color: #cbd5e1 !important;
       color: #0f172a !important;
+    }
+    [data-theme="washi"] .tour-pace-btn,
+    [data-theme="light"] .tour-pace-btn {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    [data-theme="washi"] .tour-pace-btn.active,
+    [data-theme="light"] .tour-pace-btn.active {
+      background: #064e3b !important;
+      border-color: #064e3b !important;
+      color: #ffffff !important;
+    }
+    [data-theme="washi"] .tour-countdown-label,
+    [data-theme="light"] .tour-countdown-label {
+      color: #334155 !important;
+    }
+    [data-theme="washi"] .doc-drill-cta-bar a:last-child,
+    [data-theme="light"] .doc-drill-cta-bar a:last-child {
+      color: #92400e !important;
+    }
+    [data-theme="washi"] .doc-drill-chip-action,
+    [data-theme="light"] .doc-drill-chip-action {
+      color: #064e3b !important;
+      border-color: #059669 !important;
+      background: #ecfdf5 !important;
+    }
+    [data-theme="washi"] .atlas-search-input,
+    [data-theme="light"] .atlas-search-input {
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+      color: #0f172a !important;
+    }
+    [data-theme="washi"] .atlas-search-input::placeholder,
+    [data-theme="light"] .atlas-search-input::placeholder {
+      color: #475569 !important;
     }
     [data-theme="washi"] .doc-drill-stage-btn,
     [data-theme="light"] .doc-drill-stage-btn {
@@ -5981,18 +6189,18 @@
       <div class="terminal-box">
 ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
 │ POCKETGULL CLINICAL TELEMETRY MONITOR :: BED 04 (NEURO-ICU TRAUMA POD-A)                      │
-├───────────────────────────────────────────────────────────────────────────────────────────────┤
-│ PATIENT: Sapiens, H. (34y F)    | MRN: #9842-01-STAT           | CADENCE: 72 BPM SINUS STABLE │
-├─────────────────────────────────┴──────────────────────────────┴──────────────────────────────┤
+├─────────────────────────────────┬──────────────────────────────┬──────────────────────────────┤
+│ PATIENT: Sapiens, H. (34y F)    │ MRN: #9842-01-STAT           │ CADENCE: 72 BPM SINUS STABLE │
+├─────────────────────────────────┴─────────┬────────────────────┴──────────────────────────────┤
 │ [HEART RATE]    72 bpm   (NORMAL SINUS)   │ [BLOOD PRESSURE]  120/80 mmHg   (MAP: 93 mmHg)    │
 │ [PULSE OX]      99%      (PLETH PI 4.8%)  │ [RESPIRATORY]     16 br/min     (ETCO2: 38 mmHg)  │
 │ [TEMPERATURE]   36.8 °C  (NORMOTHERMIC)   │ [CONSCIOUSNESS]   GCS 15        (E4 V5 M6)        │
-├───────────────────────────────────────────────────────────────────────────────────────────────┤
+├───────────────────────────────────────────┴───────────────────────────────────────────────────┤
 │ [ECG-LEAD II]   <span id="icuLeadTrack" style="color: #10b981;">▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇█   ▃▃▄▃▃▇▂▃▃▃▃▄▃</span> │
 │ [PLETH WAVE]    <span id="icuPlethTrack" style="color: #38bdf8;">▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆██   ▁▃▆█▅▄▂▁▁▃▆█▅</span> │
 ├───────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ACTIVE RX: R Cefazolin 2 g IV Q8H • ø 18G Cannula Right Antecubital • ALLERGY: PENICILLIN     │
-│ POWERLINE:  icu-station  main  bed-04  tty1 (PocketGull Mono 600 UPM pitch)               │
+│ ACTIVE RX: ℞ Cefazolin 2 g IV Q8H • ø 18G Cannula Right Antecubital • ALLERGY: PENICILLIN     │
+│ POWERLINE: <span class="pl-cap-l"></span><span class="pl-seg-1"> icu-station </span><span class="pl-tr-12"></span><span class="pl-seg-2"> main </span><span class="pl-tr-23"></span><span class="pl-seg-3"> bed-04 </span><span class="pl-tr-30"></span> tty1 (PocketGull Mono 600 UPM pitch)               │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
       </div>
 
@@ -7765,37 +7973,35 @@
                 Explore by Written Language or by Place
               </h3>
               <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0; max-width: 680px;">
-                Switch between <strong>✒️ By Written Language</strong> (flag-free script cards) and <strong>🗺️ By Country / Map</strong> to see everyday phrases of care, learn how clear lettering prevents mix-ups on family medicine labels, and explore each community’s living writing tradition.
+                Switch offline between <strong>✒️ By Written Language</strong> (flag-free script cards), <strong>🗺️ Vector Map</strong>, and <strong>🏛️ By Country / Place</strong> to see everyday phrases of care, learn how clear lettering prevents mix-ups on family medicine labels, and explore each community’s living writing tradition.
               </p>
             </div>
 
-            <!-- View Mode & Regional Filter Pills -->
+            <!-- View Mode, Search Filter & Regional Filter Pills -->
             <div class="world-map-controls">
-              <!-- View Switcher: Written Language vs Map vs Google Maps Live vs By Country/Place -->
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; background: rgba(0,0,0,0.3); padding: 3px; border-radius: 8px; border: 1px solid var(--card-border);">
-                <button id="viewSwitchWrittenLang" class="vex-view-switch-btn" data-view="languages" title="Browse by Written Language & Script without nation-state flags">
+              <!-- View Switcher: Written Language vs Vector Map vs By Country/Place (100% Offline Sovereign) -->
+              <div role="group" aria-label="Global Health Atlas View Mode" style="display: flex; flex-wrap: wrap; gap: 6px; background: rgba(0,0,0,0.3); padding: 3px; border-radius: 8px; border: 1px solid var(--card-border);">
+                <button type="button" id="viewSwitchWrittenLang" class="vex-view-switch-btn" data-view="languages" aria-pressed="false" title="Browse by Written Language &amp; Script without nation-state flags">
                   ✒️ By Written Language
                 </button>
-                <button id="viewSwitchMap" class="vex-view-switch-btn active" data-view="map" title="Explore on the Interactive World Map">
-                  🗺️ Map View
+                <button type="button" id="viewSwitchMap" class="vex-view-switch-btn active" data-view="map" aria-pressed="true" title="Explore on the Interactive Vector World Map">
+                  🗺️ Vector Map
                 </button>
-                <button id="viewSwitchGoogleMap" class="vex-view-switch-btn" data-view="gmaps" title="Interactive Google Maps Platform Live View (AdvancedMarkerElement)">
-                  🌐 Google Maps Live
-                </button>
-                <button id="viewSwitchPavilion" class="vex-view-switch-btn" data-view="pavilion" title="Browse by Country, Sovereign Nation & Place">
+                <button type="button" id="viewSwitchPavilion" class="vex-view-switch-btn" data-view="pavilion" aria-pressed="false" title="Browse by Country, Sovereign Nation &amp; Place">
                   🏛️ By Country / Place
                 </button>
               </div>
 
-              <!-- Regional Filter Pills -->
+              <!-- Quick Search Filter + Regional Filter Pills -->
               <div id="world-map-filters" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
-                <button class="map-filter-btn active" data-region="all">All Communities</button>
-                <button class="map-filter-btn" data-region="indigenous" style="border-color: rgba(245, 158, 11, 0.6); color: #f59e0b;">🪶 Indigenous &amp; Sovereign</button>
-                <button class="map-filter-btn" data-region="americas">Americas</button>
-                <button class="map-filter-btn" data-region="europe">Europe</button>
-                <button class="map-filter-btn" data-region="mena">MENA &amp; Africa</button>
-                <button class="map-filter-btn" data-region="asia">Asia &amp; Pacific</button>
-                <button class="map-filter-btn" data-region="universal">Universal</button>
+                <input type="search" id="atlasSearchInput" class="atlas-search-input" autocomplete="off" maxlength="60" placeholder="Filter script, language, or place…" aria-label="Filter scripts, languages, or places">
+                <button type="button" class="map-filter-btn active" data-region="all" aria-pressed="true">All Communities</button>
+                <button type="button" class="map-filter-btn" data-region="indigenous" aria-pressed="false">🪶 Indigenous &amp; Sovereign</button>
+                <button type="button" class="map-filter-btn" data-region="americas" aria-pressed="false">Americas</button>
+                <button type="button" class="map-filter-btn" data-region="europe" aria-pressed="false">Europe</button>
+                <button type="button" class="map-filter-btn" data-region="mena" aria-pressed="false">MENA &amp; Africa</button>
+                <button type="button" class="map-filter-btn" data-region="asia" aria-pressed="false">Asia &amp; Pacific</button>
+                <button type="button" class="map-filter-btn" data-region="universal" aria-pressed="false">Universal</button>
               </div>
             </div>
           </div>
@@ -7885,42 +8091,7 @@
                 </div>
               </div>
 
-              <!-- 2. Google Maps Platform Live Canvas Container (Maps JS API + AdvancedMarkerElement) -->
-              <div id="googleMapCanvasContainer" style="display: none; flex-direction: column; width: 100%; border-radius: 8px; border: 1px solid var(--card-border); overflow: hidden; background: #060a12;" aria-label="Interactive Google Maps Global Health Atlas">
-                <!-- Google Maps Key & Status Bar -->
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid var(--card-border); font-size: 11px;">
-                  <div style="display: flex; align-items: center; gap: 6px; font-family: 'PocketGull Mono', monospace;">
-                    <span id="gmapsStatusBadge" style="color: #38bdf8; font-weight: 700;">🌐 Google Maps Platform (Maps JS API)</span>
-                    <span style="color: var(--text-muted);">&bull; AdvancedMarkerElement &bull; DEMO_MAP_ID</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 6px;">
-                    <input id="gmapsRuntimeTokenInput" type="text" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Enter Google Maps Token (or Demo ID)..." aria-label="Google Maps Runtime Token" style="font-family: 'PocketGull Mono', monospace; font-size: 11px; padding: 4px 8px; width: 230px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.35); background: #020617; color: #f8fafc;" />
-                    <button type="button" id="btnSaveGmapsKey" style="font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--cyan); background: rgba(6, 182, 212, 0.18); color: var(--cyan); cursor: pointer;">
-                      🔑 Load Map
-                    </button>
-                    <button type="button" id="btnClearGmapsKey" title="Clear active Google Maps token from volatile memory" style="font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border); background: transparent; color: var(--text-muted); cursor: pointer;">
-                      ✕
-                    </button>
-                  </div>
-                </div>
-                <!-- Explicit Height Container (Prevents CF2 Map Height Collapse) -->
-                <div id="googleMapCanvas" style="width: 100%; height: 350px; position: relative; background: radial-gradient(circle at 50% 50%, #0a192f 0%, #020610 100%); display: flex; align-items: center; justify-content: center;">
-                  <div id="gmapsPlaceholderOverlay" style="text-align: center; padding: 24px; max-width: 460px;">
-                    <div style="font-size: 28px; margin-bottom: 8px;">🗺️</div>
-                    <div style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">
-                      Google Maps Platform Live Telemetry Stage
-                    </div>
-                    <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0 0 12px 0;">
-                      Enter your Google Maps API Key (or the public prototyping Maps Demo Key) above and click <strong>Load Map</strong> to initialize interactive <code>AdvancedMarkerElement</code> pins across all 19 sovereign &amp; national health regions. Keys are stored strictly in local browser storage (zero server transmission).
-                    </p>
-                    <div style="font-size: 10px; font-family: 'PocketGull Mono', monospace; color: var(--cyan);">
-                      Powered by Google Maps &bull; Dynamic <code>importLibrary(&quot;maps&quot;, &quot;marker&quot;)</code>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 3. Vexillological Pavilion Grid Container (Equal-Area Flag Heraldry) -->
+              <!-- 2. Language & Sovereign Pavilion Grid Container -->
               <div id="vexillologicalPavilionContainer" style="display: none; width: 100%; aspect-ratio: 1.85 / 1; min-height: 280px; max-height: 380px; overflow-y: auto; background: var(--surface-inner); border-radius: 8px; border: 1px solid var(--card-border); padding: 12px;" tabindex="0" aria-label="Vexillological Healthcare Pavilion">
                 <div id="flagGalleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px;">
                   <!-- Flag cards populated via JS -->
@@ -9172,6 +9343,23 @@
         </div>
       </div>
 
+      <!-- Live PocketGull-Design Optical Calibration Strip -->
+      <div class="almanac-calib-strip" role="region" aria-label="PocketGull-Design Optical Calibration Strip">
+        <div class="almanac-calib-line">
+          <span class="calib-pair" role="img" aria-label="Baseline, x-Height (536u), Cap (714u), and Descender (-180u) gauge aligned beside Serif, Sans, Slab, and Mono Hxp">&#xE400;<span class="calib-font-serif">Hxp</span><span class="calib-font-sans">Hxp</span><span class="calib-font-slab">Hxp</span><span class="calib-font-mono">Hxp</span>&#xE401;</span>
+          <span class="calib-sep" aria-hidden="true">|</span>
+          <span role="img" aria-label="Substrate hairline survival ladder from 15u litho, 22u script, 30u garalde, 44u Color E-Ink, to 60u 203 DPI thermal">15u&#xE402; 22u&#xE403; 30u&#xE404; 44u&#xE405; 60u&#xE406;</span>
+          <span class="calib-sep" aria-hidden="true">|</span>
+          <span role="img" aria-label="Multi-plate registration bullseye, 12-ray optical star target, and coldset inktrap V proof">&#xE407; &#xE408; &#xE409;</span>
+          <span class="calib-sep" aria-hidden="true">|</span>
+          <span role="img" aria-label="Historical media canons: Gutenberg Villard 2:3:4:6, Swiss grid, ISO A, Golden Phi, 16:9 and 4:3 safe frames, crop, dele, transpose, caret, and modular scale">&#xE40A; &#xE40B; &#xE40C; &#xE40D; &#xE40E; &#xE40F; &#xE410; &#xE411; &#xE412; &#xE413;</span>
+        </div>
+        <div class="calib-caption">
+          <span>CALIBRATION STRIP &bull; PocketGull-Design v4.000 &bull; 1000 UPM Metric Parity &amp; 1-Ink Print Proof</span>
+          <a href="typefoundry_proof.html">Open Full Calibration Canon &rarr;</a>
+        </div>
+      </div>
+
       <!-- Trust, Hashes, DOI, License Strip -->
       <div class="trust-strip">
         <a href="fonts/SHA256SUMS" target="_blank" class="trust-link">
@@ -9241,12 +9429,21 @@
     </div>
     <div id="drillTourBar" class="doc-drill-tour-bar" style="display: none;">
       <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-family: 'PocketGull Mono', monospace;">
-        <span id="tourProgressText" style="color: var(--emerald); font-weight: 700;">Stop 1 of 8</span>
+        <span id="tourProgressText" style="color: var(--emerald); font-weight: 700;">Stop 1 of 12</span>
         <div style="display: flex; gap: 4px; align-items: center;">
           <button type="button" class="tour-ctrl-btn" data-onclick="prevSocraticStop()" title="Previous Stop" aria-label="Previous Tour Stop">⏮ Prev</button>
           <button type="button" class="tour-ctrl-btn" id="tourPlayPauseBtn" data-onclick="toggleTourPause()" title="Pause / Resume" aria-label="Pause or Resume Tour">⏸</button>
           <button type="button" class="tour-ctrl-btn" data-onclick="nextSocraticStop()" title="Next Stop" aria-label="Next Tour Stop">Next ⏭</button>
           <button type="button" class="tour-ctrl-btn" data-onclick="jumpToCurrentTourStage()" style="color: var(--cyan); border-color: var(--cyan);" title="Scroll &amp; Highlight Stage" aria-label="View current stage">📍 View</button>
+        </div>
+      </div>
+      <div class="tour-pace-row">
+        <span id="tourCountdownLabel" class="tour-countdown-label">Calm • 18s</span>
+        <div class="tour-pace-group" role="group" aria-label="Auto-Tour Pace">
+          <button type="button" class="tour-pace-btn" data-pace="0" aria-pressed="false" data-onclick="setTourPace(0)" title="Manual stepping only (no auto-advance)">Manual</button>
+          <button type="button" class="tour-pace-btn" data-pace="12000" aria-pressed="false" data-onclick="setTourPace(12000)" title="12 seconds per stop">12s</button>
+          <button type="button" class="tour-pace-btn active" data-pace="18000" aria-pressed="true" data-onclick="setTourPace(18000)" title="Calm default: 18 seconds per stop">18s</button>
+          <button type="button" class="tour-pace-btn" data-pace="25000" aria-pressed="false" data-onclick="setTourPace(25000)" title="Extended reading pace: 25 seconds per stop">25s</button>
         </div>
       </div>
       <div class="tour-meter-track" style="margin-top: 6px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;">
@@ -12406,7 +12603,7 @@
           ],
           discovery: 'Feature cv08 provides a crisp diagonal slash that never clots with ink or pixels, completely eliminating 0 vs O confusion in critical dosages like 500 mg.',
           chips: ['Why is 5.0 mg prohibited?', 'What is cv08 slashed zero?', 'What is cv12 dotted zero?', 'Explain curved l (cv05)'],
-          content: '<h3>I. The Zero-Error Prescription Standard</h3><p>The Institute for Safe Medication Practices (ISMP) and the FDA have documented thousands of fatal medication errors caused by typographic ambiguities. PocketGull embeds native OpenType sets to eliminate these hazards:</p><ul><li><strong>Slashed Zero (<code>zero</code> / <code>cv08</code>):</strong> Unequivocally separates numeral <code>0</code> from uppercase letter <code>O</code> for ICU and trauma telemetry.</li><li><strong>Optical Core Dotted Zero (<code>cv12</code>):</strong> Empathetic centroid dot disambiguation for pediatric care, hospice, and bedside comfort without harsh diagonal cuts.</li><li><strong>Curved Lowercase l (<code>cv05</code>):</strong> Prominent terminal outward sweep distinguishes lowercase <code>l</code> from numeral <code>1</code> and uppercase <code>I</code>.</li><li><strong>Serifed Capital I (<code>ss02</code>):</strong> Symmetrical horizontal serifs distinguish uppercase <code>I</code> from lowercase <code>l</code>.</li><li><strong>Prohibition of Trailing Zeros:</strong> "5.0 mg" is prohibited because a stray speck on a dirty screen transforms it into "50 mg" (10-fold overdose).</li><li><strong>Tabular Numerals (<code>tnum</code>):</strong> Fixed-width numbers ensure decimal points align rigidly in vertical columns.</li></ul>'
+          content: '<h3>I. The Zero-Error Prescription Standard</h3><p>The Institute for Safe Medication Practices (ISMP) and the FDA have documented thousands of fatal medication errors caused by typographic ambiguities. PocketGull embeds native OpenType sets to eliminate these hazards:</p><ul><li><strong>Slashed Zero (<code>zero</code> / <code>cv08</code>):</strong> Unequivocally separates numeral <code>0</code> from uppercase letter <code>O</code> for ICU and trauma telemetry.</li><li><strong>Optical Core Dotted Zero (<code>cv12</code>):</strong> Empathetic centroid dot disambiguation for pediatric care, hospice, and bedside comfort without harsh diagonal cuts.</li><li><strong>Hooked Lowercase l (<code>v4.0.1</code> Default / <code>cv05</code>):</strong> Built directly into the base <code>cmap</code> with tightened right sidebearing across 17 proportional cuts to distinguish <code>l</code> cleanly from numeral <code>1</code> and uppercase <code>I</code> (<code>cv05</code> preserved for compatibility).</li><li><strong>Serifed Capital I (<code>v4.0.1</code> Default / <code>ss02</code>):</strong> Native symmetrical horizontal serifs separate uppercase <code>I</code> from lowercase <code>l</code> and <code>1</code> directly in default text runs (<code>ss02</code> preserved for compatibility).</li><li><strong>Prohibition of Trailing Zeros:</strong> "5.0 mg" is prohibited because a stray speck on a dirty screen transforms it into "50 mg" (10-fold overdose).</li><li><strong>Tabular Numerals (<code>tnum</code>):</strong> Fixed-width numbers ensure decimal points align rigidly in vertical columns.</li></ul>'
         },
         philocardia: {
           title: 'Philocardia Healer Hearts & 72 BPM Cardiac Pacing',
@@ -12451,7 +12648,7 @@
           ],
           discovery: 'The dark chassis protects vibrant CPK chemical tokens from photopic washout on white backgrounds, maintaining >15:1 WCAG AAA contrast in all lighting conditions.',
           chips: ['Why dark chassis in washi/light?', 'Test Oxygen (8) vs Carbon (6)', 'How does Daltonism CVD affect CPK colors?'],
-          content: '<h3>I. The Universal Chemical Grid</h3><p>PocketGull renders all 118 chemical elements of the IUPAC Periodic Table using its Louise Sloan 5:1 optotype grid and ISMP character disambiguation. Every element tile embeds atomic number $Z$, chemical symbol, atomic weight, and standardized IUPAC/CPK chromatic classification.</p><h3>II. The Tri-Theme Contrast Invariant</h3><p>In bright photopic environments (<code>light</code> and <code>washi</code> paper themes), high-luminance chemical colors (such as alkali yellow, gas cyan, and halogen magenta) risk photopic washout on pale backgrounds. PocketGull encapsulates the periodic grid within a dark slate chassis (<code>#0f172a</code>) with high-contrast borders, guaranteeing <strong>>15:1 WCAG AAA contrast</strong> regardless of the global document theme.</p><h3>III. Daltonism &amp; CVD Neuro-Filters</h3><p>Clinicians and students can test the grid under Protanopia (red-blind), Deuteranopia (green-blind), Tritanopia (blue-blind), and Monochromacy (achromatopsia) filters to verify that character geometries remain legible even when hue discrimination is unavailable.</p>'
+          content: '<h3>I. The Universal Chemical Grid</h3><p>PocketGull renders all 118 chemical elements of the IUPAC Periodic Table using its Louise Sloan 5:1 optotype grid and ISMP character disambiguation. Every element tile embeds atomic number <em>Z</em>, chemical symbol, atomic weight, and standardized IUPAC/CPK chromatic classification.</p><h3>II. The Tri-Theme Contrast Invariant</h3><p>In bright photopic environments (<code>light</code> and <code>washi</code> paper themes), high-luminance chemical colors (such as alkali yellow, gas cyan, and halogen magenta) risk photopic washout on pale backgrounds. PocketGull encapsulates the periodic grid within a dark slate chassis (<code>#0f172a</code>) with high-contrast borders, guaranteeing <strong>>15:1 WCAG AAA contrast</strong> regardless of the global document theme.</p><h3>III. Daltonism &amp; CVD Neuro-Filters</h3><p>Clinicians and students can test the grid under Protanopia (red-blind), Deuteranopia (green-blind), Tritanopia (blue-blind), and Monochromacy (achromatopsia) filters to verify that character geometries remain legible even when hue discrimination is unavailable.</p>'
         },
         braille: {
           title: '256 Unicode Braille Patterns (U+2800–U+28FF)',
@@ -12636,7 +12833,7 @@
           ],
           discovery: 'A 1000 UPM grid allows all optical proportions (5:1, 10:1, 50%) to compute with exact integers, preventing rounding errors across CoreText and DirectWrite.',
           chips: ['Why 1000 UPM grid?', 'Explain G2 Bézier curvature', 'What is Apple Platform ID 1 vs 3?', 'What is winding order?'],
-          content: '<h3>1. Hermetic Vector Precision &amp; Computer History Heritage</h3><p>Tracing back to Apple\'s 1991 System 7 TrueType genesis and the 1996 OpenType specification, PocketGull outlines are compiled on an exact 1000 Units-Per-Em (UPM) grid ($CAP=720$, $XH=480$, $DSC=-180$). Outlines utilize clockwise outer contour winding, counter-clockwise inner counters, and continuous G2 Bézier curvature for artifact-free rendering on both 8K surgical displays and 203 DPI thermal printers.</p><h3>2. Dual Platform ID Architecture (Apple &amp; Windows)</h3><p>PocketGull incorporates dual Platform ID 1 (Macintosh Roman) and Platform ID 3 (Windows Unicode) naming records, guaranteeing seamless typography execution across Apple CoreText, Linux FreeType, and Windows DirectWrite rasterizers.</p>'
+          content: '<h3>1. Hermetic Vector Precision &amp; Computer History Heritage</h3><p>Tracing back to Apple\'s 1991 System 7 TrueType genesis and the 1996 OpenType specification, PocketGull outlines are compiled on an exact 1000 Units-Per-Em (UPM) grid (<code>CAP = 720</code>, <code>XH = 480</code>, <code>DSC = -180</code>). Outlines utilize clockwise outer contour winding, counter-clockwise inner counters, and continuous G2 Bézier curvature for artifact-free rendering on both 8K surgical displays and 203 DPI thermal printers.</p><h3>2. Dual Platform ID Architecture (Apple &amp; Windows)</h3><p>PocketGull incorporates dual Platform ID 1 (Macintosh Roman) and Platform ID 3 (Windows Unicode) naming records, guaranteeing seamless typography execution across Apple CoreText, Linux FreeType, and Windows DirectWrite rasterizers.</p>'
         },
         noto: {
           title: 'Google Noto Sans Universal Multi-Script Lineage',
@@ -12692,11 +12889,41 @@
           mission: [
             'Scroll to the Downloads & Foundry Governance section.',
             'Review the 7 Invariant Quality Pillars.',
-            'Notice the mathematical rule: loca[i] % 2 == 0 across all 41 font cuts.'
+            'Notice the mathematical rule: loca[i] % 2 == 0 across all 42 TTF cuts.'
           ],
           discovery: 'DirectWrite and Chromium OTS evict fonts with odd table offsets. PocketGull pads every single glyph record to even 2-byte word boundaries for 100% memory safety.',
           chips: ['Why loca % 2 == 0?', 'Explain DirectWrite OTS eviction', 'Bit-7 flag masking invariant'],
           content: '<h3>1. Forensic Font Determinism</h3><p>Thomas Phinney pioneered forensic font analysis and TrueType/OpenType structural validation. PocketGull enforces Phinney\'s strict binary rules across all styles:</p><ul><li><strong>2-Byte Word Alignment:</strong> Every glyph record in <code>glyf</code> is even-padded; <code>loca[i] % 2 == 0</code> prevents silent Chromium and DirectWrite memory corruption.</li><li><strong>Bit-7 Flag Zeroing:</strong> Reserved Bit 7 in TrueType point flags is strictly masked to zero (<code>flag &amp; 0x3F</code>), avoiding kernel display driver crashes.</li><li><strong>100% W3C OTS Memory Safety:</strong> Sanitizes all OpenType tables against off-by-one buffer overflows.</li></ul>'
+        },
+        opentype19: {
+          title: 'OpenType 1.9 BASE, MVAR & Tightened l Metrics',
+          category: 'OPENTYPE 1.9 ENGINEERING',
+          citation: 'PocketGull v4.0.1 — 42 TTF Cuts + PocketGull Design Calibration Canon',
+          targetId: 'variable',
+          mystery: 'How can a variable font shift from a 100-weight whisper to a 900-weight shout—or harmonize Arabic, CJK, and Latin scripts on one line—with zero Cumulative Layout Shift?',
+          mission: [
+            'Open the Variable Continuum stage in Chapter 2.',
+            'Slide the weight axis while observing surrounding metrics.',
+            'Inspect how lowercase l pairs with vowels after the v4.0.1 right-sidebearing tightening.'
+          ],
+          discovery: 'OpenType 1.9 BASE v1.0 locks cross-script baselines across Arabic, CJK, Devanagari, and Latin, while MVAR aligns strikeout/underline/sub-super offsets and tightened l RSB gives crisp clinical word-shapes.',
+          chips: ['How does BASE v1.0 stop baseline jitter?', 'What does MVAR stabilize?', 'Explain tightened lowercase l RSB'],
+          content: '<h3>I. OpenType 1.9 Architecture in v4.0.1</h3><p>Across all 42 production cuts (including <code>PocketGull-Design.ttf</code>), PocketGull ships full <strong>BASE v1.0</strong> and <strong>MVAR</strong> tables:</p><ul><li><strong>Cross-Script BASE v1.0:</strong> Synchronizes alphabetic, ideographic, and hanging baselines so bilingual medical labels stay optically level.</li><li><strong>Zero-CLS MVAR:</strong> Compensates underline, strikeout, and subscript/superscript offsets dynamically along 16 variable axes.</li><li><strong>Tightened Hooked-l RSB:</strong> Proportional hooked lowercase <code>l</code> right sidebearings were recalibrated across 17 proportional cuts to eliminate visual gaps before following vowels.</li></ul>'
+        },
+        captions: {
+          title: 'Closed Caption Studio & Inner Thought Prosody',
+          category: 'BROADCAST TELETEXT & A11Y',
+          citation: 'CEA-708 / WebVTT & PocketGull Clinical Prosody v4.0.1',
+          targetId: 'download',
+          mystery: 'Standard closed captions make a hushed internal thought look identical to spoken dialogue—until dynamic weight, frosted scrims, and acoustic prosody cues separate them.',
+          mission: [
+            'Open the Closed Caption & Broadcast Teletext Studio suite.',
+            'Switch to the Inner Thought preset (weight 320, frosted dashed scrim).',
+            'Export clean WebVTT with ::cue(.thought) styling and OpenType calt + tnum numerals.'
+          ],
+          discovery: 'Inner Thought prosody maps silent monologue to a breathable 320 Variable Weight and soft frosted border while enforcing calt + tnum clarity and ISMP safe dosage rules.',
+          chips: ['How does Inner Thought cue work?', 'Explain calt and tnum in captions', 'ISMP dosage rules in subtitles'],
+          content: '<h3>I. Acoustic-to-Typographic Prosody</h3><p>The <a href="closed_caption_studio.html" style="color: var(--cyan); text-decoration: underline;">Closed Caption Studio</a> maps dialogue volume, urgency, and inner monologue directly onto PocketGull VF axes:</p><ul><li><strong>Inner Thought (Weight 320):</strong> Auto-detects <code>(thinking)</code>, <code>(internal)</code>, and <code>(monologue)</code> stage directions with a frosted dashed scrim and native <code>::cue(.thought)</code> WebVTT export.</li><li><strong>ISMP &amp; OpenType <code>calt</code>/<code>tnum</code>:</strong> Subtitle timestamps and medication dosages use tabular figures and contextual alternates—never trailing zeros.</li></ul>'
         }
       };
 
@@ -12729,6 +12956,8 @@
         if (lower.includes('pair') || lower.includes('data card') || lower.includes('healthsheet') || lower.includes('transparency')) return DOC_DRILL_KNOWLEDGE['pair'];
         if (lower.includes('undrip') || lower.includes('indigenous') || lower.includes('sovereign') || lower.includes('tribal') || lower.includes('salish') || lower.includes('osage') || lower.includes('cherokee') || lower.includes('navajo') || lower.includes('inuit') || lower.includes('cree') || lower.includes('tifinagh') || lower.includes('amazigh') || lower.includes('guarani') || lower.includes('nko') || lower.includes('adlam') || lower.includes('tek') || lower.includes('ocap')) return DOC_DRILL_KNOWLEDGE['undrip'];
         if (lower.includes('phinney') || lower.includes('forensic') || lower.includes('ots')) return DOC_DRILL_KNOWLEDGE['phinney'];
+        if (lower.includes('opentype 1.9') || lower.includes('base') || lower.includes('mvar') || lower.includes('rsb') || lower.includes('sidebearing') || lower.includes('design')) return DOC_DRILL_KNOWLEDGE['opentype19'];
+        if (lower.includes('caption') || lower.includes('thought') || lower.includes('teletext') || lower.includes('webvtt') || lower.includes('cea-708')) return DOC_DRILL_KNOWLEDGE['captions'];
 
         const atlasList = window.GLOBAL_HEALTH_ATLAS;
         if (Array.isArray(atlasList)) {
@@ -12785,7 +13014,58 @@
         }
       }
 
-      function openDocDrill(term, category) {
+      function isActionableDrillChip(chipText) {
+        const lower = (chipText || '').toLowerCase();
+        return (
+          lower.includes('activate 650nm') ||
+          lower.includes('toggle 670nm') ||
+          lower.includes('+0.12em') ||
+          lower.includes('test live typing') ||
+          lower.includes('webaudio synth') ||
+          lower.includes('braille transcriber') ||
+          lower.includes('sloan stress test') ||
+          lower.includes('zoom phoropter') ||
+          lower.includes('72 bpm cadence')
+        );
+      }
+
+      function executeDrillChipAction(chipText) {
+        const lower = (chipText || '').toLowerCase();
+        try {
+          if (lower.includes('activate 650nm') || lower.includes('toggle 670nm')) {
+            if (typeof window.toggleStudioDrawer === 'function') window.toggleStudioDrawer('scientific-lab', true);
+            if (typeof window.switchSciTab === 'function') window.switchSciTab('astro');
+            if (typeof window.toggleScotopicNight === 'function') window.toggleScotopicNight();
+            jumpToElementStage('scotopicContainer');
+          } else if (lower.includes('+0.12em')) {
+            if (typeof window.toggleStudioDrawer === 'function') window.toggleStudioDrawer('chromatic-studio', true);
+            const slider = document.getElementById('chromaticTrackingSlider');
+            if (slider) {
+              slider.value = '0.12';
+              slider.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            jumpToElementStage('chromaticTrackingSlider');
+          } else if (lower.includes('test live typing') || lower.includes('72 bpm cadence')) {
+            if (lower.includes('72 bpm') && typeof window.setCadence === 'function') window.setCadence('72');
+            jumpToElementStage('philocardiaInteractiveText');
+          } else if (lower.includes('webaudio synth')) {
+            if (typeof window.toggleStudioDrawer === 'function') window.toggleStudioDrawer('scientific-lab', true);
+            if (typeof window.switchSciTab === 'function') window.switchSciTab('piano');
+            jumpToElementStage('sciPanelPiano');
+            if (typeof window.playPianoArpeggio === 'function') window.playPianoArpeggio();
+          } else if (lower.includes('braille transcriber')) {
+            if (typeof window.setVfSample === 'function') window.setVfSample('braille');
+            jumpToElementStage('braille-strip');
+          } else if (lower.includes('sloan stress test') || lower.includes('zoom phoropter')) {
+            if (typeof window.setVfSample === 'function') window.setVfSample('sloan');
+            jumpToElementStage('waterfall');
+          }
+        } catch (err) {
+          console.warn('[DocDrill] Action chip trigger warning:', err);
+        }
+      }
+
+      function openDocDrill(term, category, options = {}) {
         const panel = document.getElementById(DRILL_PANEL_ID);
         const drillBadge = document.getElementById('drillBadge');
         const drillBody = document.getElementById('drillBody');
@@ -12794,9 +13074,11 @@
         const floatTrigger = document.getElementById('docDrillFloatTrigger');
 
         if (!panel || !drillBody) return;
+        const fromTour = Boolean(options && options.fromTour);
         const targetTerm = term || 'Louise Sloan 5:1 Optotype Invariant';
         currentDrillTerm = targetTerm;
         drillConversationHistory = [];
+        isTourLessonOpen = false;
 
         const k = resolveKnowledge(targetTerm);
         if (drillBadge) drillBadge.textContent = category || k.category;
@@ -12846,6 +13128,10 @@
         const details = document.createElement('details');
         details.className = 'doc-drill-discovery-details';
         if (k.isFallback) details.open = true;
+        details.addEventListener('toggle', () => {
+          isTourLessonOpen = details.open;
+          updateTourCountdownUi();
+        });
 
         const summary = document.createElement('summary');
         summary.className = 'discovery-summary';
@@ -12884,9 +13170,19 @@
           (k.chips || []).forEach(chipText => {
             const chip = document.createElement('button');
             chip.type = 'button';
-            chip.className = 'doc-drill-chip';
+            const isActionChip = isActionableDrillChip(chipText);
+            chip.className = isActionChip ? 'doc-drill-chip doc-drill-chip-action' : 'doc-drill-chip';
             chip.textContent = chipText;
             chip.addEventListener('click', () => {
+              if (isTourActive && !isTourPaused) {
+                isTourPaused = true;
+                const playPauseBtn = document.getElementById('tourPlayPauseBtn');
+                if (playPauseBtn) playPauseBtn.textContent = '▶';
+                updateTourCountdownUi();
+              }
+              if (isActionChip) {
+                executeDrillChipAction(chipText);
+              }
               if (drillInput) drillInput.value = chipText;
               sendDrillFollowUp();
             });
@@ -12899,15 +13195,24 @@
         document.body.classList.add('drill-open');
         if (floatTrigger) floatTrigger.style.display = 'none';
         drillBody.scrollTop = 0;
-        if (drillInput) drillInput.focus();
+        if (!fromTour && drillInput) drillInput.focus();
       }
 
       function closeDocDrill() {
         const panel = document.getElementById(DRILL_PANEL_ID);
         const floatTrigger = document.getElementById('docDrillFloatTrigger');
+        const wasFocusInsidePanel = Boolean(panel && document.activeElement && panel.contains(document.activeElement));
+        if (isTourActive) stopSocraticTour();
+        isTourHovered = false;
+        isTourLessonOpen = false;
         if (panel) panel.classList.remove('open');
         document.body.classList.remove('drill-open');
-        if (floatTrigger) floatTrigger.style.display = 'inline-flex';
+        if (floatTrigger) {
+          floatTrigger.style.display = 'inline-flex';
+          if (wasFocusInsidePanel) floatTrigger.focus();
+        } else if (wasFocusInsidePanel && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
       }
 
       function promptForGeminiKey() {
@@ -13193,7 +13498,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
           else if (qLower.includes('phinney') || qLower.includes('loca') || qLower.includes('word alignment') || qLower.includes('ots')) {
             answer = `<h4 style="color: var(--cyan); margin-bottom: 6px; font-size: 0.9rem;">🔬 Thomas Phinney Forensic Font Standards (loca % 2 == 0)</h4>
             <p>OpenType and TrueType specifications declare that glyph offsets in the <code>loca</code> table MUST fall on 2-byte word boundaries. When fonts contain odd offsets, Windows DirectWrite and Chromium OTS throw silent memory faults, evicting the font after ~1 second.</p>
-            <p>PocketGull passes 100% of all 74 compiled styles through Thomas Phinney-inspired forensic validation, enforcing zero-defect OTS compliance.</p>`;
+            <p>PocketGull passes 100% of all 42 production TTF cuts through Thomas Phinney-inspired forensic validation, enforcing zero-defect OTS compliance.</p>`;
           }
           // 23. PEMDA+ TYPOGRAPHIC ORDER OF OPERATIONS
           else if (qLower.includes('pemda') || qLower.includes('order of operations')) {
@@ -13201,12 +13506,27 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             <div style="background: rgba(6, 182, 212, 0.08); border-left: 3px solid var(--cyan); padding: 8px 12px; margin: 8px 0; font-family: var(--font-code); font-size: 0.74rem;">
               • (P) Primary Intent: Tactile cardstock felt-marker human gesture<br>
               • [E] Empirical Optics: Louise Sloan 5:1 grid & Bouma crowding formula<br>
-              • {M} Multi-Style: Bold 700, Fineliner 400, Chiseltip 900, Mono 400<br>
-              • {D} Disambiguation: Slashed zero (cv08), curved l (cv05), serifed I (ss02)<br>
+              • {M} Multi-Style: Regular 400, Bold 700, VF (100–900), Mono 400, Design & 42 total TTF cuts<br>
+              • {D} Disambiguation: Slashed zero (cv08), native hooked l (cv05), native serifed I (ss02)<br>
               • (A) Accessibility: 256 Unicode Braille block & WCAG AAA 7:1 contrast<br>
               • (+) The Plus: The Quiet Workshop Voice & 0.1 Hz parasympathetic healing
             </div>
             <p>Every glyph and curve in PocketGull executes through this rigorous 6-step mathematical hierarchy.</p>`;
+          }
+          // 23b. OPENTYPE 1.9 BASE, MVAR & TIGHTENED LOWERCASE L RSB
+          else if (qLower.includes('base') || qLower.includes('mvar') || qLower.includes('rsb') || qLower.includes('sidebearing') || qLower.includes('opentype 1.9')) {
+            answer = `<h4 style="color: var(--emerald); margin-bottom: 6px; font-size: 0.9rem;">📐 OpenType 1.9 BASE v1.0, MVAR &amp; Tightened Lowercase l RSB</h4>
+            <p>Version 4.0.1 upgrades metric precision across all 42 TTF cuts:</p>
+            <div style="background: rgba(16, 185, 129, 0.08); border-left: 3px solid var(--emerald); padding: 8px 12px; margin: 8px 0; font-family: var(--font-code); font-size: 0.74rem;">
+              • BASE v1.0: Aligns cross-script baselines across Latin, Arabic, CJK, and Devanagari<br>
+              • MVAR: Adjusts underline, strikeout, and subscript metrics across variable axes with zero CLS<br>
+              • Tightened Hooked-l RSB: 38 UPM clearance across Regular/Bold/Black (12 UPM Italic) eliminates post-l vowel gaps
+            </div>`;
+          }
+          // 23c. CLOSED CAPTION INNER THOUGHT & TELETEXT
+          else if (qLower.includes('thought') || qLower.includes('caption') || qLower.includes('webvtt') || qLower.includes('calt')) {
+            answer = `<h4 style="color: var(--cyan); margin-bottom: 6px; font-size: 0.9rem;">💭 Closed Caption Inner Thought &amp; Prosody Rules</h4>
+            <p>Closed Caption Studio renders internal monologue at breathable Variable Weight <code>320</code> inside a frosted dashed scrim and exports valid <code>::cue(.thought)</code> WebVTT blocks while enforcing <code>calt</code>, <code>tnum</code>, and zero trailing-zero medication labels.</p>`;
           }
           // 24. CLINICAL SIGNIFICANCE & IMPLEMENTATION
           else if (qLower.includes('clinical significance') || qLower.includes('how does pocketgull implement')) {
@@ -13315,17 +13635,91 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         { key: 'periodic', targetId: 'periodic-table', label: '6. 118-Element IUPAC Periodic Table' },
         { key: 'undrip', targetId: 'world-map-studio', label: '7. UNDRIP Accord & World Scripts' },
         { key: 'braille', targetId: 'braille-strip', label: '8. 256 Unicode Braille Matrix' },
-        { key: 'piano', targetId: 'atelier', label: '9. 88-Key Stretched Rainbow Piano' },
-        { key: 'phinney', targetId: 'download', label: '10. Thomas Phinney Forensic Safety' }
+        { key: 'piano', targetId: 'sciPanelPiano', label: '9. 88-Key Stretched Rainbow Piano' },
+        { key: 'phinney', targetId: 'download', label: '10. Thomas Phinney Forensic Safety' },
+        { key: 'opentype19', targetId: 'variable', label: '11. OpenType 1.9 BASE, MVAR & l RSB' },
+        { key: 'captions', targetId: 'download', label: '12. Closed Caption Inner Thought' }
       ];
+
+      const TOUR_PACE_STORAGE_KEY = 'pg_tour_pace_ms';
+      const TOUR_PACE_OPTIONS = [0, 12000, 18000, 25000];
+      const TOUR_TICK_MS = 100;
+
+      function prefersReducedMotion() {
+        try {
+          return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function getInitialTourPaceMs() {
+        try {
+          const saved = localStorage.getItem(TOUR_PACE_STORAGE_KEY);
+          if (saved !== null) {
+            const parsed = Number(saved);
+            if (TOUR_PACE_OPTIONS.includes(parsed)) return parsed;
+          }
+        } catch (_) {}
+        return prefersReducedMotion() ? 0 : 18000;
+      }
 
       let isTourActive = false;
       let isTourPaused = false;
+      let isTourHovered = false;
+      let isTourLessonOpen = false;
       let currentTourIndex = 0;
       let tourTimerInterval = null;
-      let tourRemainingMs = 8500;
-      const TOUR_DURATION_MS = 8500;
-      const TOUR_TICK_MS = 100;
+      let tourDurationMs = getInitialTourPaceMs();
+      let tourRemainingMs = tourDurationMs;
+
+      function syncTourPaceButtons() {
+        document.querySelectorAll('.tour-pace-btn').forEach(btn => {
+          const val = Number(btn.dataset.pace);
+          const active = val === tourDurationMs;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function updateTourCountdownUi() {
+        const countdownLabel = document.getElementById('tourCountdownLabel');
+        const meter = document.getElementById('tourMeterFill');
+        const paceName = tourDurationMs === 0 ? 'Manual' : (tourDurationMs === 12000 ? 'Steady' : (tourDurationMs === 25000 ? 'Reading' : 'Calm'));
+
+        if (tourDurationMs === 0) {
+          if (countdownLabel) countdownLabel.textContent = 'Manual • Step at your own pace';
+          if (meter) meter.style.width = '0%';
+          return;
+        }
+
+        const secsLeft = Math.max(0, Math.ceil(tourRemainingMs / 1000));
+        if (isTourPaused || isTourHovered || isTourLessonOpen) {
+          const reason = isTourLessonOpen ? 'Paused (reading)' : (isTourHovered ? 'Paused (hover)' : 'Paused');
+          if (countdownLabel) countdownLabel.textContent = `${reason} • ${secsLeft}s`;
+        } else {
+          if (countdownLabel) countdownLabel.textContent = `${paceName} • ${secsLeft}s`;
+        }
+
+        const pct = tourDurationMs > 0 ? Math.min(100, Math.max(0, ((tourDurationMs - tourRemainingMs) / tourDurationMs) * 100)) : 0;
+        if (meter) meter.style.width = pct + '%';
+      }
+
+      function setTourPace(ms) {
+        const parsed = Number(ms);
+        if (!TOUR_PACE_OPTIONS.includes(parsed)) return;
+        tourDurationMs = parsed;
+        try {
+          localStorage.setItem(TOUR_PACE_STORAGE_KEY, String(parsed));
+        } catch (_) {}
+        syncTourPaceButtons();
+        if (isTourActive) {
+          restartTourCountdown();
+        } else {
+          tourRemainingMs = tourDurationMs;
+          updateTourCountdownUi();
+        }
+      }
 
       function toggleSocraticTour() {
         if (isTourActive) {
@@ -13338,6 +13732,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
       function startSocraticTour() {
         isTourActive = true;
         isTourPaused = false;
+        isTourHovered = false;
+        isTourLessonOpen = false;
         const tourBtn = document.getElementById('docDrillTourBtn');
         const tourBar = document.getElementById('drillTourBar');
         const tourIcon = document.getElementById('tourIcon');
@@ -13348,6 +13744,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         if (tourIcon) tourIcon.textContent = '⏹';
         if (tourLabel) tourLabel.textContent = 'Stop Tour';
 
+        syncTourPaceButtons();
         currentTourIndex = 0;
         renderTourStop(currentTourIndex);
       }
@@ -13355,6 +13752,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
       function stopSocraticTour() {
         isTourActive = false;
         isTourPaused = false;
+        isTourHovered = false;
+        isTourLessonOpen = false;
         clearInterval(tourTimerInterval);
         tourTimerInterval = null;
 
@@ -13387,8 +13786,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         const playPauseBtn = document.getElementById('tourPlayPauseBtn');
         if (playPauseBtn) playPauseBtn.textContent = isTourPaused ? '▶' : '⏸';
 
-        // Load stop into Doc Drill
-        openDocDrill(stop.key);
+        // Load stop into Doc Drill without stealing focus from stage scroll
+        openDocDrill(stop.key, undefined, { fromTour: true });
 
         // Smooth scroll & pulsed highlight on live stage
         jumpToElementStage(stop.targetId);
@@ -13397,25 +13796,40 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         restartTourCountdown();
       }
 
-      function restartTourCountdown() {
+      function startTourTickLoop() {
         clearInterval(tourTimerInterval);
-        tourRemainingMs = TOUR_DURATION_MS;
-        const meter = document.getElementById('tourMeterFill');
-        if (meter) meter.style.width = '0%';
-
-        if (isTourPaused) return;
-
+        tourTimerInterval = null;
+        if (tourDurationMs <= 0) {
+          updateTourCountdownUi();
+          return;
+        }
         tourTimerInterval = setInterval(() => {
-          if (isTourPaused) return;
+          if (!isTourActive) {
+            clearInterval(tourTimerInterval);
+            tourTimerInterval = null;
+            return;
+          }
+          if (isTourPaused || isTourHovered || isTourLessonOpen) {
+            updateTourCountdownUi();
+            return;
+          }
           tourRemainingMs -= TOUR_TICK_MS;
-          const pct = Math.min(100, Math.max(0, ((TOUR_DURATION_MS - tourRemainingMs) / TOUR_DURATION_MS) * 100));
-          if (meter) meter.style.width = pct + '%';
-
+          updateTourCountdownUi();
           if (tourRemainingMs <= 0) {
             clearInterval(tourTimerInterval);
+            tourTimerInterval = null;
             nextSocraticStop();
           }
         }, TOUR_TICK_MS);
+      }
+
+      function restartTourCountdown() {
+        clearInterval(tourTimerInterval);
+        tourTimerInterval = null;
+        tourRemainingMs = tourDurationMs;
+        updateTourCountdownUi();
+        if (!isTourActive || tourDurationMs <= 0) return;
+        startTourTickLoop();
       }
 
       function nextSocraticStop() {
@@ -13432,6 +13846,10 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         isTourPaused = !isTourPaused;
         const playPauseBtn = document.getElementById('tourPlayPauseBtn');
         if (playPauseBtn) playPauseBtn.textContent = isTourPaused ? '▶' : '⏸';
+        if (!isTourPaused && isTourActive && tourDurationMs > 0 && !tourTimerInterval) {
+          startTourTickLoop();
+        }
+        updateTourCountdownUi();
       }
 
       function jumpToElementStage(targetId) {
@@ -13439,11 +13857,30 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         const target = document.getElementById(targetId);
         if (!target) return;
 
+        // Open any collapsed <details> studio drawer enclosing the target
+        let parentDetails = target.closest('details');
+        while (parentDetails) {
+          if (!parentDetails.open) {
+            if (parentDetails.id && typeof window.toggleStudioDrawer === 'function') {
+              window.toggleStudioDrawer(parentDetails.id, true);
+            } else {
+              parentDetails.open = true;
+            }
+          }
+          parentDetails = parentDetails.parentElement ? parentDetails.parentElement.closest('details') : null;
+        }
+
+        if (targetId === 'sciPanelPiano' && typeof window.switchSciTab === 'function') {
+          window.switchSciTab('piano');
+        } else if (targetId === 'scotopicContainer' && typeof window.switchSciTab === 'function') {
+          window.switchSciTab('astro');
+        }
+
         document.querySelectorAll('.tour-highlighted-element').forEach(el => {
           el.classList.remove('tour-highlighted-element');
         });
 
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
         target.classList.add('tour-highlighted-element');
         setTimeout(() => {
           target.classList.remove('tour-highlighted-element');
@@ -13516,6 +13953,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
       }
 
       function initDocDrill() {
+        const panel = document.getElementById(DRILL_PANEL_ID);
         const drillClose = document.getElementById('drillClose');
         const drillSend = document.getElementById('drillSend');
         const drillInput = document.getElementById('drillInput');
@@ -13525,10 +13963,53 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         if (drillSend) drillSend.addEventListener('click', sendDrillFollowUp);
         if (btnPromptKey) btnPromptKey.addEventListener('click', promptForGeminiKey);
         if (drillInput) {
+          drillInput.addEventListener('focus', () => {
+            if (isTourActive && !isTourPaused) {
+              isTourPaused = true;
+              const playPauseBtn = document.getElementById('tourPlayPauseBtn');
+              if (playPauseBtn) playPauseBtn.textContent = '▶';
+              updateTourCountdownUi();
+            }
+          });
           drillInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') sendDrillFollowUp();
           });
         }
+
+        if (panel) {
+          panel.addEventListener('mouseenter', () => {
+            if (!isTourActive) return;
+            isTourHovered = true;
+            updateTourCountdownUi();
+          });
+          panel.addEventListener('mouseleave', () => {
+            if (!isTourActive) return;
+            isTourHovered = false;
+            updateTourCountdownUi();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          const activePanel = document.getElementById(DRILL_PANEL_ID);
+          if (!activePanel || !activePanel.classList.contains('open')) return;
+          if (e.key === 'Escape') {
+            closeDocDrill();
+            return;
+          }
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          const isTypingTarget = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable);
+          if (isTypingTarget || !isTourActive) return;
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextSocraticStop();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevSocraticStop();
+          } else if (e.key === ' ') {
+            e.preventDefault();
+            toggleTourPause();
+          }
+        });
 
         document.querySelectorAll('.doc-drill-launch-btn').forEach(elem => {
           elem.addEventListener('click', (e) => {
@@ -13541,6 +14022,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         });
 
         initDrillSearchPopup();
+        syncTourPaceButtons();
         window.addEventListener('storage', updateDocDrillBadge);
         updateDocDrillBadge();
       }
@@ -13672,6 +14154,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
       window.nextSocraticStop = nextSocraticStop;
       window.prevSocraticStop = prevSocraticStop;
       window.toggleTourPause = toggleTourPause;
+      window.setTourPace = setTourPace;
       window.jumpToElementStage = jumpToElementStage;
       window.jumpToCurrentTourStage = jumpToCurrentTourStage;
       window.toggleTextbookToc = toggleTextbookToc;
@@ -14526,24 +15009,16 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         let activeExportFormat = 'css';
 
         const mapContainer = document.getElementById('mapCanvasContainer');
-        const gmapsContainer = document.getElementById('googleMapCanvasContainer');
-        const gmapsCanvas = document.getElementById('googleMapCanvas');
-        const gmapsTokenInput = document.getElementById('gmapsRuntimeTokenInput');
-        const btnSaveGmapsKey = document.getElementById('btnSaveGmapsKey');
-        const btnClearGmapsKey = document.getElementById('btnClearGmapsKey');
-        const gmapsStatusBadge = document.getElementById('gmapsStatusBadge');
         const pavilionContainer = document.getElementById('vexillologicalPavilionContainer');
         const flagGrid = document.getElementById('flagGalleryGrid');
+        const atlasSearchInput = document.getElementById('atlasSearchInput');
         const viewSwitchWrittenLang = document.getElementById('viewSwitchWrittenLang');
         const viewSwitchMap = document.getElementById('viewSwitchMap');
-        const viewSwitchGoogleMap = document.getElementById('viewSwitchGoogleMap');
         const viewSwitchPavilion = document.getElementById('viewSwitchPavilion');
 
         let currentView = 'map';
         let currentRegionFilter = 'all';
-        let gmapInstance = null;
-        let gmapMarkers = [];
-        let gmapsLoaderBootstrapped = false;
+        let currentSearchQuery = '';
 
         const WRITTEN_LANGUAGE_METADATA = {
           can: { glyph: 'ᐊ', title: 'Inuktitut Syllabics & Bilingual Latin', sub: 'Unified Canadian Syllabics & Latin' },
@@ -14596,182 +15071,24 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
           return c.pop.split('•')[0].trim();
         }
 
-        // Volatile in-memory runtime token only (Zero persistent Web Storage per CodeQL CWE-312)
-        let volatileGmapsToken = '';
-
-        function getGmapsRuntimeToken() {
-          try {
-            if (volatileGmapsToken) return volatileGmapsToken;
-            const params = new URLSearchParams(window.location.search);
-            const urlToken = (params.get('gmapsToken') || '').trim().replace(/[^A-Za-z0-9_\-]/g, '');
-            if (urlToken) {
-              volatileGmapsToken = urlToken;
-              return volatileGmapsToken;
-            }
-            return '';
-          } catch (_) {
-            return '';
+        function matchesAtlasFilter(c, regionFilter = 'all', searchQ = '') {
+          if (regionFilter !== 'all') {
+            const regionMatch = (c.region === regionFilter) || (c.subRegion === regionFilter);
+            if (!regionMatch) return false;
           }
-        }
-
-        function bootstrapGoogleMapsLoader(loaderToken) {
-          if (window.google && window.google.maps && typeof window.google.maps.importLibrary === 'function') {
-            return;
-          }
-          if (gmapsLoaderBootstrapped) return;
-          gmapsLoaderBootstrapped = true;
-          ((g) => {
-            var h, a, k, p = "The Google Maps JavaScript API", c = "google", l = "importLibrary", q = "__ib__", m = document, b = window;
-            b = b[c] || (b[c] = {});
-            var d = b.maps || (b.maps = {}), r = new Set(), e = new URLSearchParams(),
-              u = () => h || (h = new Promise(async (f, n) => {
-                await (a = m.createElement("script"));
-                e.set("libraries", [...r] + "");
-                for (k in g) e.set(k.replace(/[A-Z]/g, (t) => "_" + t[0].toLowerCase()), g[k]);
-                e.set("callback", c + ".maps." + q);
-                a.src = `https://maps.${c}apis.com/maps/api/js?` + e;
-                d[q] = f;
-                a.onerror = () => (h = n(Error(p + " could not load.")));
-                a.nonce = m.querySelector("script[nonce]")?.nonce || "";
-                m.head.append(a);
-              }));
-            d[l] ? console.warn(p + " only loads once. Ignoring:", g) : (d[l] = (f, ...n) => r.add(f) && u().then(() => d[l](f, ...n)));
-          })({
-            key: loaderToken,
-            v: "weekly"
-          });
-        }
-
-        async function renderGoogleMapMarkers(regionFilter = 'all') {
-          if (!gmapInstance || !window.google || !window.google.maps) return;
-          const { AdvancedMarkerElement } = await window.google.maps.importLibrary("marker");
-
-          gmapMarkers.forEach(item => {
-            if (item.marker) item.marker.map = null;
-          });
-          gmapMarkers = [];
-
-          GLOBAL_HEALTH_ATLAS.forEach(c => {
-            if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
-            if (regionFilter !== 'all') {
-              const match = (c.region === regionFilter) || (c.subRegion === regionFilter);
-              if (!match) return;
-            }
-
-            const isIndig = c.region === 'indigenous';
-            const isActive = c.id === activeCountryId;
-
-            const badgeEl = document.createElement('div');
-            badgeEl.className = 'gmap-custom-marker';
-            badgeEl.dataset.id = c.id;
-            badgeEl.style.cssText = [
-              'display: inline-flex',
-              'align-items: center',
-              'gap: 4px',
-              'padding: 3px 8px',
-              'border-radius: 999px',
-              'font-family: "PocketGull Mono", monospace',
-              'font-size: 11px',
-              'font-weight: 700',
-              'color: #ffffff',
-              `background: ${isActive ? 'rgba(6, 182, 212, 0.95)' : 'rgba(10, 18, 32, 0.92)'}`,
-              `border: 1.5px solid ${isIndig ? '#f59e0b' : '#38bdf8'}`,
-              'box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65)',
-              'cursor: pointer',
-              'white-space: nowrap'
-            ].join(';');
-
-            const flagSpan = document.createElement('span');
-            flagSpan.textContent = c.flag;
-            const labelSpan = document.createElement('span');
-            labelSpan.textContent = c.name;
-            badgeEl.append(flagSpan, labelSpan);
-
-            const marker = new AdvancedMarkerElement({
-              map: gmapInstance,
-              position: { lat: c.lat, lng: c.lng },
-              title: `${c.name} (${c.authority})`,
-              content: badgeEl,
-              gmpClickable: true
-            });
-
-            marker.addListener('gmp-click', () => {
-              selectCountry(c.id, true);
-            });
-
-            gmapMarkers.push({ id: c.id, marker, badgeEl, isIndig });
-          });
-        }
-
-        async function initGoogleMapsLive() {
-          if (!gmapsCanvas) return;
-          const activeToken = getGmapsRuntimeToken();
-          if (!activeToken) {
-            if (gmapsStatusBadge) {
-              gmapsStatusBadge.textContent = '🔑 Enter Google Maps Token to activate live map';
-              gmapsStatusBadge.style.color = '#f59e0b';
-            }
-            return;
-          }
-
-          try {
-            if (gmapsStatusBadge) {
-              gmapsStatusBadge.textContent = '⏳ Loading Google Maps JS API...';
-              gmapsStatusBadge.style.color = '#38bdf8';
-            }
-            bootstrapGoogleMapsLoader(activeToken);
-            const { Map } = await window.google.maps.importLibrary("maps");
-            await window.google.maps.importLibrary("marker");
-
-            if (!gmapInstance) {
-              const activeC = GLOBAL_HEALTH_ATLAS.find(c => c.id === activeCountryId) || GLOBAL_HEALTH_ATLAS[0];
-              gmapsCanvas.replaceChildren();
-              gmapInstance = new Map(gmapsCanvas, {
-                center: { lat: activeC.lat || 45.4215, lng: activeC.lng || -75.6972 },
-                zoom: 3,
-                mapId: 'DEMO_MAP_ID',
-                internalUsageAttributionIds: ['gmp_git_agentskills_v1'],
-                mapTypeControl: false,
-                streetViewControl: false,
-                fullscreenControl: true
-              });
-            }
-
-            await renderGoogleMapMarkers(currentRegionFilter);
-
-            if (gmapsStatusBadge) {
-              gmapsStatusBadge.textContent = '✓ Google Maps Live Active (AdvancedMarkerElement)';
-              gmapsStatusBadge.style.color = '#10b981';
-            }
-          } catch (err) {
-            if (gmapsStatusBadge) {
-              gmapsStatusBadge.textContent = '⚠️ Google Maps failed to load (verify token & CSP)';
-              gmapsStatusBadge.style.color = '#ef4444';
-            }
-            console.warn('Google Maps initialization warning:', err);
-          }
-        }
-
-        if (btnSaveGmapsKey) {
-          btnSaveGmapsKey.addEventListener('click', () => {
-            const val = gmapsTokenInput ? gmapsTokenInput.value.trim().replace(/[^A-Za-z0-9_\-]/g, '') : '';
-            if (!val) return;
-            volatileGmapsToken = val;
-            gmapsLoaderBootstrapped = false;
-            gmapInstance = null;
-            initGoogleMapsLive();
-          });
-        }
-
-        if (btnClearGmapsKey) {
-          btnClearGmapsKey.addEventListener('click', () => {
-            volatileGmapsToken = '';
-            if (gmapsTokenInput) gmapsTokenInput.value = '';
-            if (gmapsStatusBadge) {
-              gmapsStatusBadge.textContent = '🌐 Token cleared from volatile session memory';
-              gmapsStatusBadge.style.color = '#94a3b8';
-            }
-          });
+          if (!searchQ) return true;
+          const langMeta = WRITTEN_LANGUAGE_METADATA[c.id];
+          const haystack = [
+            c.name,
+            c.scriptFamily,
+            c.langTag,
+            c.authority,
+            c.phraseNative,
+            c.phraseTranslation,
+            langMeta ? langMeta.title : '',
+            langMeta ? langMeta.sub : ''
+          ].join(' ').toLowerCase();
+          return haystack.includes(searchQ);
         }
 
         function buildCountryJson(country) {
@@ -14784,7 +15101,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             langTag: country.langTag,
             scriptFamily: country.scriptFamily,
             undripSovereign: country.region === 'indigenous' || country.id === 'can' || country.id === 'mex' || country.id === 'aus',
-            version: '4.0.0',
+            version: '4.0.1',
             license: 'OFL-1.1',
             fontFamily: [
               'PocketGull VF',
@@ -14792,6 +15109,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
               country.id === 'sau' ? 'PocketGull Arabic' : (country.id === 'uni' ? 'PocketGull Braille' : 'PocketGull Mono')
             ],
             fontFeatureSettings: {
+              calt: 1,
+              tnum: 1,
               cv08: 1,
               cv05: 1,
               ss02: 1,
@@ -14834,11 +15153,16 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
           if (!flagGrid) return;
           flagGrid.replaceChildren();
 
-          GLOBAL_HEALTH_ATLAS.forEach(c => {
-            if (regionFilter !== 'all') {
-              const match = (c.region === regionFilter) || (c.subRegion === regionFilter);
-              if (!match) return;
-            }
+          const filtered = GLOBAL_HEALTH_ATLAS.filter(c => matchesAtlasFilter(c, regionFilter, currentSearchQuery));
+          if (filtered.length === 0) {
+            const empty = document.createElement('div');
+            empty.style.cssText = 'grid-column: 1 / -1; padding: 24px; text-align: center; font-size: 12px; color: var(--text-muted); font-family: "PocketGull Mono", monospace;';
+            empty.textContent = 'No communities or scripts match your filter.';
+            flagGrid.appendChild(empty);
+            return;
+          }
+
+          filtered.forEach(c => {
 
             const card = document.createElement('div');
             card.className = 'flag-card' + (c.id === activeCountryId ? ' active' : '');
@@ -14893,23 +15217,23 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
 
         function setView(view) {
           currentView = view;
-          if (viewSwitchWrittenLang) viewSwitchWrittenLang.classList.toggle('active', view === 'languages');
-          if (viewSwitchMap) viewSwitchMap.classList.toggle('active', view === 'map');
-          if (viewSwitchGoogleMap) viewSwitchGoogleMap.classList.toggle('active', view === 'gmaps');
-          if (viewSwitchPavilion) viewSwitchPavilion.classList.toggle('active', view === 'pavilion');
+          const viewBtns = [
+            [viewSwitchWrittenLang, 'languages'],
+            [viewSwitchMap, 'map'],
+            [viewSwitchPavilion, 'pavilion']
+          ];
+          viewBtns.forEach(([btn, name]) => {
+            if (!btn) return;
+            const active = view === name;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
 
           if (view === 'map') {
             if (mapContainer) mapContainer.style.display = 'flex';
-            if (gmapsContainer) gmapsContainer.style.display = 'none';
             if (pavilionContainer) pavilionContainer.style.display = 'none';
-          } else if (view === 'gmaps') {
-            if (mapContainer) mapContainer.style.display = 'none';
-            if (gmapsContainer) gmapsContainer.style.display = 'flex';
-            if (pavilionContainer) pavilionContainer.style.display = 'none';
-            initGoogleMapsLive();
           } else {
             if (mapContainer) mapContainer.style.display = 'none';
-            if (gmapsContainer) gmapsContainer.style.display = 'none';
             if (pavilionContainer) pavilionContainer.style.display = 'block';
           }
           renderPins(currentRegionFilter);
@@ -14918,8 +15242,14 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
 
         if (viewSwitchWrittenLang) viewSwitchWrittenLang.addEventListener('click', () => setView('languages'));
         if (viewSwitchMap) viewSwitchMap.addEventListener('click', () => setView('map'));
-        if (viewSwitchGoogleMap) viewSwitchGoogleMap.addEventListener('click', () => setView('gmaps'));
         if (viewSwitchPavilion) viewSwitchPavilion.addEventListener('click', () => setView('pavilion'));
+
+        if (atlasSearchInput) {
+          atlasSearchInput.addEventListener('input', () => {
+            currentSearchQuery = (atlasSearchInput.value || '').trim().toLowerCase();
+            renderPins(currentRegionFilter);
+          });
+        }
 
         const REGION_BOUNDS = {
           all: { x: 0, y: 0, w: 1000, h: 520 },
@@ -14929,16 +15259,6 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
           europe: { x: 385, y: 45, w: 230, h: 185 },
           mena: { x: 410, y: 165, w: 260, h: 280 },
           asia: { x: 630, y: 60, w: 330, h: 430 }
-        };
-
-        const GMAPS_REGION_VIEWPORTS = {
-          all: { lat: 25, lng: 10, zoom: 2 },
-          universal: { lat: 46.2044, lng: 6.1432, zoom: 3 },
-          indigenous: { lat: 35, lng: -60, zoom: 2 },
-          americas: { lat: 18, lng: -82, zoom: 3 },
-          europe: { lat: 50, lng: 10, zoom: 4 },
-          mena: { lat: 18, lng: 24, zoom: 3 },
-          asia: { lat: 15, lng: 115, zoom: 3 }
         };
 
         const mapSvg = svg;
@@ -14989,18 +15309,15 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
         }
 
         function applyRegionFilter(region) {
-          filterBtns.forEach(b => b.classList.toggle('active', (b.dataset.region || 'all') === region));
+          filterBtns.forEach(b => {
+            const active = (b.dataset.region || 'all') === region;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
           landPaths.forEach(p => p.classList.toggle('active-region', region !== 'all' && p.dataset.region === region));
           renderPins(region);
           const target = REGION_BOUNDS[region] || REGION_BOUNDS.all;
           animateViewBox(target.x, target.y, target.w, target.h, 320);
-
-          if (gmapInstance) {
-            renderGoogleMapMarkers(region);
-            const gVp = GMAPS_REGION_VIEWPORTS[region] || GMAPS_REGION_VIEWPORTS.all;
-            gmapInstance.panTo({ lat: gVp.lat, lng: gVp.lng });
-            gmapInstance.setZoom(gVp.zoom);
-          }
 
           if (region !== 'all') {
             const currentCountry = GLOBAL_HEALTH_ATLAS.find(c => c.id === activeCountryId);
@@ -15017,16 +15334,25 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
           pinLayer.replaceChildren();
           pillBar.replaceChildren();
 
-          GLOBAL_HEALTH_ATLAS.forEach(c => {
-            if (regionFilter !== 'all') {
-              const match = (c.region === regionFilter) || (c.subRegion === regionFilter);
-              if (!match) return;
-            }
+          const filtered = GLOBAL_HEALTH_ATLAS.filter(c => matchesAtlasFilter(c, regionFilter, currentSearchQuery));
+          if (filtered.length === 0) {
+            const emptyPill = document.createElement('span');
+            emptyPill.style.cssText = 'font-size: 11px; color: var(--text-muted); padding: 4px 8px; font-family: "PocketGull Mono", monospace;';
+            emptyPill.textContent = 'No matches';
+            pillBar.appendChild(emptyPill);
+            renderPavilion(regionFilter);
+            return;
+          }
 
-            // Create SVG Pin Group
+          filtered.forEach(c => {
+
+            // Create SVG Pin Group (keyboard-accessible)
             const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             g.classList.add('map-pin');
             g.dataset.id = c.id;
+            g.setAttribute('tabindex', '0');
+            g.setAttribute('role', 'button');
+            g.setAttribute('aria-label', `${getDisplayTitle(c)} — ${c.scriptFamily}`);
             if (c.id === activeCountryId) g.classList.add('active');
 
             // Large 44px transparent touch hitbox for mobile precision (WCAG 2.5.5 / 2.5.8)
@@ -15105,6 +15431,13 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
               e.stopPropagation();
               selectCountry(c.id);
             });
+            g.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                selectCountry(c.id);
+              }
+            });
 
             pinLayer.appendChild(g);
 
@@ -15166,20 +15499,6 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
           document.querySelectorAll('.flag-card').forEach(card => {
             card.classList.toggle('active', card.dataset.id === id);
           });
-
-          // Sync Google Maps Live marker highlight and camera pan
-          if (gmapMarkers.length > 0) {
-            gmapMarkers.forEach(item => {
-              if (!item.badgeEl) return;
-              const isAct = item.id === id;
-              item.badgeEl.style.background = isAct ? 'rgba(6, 182, 212, 0.95)' : 'rgba(10, 18, 32, 0.92)';
-              item.badgeEl.style.borderColor = item.isIndig ? '#f59e0b' : (isAct ? '#ffffff' : '#38bdf8');
-              if (item.marker) item.marker.zIndex = isAct ? 100 : 1;
-            });
-          }
-          if (gmapInstance && allowPan && typeof country.lat === 'number' && typeof country.lng === 'number') {
-            gmapInstance.panTo({ lat: country.lat, lng: country.lng });
-          }
 
           // Bring active pin to front in SVG layer
           const activePin = document.querySelector(`.map-pin[data-id="${id}"]`);

@@ -516,7 +516,7 @@
       font-family: 'PocketGull Mono';
       color: #38bdf8;
       font-size: 15px;
-      line-height: 1.15;
+      line-height: 1.22;
       overflow-x: auto;
       white-space: pre;
     }
@@ -1026,6 +1026,85 @@
       font-size: 11px;
       font-weight: 700;
     }
+    .almanac-calib-strip {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 10px;
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .almanac-calib-line {
+      font-family: 'PocketGull Design', 'PocketGull', sans-serif;
+      font-feature-settings: "dlig" 1;
+      font-size: 1.48rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.55rem;
+      color: #f8fafc;
+    }
+    .calib-pair {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.14rem;
+    }
+    .calib-font-serif { font-family: 'PocketGull Serif VF', 'PocketGull Serif', serif; }
+    .calib-font-sans { font-family: 'PocketGull VF', 'PocketGull', sans-serif; }
+    .calib-font-slab { font-family: 'PocketGull Slab', 'PocketGull Bold', serif; font-weight: 700; }
+    .calib-font-mono { font-family: 'PocketGull Mono', monospace; }
+    .calib-sep {
+      color: #64748b;
+      font-family: 'PocketGull Mono', monospace;
+      font-size: 0.9rem;
+    }
+    .calib-caption {
+      font-family: 'PocketGull Mono', monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .calib-caption a {
+      color: #38bdf8;
+      text-decoration: underline;
+    }
+    .pl-cap-l { color: #38bdf8; }
+    .pl-seg-1 { background: #38bdf8; color: #05080e; }
+    .pl-tr-12 { background: #10b981; color: #38bdf8; }
+    .pl-seg-2 { background: #10b981; color: #05080e; }
+    .pl-tr-23 { background: #f59e0b; color: #10b981; }
+    .pl-seg-3 { background: #f59e0b; color: #05080e; }
+    .pl-tr-30 { color: #f59e0b; }
+    /* 1-Ink Monochrome Print Override (Almanac Standard) */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .specimen-card, .hierarchy-table, .terminal-box, .vf-display-card, .ismp-card, .braille-strip, .smoe-script-cell, .vf-interactive-playground, .almanac-calib-strip {
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .font-sample-serif, .almanac-calib-line, .calib-caption, .calib-caption a, .terminal-box {
+        color: #000000 !important;
+      }
+      .section-label, .row-meta span, .ismp-desc, .calib-sep {
+        color: #333333 !important;
+      }
+      .badge { border: 1px solid #000000 !important; color: #000000 !important; }
+      .pl-seg-1, .pl-seg-2, .pl-seg-3 { background: #e2e8f0 !important; color: #000000 !important; }
+      .pl-cap-l, .pl-tr-12, .pl-tr-23, .pl-tr-30 { background: transparent !important; color: #000000 !important; }
+      button, .steam-challenge-actions, input[type="range"] { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1465,18 +1544,18 @@
       <div class="terminal-box">
 ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
 │ POCKETGULL CLINICAL TELEMETRY MONITOR :: BED 04 (NEURO-ICU TRAUMA POD-A)                      │
-├───────────────────────────────────────────────────────────────────────────────────────────────┤
-│ PATIENT: Sapiens, H. (34y F)    | MRN: #9842-01-STAT           | CADENCE: 72 BPM SINUS STABLE │
-├─────────────────────────────────┴──────────────────────────────┴──────────────────────────────┤
+├─────────────────────────────────┬──────────────────────────────┬──────────────────────────────┤
+│ PATIENT: Sapiens, H. (34y F)    │ MRN: #9842-01-STAT           │ CADENCE: 72 BPM SINUS STABLE │
+├─────────────────────────────────┴─────────┬────────────────────┴──────────────────────────────┤
 │ [HEART RATE]    72 bpm   (NORMAL SINUS)   │ [BLOOD PRESSURE]  120/80 mmHg   (MAP: 93 mmHg)    │
 │ [PULSE OX]      99%      (PLETH PI 4.8%)  │ [RESPIRATORY]     16 br/min     (ETCO2: 38 mmHg)  │
 │ [TEMPERATURE]   36.8 °C  (NORMOTHERMIC)   │ [CONSCIOUSNESS]   GCS 15        (E4 V5 M6)        │
+├───────────────────────────────────────────┴───────────────────────────────────────────────────┤
+│ [ECG-LEAD II]   <span style="color: #10b981;">▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇▂▃▃▃▃▄▃▃▇█   ▃▃▄▃▃▇▂▃▃▃▃▄▃</span> │
+│ [PLETH WAVE]    <span style="color: #38bdf8;">▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆█▅▄▂▁▁▃▆██   ▁▃▆█▅▄▂▁▁▃▆█▅</span> │
 ├───────────────────────────────────────────────────────────────────────────────────────────────┤
-│ [ECG-LEAD II]   _/\_   _/\_   _/\_   _/\_   _/\_   _/\_   _/\_   _/\_   _/\_   _/\_           │
-│ [PLETH WAVE]    ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅  ▅▇█▇▅          │
-├───────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ACTIVE RX: R Cefazolin 2 g IV Q8H • ø 18G Cannula Right Antecubital • ALLERGY: PENICILLIN    │
-│ POWERLINE:  icu-station  main  bed-04  tty1 (PocketGull Mono 600 UPM pitch)               │
+│ ACTIVE RX: ℞ Cefazolin 2 g IV Q8H • ø 18G Cannula Right Antecubital • ALLERGY: PENICILLIN     │
+│ POWERLINE: <span class="pl-cap-l"></span><span class="pl-seg-1"> icu-station </span><span class="pl-tr-12"></span><span class="pl-seg-2"> main </span><span class="pl-tr-23"></span><span class="pl-seg-3"> bed-04 </span><span class="pl-tr-30"></span> tty1 (PocketGull Mono 600 UPM pitch)               │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
       </div>
 

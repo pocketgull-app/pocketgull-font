@@ -45,9 +45,9 @@
     "sri": "sha384-2jncRLifEIhNS23YRuYg6Y+1AyHzEVRjywqbXsYIuyzCs/wABbm/EzhbPyh+AuHY"
   },
   "fonts/ttf/PocketGull-Design.ttf": {
-    "size": 71544,
-    "sha256": "39fa126cd450d85920d7bdabbffcd1d18d8b5d54cdd3f5acbfbc10b4fcc18891",
-    "sri": "sha384-wotlhMscvfdEc58q4T7KvXYKX1ulGwVZ5Ht/HxcvJmltYHbbAgezhCEGTGQ7IfqT"
+    "size": 71876,
+    "sha256": "7b6eec70a429aaaabd7dd04c7942fe11001a093d54d7742fee87b8209c3f1c71",
+    "sri": "sha384-axSgNscT/UFxiCTj0bBMfme8PvNH0u0Gz0uWRE3i3vHQI2Mli4ce8LBxlttDLgBS"
   },
   "fonts/ttf/PocketGull-Emoji.ttf": {
     "size": 898092,
@@ -68,6 +68,11 @@
     "size": 10399792,
     "sha256": "f87a46918d3d32d3224a891251e2bc54d225e554c4cc77dd7cbf38c8605492ee",
     "sri": "sha384-VO9l5E+xw3Bf4mmsjUhVkKK3VyqD9AB/0rIiw//hBnqfSFABjmtWwBZBPSmTbGg7"
+  },
+  "fonts/ttf/PocketGull-Icons.ttf": {
+    "size": 110012,
+    "sha256": "bbbc2a41593f59e2651dcbe52b84019d27f86f91359dcd89d2d5b994a3cd9e04",
+    "sri": "sha384-yUSG55MUkBafvJn6mZxcJ5kV9YJ5o/2y/GTm9ATGKjLPm5OvTD6j40RA1TnAwT86"
   },
   "fonts/ttf/PocketGull-Inline.ttf": {
     "size": 6653136,
@@ -265,9 +270,9 @@
     "sri": "sha384-jTd2jYcz6i7zvTiitJdmXIQzZTMTHGM0/+Veodv0fypWYA9c/C2cgUjBRvveL/Rf"
   },
   "fonts/woff2/PocketGull-Design.woff2": {
-    "size": 16164,
-    "sha256": "a7f8cd7d0bf8e4fafc9710291a4374e6200f1ebd1b826815c99b21de5538a08a",
-    "sri": "sha384-2IO9LzyevzxMzAJ64S3vLV96+BrtH1r9JaQSMXtOMXuAF6WCL6S+nO6meuqX/QeR"
+    "size": 16160,
+    "sha256": "3068f0b80a9ce65260012587ad81f5e3df366401c683d913e5ef2f0b494bdff5",
+    "sri": "sha384-Yfern4/0DpkSfSVKX35c69cY9k84Rn4meOaZ2FWcF0gcG3AMdAODpHPyzi/c/Dno"
   },
   "fonts/woff2/PocketGull-Emoji.woff2": {
     "size": 280716,
@@ -293,6 +298,11 @@
     "size": 1292672,
     "sha256": "9b006ddc709f9a662da3c599e41e6d2c73f6becd1d10d772bce79b87df643298",
     "sri": "sha384-RY458IZgvg19AbjVrQl7zbHfhL/P5duzECmQATlUEoen58AJTo0qjpDRgGzlzyxy"
+  },
+  "fonts/woff2/PocketGull-Icons.woff2": {
+    "size": 31840,
+    "sha256": "38a6baaff3f1e1c7a270db6c3c63862f69882c18e0a633b8ca6632d64f9f70ec",
+    "sri": "sha384-oWRnA+Kqde0TW77k/Y2nEQKMYhvDPF1/GjnDEjxggzgtDk+Bf9BZjjMibKc511gv"
   },
   "fonts/woff2/PocketGull-Inline.woff2": {
     "size": 2343260,
