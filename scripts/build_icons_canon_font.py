@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 PocketGull LLC & Phillip Gear (GearArts Foundry)
 """
-PocketGull-Icons v4.000: Sovereign 48-Glyph Iconography & Crest Font (~22 KB WOFF2)
+PocketGull-Icons v4.100: Sovereign 60-Glyph Iconography & Emoji Font (~21 KB WOFF2)
 ===================================================================================
 Built on the canonical PocketGull/GearArts 1000 UPM Metric Parity Contract:
   UPM=1000 | Ascender=1069 | Descender=-293 | CapHeight=714 | x-Height=536 | BASE v1.0
@@ -10,10 +10,12 @@ Built on the canonical PocketGull/GearArts 1000 UPM Metric Parity Contract:
 Includes:
   1. Compact GF Latin Core + Braille 256 (inherited from PocketGull-Regular, 0 dup nodes)
      plus OpenType `feature liga` substitutions so plain ASCII icon names render directly!
-  2. 48 Clean-Room Substrate-Aware Analytical Icons (U+E500..U+E52F):
+  2. 60 Clean-Room Substrate-Aware Analytical Icons (U+E500..U+E53B):
        - Group 1 (U+E500..E517): 24 BrandDesk Archetype Marks (replacing Material Symbols CDN)
        - Group 2 (U+E518..E523): 12 Print, Substrate & Workbench UI Icons
        - Group 3 (U+E524..E52F): 12 Brand Crest & GearheadGroovy-VF Emblem Primitives
+       - Group 4 (U+E530..E53B): 12 Optimization Power Pillars, Pod Tiers & Regime Badges
+  3. 24 Direct Unicode Emoji `cmap` Aliases (Format 4 + Format 12 SMP) for 1-Ink Rendering
 """
 from __future__ import annotations
 
@@ -42,7 +44,7 @@ OUT_TTF = ROOT / "fonts" / "ttf" / "PocketGull-Icons.ttf"
 OUT_WOFF2 = ROOT / "fonts" / "woff2" / "PocketGull-Icons.woff2"
 HORIZONS_WOFF2 = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\fonts\PocketGull-Icons.woff2")
 BRANDDESK_WOFF2 = Path(r"c:\Users\philg\branddesk\branddesk\public\fonts\PocketGull-Icons.woff2")
-PROOF_PNG = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts\pocketgull_icons_48_proof.png")
+PROOF_PNG = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts\pocketgull_icons_60_proof.png")
 
 GF_LATIN_CORE = (
     list(range(32, 127))
@@ -222,8 +224,8 @@ def _compose(shapes: List[pathops.Path], holes: List[pathops.Path] | None = None
     return _clean_ttglyph(tt_pen.glyph())
 
 
-# 48 Ordered Sovereign Icon Specifications: (ligature_name, shapes, holes)
-def _build_48_icons() -> List[Tuple[str, int, object]]:
+# 60 Ordered Sovereign Icon Specifications: (ligature_name, shapes, holes)
+def _build_60_icons() -> List[Tuple[str, int, object]]:
     W = 54.0
     specs: List[Tuple[str, List[pathops.Path], List[pathops.Path]]] = [
         # --- Group 1: 24 BrandDesk Archetype Marks (U+E500..U+E517) ---
@@ -444,6 +446,70 @@ def _build_48_icons() -> List[Tuple[str, int, object]]:
         ("crest_seal", [
             _disc(400, 360, 280),
         ], [_disc(400, 360, 205), _rect(145, 332, 655, 388)]),
+
+        # --- Group 4: 12 Optimization Power Pillars, Pod Tiers & Regime Badges (U+E530..U+E53B) ---
+        ("pillar_growth", [
+            _rect(140, 100, 250, 275),
+            _rect(310, 100, 420, 380),
+            _rect(480, 100, 590, 490),
+            _bar((150, 385), (565, 595), 52),
+            _poly([(455, 625), (645, 635), (605, 455)]),
+        ], []),
+        ("pillar_torque", [], []),
+        ("pillar_friction", [
+            _rect(115, 470, 685, 550),
+            _poly([(180, 470), (260, 470), (220, 385)]),
+            _poly([(360, 470), (440, 470), (400, 385)]),
+            _poly([(540, 470), (620, 470), (580, 385)]),
+            _rect(115, 170, 685, 250),
+            _poly([(270, 250), (350, 250), (310, 335)]),
+            _poly([(450, 250), (530, 250), (490, 335)]),
+        ], []),
+        ("pillar_asset", [
+            _rect(120, 100, 680, 175),
+            _poly([(175, 215), (625, 215), (595, 305), (205, 305)]),
+            _poly([(215, 345), (585, 345), (555, 435), (245, 435)]),
+            _poly([(255, 475), (545, 475), (515, 565), (285, 565)]),
+        ], []),
+        ("pillar_human", [
+            _disc(400, 555, 86),
+            _poly([(225, 150), (575, 150), (540, 420), (260, 420)]),
+            _bar((225, 290), (115, 430), 54),
+            _bar((575, 290), (685, 430), 54),
+        ], []),
+        ("pod_solo", [], []),
+        ("pod_golden", [], []),
+        ("pod_friction", [
+            _disc(400, 600, 62), _disc(608, 480, 62), _disc(608, 240, 62),
+            _disc(400, 120, 62), _disc(192, 240, 62), _disc(192, 480, 62),
+            _bar((400, 600), (608, 480), 38), _bar((608, 480), (608, 240), 38),
+            _bar((608, 240), (400, 120), 38), _bar((400, 120), (192, 240), 38),
+            _bar((192, 240), (192, 480), 38), _bar((192, 480), (400, 600), 38),
+            _bar((400, 600), (400, 120), 38), _bar((608, 480), (192, 240), 38),
+            _bar((608, 240), (192, 480), 38),
+        ], []),
+        ("pod_federated", [], []),
+        ("tier_crunch", [
+            _rect(120, 100, 680, 160),
+            _bar((145, 580), (345, 420), 56),
+            _bar((345, 420), (435, 490), 56),
+            _bar((435, 490), (605, 280), 56),
+            _poly([(495, 275), (655, 215), (635, 385)]),
+        ], []),
+        ("tier_tension", [
+            _poly([(325, 115), (475, 115), (400, 265)]),
+            _bar((120, 315), (680, 315), 58),
+            _rect(125, 355, 255, 455),
+            _rect(545, 355, 675, 455),
+            _reg_poly(400, 520, 105, 4, 45.0),
+        ], [_reg_poly(400, 520, 46, 4, 45.0)]),
+        ("tier_abundance", [
+            _disc(400, 360, 130),
+            _bar((400, 535), (400, 650), 54), _bar((400, 185), (400, 70), 54),
+            _bar((575, 360), (690, 360), 54), _bar((225, 360), (110, 360), 54),
+            _bar((524, 484), (610, 570), 50), _bar((276, 236), (190, 150), 50),
+            _bar((524, 236), (610, 150), 50), _bar((276, 484), (190, 570), 50),
+        ], [_disc(400, 360, 54)]),
     ]
 
     # Fix crest_compass & crest_hex so center emblems are positive solids!
@@ -525,6 +591,57 @@ def _build_48_icons() -> List[Tuple[str, int, object]]:
             tp = TTGlyphPen(None)
             m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
             gl = _clean_ttglyph(tp.glyph())
+        elif name == "pillar_torque":
+            tb = pathops.OpBuilder()
+            tb.add(_disc(400, 360, 275), pathops.PathOp.UNION)
+            tb.add(_disc(400, 360, 200), pathops.PathOp.DIFFERENCE)
+            tb.add(_rect(85, 325, 225, 395), pathops.PathOp.DIFFERENCE)
+            tb.add(_rect(575, 325, 715, 395), pathops.PathOp.DIFFERENCE)
+            tb.add(_poly([(520, 550), (675, 515), (615, 375)]), pathops.PathOp.UNION)
+            tb.add(_poly([(280, 170), (125, 205), (185, 345)]), pathops.PathOp.UNION)
+            tb.add(_reg_poly(400, 360, 128, 6, 30.0), pathops.PathOp.UNION)
+            tb.add(_disc(400, 360, 52), pathops.PathOp.DIFFERENCE)
+            m = tb.resolve()
+            tp = TTGlyphPen(None)
+            m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
+            gl = _clean_ttglyph(tp.glyph())
+        elif name == "pod_solo":
+            psb = pathops.OpBuilder()
+            psb.add(_disc(400, 360, 275), pathops.PathOp.UNION)
+            psb.add(_disc(400, 360, 210), pathops.PathOp.DIFFERENCE)
+            psb.add(_disc(400, 445, 58), pathops.PathOp.UNION)
+            psb.add(_poly([(285, 225), (515, 225), (485, 360), (315, 360)]), pathops.PathOp.UNION)
+            m = psb.resolve()
+            tp = TTGlyphPen(None)
+            m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
+            gl = _clean_ttglyph(tp.glyph())
+        elif name == "pod_golden":
+            pgb = pathops.OpBuilder()
+            for nx, ny in [(215, 515), (585, 515), (215, 205), (585, 205)]:
+                pgb.add(_disc(nx, ny, 76), pathops.PathOp.UNION)
+            pgb.add(_bar((215, 515), (585, 515), 50), pathops.PathOp.UNION)
+            pgb.add(_bar((215, 205), (585, 205), 50), pathops.PathOp.UNION)
+            pgb.add(_bar((215, 515), (215, 205), 50), pathops.PathOp.UNION)
+            pgb.add(_bar((585, 515), (585, 205), 50), pathops.PathOp.UNION)
+            pgb.add(_bar((215, 515), (585, 205), 48), pathops.PathOp.UNION)
+            pgb.add(_bar((585, 515), (215, 205), 48), pathops.PathOp.UNION)
+            pgb.add(_disc(400, 360, 96), pathops.PathOp.UNION)
+            pgb.add(_disc(400, 360, 38), pathops.PathOp.DIFFERENCE)
+            m = pgb.resolve()
+            tp = TTGlyphPen(None)
+            m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
+            gl = _clean_ttglyph(tp.glyph())
+        elif name == "pod_federated":
+            pfb = pathops.OpBuilder()
+            for cx, cy in [(195, 545), (605, 545), (195, 175), (605, 175)]:
+                pfb.add(_reg_poly(cx, cy, 94, 4, 45.0), pathops.PathOp.UNION)
+                pfb.add(_bar((cx, cy), (400, 360), 50), pathops.PathOp.UNION)
+            pfb.add(_reg_poly(400, 360, 118, 4, 45.0), pathops.PathOp.UNION)
+            pfb.add(_reg_poly(400, 360, 48, 4, 45.0), pathops.PathOp.DIFFERENCE)
+            m = pfb.resolve()
+            tp = TTGlyphPen(None)
+            m.draw(Cu2QuPen(tp, max_err=1.2, reverse_direction=True))
+            gl = _clean_ttglyph(tp.glyph())
         else:
             gl = _compose(shapes, holes)
         specs_out.append((name, cp, gl))
@@ -561,18 +678,18 @@ def _build_base_table(tt: TTFont) -> None:
 
 def render_proof_png(icons: List[Tuple[str, int, object]]) -> None:
     PROOF_PNG.parent.mkdir(parents=True, exist_ok=True)
-    img = Image.new("RGB", (1760, 1180), "#F8F4EA")
+    img = Image.new("RGB", (2180, 1180), "#F8F4EA")
     d = ImageDraw.Draw(img)
     f_hdr = ImageFont.truetype(str(SRC_REG), 22)
     f_sm = ImageFont.truetype(str(SRC_REG), 14)
     f_icon = ImageFont.truetype(str(OUT_TTF), 86)
 
-    d.rectangle([28, 20, 1732, 26], fill="#161616")
-    d.text((32, 38), "POCKETGULL-ICONS v4.000 · 48 SOVEREIGN LIGATURE & ARCHETYPE GLYPHS (1000 UPM · ZERO CDN · OTS PASS)", fill="#161616", font=f_hdr)
-    d.line([(28, 74), (1732, 74)], fill="#BDB39E", width=2)
+    d.rectangle([28, 20, 2152, 26], fill="#161616")
+    d.text((32, 38), "POCKETGULL-ICONS v4.100 · 60 SOVEREIGN LIGATURE GLYPHS + 24 UNICODE EMOJI ALIASES (1000 UPM · ZERO CDN · OTS PASS)", fill="#161616", font=f_hdr)
+    d.line([(28, 74), (2152, 74)], fill="#BDB39E", width=2)
 
     for idx, (name, cp, _) in enumerate(icons):
-        col, row = idx % 8, idx // 8
+        col, row = idx % 10, idx // 10
         x0 = 32 + col * 212
         y0 = 90 + row * 176
         d.rectangle([x0, y0, x0 + 198, y0 + 164], fill="#FFFDF8", outline="#C9C0AE", width=1)
@@ -624,13 +741,42 @@ def build() -> None:
             metrics[src_gn] = (adv, g_obj.xMin if g_obj.numberOfContours > 0 else lsb)
         cmap[cp] = src_gn
 
-    icons = _build_48_icons()
+    icons = _build_60_icons()
     for name, cp, g_obj in icons:
         gn = f"icon.{name}"
         glyph_order.append(gn)
         glyf_dict[gn] = g_obj
         metrics[gn] = (800, g_obj.xMin if g_obj.numberOfContours > 0 else 0)
         cmap[cp] = gn
+
+    EMOJI_ALIASES: Dict[int, str] = {
+        0x26A1: "icon.bolt",                   # ⚡
+        0x2696: "icon.balance",                # ⚖
+        0x2601: "icon.cloud",                  # ☁
+        0x2600: "icon.crest_sun",              # ☀
+        0x2699: "icon.crest_gear",             # ⚙
+        0x1F48E: "icon.diamond",               # 💎
+        0x1F525: "icon.local_fire_department", # 🔥
+        0x1F331: "icon.eco",                   # 🌱
+        0x1F680: "icon.rocket_launch",         # 🚀
+        0x1F3ED: "icon.factory",               # 🏭
+        0x1F3DB: "icon.account_balance",       # 🏛
+        0x1F916: "icon.smart_toy",             # 🤖
+        0x1F393: "icon.school",                # 🎓
+        0x1F512: "icon.lock",                  # 🔒
+        0x1F3A8: "icon.palette",               # 🎨
+        0x1F6E1: "icon.crest_shield",          # 🛡
+        0x1F451: "icon.crest_crown",           # 👑
+        0x1F30A: "icon.crest_wave",            # 🌊
+        0x1F4C8: "icon.pillar_growth",         # 📈
+        0x1F4C9: "icon.tier_crunch",           # 📉
+        0x1F32A: "icon.pillar_friction",       # 🌪
+        0x1F50B: "icon.tier_abundance",        # 🔋
+        0x1F30D: "icon.pod_federated",         # 🌍
+        0x1F4DC: "icon.cotton",                # 📜
+    }
+    for ecp, gn in EMOJI_ALIASES.items():
+        cmap[ecp] = gn
 
     fb.setupGlyphOrder(glyph_order)
     fb.setupCharacterMap(cmap)
@@ -641,9 +787,9 @@ def build() -> None:
         "copyright": "Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)",
         "familyName": "PocketGull Icons",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "4.000;PGLL;PocketGull-Icons",
+        "uniqueFontIdentifier": "4.100;PGLL;PocketGull-Icons",
         "fullName": "PocketGull Icons Regular",
-        "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
+        "version": "Version 4.100; The PocketGull Project Authors; OFL 1.1",
         "psName": "PocketGull-Icons",
         "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
         "licenseInfoURL": "https://openfontlicense.org",
@@ -657,7 +803,7 @@ def build() -> None:
     fb.setupPost(isFixedPitch=0)
 
     tt = fb.font
-    tt["head"].fontRevision = 4.000
+    tt["head"].fontRevision = 4.100
 
     # Longest-name-first OpenType standard ligature substitution (liga) so "settings_input_component" works natively!
     def _seq(word: str) -> str:
@@ -711,7 +857,7 @@ def build() -> None:
     print(
         f"Built {OUT_TTF.name} ({os.path.getsize(OUT_TTF):,} B) + "
         f"{OUT_WOFF2.name} ({os.path.getsize(OUT_WOFF2):,} B) | "
-        f"{len(cmap)} cmap ({len(icons)} Ligature Icons + 256 Braille) | OTS: PASS | SmallContours(<300): {small_contours} | Proof: {PROOF_PNG}"
+        f"{len(cmap)} cmap ({len(icons)} Ligature Icons + {len(EMOJI_ALIASES)} Emoji + 256 Braille) | OTS: PASS | SmallContours(<300): {small_contours} | Proof: {PROOF_PNG}"
     )
 
 
