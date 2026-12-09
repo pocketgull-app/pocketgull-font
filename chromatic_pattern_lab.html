@@ -2,11 +2,11 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PocketGull Chromatic Pattern &amp; In-Font Shaper Laboratory: OpenType COLRv0/CPAL vector palettes, contextual pattern matching, zero-JS syntax tokenization, and scotopic energy telemetry.">
   <title>PocketGull · Chromatic Pattern &amp; In-Font Shaper Laboratory</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="fonts.css?v=4.0.0">
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
   <style>
     :root {
       --bg: #060913;
@@ -720,7 +720,7 @@
           <div class="palette-card" data-palette="1" role="radio" aria-checked="false" tabindex="0">
             <div class="palette-title">
               <span>1. Scotopic 650nm</span>
-              <span class="badge-pill" style="background: rgba(239,68,68,0.15); color: #ef4444; border-color: rgba(239,68,68,0.3); font-size: 0.65rem;">Circadian</span>
+              <span class="badge-pill" style="background: rgba(239,68,68,0.15); color: #fca5a5; border-color: rgba(239,68,68,0.3); font-size: 0.65rem;">Circadian</span>
             </div>
             <div class="palette-swatches">
               <div class="swatch" style="background: #FF2A2A;"></div>
@@ -765,7 +765,7 @@
           <div class="palette-card" data-palette="4" role="radio" aria-checked="false" tabindex="0">
             <div class="palette-title">
               <span>4. Washi Paper</span>
-              <span class="badge-pill" style="background: rgba(180,83,9,0.15); color: #b45309; border-color: rgba(180,83,9,0.3); font-size: 0.65rem;">Matte Mulberry</span>
+              <span class="badge-pill" style="background: rgba(180,83,9,0.15); color: #fcd34d; border-color: rgba(180,83,9,0.3); font-size: 0.65rem;">Matte Mulberry</span>
             </div>
             <div class="palette-swatches">
               <div class="swatch" style="background: #1E1B18;"></div>
@@ -901,7 +901,7 @@
           Select a code, dosage, or glottal string to test:
         </label>
         <div class="preset-chips">
-          <button class="chip-btn code-preset active" data-code="git commit -m 'feat: initial release v3.1'">git commit -m '...'</button>
+          <button class="chip-btn code-preset active" data-code="git commit -m 'feat: release v4.0.1'">git commit -m '...'</button>
           <button class="chip-btn code-preset" data-code="SELECT 'patient_id', 'dosage_mg' FROM 'prescriptions'">SQL SELECT '...'</button>
           <button class="chip-btn code-preset" data-code="echo `uname -r` 'Linux 6.8' &quot;vitals&quot;">Backtick ` vs Quote '</button>
           <button class="chip-btn code-preset" data-code="Tsqʼescenʼ, 125 mcg, 0.5 mg, 50 mg">Salish Glottal ʼ + Comma ,</button>
@@ -1118,7 +1118,7 @@
 
       let activePaletteIdx = 0;
       let currentPattern = '*.dart';
-      let selectedCode = "git commit -m 'feat: initial release v3.1'";
+      let selectedCode = "git commit -m 'feat: release v4.0.1'";
 
       // DOM Elements
       const patternInput = document.getElementById('patternInput');

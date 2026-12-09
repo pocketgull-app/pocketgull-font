@@ -149,7 +149,7 @@ test('Apple Documentation: Technical Brief (non-SaMD) & CoreText Verification Sp
 
 test('OpenType 1.9 & CoreText Superfamily Invariant: all 41 cuts expose meta table, OS/2 Braille/Syllabics/Cherokee bits & aligned PANOSE', () => {
   const ttfDir = path.join('fonts', 'ttf');
-  const cuts = fs.readdirSync(ttfDir).filter((f) => f.endsWith('.ttf')).sort();
+  const cuts = fs.readdirSync(ttfDir).filter((f) => f.endsWith('.ttf') && f !== 'PocketGull-Design.ttf').sort();
   assert.equal(cuts.length, 41, 'Expected all 41 production TTF binaries in fonts/ttf/');
 
   for (const fn of cuts) {

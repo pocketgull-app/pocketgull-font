@@ -301,6 +301,7 @@ export const CAPTION_FONT_VOICES = {
 
 export const PROSODY_PRESETS = {
   whisper: { weight: 240, slant: -7, aptr: 0.35, soft: 0.8, hlng: 0.6, boum: 0.3, thrm: 0, grav: 0.1, opsz: 18, letterSpacing: '0.04em', label: 'Whisper / Quiet (240)' },
+  thought: { weight: 320, slant: -7.5, aptr: 0.45, soft: 0.85, hlng: 0.75, boum: 0.35, thrm: 0, grav: 0.12, opsz: 20, letterSpacing: '0.03em', label: 'Inner Thought (320)' },
   dialogue: { weight: 400, slant: 0, aptr: 0.55, soft: 0.25, hlng: 0.2, boum: 0.1, thrm: 0, grav: 0.1, opsz: 20, letterSpacing: '0em', label: 'Conversational (400)' },
   narrator: { weight: 360, slant: -8, aptr: 0.5, soft: 0.4, hlng: 0.45, boum: 0.2, thrm: 0, grav: 0.1, opsz: 22, letterSpacing: '0.02em', label: 'Voiceover (360)' },
   urgent: { weight: 700, slant: 0, aptr: 0.9, soft: 0, hlng: 0, boum: 0, thrm: 0.35, grav: 0.2, opsz: 36, letterSpacing: '-0.01em', label: 'Urgent Alert (700)' },
@@ -388,6 +389,26 @@ export const EMOTION_TOKENS = {
     aura: '0 0 24px rgba(168, 85, 247, 0.28)',
     pacingMs: 4600,
     sampleText: 'Beyond the horizon, the northern lights began to sing.'
+  },
+  thought: {
+    id: 'thought',
+    name: 'Inner Thought / Monologue',
+    weight: 320,
+    width: 98,
+    slant: -7.5,
+    opsz: 20,
+    tracking: '0.03em',
+    aptr: 0.45,
+    soft: 0.85,
+    hlng: 0.75,
+    boum: 0.35,
+    thrm: 0.0,
+    grav: 0.12,
+    scrimHue: '250, 32%, 12%',
+    scrimAlpha: 0.74,
+    aura: '0 0 18px rgba(167, 139, 250, 0.28)',
+    pacingMs: 4100,
+    sampleText: 'Wait—if the rhythm was sinus a minute ago, what changed?'
   }
 };
 
@@ -834,7 +855,7 @@ export class ClosedCaptionStudio {
   }
 
   getOpenTypeFeatureString(includePhilocardia = true) {
-    const features = ['"zero" 1', '"cv08" 1', '"cv05" 1', '"ss02" 1', '"cv11" 1'];
+    const features = ['"calt" 1', '"tnum" 1', '"zero" 1', '"cv08" 1', '"cv05" 1', '"ss02" 1', '"cv11" 1'];
     if (includePhilocardia && (this.philocardiaEnabled || this.tittleVariety !== 'dot')) {
       const tag = PHILOCARDIA_OPENTYPE_TAGS[this.tittleVariety];
       if (tag) features.push(`"${tag}" 1`);
@@ -983,6 +1004,7 @@ export class ClosedCaptionStudio {
       ...cueRules,
       '}',
       '::cue(.whisper) { font-variation-settings: "wght" 240, "slnt" -7, "APTR" 0.35, "SOFT" 0.80, "HLNG" 0.60, "BOUM" 0.30; }',
+      '::cue(.thought) { font-variation-settings: "wght" 320, "slnt" -7.5, "APTR" 0.45, "SOFT" 0.85, "HLNG" 0.75, "BOUM" 0.35; letter-spacing: 0.03em; }',
       '::cue(.urgent)  { font-variation-settings: "wght" 700, "wdth" 94, "APTR" 0.90, "SOFT" 0.00, "HLNG" 0.00, "THRM" 0.35; }',
       '::cue(.shout)   { font-variation-settings: "wght" 900, "wdth" 86, "APTR" 1.00, "SOFT" 0.00, "HLNG" 0.00, "THRM" 0.65; }',
       ''
@@ -1011,7 +1033,7 @@ export class ClosedCaptionStudio {
     cues.forEach((c, idx) => {
       const t0 = idx * stepSec;
       const t1 = (idx + 1) * stepSec - 0.12;
-      const cls = c.prosody && ['whisper', 'urgent', 'shout'].includes(c.prosody) ? `.${c.prosody}` : '';
+      const cls = c.prosody && ['whisper', 'thought', 'urgent', 'shout'].includes(c.prosody) ? `.${c.prosody}` : '';
       if (this.includeDeconstructionNotes) {
         const decon = evaluateDeconstructionLens(c, scene, this.deconstructionStance, this.activeThinkerLens);
         lines.push(`NOTE [PHL-197 Cue ${idx + 1}] Frame=${decon.framingMode} | How do I know? ${decon.howDoIKnow}`);
@@ -1314,7 +1336,7 @@ export const NARRATIVE_ARC_GENRES = {
         tension: 90,
         bpm: 158,
         morphology: 'vtach',
-        template: 'Verify 1.0 mg vial at {{SEED}} — administer 0.5 mL slow IV push!'
+        template: 'Verify 6 mg vial at {{SEED}} — administer 0.5 mL slow IV push!'
       },
       {
         act: 'IV · Turn',
@@ -1714,6 +1736,10 @@ export function inferCueAffect(text = '', parenthetical = '', speaker = '') {
     /\b(panic|panicked|urgent|urgently|shout|shouting|yell|scream|sharp|tightly|alarm|alarming|warning|clear|stat|run|stop|now|emergency|critical|breach|charged)\b/.test(lower) ||
     hasExclaim;
 
+  const isThought =
+    /\b(thinking|thought|thoughts|internal|internally|inner voice|monologue|to self|mentally|muses|reflecting|remembers)\b/.test(cleanDir) ||
+    /\b(thinking|internal)\b/.test(cleanSpeaker.toLowerCase());
+
   const isIntimate =
     /\b(whisper|whispers|whispering|softly|quietly|confess|confessional|secret|intimate|murmur|hush|tender|low voice|v\.o\.|breathless)\b/.test(lower) ||
     cleanSpeaker.includes('V.O.') ||
@@ -1827,6 +1853,28 @@ export function inferCueAffect(text = '', parenthetical = '', speaker = '') {
       letterSpacing: tok.tracking,
       tension: 20,
       bpm: 62,
+      morphology: 'sinus'
+    };
+  } else if (isThought) {
+    emotionId = 'thought';
+    prosody = 'thought';
+    instanceId = 'soft_light';
+    const tok = EMOTION_TOKENS.thought;
+    base = {
+      weight: tok.weight,
+      width: tok.width,
+      slant: tok.slant,
+      opsz: tok.opsz,
+      aptr: tok.aptr,
+      soft: tok.soft,
+      hlng: tok.hlng,
+      boum: tok.boum,
+      thrm: tok.thrm,
+      grav: tok.grav,
+      chis: 0,
+      letterSpacing: tok.tracking,
+      tension: 36,
+      bpm: 64,
       morphology: 'sinus'
     };
   } else if (isIntimate) {
@@ -2048,7 +2096,7 @@ export function applyRefinedAffectToScene(scene, refinedArray = []) {
     const num = Number(n);
     return Number.isFinite(num) ? Math.max(min, Math.min(max, num)) : fallback;
   };
-  const validEmotions = new Set(['intimate', 'panic', 'relief', 'awe', 'dialogue', 'soundfx']);
+  const validEmotions = new Set(['intimate', 'thought', 'panic', 'relief', 'awe', 'dialogue', 'soundfx']);
 
   const updatedEmotions = new Set();
   const nextCues = scene.cues.map((cue, idx) => {
@@ -2069,7 +2117,7 @@ export function applyRefinedAffectToScene(scene, refinedArray = []) {
       emotion: emo,
       instance: instPreset ? instPreset.id : (cue.instance || 'default'),
       beatName: instPreset ? instPreset.name : cue.beatName,
-      prosody: emo === 'intimate' ? 'whisper' : emo === 'panic' ? 'urgent' : emo === 'awe' ? 'narrator' : cue.prosody,
+      prosody: emo === 'intimate' ? 'whisper' : emo === 'thought' ? 'thought' : emo === 'panic' ? 'urgent' : emo === 'awe' ? 'narrator' : cue.prosody,
       weight: Math.round(clamp(patch.weight, 100, 900, instPreset ? instPreset.weight : cue.weight)),
       width: Math.round(clamp(patch.width, 75, 100, instPreset ? instPreset.width : cue.width)),
       slant: sl,
@@ -2117,7 +2165,7 @@ export async function refineScriptWithLocalModel(scene, config = {}) {
 
   const systemPrompt =
     'Return ONLY valid JSON with key "beats": an array of objects {index, emotion, instance, weight, width, slant, soft, hlng, boum, aptr, grav, chis, tension, bpm}. ' +
-    'emotion in ["intimate","panic","relief","awe","dialogue"]. ' +
+    'emotion in ["intimate","thought","panic","relief","awe","dialogue"]. ' +
     'instance in ["soft_light","soft_regular","soft_bold","soft_black","healing_calm","recovery_72bpm","chiseltip_45","dyslexia_gravity","default"]. ' +
     'weight 100..900, width 75..100, slant -10.5..0, soft/hlng/boum/aptr/grav 0.0..1.0, chis 0..45, tension 5..100, bpm 54..175.';
   const isOllamaNative = endpoint.includes('/api/chat');

@@ -12,7 +12,7 @@
       "fontRevision": 4.0,
       "glyphCount": 16477,
       "sizeBytes": 4676660,
-      "sha256": "c1fe001da25b5bc2dae14a7edd52aed344b205f4553a8833936b20940c55a6fe",
+      "sha256": "bc5abec70ae07e6f89ed285d265ddff7d7b724e1af5981ce75096ecdd3e383b1",
       "isVariable": false,
       "axisCount": 0
     },
@@ -23,7 +23,7 @@
       "fontRevision": 4.0,
       "glyphCount": 16477,
       "sizeBytes": 4725116,
-      "sha256": "cf95f0852d33eac2996fbee28f519f415208efd04a129dacb6e829fd055661b4",
+      "sha256": "4b6ff03a7d4e58012fedf8ea30ee0d85eb80221bce2239f3fb64f4cf89a63680",
       "isVariable": false,
       "axisCount": 0
     },
@@ -34,7 +34,7 @@
       "fontRevision": 4.0,
       "glyphCount": 8549,
       "sizeBytes": 2547048,
-      "sha256": "e6bb8db2b9f38d99f5f084d7d132a1e87d0a82bd33059ca39f138b98f02fab2a",
+      "sha256": "54b346d66c0ff60f626c13e6c3eed952175d60e16200628abc193a2771949d28",
       "isVariable": false,
       "axisCount": 0
     },
@@ -45,7 +45,7 @@
       "fontRevision": 4.0,
       "glyphCount": 6870,
       "sizeBytes": 1145716,
-      "sha256": "76bcdd4dddf59e86f7abac1a252ba32585a222ddfc74ce22f5b77e9f72a9111b",
+      "sha256": "f59f1ce20e6b372fe2fee2a0acee99912d3f20b636cac7b7cffece8abce49e54",
       "isVariable": false,
       "axisCount": 0
     },
@@ -56,7 +56,7 @@
       "fontRevision": 4.0,
       "glyphCount": 8750,
       "sizeBytes": 19371632,
-      "sha256": "fd7193e0ea35f4148cead052d6d160890794f4ed0b62818d184f3486022136d4",
+      "sha256": "46308d4607129ca4d1a531e19fe76fa3c3c5dca061010da175cdd981364a102d",
       "isVariable": true,
       "axisCount": 16
     }
@@ -73,7 +73,7 @@
         "PocketGullMono-Regular.ttf"
       ],
       "sizeBytes": 18806362,
-      "sha256": "3f78acf076d16a164374f0ecb23f3491e4386a5397773ba7d4e01ae3a3acd06b"
+      "sha256": "d94ead286bb1dc837f4f347529bf1a43f72d5c63bc1b74f8908f058f2ba44f84"
     }
   ]
 }

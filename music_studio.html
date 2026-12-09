@@ -6,10 +6,10 @@
   <meta name="description" content="PocketGull Music Scriptorium: Interactive Web Audio synthesizer, live SMuFL sheet music engraving, and real-time Music Genome Project analysis.">
   <title>PocketGull · Music Scriptorium &amp; Music Genome Studio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preload" href="fonts/woff2/PocketGull-Music.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/woff2/PocketGull-Bold.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=4.0.0">
+  <link rel="preload" href="fonts/woff2/PocketGull-Music.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/woff2/PocketGull-Bold.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/woff2/PocketGull-Regular.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
   <style>
     :root {
       --bg: #070b12;
@@ -430,7 +430,12 @@
 
     .key-note {
       font-size: 9px;
-      opacity: 0.6;
+      opacity: 0.9;
+    }
+
+    .key-black .key-note {
+      color: #cbd5e1;
+      opacity: 1;
     }
 
     /* Controls Row */

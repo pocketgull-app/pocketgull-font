@@ -6,11 +6,11 @@
   <meta name="description" content="PocketGull Global Sign &amp; ASL Practice Studio: Interactive American Sign Language, BSL two-handed, JSL Yubimoji, emergency signals, and community consultation workbench.">
   <title>PocketGull · Global Sign &amp; ASL Practice Studio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preload" href="fonts/woff2/PocketGull-Sign.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/woff2/PocketGull-ASL.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/woff2/PocketGull-Bold.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=4.0.0">
+  <link rel="preload" href="fonts/woff2/PocketGull-Sign.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/woff2/PocketGull-ASL.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/woff2/PocketGull-Bold.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/woff2/PocketGull-Regular.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
   <style>
     :root {
       --bg: #070b12;
@@ -879,7 +879,7 @@
     </div>
   </header>
 
-  <div class="container">
+  <main class="container">
 
     <!-- Hero Header -->
     <div class="hero">
@@ -944,7 +944,7 @@
       <button type="button" class="system-tab" data-system="compare" role="tab" aria-selected="false">
         ⚖️ Side-by-Side Comparison
       </button>
-      <a href="five_hand_types.html" class="system-tab" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+      <a href="five_hand_types.html" class="system-tab" role="tab" aria-selected="false" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
         🖐️ 5 Hand Types (Benedict 1921)
       </a>
       <button type="button" class="system-tab" data-system="permission" role="tab" aria-selected="false">
@@ -1007,7 +1007,7 @@
             ✋ Right Hand
           </button>
           <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-left: 8px;">Hand Model:</label>
-          <select id="selectHandModel" style="background: var(--surface-inner); color: var(--text-main); border: 1px solid var(--card-border); border-radius: 4px; padding: 3px 6px; font-size: 0.78rem;" title="Morphological Hand Model">
+          <select id="selectHandModel" aria-label="Select Anatomical Hand Model" style="background: var(--surface-inner); color: var(--text-main); border: 1px solid var(--card-border); border-radius: 4px; padding: 3px 6px; font-size: 0.78rem;" title="Morphological Hand Model">
             <option value="sloan">Louise Sloan 5:1 Standard</option>
             <option value="alimentive">1. Alimentive (Plump / Dimpled)</option>
             <option value="thoracic">2. Thoracic (Pointed / Long Middle)</option>
@@ -1067,7 +1067,7 @@
           </div>
           <div class="speed-slider-wrap">
             <span>Speed:</span>
-            <input type="range" id="speedSlider" min="10" max="60" value="25" step="5">
+            <input type="range" id="speedSlider" aria-label="Fingerspelling Playback Speed (WPM)" min="10" max="60" value="25" step="5">
             <span id="speedLabel" style="font-weight: 700; color: var(--cyan);">25 WPM</span>
           </div>
         </div>
@@ -1275,7 +1275,7 @@
       </div>
     </div>
 
-  </div>
+  </main>
 
   <!-- High-Fidelity Anatomical ASL Vector SVG Library -->
   <script src="js/five_hand_types_data.js"></script>
@@ -1968,7 +1968,7 @@ Reviewer Notes & Feedback:
 ${comments}
 
 Timestamp: ${new Date().toISOString()}
-System: PocketGull Sign Foundry v3.3.0
+System: PocketGull Sign Foundry v4.0.1
 `
       );
       window.location.href = `mailto:phil@pocketgull.app?subject=${subject}&body=${body}`;

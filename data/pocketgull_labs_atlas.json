@@ -236,7 +236,7 @@
       "mission": [
         "Scroll to the Downloads & Foundry Governance section.",
         "Review the 7 Invariant Quality Pillars.",
-        "Notice the mathematical rule: loca[i] % 2 == 0 across all 32 font cuts."
+        "Notice the mathematical rule: loca[i] % 2 == 0 across all 41 font cuts."
       ],
       "discovery": "DirectWrite and Chromium OTS evict fonts with odd table offsets. PocketGull pads every single glyph record to even 2-byte word boundaries for 100% memory safety.",
       "actionType": "scroll",

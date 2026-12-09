@@ -43,11 +43,11 @@ test('FACTS Invariant: Public surfaces contain zero stale v3.1/38-Cut/32-style/u
   }
 });
 
-test('FACTS Invariant: fonts/ttf/ maintains full 41-cut v4.0.0 production inventory', () => {
+test('FACTS Invariant: fonts/ttf/ maintains full 41-cut v4.0.1 superfamily + PocketGull-Design inventory', () => {
   const ttfs = fs
     .readdirSync(path.join(ROOT, 'fonts/ttf'))
     .filter((f) => f.endsWith('.ttf'));
-  assert.equal(ttfs.length, 41, `Expected 41 TTF binaries in fonts/ttf/, found ${ttfs.length}`);
+  assert.equal(ttfs.length, 42, `Expected 42 TTF binaries in fonts/ttf/, found ${ttfs.length}`);
 });
 
 // Pure-Node WOFF2 table directory security scanner (zero Python/external deps)

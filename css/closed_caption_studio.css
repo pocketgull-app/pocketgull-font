@@ -396,7 +396,7 @@ body.cc-studio-body {
   justify-content: space-between;
   padding: 10px 14px;
   font-family: var(--cc-font-mono);
-  font-feature-settings: "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
   font-variant-numeric: slashed-zero tabular-nums;
   pointer-events: auto;
 }
@@ -680,7 +680,14 @@ body.cc-studio-body {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  font-feature-settings: "cv05" 1, "cv08" 1, "ss02" 1, "cv11" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
+}
+
+.cc-caption-box.cc-thought-mode {
+  border: 1px dashed rgba(167, 139, 250, 0.72) !important;
+  box-shadow: 0 0 22px rgba(167, 139, 250, 0.24) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Caption Speaker Tag */
@@ -699,7 +706,7 @@ body.cc-studio-body {
   font-size: 1.35rem;
   line-height: 1.35;
   color: #ffffff;
-  font-feature-settings: "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
   font-variant-numeric: slashed-zero;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -774,7 +781,7 @@ body.cc-studio-body {
   display: inline-block;
   align-self: flex-start;
   border-left: 3px solid var(--cc-accent-cyan);
-  font-feature-settings: "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
   font-variant-numeric: slashed-zero;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -1036,7 +1043,7 @@ body.cc-studio-body {
 
 #samplePocketgull {
   font-family: var(--cc-font-sans);
-  font-feature-settings: "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
   font-variant-numeric: slashed-zero;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -1277,7 +1284,7 @@ body.cc-studio-body {
   font-weight: 400;
   font-stretch: 100%;
   font-variation-settings: 'wght' 400, 'wdth' 100, 'slnt' 0, 'opsz' 20, 'APTR' 0.75, 'SOFT' 0.45, 'HLNG' 0.55, 'BOUM' 0.25, 'THRM' 0;
-  font-feature-settings: "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
   font-variant-numeric: slashed-zero;
   color: #f8fafc;
   background: rgba(15, 23, 42, 0.85);
@@ -1361,7 +1368,7 @@ body.cc-studio-body {
   font-size: 0.94rem;
   line-height: 1.32;
   color: #f8fafc;
-  font-feature-settings: "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1, "cv08" 1, "cv05" 1, "ss02" 1, "cv11" 1;
   font-variant-numeric: slashed-zero;
   font-synthesis: none;
   word-break: break-word;

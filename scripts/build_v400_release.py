@@ -161,7 +161,15 @@ def upgrade_default_hooked_l(tt: TTFont, stem: str) -> None:
     glyf[gn_l] = g_new
 
     old_aw, _ = tt["hmtx"].metrics[gn_l]
-    tt["hmtx"].metrics[gn_l] = (old_aw + foot_w, g_new.xMin)
+    if stem == "PocketGull-CondensedBold":
+        new_aw = g_new.xMax + 35
+    elif stem == "PocketGull-Italic":
+        new_aw = g_new.xMax + 12
+    elif stem == "PocketGull-BoldItalic":
+        new_aw = g_new.xMax + 39
+    else:
+        new_aw = g_new.xMax + 38
+    tt["hmtx"].metrics[gn_l] = (new_aw, g_new.xMin)
 
     # Preserve full 16-axis gvar continuity if present!
     if old_vars:

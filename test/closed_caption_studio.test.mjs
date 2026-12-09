@@ -669,4 +669,32 @@ test('Broadcast Visual Quality: CEA-708 Edges, Contrast Math, Arctic Frost Prese
   assert.ok(!html.includes('.innerHTML ='), 'HTML must remain strictly free of .innerHTML assignments');
 });
 
+test('Inner Thought / Internal Monologue: thought prosody, EMOTION_TOKENS, WebVTT ::cue(.thought) & screenplay detection', async () => {
+  const {
+    ClosedCaptionStudio,
+    PROSODY_PRESETS,
+    EMOTION_TOKENS,
+    parseScreenplayScript
+  } = await import('../js/closed_caption_studio.js');
+
+  assert.ok(PROSODY_PRESETS.thought, 'PROSODY_PRESETS.thought must be defined');
+  assert.ok(PROSODY_PRESETS.thought.slant < 0, 'Inner thought prosody must apply gentle negative slant');
+  assert.ok(EMOTION_TOKENS.thought, 'EMOTION_TOKENS.thought must be defined');
+  assert.ok(EMOTION_TOKENS.thought.soft >= 0.8 && EMOTION_TOKENS.thought.soft <= 1, 'Inner thought SOFT axis must fit 0..1');
+  assert.ok(EMOTION_TOKENS.thought.slant < 0 && EMOTION_TOKENS.thought.slant >= -10.5, 'Inner thought slant must stay within fvar range');
+
+  const studio = new ClosedCaptionStudio();
+  assert.ok(studio.getOpenTypeFeatureString(false).includes('"calt" 1'), 'OpenType feature string must include v4.0.1 calt');
+  assert.ok(studio.getOpenTypeFeatureString(false).includes('"tnum" 1'), 'OpenType feature string must include v4.0.1 tnum');
+
+  const scene = parseScreenplayScript('ELENA: (thinking) Wait—what changed in the trace?');
+  assert.equal(scene.cues[0].emotion, 'thought', 'Parenthetical (thinking) must infer thought emotion');
+  assert.equal(scene.cues[0].prosody, 'thought', 'Parenthetical (thinking) must infer thought prosody');
+
+  studio.setCustomScene(scene);
+  const vtt = studio.generateWebVtt();
+  assert.ok(vtt.includes('::cue(.thought)'), 'WebVTT must export ::cue(.thought) styling rule');
+  assert.ok(vtt.includes('<v.thought ELENA>'), 'WebVTT cue must tag thought speaker voice with .thought class');
+});
+
 

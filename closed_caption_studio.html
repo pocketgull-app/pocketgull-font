@@ -6,8 +6,8 @@
   <meta name="description" content="PocketGull Closed Caption & Broadcast Teletext Studio: Real-time variable font audio prosody, CEA-708 & WebVTT emulation, ISMP clinical disambiguation, and Louise Sloan 5:1 optotype legibility.">
   <title>PocketGull · Closed Caption &amp; Broadcast Teletext Studio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="fonts.css?v=4.0.0">
-  <link rel="stylesheet" href="css/closed_caption_studio.css">
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
+  <link rel="stylesheet" href="css/closed_caption_studio.css?v=4.0.1">
 </head>
 <body class="cc-studio-body">
 
@@ -35,7 +35,7 @@
       <h1 class="cc-hero-title">
         <span>Closed Caption &amp; Broadcast Teletext Studio</span>
         <span class="cc-brand-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border-color: rgba(16, 185, 129, 0.3);">
-          CEA-708 · WebVTT · VARIABLE PROSODY
+          CEA-708 · WebVTT · v4.0.1 OPENTYPE 1.9 (BASE · MVAR · PROSODY)
         </span>
       </h1>
       <p class="cc-hero-tagline">
@@ -239,6 +239,7 @@
           <div class="cc-pill-row" style="margin-bottom: 0.5rem;">
             <button type="button" class="cc-pill-btn active" id="toggleAutoProsodyBtn">Auto Prosody: ON</button>
             <button type="button" class="cc-pill-btn" data-prosody="whisper">Whisper (240)</button>
+            <button type="button" class="cc-pill-btn" data-prosody="thought">💭 Thought (320)</button>
             <button type="button" class="cc-pill-btn" data-prosody="dialogue">Dialogue (400)</button>
             <button type="button" class="cc-pill-btn" data-prosody="urgent">Urgent (700)</button>
             <button type="button" class="cc-pill-btn" data-prosody="shout">Shout (900)</button>
@@ -250,7 +251,7 @@
               <span>Weight Axis (<code>wght</code>)</span>
               <span class="cc-val-readout" id="weightVal">400</span>
             </div>
-            <input type="range" class="cc-slider" id="weightSlider" min="100" max="900" step="10" value="400">
+            <input type="range" class="cc-slider" id="weightSlider" aria-label="Font Weight" min="100" max="900" step="10" value="400">
           </div>
 
           <!-- Width Slider (Line-Fitting) -->
@@ -259,7 +260,7 @@
               <span>Width Axis (<code>wdth</code> • Line-Fit)</span>
               <span class="cc-val-readout" id="widthVal">100%</span>
             </div>
-            <input type="range" class="cc-slider" id="widthSlider" min="75" max="100" step="1" value="100">
+            <input type="range" class="cc-slider" id="widthSlider" aria-label="Font Width" min="75" max="100" step="1" value="100">
           </div>
 
           <!-- Aperture Slider -->
@@ -268,7 +269,7 @@
               <span>Aperture Axis (<code>APTR</code> • Anti-Bloom 0–1)</span>
               <span class="cc-val-readout" id="aptrVal">0.50</span>
             </div>
-            <input type="range" class="cc-slider" id="aptrSlider" min="0" max="1" step="0.05" value="0.50">
+            <input type="range" class="cc-slider" id="aptrSlider" min="0" max="1" step="0.05" value="0.50" aria-label="Aperture Opening">
           </div>
 
           <!-- Emotional Shape Sliders (SOFT, HLNG, BOUM) -->
@@ -277,7 +278,7 @@
               <span>Softness (<code>SOFT</code> • Felt Cushion)</span>
               <span class="cc-val-readout" id="softVal">0.25</span>
             </div>
-            <input type="range" class="cc-slider" id="softSlider" min="0" max="1" step="0.05" value="0.25">
+            <input type="range" class="cc-slider" id="softSlider" aria-label="Corner Softness" min="0" max="1" step="0.05" value="0.25">
           </div>
 
           <div style="margin-top: 6px;">
@@ -285,7 +286,7 @@
               <span>Healing Curve (<code>HLNG</code> • Warm Breath)</span>
               <span class="cc-val-readout" id="hlngVal">0.20</span>
             </div>
-            <input type="range" class="cc-slider" id="hlngSlider" min="0" max="1" step="0.05" value="0.20">
+            <input type="range" class="cc-slider" id="hlngSlider" aria-label="Healing Warmth" min="0" max="1" step="0.05" value="0.20">
           </div>
 
           <div style="margin-top: 6px;">
@@ -293,7 +294,7 @@
               <span>Bouma Swell (<code>BOUM</code> • Open Body)</span>
               <span class="cc-val-readout" id="boumVal">0.10</span>
             </div>
-            <input type="range" class="cc-slider" id="boumSlider" min="0" max="1" step="0.05" value="0.10">
+            <input type="range" class="cc-slider" id="boumSlider" aria-label="Bouma Letter Spacing" min="0" max="1" step="0.05" value="0.10">
           </div>
 
           <div style="margin-top: 6px;">
@@ -301,7 +302,7 @@
               <span>Baseline Gravity (<code>GRAV</code> • Anchor)</span>
               <span class="cc-val-readout" id="gravVal">0.10</span>
             </div>
-            <input type="range" class="cc-slider" id="gravSlider" min="0" max="1" step="0.05" value="0.10">
+            <input type="range" class="cc-slider" id="gravSlider" aria-label="Gravity Weight" min="0" max="1" step="0.05" value="0.10">
           </div>
 
           <div style="margin-top: 6px;">
@@ -309,7 +310,7 @@
               <span>Chisel Nib Angle (<code>CHIS</code> • 0–45°)</span>
               <span class="cc-val-readout" id="chisVal">0°</span>
             </div>
-            <input type="range" class="cc-slider" id="chisSlider" min="0" max="45" step="1" value="0">
+            <input type="range" class="cc-slider" id="chisSlider" aria-label="Chisel Angle" min="0" max="45" step="1" value="0">
           </div>
         </div>
 
@@ -377,6 +378,7 @@
           </label>
           <div class="cc-pill-row" id="emotionPills">
             <button type="button" class="cc-pill-btn" data-emotion="intimate">🤫 Intimate / Whisper</button>
+            <button type="button" class="cc-pill-btn" data-emotion="thought">💭 Inner Thought</button>
             <button type="button" class="cc-pill-btn" data-emotion="panic">🚨 Trauma / Panic</button>
             <button type="button" class="cc-pill-btn" data-emotion="relief">🌿 Vagal Relief</button>
             <button type="button" class="cc-pill-btn" data-emotion="awe">🌌 Cosmic Awe</button>
@@ -425,7 +427,7 @@
             <span class="cc-val-readout" id="activeTittleLabel">Classic Dot</span>
           </label>
           <div class="cc-pill-row">
-            <button type="button" class="cc-pill-btn" id="togglePhilocardiaBtn" style="border-color: rgba(244, 63, 94, 0.4); color: #f43f5e;">
+            <button type="button" class="cc-pill-btn" id="togglePhilocardiaBtn" style="border-color: rgba(244, 63, 94, 0.4); color: #fda4af;">
               💖 Philocardia Hearts: OFF
             </button>
           </div>
@@ -540,7 +542,7 @@
         <svg class="cc-arc-svg" id="ccArcSvg" viewBox="0 0 800 175" role="img" aria-label="Genre Narrative Tension Curve"></svg>
       </div>
 
-      <div class="cc-arc-beats-grid" id="ccArcBeatsList" role="list" aria-label="Generated Narrative Arc Beats"></div>
+      <div class="cc-arc-beats-grid" id="ccArcBeatsList" role="group" aria-label="Generated Narrative Arc Beats"></div>
     </section>
 
     <!-- Writer & Screenplay Auto-Tagging Importer -->
@@ -584,8 +586,8 @@
           </div>
 
           <div id="ccLocalLlmConfig" style="display: none; flex-direction: column; gap: 0.4rem;">
-            <input type="url" id="ccLocalLlmEndpoint" class="cc-arc-seed-input" value="http://127.0.0.1:11434/api/chat" placeholder="http://127.0.0.1:11434/api/chat or :8000/api/v1/chat/completions">
-            <input type="text" id="ccLocalLlmModel" class="cc-arc-seed-input" value="pocketgull-prosody-gemma" placeholder="Local Gemma model (e.g., pocketgull-prosody-gemma, gemma3:1b)">
+            <input type="url" id="ccLocalLlmEndpoint" aria-label="Local Ollama API Endpoint" class="cc-arc-seed-input" value="http://127.0.0.1:11434/api/chat" placeholder="http://127.0.0.1:11434/api/chat or :8000/api/v1/chat/completions">
+            <input type="text" id="ccLocalLlmModel" aria-label="Local Ollama Gemma Model Name" class="cc-arc-seed-input" value="pocketgull-prosody-gemma" placeholder="Local Gemma model (e.g., pocketgull-prosody-gemma, gemma3:1b)">
           </div>
 
           <div class="cc-script-diag-row" aria-label="Writer Pacing & Acuity Diagnostics">
@@ -732,7 +734,7 @@
       <!-- Live Optotype & Specimen Sample Switcher -->
       <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem; flex-wrap: wrap;">
         <span style="font-family: var(--cc-font-mono); font-size: 0.78rem; color: var(--cc-text-muted);">Specimen String:</span>
-        <button type="button" class="cc-pill-btn active" data-sample-text="dosage">💊 Clinical Dosage (0.5 mL • 1.0 mg)</button>
+        <button type="button" class="cc-pill-btn active" data-sample-text="dosage">💊 Clinical Dosage (0.5 mL • 6 mg)</button>
         <button type="button" class="cc-pill-btn" data-sample-text="sloan">👁️ Sloan 5:1 Optotypes (C D H K N O R S V Z)</button>
         <button type="button" class="cc-pill-btn" data-sample-text="biomarker">🧬 ISMP Biomarkers (IL-6 • IgA • 100 mg vs 10 mg • ƵOFRAN)</button>
       </div>
@@ -742,17 +744,17 @@
         <!-- Left Column: PocketGull VF -->
         <div class="cc-ab-column">
           <div class="cc-ab-header">
-            <span style="color: var(--cc-accent-sky);">PocketGull VF (Optimized)</span>
+            <span style="color: var(--cc-accent-sky);">PocketGull VF v4.0.1 (BASE v1.0 · MVAR 0-CLS)</span>
             <span style="color: #10b981;">100% ISMP Disambiguated</span>
           </div>
           <div class="cc-ab-sample" id="samplePocketgull" style="font-family: var(--cc-font-sans);">
-            Administer 1.0 mg Adenosine IV. Dosage: 0.5 mL. ZOFRAN 4 mg.
+            Administer 6 mg Adenosine IV. Dosage: 0.5 mL. ZOFRAN 4 mg.
           </div>
           <div style="font-size: 0.78rem; color: var(--cc-text-muted); font-family: var(--cc-font-mono);">
-            ✔ Slashed Zero (<code>0̸</code>) prevents 0 vs O collision<br>
-            ✔ Curved <code>l</code> with terminal foot prevents 1 / l / I confusion<br>
-            ✔ Bilobe serifs on capital <code>I</code> ensure biomarker safety<br>
-            ✔ Distinct crossbar on capital <code>Z</code> eliminates 2 vs Z misreads
+            ✔ Ordered <code>calt</code> + <code>zero</code> → <code>tnum</code> Slashed Tabular Zero prevents 0 vs O collision &amp; jitter<br>
+            ✔ Native Base-<code>cmap</code> Curved <code>l</code> (v4.0+ default; <code>cv05</code> alias) prevents 1 / l / I confusion<br>
+            ✔ Native Base-<code>cmap</code> Bilobe Serifed <code>I</code> (<code>ss02</code> alias) ensures biomarker safety<br>
+            ✔ Distinct crossbar on capital <code>Z</code> (<code>cv11</code>) + ISMP zero-trailing-zero compliance (6 mg, 0.5 mL)
           </div>
         </div>
 
@@ -763,7 +765,7 @@
             <span style="color: #ef4444;">High Collision Risk</span>
           </div>
           <div class="cc-ab-sample" id="sampleFallback" style="font-family: Arial, sans-serif;">
-            Administer 1.0 mg Adenosine IV. Dosage: 0.5 mL. ZOFRAN 4 mg.
+            Administer 6 mg Adenosine IV. Dosage: 0.5 mL. ZOFRAN 4 mg.
           </div>
           <div style="font-size: 0.78rem; color: var(--cc-text-muted); font-family: var(--cc-font-mono);">
             ✖ Open Oval Zero identical to letter O<br>
@@ -792,21 +794,21 @@
           <button type="button" class="cc-playback-btn" id="downloadVttBtn" style="background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); color: #10b981;">💾 Download .VTT</button>
         </div>
       </div>
-      <pre class="cc-vtt-pre" id="ccVttPreview" aria-live="polite"></pre>
+      <pre class="cc-vtt-pre" id="ccVttPreview" aria-live="polite" tabindex="0"></pre>
     </section>
 
     <!-- Typographic Invariants & Standard Documentation -->
     <footer class="cc-footer-notes">
       <div class="cc-footer-col">
-        <h4>1. Standard 1000 UPM Em-Square</h4>
+        <h3>1. OpenType 1.9: BASE v1.0 &amp; Zero-CLS MVAR</h3>
         <p>
-          PocketGull VF conforms strictly to ISO/IEC 14496-22 and Google Fonts specifications. 
-          <code>fsSelection</code> bit 7 (<code>USE_TYPO_METRICS</code>) is locked across all 
-          weights to ensure zero vertical jitter during dynamic subtitle weight transitions.
+          PocketGull VF v4.0.1 conforms to ISO/IEC 14496-22 with 12-script <code>BASE</code> v1.0 baseline coordination,
+          zero-CLS <code>MVAR</code> v1.0 metric locking, and <code>fsSelection</code> bit 7 (<code>USE_TYPO_METRICS</code>)
+          for zero vertical jitter during dynamic subtitle weight transitions.
         </p>
       </div>
       <div class="cc-footer-col">
-        <h4>2. Louise Sloan 5:1 Acuity Ratio</h4>
+        <h3>2. Louise Sloan 5:1 Acuity Ratio</h3>
         <p>
           Letterforms follow Louise Sloan's 5:1 optotype grid (1000 UPM cap height with 200 UPM stroke width 
           at <code>wght: 400</code>), proven across 70 years of clinical ophthalmology to provide maximum foveal acquisition 
@@ -814,7 +816,7 @@
         </p>
       </div>
       <div class="cc-footer-col">
-        <h4>3. CEA-708 &amp; WebVTT Parity</h4>
+        <h3>3. CEA-708 &amp; WebVTT Parity</h3>
         <p>
           Fully supports W3C Timed Text (TTML) and WebVTT cue styling (<code>::cue</code>), 
           including dynamic font-variation settings, high-contrast bounding scrims, and 
@@ -822,7 +824,7 @@
         </p>
       </div>
       <div class="cc-footer-col">
-        <h4>4. Offline &amp; Air-Gapped Privacy</h4>
+        <h3>4. Offline &amp; Air-Gapped Privacy</h3>
         <p>
           100% self-contained client-side rendering. Zero third-party scripts, zero analytics telemetry, 
           and zero external font egress, strictly adhering to the PocketGull Negative Space Invariants.
@@ -833,7 +835,7 @@
   </main>
 
   <!-- Physiological Sinus Rhythm & Phosphor-Sweep Telemetry Engine -->
-  <script src="js/sinus_telemetry_engine.js?v=4.0.0"></script>
+  <script src="js/sinus_telemetry_engine.js?v=4.0.1"></script>
 
   <!-- Interactive Studio Script -->
   <script>
@@ -1140,6 +1142,7 @@ const CAPTION_FONT_VOICES = {
 
 const PROSODY_PRESETS = {
   whisper: { weight: 240, slant: -7, aptr: 0.35, soft: 0.8, hlng: 0.6, boum: 0.3, thrm: 0, grav: 0.1, opsz: 18, letterSpacing: '0.04em', label: 'Whisper / Quiet (240)' },
+  thought: { weight: 320, slant: -7.5, aptr: 0.45, soft: 0.85, hlng: 0.75, boum: 0.35, thrm: 0, grav: 0.12, opsz: 20, letterSpacing: '0.03em', label: 'Inner Thought (320)' },
   dialogue: { weight: 400, slant: 0, aptr: 0.55, soft: 0.25, hlng: 0.2, boum: 0.1, thrm: 0, grav: 0.1, opsz: 20, letterSpacing: '0em', label: 'Conversational (400)' },
   narrator: { weight: 360, slant: -8, aptr: 0.5, soft: 0.4, hlng: 0.45, boum: 0.2, thrm: 0, grav: 0.1, opsz: 22, letterSpacing: '0.02em', label: 'Voiceover (360)' },
   urgent: { weight: 700, slant: 0, aptr: 0.9, soft: 0, hlng: 0, boum: 0, thrm: 0.35, grav: 0.2, opsz: 36, letterSpacing: '-0.01em', label: 'Urgent Alert (700)' },
@@ -1227,6 +1230,26 @@ const EMOTION_TOKENS = {
     aura: '0 0 24px rgba(168, 85, 247, 0.28)',
     pacingMs: 4600,
     sampleText: 'Beyond the horizon, the northern lights began to sing.'
+  },
+  thought: {
+    id: 'thought',
+    name: 'Inner Thought / Monologue',
+    weight: 320,
+    width: 98,
+    slant: -7.5,
+    opsz: 20,
+    tracking: '0.03em',
+    aptr: 0.45,
+    soft: 0.85,
+    hlng: 0.75,
+    boum: 0.35,
+    thrm: 0.0,
+    grav: 0.12,
+    scrimHue: '250, 32%, 12%',
+    scrimAlpha: 0.74,
+    aura: '0 0 18px rgba(167, 139, 250, 0.28)',
+    pacingMs: 4100,
+    sampleText: 'Wait—if the rhythm was sinus a minute ago, what changed?'
   }
 };
 
@@ -1672,7 +1695,7 @@ class ClosedCaptionStudio {
   }
 
   getOpenTypeFeatureString(includePhilocardia = true) {
-    const features = ['"zero" 1', '"cv08" 1', '"cv05" 1', '"ss02" 1', '"cv11" 1'];
+    const features = ['"calt" 1', '"tnum" 1', '"zero" 1', '"cv08" 1', '"cv05" 1', '"ss02" 1', '"cv11" 1'];
     if (includePhilocardia && (this.philocardiaEnabled || this.tittleVariety !== 'dot')) {
       const tag = PHILOCARDIA_OPENTYPE_TAGS[this.tittleVariety];
       if (tag) features.push(`"${tag}" 1`);
@@ -1820,6 +1843,7 @@ class ClosedCaptionStudio {
       ...cueRules,
       '}',
       '::cue(.whisper) { font-variation-settings: "wght" 240, "slnt" -7, "APTR" 0.35, "SOFT" 0.80, "HLNG" 0.60, "BOUM" 0.30; }',
+      '::cue(.thought) { font-variation-settings: "wght" 320, "slnt" -7.5, "APTR" 0.45, "SOFT" 0.85, "HLNG" 0.75, "BOUM" 0.35; letter-spacing: 0.03em; }',
       '::cue(.urgent)  { font-variation-settings: "wght" 700, "wdth" 94, "APTR" 0.90, "SOFT" 0.00, "HLNG" 0.00, "THRM" 0.35; }',
       '::cue(.shout)   { font-variation-settings: "wght" 900, "wdth" 86, "APTR" 1.00, "SOFT" 0.00, "HLNG" 0.00, "THRM" 0.65; }',
       ''
@@ -1848,7 +1872,7 @@ class ClosedCaptionStudio {
     cues.forEach((c, idx) => {
       const t0 = idx * stepSec;
       const t1 = (idx + 1) * stepSec - 0.12;
-      const cls = c.prosody && ['whisper', 'urgent', 'shout'].includes(c.prosody) ? `.${c.prosody}` : '';
+      const cls = c.prosody && ['whisper', 'thought', 'urgent', 'shout'].includes(c.prosody) ? `.${c.prosody}` : '';
       if (this.includeDeconstructionNotes) {
         const decon = evaluateDeconstructionLens(c, scene, this.deconstructionStance, this.activeThinkerLens);
         lines.push(`NOTE [PHL-197 Cue ${idx + 1}] Frame=${decon.framingMode} | How do I know? ${decon.howDoIKnow}`);
@@ -1991,7 +2015,7 @@ const NARRATIVE_ARC_GENRES = {
     beats: [
       { act: 'I · Baseline', beatName: 'Field Arrival', speaker: 'CLINICIAN', prosody: 'dialogue', weight: 400, slant: 0, aptr: 55, tension: 25, bpm: 74, morphology: 'sinus', template: 'Morning handoff at {{SEED}}: baseline SpO2 98%, clear airways.' },
       { act: 'II · Complication', beatName: 'Rhythm Drift', speaker: 'TELEMETRY', prosody: 'soundfx', weight: 560, slant: 0, aptr: 75, tension: 60, bpm: 112, morphology: 'adenosine', icon: '🩺', template: '[♪ atrial premature alarm triggered on {{SEED}} ♪]' },
-      { act: 'III · Intervention', beatName: 'ISMP Order', speaker: 'ATTENDING', prosody: 'urgent', weight: 760, slant: 0, aptr: 90, tension: 90, bpm: 158, morphology: 'vtach', template: 'Verify 1.0 mg vial at {{SEED}} — administer 0.5 mL slow IV push!' },
+      { act: 'III · Intervention', beatName: 'ISMP Order', speaker: 'ATTENDING', prosody: 'urgent', weight: 760, slant: 0, aptr: 90, tension: 90, bpm: 158, morphology: 'vtach', template: 'Verify 6 mg vial at {{SEED}} — administer 0.5 mL slow IV push!' },
       { act: 'IV · Turn', beatName: 'Rate Conversion', speaker: 'NURSE', prosody: 'dialogue', weight: 450, slant: 0, aptr: 70, tension: 52, bpm: 92, morphology: 'adenosine', template: '{{SEED}} trace widening cleanly; patient reporting ease of breath.' },
       { act: 'V · Resolution', beatName: 'Vagal Coherence', speaker: 'CLINICIAN', prosody: 'whisper', weight: 300, slant: -4, aptr: 60, tension: 18, bpm: 64, morphology: 'sinus', template: 'Normal sinus rhythm restored on {{SEED}} at 64 BPM.' }
     ]
@@ -2242,6 +2266,10 @@ function inferCueAffect(text = '', parenthetical = '', speaker = '') {
     /\b(panic|panicked|urgent|urgently|shout|shouting|yell|scream|sharp|tightly|alarm|alarming|warning|clear|stat|run|stop|now|emergency|critical|breach|charged)\b/.test(lower) ||
     hasExclaim;
 
+  const isThought =
+    /\b(thinking|thought|thoughts|internal|internally|inner voice|monologue|to self|mentally|muses|reflecting|remembers)\b/.test(cleanDir) ||
+    /\b(thinking|internal)\b/.test(cleanSpeaker.toLowerCase());
+
   const isIntimate =
     /\b(whisper|whispers|whispering|softly|quietly|confess|confessional|secret|intimate|murmur|hush|tender|low voice|v\.o\.|breathless)\b/.test(lower) ||
     cleanSpeaker.includes('V.O.') ||
@@ -2355,6 +2383,28 @@ function inferCueAffect(text = '', parenthetical = '', speaker = '') {
       letterSpacing: tok.tracking,
       tension: 20,
       bpm: 62,
+      morphology: 'sinus'
+    };
+  } else if (isThought) {
+    emotionId = 'thought';
+    prosody = 'thought';
+    instanceId = 'soft_light';
+    const tok = EMOTION_TOKENS.thought;
+    base = {
+      weight: tok.weight,
+      width: tok.width,
+      slant: tok.slant,
+      opsz: tok.opsz,
+      aptr: tok.aptr,
+      soft: tok.soft,
+      hlng: tok.hlng,
+      boum: tok.boum,
+      thrm: tok.thrm,
+      grav: tok.grav,
+      chis: 0,
+      letterSpacing: tok.tracking,
+      tension: 36,
+      bpm: 64,
       morphology: 'sinus'
     };
   } else if (isIntimate) {
@@ -2571,7 +2621,7 @@ function applyRefinedAffectToScene(scene, refinedArray = []) {
     const num = Number(n);
     return Number.isFinite(num) ? Math.max(min, Math.min(max, num)) : fallback;
   };
-  const validEmotions = new Set(['intimate', 'panic', 'relief', 'awe', 'dialogue', 'soundfx']);
+  const validEmotions = new Set(['intimate', 'thought', 'panic', 'relief', 'awe', 'dialogue', 'soundfx']);
 
   const updatedEmotions = new Set();
   const nextCues = scene.cues.map((cue, idx) => {
@@ -2592,7 +2642,7 @@ function applyRefinedAffectToScene(scene, refinedArray = []) {
       emotion: emo,
       instance: instPreset ? instPreset.id : (cue.instance || 'default'),
       beatName: instPreset ? instPreset.name : cue.beatName,
-      prosody: emo === 'intimate' ? 'whisper' : emo === 'panic' ? 'urgent' : emo === 'awe' ? 'narrator' : cue.prosody,
+      prosody: emo === 'intimate' ? 'whisper' : emo === 'thought' ? 'thought' : emo === 'panic' ? 'urgent' : emo === 'awe' ? 'narrator' : cue.prosody,
       weight: Math.round(clamp(patch.weight, 100, 900, instPreset ? instPreset.weight : cue.weight)),
       width: Math.round(clamp(patch.width, 75, 100, instPreset ? instPreset.width : cue.width)),
       slant: sl,
@@ -2640,7 +2690,7 @@ async function refineScriptWithLocalModel(scene, config = {}) {
 
   const systemPrompt =
     'Return ONLY valid JSON with key "beats": an array of objects {index, emotion, instance, weight, width, slant, soft, hlng, boum, aptr, grav, chis, tension, bpm}. ' +
-    'emotion in ["intimate","panic","relief","awe","dialogue"]. ' +
+    'emotion in ["intimate","thought","panic","relief","awe","dialogue"]. ' +
     'instance in ["soft_light","soft_regular","soft_bold","soft_black","healing_calm","recovery_72bpm","chiseltip_45","dyslexia_gravity","default"]. ' +
     'weight 100..900, width 75..100, slant -10.5..0, soft/hlng/boum/aptr/grav 0.0..1.0, chis 0..45, tension 5..100, bpm 54..175.';
   const isOllamaNative = endpoint.includes('/api/chat');
@@ -2939,7 +2989,9 @@ if (typeof window !== 'undefined') {
 
     function applyCaptionPresentation(prosody = 'dialogue', auraOverride = null) {
       const surface = studio.resolveCaptionSurface(prosody);
+      const isThoughtMode = prosody === 'thought' || studio.currentEmotion === 'thought';
       captionBox.classList.toggle('cc-photometric-diffusion', surface.useDiffusion);
+      captionBox.classList.toggle('cc-thought-mode', isThoughtMode);
       captionBox.style.background = surface.scrimBg;
       captionBox.style.border = surface.border;
       captionBox.style.boxShadow = auraOverride || surface.boxShadow;
@@ -3369,6 +3421,7 @@ if (typeof window !== 'undefined') {
         const p = PROSODY_PRESETS[btn.dataset.prosody];
         if (p) {
           textLineEl.style.letterSpacing = p.letterSpacing || '0.015em';
+          applyCaptionPresentation(btn.dataset.prosody);
           applyFontSettings(p.weight, 100, p.slant, p.aptr, p);
         }
       });
@@ -3518,6 +3571,7 @@ if (typeof window !== 'undefined') {
 
           // Apply all emotional letterform axes + tracking + aura
           textLineEl.style.letterSpacing = token.tracking;
+          applyCaptionPresentation(emoId === 'thought' ? 'thought' : 'dialogue', token.aura);
           captionBox.style.boxShadow = token.aura;
           applyFontSettings(token.weight, token.width, token.slant, token.aptr, token);
 
@@ -3773,7 +3827,7 @@ if (typeof window !== 'undefined') {
     
     // Live Optotype & Specimen Sample Switcher
     const SAMPLE_STRINGS = {
-      dosage: 'Administer 1.0 mg Adenosine IV. Dosage: 0.5 mL. ZOFRAN 4 mg.',
+      dosage: 'Administer 6 mg Adenosine IV. Dosage: 0.5 mL. ZOFRAN 4 mg.',
       sloan: 'C D H K N O R S V Z • 0 1 2 3 4 5 6 7 8 9',
       biomarker: 'IL-6 • IgA • 100 mg vs 10 mg • 2.5 mL • ƵOFRAN 4 mg'
     };
@@ -4044,7 +4098,6 @@ if (typeof window !== 'undefined') {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'cc-arc-beat-card';
-          btn.setAttribute('role', 'listitem');
           btn.addEventListener('click', () => activateNarrativeBeat(idx, false));
 
           const head = document.createElement('div');

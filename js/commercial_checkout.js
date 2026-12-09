@@ -93,7 +93,7 @@
     tierCards.forEach(function (c) {
       const active = c.getAttribute('data-tier') === tierKey;
       c.classList.toggle('active', active);
-      c.setAttribute('aria-selected', active ? 'true' : 'false');
+      c.setAttribute('aria-checked', active ? 'true' : 'false');
     });
     updateCheckoutControls();
   }

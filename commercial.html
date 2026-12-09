@@ -21,8 +21,8 @@
   <meta name="twitter:image" content="https://font.pocketgull.app/documentation/images/social_github_preview.png">
   <title>PocketGull™ · Commercial License &amp; Storefront</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="fonts.css?v=4.0.0">
-  <link rel="stylesheet" href="pocketgull.css?v=4.0.0">
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
+  <link rel="stylesheet" href="pocketgull.css?v=4.0.1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -256,7 +256,7 @@
     .tier-tag {
       font-family: var(--mono-stack);
       font-size: 0.7rem;
-      background: #0284c7;
+      background: #0369a1;
       color: #fff;
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
@@ -476,7 +476,7 @@
         <span>🕊️</span> PocketGull™ Master Specimen
       </a>
       <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-        <span class="nav-tag">Foundry Release v4.0.0</span>
+        <span class="nav-tag">Foundry Release v4.0.1</span>
         <a href="artisan_foundry.html" class="nav-tag" style="border-color:var(--gold-accent); color:var(--gold-accent); text-decoration:none; font-weight:700;">✨ Botanica v3 &amp; Kinpaku 24k Gold ($29–$199) &rarr;</a>
       </div>
     </nav>
@@ -492,8 +492,8 @@
     </p>
 
     <div class="spec-badges">
-      <span class="badge">38 Production Cuts</span>
-      <span class="badge">2-Axis Continuous Variable VF</span>
+      <span class="badge">41 Production Cuts</span>
+      <span class="badge">16-Axis Continuous Variable VF</span>
       <span class="badge">ISMP Disambiguation Matrix</span>
       <span class="badge">Louise Sloan 5:1 Optotype Ratio</span>
       <span class="badge">Strict 600 UPM Telemetry</span>
@@ -503,9 +503,9 @@
 
   <main class="checkout-container">
     <!-- Left Column: Tier Selection Cards -->
-    <section class="tier-grid" aria-label="Select Commercial License Tier">
+    <div class="tier-grid" role="radiogroup" aria-label="Select Commercial License Tier">
       <!-- Solo Card -->
-      <article class="tier-card" data-tier="solo" aria-selected="false" tabindex="0">
+      <div class="tier-card" data-tier="solo" role="radio" aria-checked="false" tabindex="0">
         <div class="tier-header">
           <div class="tier-title">Solo Designer / Indie</div>
           <div class="tier-price">$49</div>
@@ -518,10 +518,10 @@
           <li>Full TrueType (.ttf), OpenType (.otf), and Web (.woff2) cuts</li>
           <li>Perpetual Commercial EULA with standard foundry support</li>
         </ul>
-      </article>
+      </div>
 
       <!-- Studio Card (Default Active) -->
-      <article class="tier-card active" data-tier="studio" aria-selected="true" tabindex="0">
+      <div class="tier-card active" data-tier="studio" role="radio" aria-checked="true" tabindex="0">
         <div class="tier-header">
           <div class="tier-title">
             Studio / Agency <span class="tier-tag">Most Popular</span>
@@ -533,16 +533,16 @@
           <li>Up to 10 Users / Workstations across client campaigns</li>
           <li>Unlimited commercial client projects, corporate identities, & packaging</li>
           <li>Embedding in up to 10 commercial apps, SaaS portals, or game titles</li>
-          <li>Full 2-Axis Continuous Variable Font (Weight 100–900 & Slant)</li>
+          <li>Full 16-Axis Continuous Variable Font (Weight 100–900, Slant &amp; Clinical Axes)</li>
           <li>Priority Foundry Engineering & Typographic bugfix support</li>
         </ul>
-      </article>
+      </div>
 
       <!-- Enterprise Card -->
-      <article class="tier-card" data-tier="enterprise" aria-selected="false" tabindex="0">
+      <div class="tier-card" data-tier="enterprise" role="radio" aria-checked="false" tabindex="0">
         <div class="tier-header">
           <div class="tier-title">
-            Enterprise / Health System <span class="tier-tag" style="background:#059669;">Clinical Grade</span>
+            Enterprise / Health System <span class="tier-tag" style="background:#047857;">Clinical Grade</span>
           </div>
           <div class="tier-price">$499</div>
         </div>
@@ -554,8 +554,8 @@
           <li>Full Legal IP Warranty & Louise Sloan 5:1 Acuity Indemnification</li>
           <li>Custom font subsetting and direct access to designer Phil Gear</li>
         </ul>
-      </article>
-    </section>
+      </div>
+    </div>
 
     <!-- Right Column: Interactive PayPal Checkout Panel -->
     <aside class="checkout-panel" aria-label="Order Summary & Checkout">
@@ -619,7 +619,7 @@
 
       <p class="legal-note">
         Protected by 256-bit TLS encryption. By completing checkout you agree to the 
-        <a href="COMMERCIAL_LICENSE_EULA.md" target="_blank">PocketGull Commercial EULA</a>. 
+        <a href="fonts/foundry/COMMERCIAL_FOUNDRY_LICENSE.txt" target="_blank">PocketGull Commercial EULA</a>. 
         Questions? Contact <a href="mailto:licensing@pocketgull.app">licensing@pocketgull.app</a>.
       </p>
     </aside>

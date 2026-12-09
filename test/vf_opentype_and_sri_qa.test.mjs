@@ -231,7 +231,7 @@ test('Interactive VF OpenType UI: CSP-clean controller, 4-pill feature bar, and 
   assert.ok(fs.existsSync(ctrlJsPath), 'js/vf_opentype_controls.js must exist');
   const ctrlJs = fs.readFileSync(ctrlJsPath, 'utf8');
 
-  assert.match(indexHtml, /<script\s+src="js\/vf_opentype_controls\.js\?v=4\.0\.0"\s+defer><\/script>/, 'index.html must load js/vf_opentype_controls.js?v=4.0.0 with cache-busting query string');
+  assert.match(indexHtml, /<script\s+src="js\/vf_opentype_controls\.js\?v=4\.0\.\d+"\s+defer><\/script>/, 'index.html must load js/vf_opentype_controls.js?v=4.0.x with cache-busting query string');
   for (const btnId of ['vfFeatCalt', 'vfFeatTnum', 'vfFeatSs01', 'vfFeatBase', 'vf-feature-readout']) {
     assert.ok(indexHtml.includes(`id="${btnId}"`), `index.html must include #${btnId}`);
   }

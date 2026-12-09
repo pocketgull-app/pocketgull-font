@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Five Human Hand Types · Morphological Analysis on Sight (Benedict 1921 &amp; Sloan 5:1)</title>
-  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
   <style>
     :root {
       --bg: #070b12;
@@ -13,10 +13,10 @@
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --alim: #f59e0b;
-      --thor: #ec4899;
+      --thor: #f472b6;
       --musc: #06b6d4;
       --oss: #10b981;
-      --cere: #8b5cf6;
+      --cere: #c4b5fd;
       --accent: #38bdf8;
     }
 
@@ -24,7 +24,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'PocketGull Fineliner', system-ui, -apple-system, sans-serif;
+      font-family: 'PocketGull', system-ui, -apple-system, sans-serif;
       line-height: 1.6;
       padding-bottom: 5rem;
     }
@@ -877,7 +877,7 @@
               <span class="slider-title">🎨 Interactive Drawing Step-by-Step</span>
               <span class="slider-step-badge" id="sliderStepBadge">Phase 4: Terminals &amp; Details</span>
             </div>
-            <input type="range" min="1" max="4" value="4" step="1" class="phase-range" id="drawingPhaseRange">
+            <input type="range" min="1" max="4" value="4" step="1" class="phase-range" id="drawingPhaseRange" aria-label="Drawing Construction Phase">
             <div class="phase-ticks">
               <span>1. Mass</span>
               <span>2. Primitives</span>
@@ -902,9 +902,9 @@
           </div>
 
           <div>
-            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.5px;">
+            <h3 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.5px;">
               Diagnostic Morphological Criteria
-            </h4>
+            </h3>
             <ul class="diagnoses-list" id="inspectDiagnoses">
               <!-- Injected by JS -->
             </ul>

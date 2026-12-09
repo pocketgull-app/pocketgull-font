@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PocketGull Font Superfamily (v4.0.0): Open-source clinical sans-serif, humanist display, and 600 UPM telemetry monospace typeface by Phil Gear. Louise Sloan 5:1 optotypes, ISMP disambiguation (0/O, 1/l/I, 2/Z), Philocardia cardiac heart tittles, and ISO/TR 11548 Braille.">
+  <meta name="description" content="PocketGull Font Superfamily (v4.0.1): Open-source clinical sans-serif, humanist display, and 600 UPM telemetry monospace typeface by Phil Gear. Louise Sloan 5:1 optotypes, ISMP disambiguation (0/O, 1/l/I, 2/Z), Philocardia cardiac heart tittles, and ISO/TR 11548 Braille.">
   <meta name="keywords" content="PocketGull, clinical typeface, medical font, ISMP disambiguation, slashed zero font, Louise Sloan 5:1 optotypes, telemetry monospace font, EHR typography, Philocardia, Braille font, accessible font, open source font, SIL OFL, Phil Gear">
   <meta name="author" content="Phil Gear">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -27,10 +27,10 @@
   <title>PocketGull Font Superfamily — Specimen Broadside &amp; Downloads</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- High-Priority Webfont Preloads (Sub-Second FCP / Core Web Vitals Optimization) -->
-  <link rel="preload" href="fonts/woff2/PocketGull-Fineliner-Core.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/woff2/PocketGull-Bold-Core.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/woff2/PocketGull-Regular-Core.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/woff2/PocketGull-Bold-Core.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>
   <!-- Primary Webfont Stylesheet (Zero-CSP-Violation Direct Load) -->
-  <link rel="stylesheet" href="fonts.css?v=4.0.0">
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -91,14 +91,14 @@
     ]
   }
   </script>
-  <script src="js/sinus_telemetry_engine.js?v=4.0.0" defer></script>
-  <script src="js/binary_gvar_inspector.js?v=4.0.0" defer></script>
-  <script src="js/vf_opentype_controls.js?v=4.0.0" defer></script>
+  <script src="js/sinus_telemetry_engine.js?v=4.0.1" defer></script>
+  <script src="js/binary_gvar_inspector.js?v=4.0.1" defer></script>
+  <script src="js/vf_opentype_controls.js?v=4.0.1" defer></script>
   <style>
     /* Critical Above-the-Fold Optotypes (Zero-Render-Blocking Initial Paint) */
     @font-face {
       font-family: 'PocketGull';
-      src: url('fonts/woff2/PocketGull-Fineliner-Core.woff2?v=4.0.0') format('woff2');
+      src: url('fonts/woff2/PocketGull-Regular-Core.woff2?v=4.0.1') format('woff2');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -106,7 +106,7 @@
     }
     @font-face {
       font-family: 'PocketGull';
-      src: url('fonts/woff2/PocketGull-Bold-Core.woff2?v=4.0.0') format('woff2');
+      src: url('fonts/woff2/PocketGull-Bold-Core.woff2?v=4.0.1') format('woff2');
       font-weight: 700 800;
       font-style: normal;
       font-display: swap;
@@ -114,7 +114,7 @@
     }
     @font-face {
       font-family: 'PocketGull Bold';
-      src: url('fonts/woff2/PocketGull-Bold-Core.woff2?v=4.0.0') format('woff2');
+      src: url('fonts/woff2/PocketGull-Bold-Core.woff2?v=4.0.1') format('woff2');
       font-weight: 700 800;
       font-style: normal;
       font-display: swap;
@@ -5032,6 +5032,13 @@
           <a href="music_studio.html">🎼 Music Studio (WebAudio)</a>
           <a href="kinetic_laboratory.html">⚙️ Kinetic Lab (TIM Contraption)</a>
           <a href="closed_caption_studio.html">📺 Closed Caption &amp; Teletext Studio</a>
+          <a href="stem_studio.html">🛠️ STEM &amp; Fabrication Studio</a>
+          <a href="five_hand_types.html">🖐️ Five Human Hand Types</a>
+          <a href="micromobility_sanctuary.html">🚲 Micromobility Sanctuary</a>
+          <a href="posters_gallery.html">🖼️ 4-Poster Masterwork Gallery</a>
+          <a href="specimen_proofs.html">📐 Vector Topology Proofs</a>
+          <a href="typefoundry_proof.html">🧪 Design Calibration &amp; Optical Proof</a>
+          <a href="modelviewer.html">🧊 3D Anatomical Mesh Viewer</a>
           <a href="#scientific-lab" data-onclick="toggleStudioDrawer('scientific-lab', true)">🔬 Scientific &amp; Math Lab</a>
           <a href="#chromatic-studio" data-onclick="toggleStudioDrawer('chromatic-studio', true)">🎨 Chromatic Multi-Layer Studio</a>
           <a href="#scripts" data-onclick="toggleStudioDrawer('scripts', true)">🌐 Universal World Scripts (SMoE)</a>
@@ -5733,20 +5740,20 @@
         <!-- 6. Curved Lowercase l -->
         <div class="ismp-card" data-inspect="curved_l" tabindex="0" role="region" aria-label="Curved Lowercase l Disambiguation">
           <div class="ismp-title" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Curved Lowercase l (cv05)</span>
+            <span>Curved Lowercase l (v4.0 Base Default · cv05)</span>
             <span class="ismp-inspect-badge">🔬 Inspect</span>
           </div>
           <div class="ismp-comparison">
             <span class="ismp-standard">l 1 I</span>
             <span class="ismp-safe ismp-feat-cv05">l 1 I</span>
           </div>
-          <p class="ismp-desc">Prominent outward terminal foot separates lowercase l from 1 and I.</p>
+          <p class="ismp-desc">Prominent outward terminal foot separates lowercase l from 1 and I natively in base cmap (v4.0+).</p>
         </div>
 
         <!-- 7. Serifed Capital I -->
         <div class="ismp-card" data-inspect="serifed_I" tabindex="0" role="region" aria-label="Serifed Capital I Disambiguation">
           <div class="ismp-title" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Serifed Capital I (ss02)</span>
+            <span>Serifed Capital I (v4.0 Base Default · ss02)</span>
             <span class="ismp-inspect-badge">🔬 Inspect</span>
           </div>
           <div class="ismp-comparison">
@@ -6094,6 +6101,42 @@
           <div class="studio-portal-content">
             <h3>Botanica &amp; Kinpaku 24k Gold <span>Studio ↗</span></h3>
             <p>Living Herbarium Initials, 4-Palette Kinpaku (金箔) COLR/CPAL 24k Gold Seams &amp; -45.8% Eco-Ink.</p>
+          </div>
+        </a>
+
+        <!-- Card 9: A11y & Neuro-Ergonomic Lab -->
+        <a href="a11y_studio.html" class="studio-portal-item">
+          <div class="studio-portal-icon" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">♿</div>
+          <div class="studio-portal-content">
+            <h3>A11y &amp; Neuro-Ergonomic Lab <span>Suite ↗</span></h3>
+            <p>12-language offline neural AAC voices, Bilingual Bridge, pain pacing &amp; Elder voice recorder.</p>
+          </div>
+        </a>
+
+        <!-- Card 10: Chromatic Pattern & Shaper Lab -->
+        <a href="chromatic_pattern_lab.html" class="studio-portal-item">
+          <div class="studio-portal-icon" style="background: rgba(236, 72, 153, 0.15); color: #f472b6;">🎨</div>
+          <div class="studio-portal-content">
+            <h3>Chromatic Pattern &amp; Shaper Lab <span>Suite ↗</span></h3>
+            <p>COLR/CPAL syntax ligatures, ASCII quote preservation &amp; OLED power-draw telemetry.</p>
+          </div>
+        </a>
+
+        <!-- Card 11: STEM & Fabrication Studio -->
+        <a href="stem_studio.html" class="studio-portal-item">
+          <div class="studio-portal-icon" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">🛠️</div>
+          <div class="studio-portal-content">
+            <h3>STEM &amp; Fabrication Studio <span>Suite ↗</span></h3>
+            <p>Algo CS, K-12 Literacy, Clinical Pathology, Press Production &amp; 3D filament tolerances.</p>
+          </div>
+        </a>
+
+        <!-- Card 12: 4-Poster Masterwork Gallery -->
+        <a href="posters_gallery.html" class="studio-portal-item">
+          <div class="studio-portal-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">🖼️</div>
+          <div class="studio-portal-content">
+            <h3>4-Poster Masterwork Gallery <span>Gallery ↗</span></h3>
+            <p>300 DPI print broadsides, direct quadratic curve atlases &amp; Typographic Council plates.</p>
           </div>
         </a>
 
@@ -8036,7 +8079,7 @@
 
           <!-- Live Diagnostic Feed: Double Borders -->
           <div class="box-hud-display" style="color: #34d399; border-color: rgba(52, 211, 153, 0.35);">╔═══════════════════════════════════════════════════════════╗
-║ POCKETGULL MONO TELEMETRY ENGINE v3.10                    ║
+║ POCKETGULL MONO TELEMETRY ENGINE v4.0.1                   ║
 ║ FIXED 600 UPM PITCH • 100% GAPLESS CONTINUOUS BOUNDARIES   ║
 ╠═══════════════════════════════════════════════════════════╣
 ║ [08:42:10.042] ECG_LEAD_II : STABLE SINUS (72 BPM)        ║
@@ -8289,7 +8332,7 @@
             <label style="font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
               <input type="checkbox" id="layerOutlineCheck" checked> Outline Wall
             </label>
-            <input type="color" id="layerOutlineColor" aria-label="Outline Wall Layer Color" value="#090d16" style="border: none; width: 26px; height: 26px; border-radius: 4px; cursor: pointer;">
+            <input type="color" id="layerOutlineColor" aria-label="Outline Wall Layer Color" value="#e2e8f0" style="border: none; width: 26px; height: 26px; border-radius: 4px; cursor: pointer;">
           </div>
           <div style="font-size: 11px; color: var(--text-muted); font-family: 'PocketGull Mono';">Uniform Stroke (48 UPM)</div>
         </div>
@@ -8313,7 +8356,7 @@
           <div class="chromatic-layer font-bold" id="renderBase" style="color: #fef08a;">POCKETGULL</div>
           <div class="chromatic-layer font-halftone" id="renderHalftone" style="color: #06b6d4; mix-blend-mode: multiply;">POCKETGULL</div>
           <div class="chromatic-layer font-inline" id="renderInline" style="color: #ffffff;">POCKETGULL</div>
-          <div class="chromatic-layer layer-base font-outline" id="renderOutline" style="color: #090d16;">POCKETGULL</div>
+          <div class="chromatic-layer layer-base font-outline" id="renderOutline" style="color: #e2e8f0;">POCKETGULL</div>
         </div>
       </div>
 
@@ -8801,11 +8844,11 @@
           </button>
         </div>
         <pre style="margin: 0; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; color: #94a3b8; overflow-x: auto; padding: 12px; background: rgba(0,0,0,0.4); border-radius: 6px;"><code>&lt;!-- 1. Preload Primary Webfont Assets in &lt;head&gt; --&gt;
-&lt;link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin&gt;
-&lt;link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Bold.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Regular.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Bold.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin&gt;
 
 &lt;!-- 2. Load Optimized Stylesheet with Metric Overrides &amp; Fallbacks --&gt;
-&lt;link rel="stylesheet" href="https://font.pocketgull.app/fonts.css?v=4.0.0"&gt;
+&lt;link rel="stylesheet" href="https://font.pocketgull.app/fonts.css?v=4.0.1"&gt;
 
 &lt;!-- 3. Zero-CLS Fallback @font-face &amp; Production CSS Rules --&gt;
 &lt;style&gt;
@@ -8933,8 +8976,8 @@
             <span style="color: #ec4899;">jsDelivr Edge</span>
           </div>
           <div class="cli-cmd-box">
-            <code>https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css</code>
-            <button type="button" class="cli-copy-btn" data-copy="&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css&quot;&gt;" title="Copy &lt;link&gt; tag to clipboard">Copy</button>
+            <code>https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css</code>
+            <button type="button" class="cli-copy-btn" data-copy="&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css&quot;&gt;" title="Copy &lt;link&gt; tag to clipboard">Copy</button>
           </div>
         </div>
       </div>
@@ -8947,8 +8990,8 @@
             <div class="dl-meta">wght 400–900 • wdth 75–100 • slnt −10.5°–0° • opsz 14–72 pt • Single Responsive File</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-VF.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
-            <a href="fonts/ttf/PocketGull-VF.ttf?v=4.0.0" download class="dl-btn">.TTF (Desktop)</a>
+            <a href="fonts/woff2/PocketGull-VF.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/ttf/PocketGull-VF.ttf?v=4.0.1" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
 
@@ -8958,7 +9001,7 @@
             <div class="dl-meta">Weight: 700/800 • Proportional Display, Titling &amp; Brand</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Bold.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-Bold.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-Bold.ttf" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
@@ -8969,7 +9012,7 @@
             <div class="dl-meta">Weight: 400 • Foundation Reading &amp; Clinical EHR Prescribing</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-Fineliner.ttf" download class="dl-btn">.TTF (Desktop)</a>
             <a href="fonts/ttf/PocketGull-Regular.ttf" download class="dl-btn" title="Canonical Regular TrueType">.TTF (Regular)</a>
           </div>
@@ -8981,7 +9024,7 @@
             <div class="dl-meta">Weight: 900 • High-Impact Emergency Placards &amp; Heavyweight Display</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Chiseltip.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-Chiseltip.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-Chiseltip.ttf" download class="dl-btn">.TTF (Desktop)</a>
             <a href="fonts/ttf/PocketGull-Black.ttf" download class="dl-btn" title="Canonical Black TrueType">.TTF (Black)</a>
           </div>
@@ -8993,7 +9036,7 @@
             <div class="dl-meta">Weight: 900 • Phil Gear's Authentic Cardstock Felt-Marker Display Cut</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-MarkerRaw.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-MarkerRaw.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-MarkerRaw.ttf" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
@@ -9004,7 +9047,7 @@
             <div class="dl-meta">Weight: 400/500 • Fixed 600 UPM Clinical Monospace Telemetry</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGullMono-Regular.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGullMono-Regular.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGullMono-Regular.ttf" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
@@ -9015,9 +9058,9 @@
             <div class="dl-meta">Weight: 400/700 • High-Impact Architectural Slab Serifs for Editorial Titling</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Slab-Bold.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Bold)</a>
+            <a href="fonts/woff2/PocketGull-Slab-Bold.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Bold)</a>
             <a href="fonts/ttf/PocketGull-Slab-Bold.ttf" download class="dl-btn">.TTF (Bold)</a>
-            <a href="fonts/woff2/PocketGull-Slab-Regular.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Reg)</a>
+            <a href="fonts/woff2/PocketGull-Slab-Regular.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Reg)</a>
             <a href="fonts/ttf/PocketGull-Slab-Regular.ttf" download class="dl-btn">.TTF (Reg)</a>
           </div>
         </div>
@@ -9028,9 +9071,9 @@
             <div class="dl-meta">Weight: 400/700 • Refined Humanist Bracketed Serifs for Long-Form Comfort</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Serif-Bold.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Bold)</a>
+            <a href="fonts/woff2/PocketGull-Serif-Bold.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Bold)</a>
             <a href="fonts/ttf/PocketGull-Serif-Bold.ttf" download class="dl-btn">.TTF (Bold)</a>
-            <a href="fonts/woff2/PocketGull-Serif-Regular.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Reg)</a>
+            <a href="fonts/woff2/PocketGull-Serif-Regular.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Reg)</a>
             <a href="fonts/ttf/PocketGull-Serif-Regular.ttf" download class="dl-btn">.TTF (Reg)</a>
           </div>
         </div>
@@ -9041,9 +9084,9 @@
             <div class="dl-meta">Weight: 400/700 • Tactile Felt-Tip Fillets &amp; Organic Pediatric Contour</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Soft-Bold.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Bold)</a>
+            <a href="fonts/woff2/PocketGull-Soft-Bold.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Bold)</a>
             <a href="fonts/ttf/PocketGull-Soft-Bold.ttf" download class="dl-btn">.TTF (Bold)</a>
-            <a href="fonts/woff2/PocketGull-Soft-Regular.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Reg)</a>
+            <a href="fonts/woff2/PocketGull-Soft-Regular.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Reg)</a>
             <a href="fonts/ttf/PocketGull-Soft-Regular.ttf" download class="dl-btn">.TTF (Reg)</a>
           </div>
         </div>
@@ -9054,7 +9097,7 @@
             <div class="dl-meta">Weight: 400 • Humanist Clinical OpenType Math (ISO/IEC 14496-22 MATH Table)</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Math.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-Math.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-Math.ttf" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
@@ -9065,7 +9108,7 @@
             <div class="dl-meta">Weight: 400 • Clinical Chemistry, Stereochemical Bonds &amp; Reaction Dynamics</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Chem.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-Chem.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-Chem.ttf" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
@@ -9076,7 +9119,7 @@
             <div class="dl-meta">Fixed 600 UPM Monospace • Clinical Genomics, NGS Alignments &amp; CRISPR/Cas9 Cleavage</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Genome.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-Genome.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-Genome.ttf" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
@@ -9087,7 +9130,7 @@
             <div class="dl-meta">Weight: 400 • W3C SMuFL Standard Notation, Music Therapy &amp; Audiology Telemetry</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Music.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/woff2/PocketGull-Music.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
             <a href="fonts/ttf/PocketGull-Music.ttf" download class="dl-btn">.TTF (Desktop)</a>
           </div>
         </div>
@@ -9098,8 +9141,8 @@
             <div class="dl-meta">Living Herbarium Initials, Golden-Ratio Phyllotaxis Arbors &amp; 6 Botanical Fleurons</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Botanica.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (OFL)</a>
-            <a href="fonts/ttf/PocketGull-Botanica.ttf?v=4.0.0" download class="dl-btn">.TTF (OFL)</a>
+            <a href="fonts/woff2/PocketGull-Botanica.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (OFL)</a>
+            <a href="fonts/ttf/PocketGull-Botanica.ttf?v=4.0.1" download class="dl-btn">.TTF (OFL)</a>
             <a href="artisan_foundry.html" class="dl-btn" title="SVG Herbarium Plates &amp; Commercial Studio Pack">SVG Pro Pack ↗</a>
           </div>
         </div>
@@ -9110,9 +9153,21 @@
             <div class="dl-meta">-45.8% Trabecular Eco-Ink Display (OFL) + 4-Palette Kinpaku (金箔) 24k Gold COLR</div>
           </div>
           <div class="dl-btn-row">
-            <a href="fonts/woff2/PocketGull-Kintsugi.woff2?v=4.0.0" download class="dl-btn">.WOFF2 (OFL)</a>
-            <a href="fonts/ttf/PocketGull-Kintsugi.ttf?v=4.0.0" download class="dl-btn">.TTF (OFL)</a>
+            <a href="fonts/woff2/PocketGull-Kintsugi.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (OFL)</a>
+            <a href="fonts/ttf/PocketGull-Kintsugi.ttf?v=4.0.1" download class="dl-btn">.TTF (OFL)</a>
             <a href="artisan_foundry.html" class="dl-btn" title="Try Live Kinpaku 24k Gold COLR &amp; License via Stripe">Kinpaku 24k ↗</a>
+          </div>
+        </div>
+
+        <div class="dl-card highlight" style="border-color: rgba(56, 189, 248, 0.45);">
+          <div>
+            <div class="dl-title" style="color: var(--cyan);">PocketGull Design</div>
+            <div class="dl-meta">20 Calibration Gauges, Hairline Ladders (15–60 UPM) &amp; Villard/Swiss/Golden Canons</div>
+          </div>
+          <div class="dl-btn-row">
+            <a href="fonts/woff2/PocketGull-Design.woff2?v=4.0.1" download class="dl-btn">.WOFF2 (Web)</a>
+            <a href="fonts/ttf/PocketGull-Design.ttf?v=4.0.1" download class="dl-btn">.TTF (Desktop)</a>
+            <a href="typefoundry_proof.html" class="dl-btn" title="Live Calibration Canon &amp; Optical Proof">Calibration Proof ↗</a>
           </div>
         </div>
       </div>
@@ -9148,6 +9203,9 @@
           <a href="ENTERPRISE.md" target="_blank">Enterprise OEM Spec</a>
           <a href="artisan_foundry.html" style="color: #fbbf24; font-weight: 700;">Artisan Pro Packs ($29+)</a>
           <a href="specimen-broadside.html">Broadside Proof</a>
+          <a href="posters_gallery.html">Poster Gallery</a>
+          <a href="specimen_proofs.html">Vector Proofs</a>
+          <a href="typefoundry_proof.html">Calibration Proof</a>
           <a href="#docDrillPanel" data-onclick="openDocDrill('Louise Sloan 5:1 Optotype Invariant', 'OPHTHALMOLOGY')">Doc Drill</a>
         </div>
       </div>
@@ -10094,7 +10152,7 @@
       const btnCopySnippet = document.getElementById('btnCopySnippet');
       if (btnCopySnippet) {
         btnCopySnippet.addEventListener('click', () => {
-          const code = `<!-- 1. Preload Primary Webfont Assets in <head> -->\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Fineliner.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Bold.woff2?v=4.0.0" as="font" type="font/woff2" crossorigin>\n\n<!-- 2. Load Optimized Stylesheet with Metric Overrides & Fallbacks -->\n<link rel="stylesheet" href="https://font.pocketgull.app/fonts.css?v=4.0.0">\n\n<!-- 3. Zero-CLS Fallback @font-face & Production CSS Rules -->\n<style>\n  @font-face {\n    font-family: 'PocketGull Fallback';\n    src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');\n    font-display: swap;\n    ascent-override: 96%;\n    descent-override: 24%;\n    line-gap-override: 10%;\n    size-adjust: 100%;\n  }\n  @font-face {\n    font-family: 'PocketGull Mono Fallback';\n    src: local('Cascadia Code'), local('Segoe UI Mono'), local('Consolas'), local('SFMono-Regular'), local('Menlo');\n    font-display: swap;\n    ascent-override: 96%;\n    descent-override: 24%;\n    line-gap-override: 10%;\n    size-adjust: 100%;\n  }\n  body {\n    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n    font-weight: 400;\n    font-synthesis: none;\n    text-rendering: optimizeLegibility;\n    -webkit-font-smoothing: antialiased;\n  }\n  .clinical-display {\n    /* fonts.css maps weights 400, 700, 900 under 'PocketGull' (no faux-bolding) */\n    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, sans-serif;\n    font-weight: 700;\n    font-feature-settings: "zero" 1, "cv05" 1, "ss02" 1, "cv11" 1;\n  }\n  .telemetry-mono {\n    font-family: 'PocketGull Mono', 'PocketGull Mono Fallback', ui-monospace, Consolas, monospace;\n    font-variant-numeric: tabular-nums lining-nums slashed-zero;\n  }\n</style>`;
+          const code = `<!-- 1. Preload Primary Webfont Assets in <head> -->\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Regular.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="https://font.pocketgull.app/fonts/woff2/PocketGull-Bold.woff2?v=4.0.1" as="font" type="font/woff2" crossorigin>\n\n<!-- 2. Load Optimized Stylesheet with Metric Overrides & Fallbacks -->\n<link rel="stylesheet" href="https://font.pocketgull.app/fonts.css?v=4.0.1">\n\n<!-- 3. Zero-CLS Fallback @font-face & Production CSS Rules -->\n<style>\n  @font-face {\n    font-family: 'PocketGull Fallback';\n    src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');\n    font-display: swap;\n    ascent-override: 96%;\n    descent-override: 24%;\n    line-gap-override: 10%;\n    size-adjust: 100%;\n  }\n  @font-face {\n    font-family: 'PocketGull Mono Fallback';\n    src: local('Cascadia Code'), local('Segoe UI Mono'), local('Consolas'), local('SFMono-Regular'), local('Menlo');\n    font-display: swap;\n    ascent-override: 96%;\n    descent-override: 24%;\n    line-gap-override: 10%;\n    size-adjust: 100%;\n  }\n  body {\n    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n    font-weight: 400;\n    font-synthesis: none;\n    text-rendering: optimizeLegibility;\n    -webkit-font-smoothing: antialiased;\n  }\n  .clinical-display {\n    /* fonts.css maps weights 400, 700, 900 under 'PocketGull' (no faux-bolding) */\n    font-family: 'PocketGull', 'PocketGull Fallback', -apple-system, sans-serif;\n    font-weight: 700;\n    font-feature-settings: "zero" 1, "cv05" 1, "ss02" 1, "cv11" 1;\n  }\n  .telemetry-mono {\n    font-family: 'PocketGull Mono', 'PocketGull Mono Fallback', ui-monospace, Consolas, monospace;\n    font-variant-numeric: tabular-nums lining-nums slashed-zero;\n  }\n</style>`;
           navigator.clipboard.writeText(code).then(() => {
             const orig = btnCopySnippet.innerHTML;
             btnCopySnippet.innerHTML = '<span>✓</span> Copied!';
@@ -11867,7 +11925,7 @@
           "curved_l": {
             badge: "TRIPLET BREAKER",
             badgeColor: "#2dd4bf",
-            title: "Curved Lowercase l (cv05)",
+            title: "Curved Lowercase l (v4.0 Base Default · cv05)",
             failureMode: "Completely eliminates the fatal '1 / l / I' triplet (e.g. '10 mg' misread as 'l0 mg' or 'I0 mg').",
             neuro: "Terminal foot outward curve with radius r >= 120 UPM extending to x >= 340 UPM with exit tangent at 45°.",
             aperture: "Aperture sweep extends outward, creating a distinct asymmetrical baseline footprint.",
@@ -12634,7 +12692,7 @@
           mission: [
             'Scroll to the Downloads & Foundry Governance section.',
             'Review the 7 Invariant Quality Pillars.',
-            'Notice the mathematical rule: loca[i] % 2 == 0 across all 32 font cuts.'
+            'Notice the mathematical rule: loca[i] % 2 == 0 across all 41 font cuts.'
           ],
           discovery: 'DirectWrite and Chromium OTS evict fonts with odd table offsets. PocketGull pads every single glyph record to even 2-byte word boundaries for 100% memory safety.',
           chips: ['Why loca % 2 == 0?', 'Explain DirectWrite OTS eviction', 'Bit-7 flag masking invariant'],
@@ -13673,8 +13731,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>UNDRIP Accord</strong>: SIL OFL 1.1 unencumbered use for sovereign First Nations health systems.',
             '<strong>Bilingual Health Labeling</strong>: High-clearance diacritics prevent acute/grave accent clipping on French/English wristbands.'
           ],
-          css: `/* PocketGull Health Canada Clinical Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Health Canada Clinical Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 :root {
   --ehr-font-family: 'PocketGull VF', 'PocketGull', 'PocketGull Syllabics', sans-serif;
@@ -13706,8 +13764,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Tall-Man Casing Contrast</strong>: Optimized x-height to cap-height ratio differentiates look-alike clinical terms.',
             '<strong>Bilingual Spanish/English Parity</strong>: Full clearance for acute accents and ñ across 203 DPI bedside thermal wristbands.'
           ],
-          css: `/* PocketGull US FDA & ISMP Clinical Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull US FDA & ISMP Clinical Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .ehr-record, .telemetry-readout {
   font-family: 'PocketGull VF', 'PocketGull', 'PocketGull Mono', sans-serif;
@@ -13734,8 +13792,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>COFEPRIS Labeling Acuity</strong>: Louise Sloan 5:1 optotypes prevent character crowding on compact bilingual packaging.',
             '<strong>203 DPI Thermal Resilience</strong>: Open counter apertures resist ink spread in high-heat coastal and rural clinics.'
           ],
-          css: `/* PocketGull Mexico COFEPRIS & INALI Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Mexico COFEPRIS & INALI Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 :lang(es-MX), .salud-chart {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -13762,8 +13820,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Welsh Circumflex Diacritics</strong>: Full headroom for ŵ, ŷ, â, ê, î, ô, û prevents clipping in Welsh NHS regional charts.',
             '<strong>DirectWrite &amp; ClearType Rendering</strong>: GASP table bytecode tuned for NHS clinical workstation displays.'
           ],
-          css: `/* PocketGull NHS Digital Spine Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull NHS Digital Spine Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .nhs-patient-record {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -13790,8 +13848,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>German Capital Sharp S (ẞ)</strong>: Distinctive uppercase ẞ with top-corner arc disambiguates legal medical records.',
             '<strong>EMA Cross-Border Exchange</strong>: Full CE diacritic support (ä, ö, ü, ß, é, è, ł, č) across EU cross-border patient summaries.'
           ],
-          css: `/* PocketGull EMA / DIN 1450 Clinical Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull EMA / DIN 1450 Clinical Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .krankenakte, .medikamentenplan {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -13818,8 +13876,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Zero Collision on Low-Cost Hardware</strong>: 110 UPM descent clearance guarantees comma marks remain visible on low-DPI wristband printers.',
             '<strong>OpenType Automation</strong>: Automatic locl tag mapping prevents database identity errors in national EHR registries.'
           ],
-          css: `/* PocketGull Romanian Clinical EHR Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Romanian Clinical EHR Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 :lang(ro) {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -13846,8 +13904,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Kashida Baseline Continuity</strong>: Smooth cursive joining ensures clinical terms do not fragment across syllables.',
             '<strong>Numeral Disambiguation</strong>: Clear optical distinction between Arabic-Indic zero (٠) and five (٥) prevents 10x numeric misreadings.'
           ],
-          css: `/* PocketGull Arabic & MENA Healthcare Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Arabic & MENA Healthcare Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 [dir="rtl"], :lang(ar) {
   font-family: 'PocketGull Arabic', 'PocketGull VF', 'PocketGull', 'Noto Sans Arabic', sans-serif;
@@ -13874,8 +13932,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Conjunct Ligature Integrity</strong>: Critical clinical terms in Hindi, Tamil, and Bengali render without glyph fragmentation.',
             '<strong>ABDM Health Card Optimization</strong>: High optical contrast Sloan ratios ensure QR-code patient cards remain legible after heavy wear.'
           ],
-          css: `/* PocketGull Ayushman Bharat Digital Mission Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Ayushman Bharat Digital Mission Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .abdm-health-record {
   font-family: 'PocketGull VF', 'PocketGull', 'Noto Sans Devanagari', sans-serif;
@@ -13902,8 +13960,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>HIRA DUR Real-Time Legibility</strong>: Tabular numerals and slashed zeroes align seamlessly with Korean Drug Utilization Review screens.',
             '<strong>Mixed Hangul-Latin Optical Weight</strong>: Balanced stroke density across Korean clinical headers and English biomarker abbreviations (IL-6, IgA).'
           ],
-          css: `/* PocketGull South Korea MFDS & HIRA Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull South Korea MFDS & HIRA Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 :lang(ko) {
   font-family: 'PocketGull VF', 'PocketGull', 'Noto Sans KR', sans-serif;
@@ -13930,8 +13988,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Geriatric Readability</strong>: High optical clarity Sloan ratios assist elderly patients reading clinical instruction sheets.',
             '<strong>Kana-Latin Optical Weight</strong>: Fineliner and Bold weights maintain consistent ink density across mixed Japanese/English telemetry.'
           ],
-          css: `/* PocketGull PMDA Japan Healthcare Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull PMDA Japan Healthcare Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 :lang(ja) {
   font-family: 'PocketGull VF', 'PocketGull', 'Noto Sans JP', 'Hiragino Sans', sans-serif;
@@ -13958,8 +14016,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>RFDS Remote Outback Contrast</strong>: High-luminance Sloan 5:1 apertures ensure readability under extreme Australian solar glare and night aviation.',
             '<strong>ACSQHC National Tall-Man List</strong>: Calibrated uppercase/lowercase contrast supports Australian Commission on Safety and Quality in Health Care standards.'
           ],
-          css: `/* PocketGull Trans-Tasman TGA & Medsafe Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Trans-Tasman TGA & Medsafe Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .hauora-chart, .rfds-telemetry {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -13986,8 +14044,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>SUS Thermal Wristband Safety</strong>: Slashed zero (0̸) prevents numeric misinterpretation on humid thermal printer rolls.',
             '<strong>Cedilla &amp; Tilde Optical Balance</strong>: Hand-tuned marker radii ensure ç and ã do not clog with ink on absorbent cardstock.'
           ],
-          css: `/* PocketGull SUS Brasil Healthcare Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull SUS Brasil Healthcare Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .prontuario-sus {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14014,8 +14072,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Dense Layout Precision</strong>: High-contrast stroke counters maintain optotypic acuity on high-density mobile health apps.',
             '<strong>HSA Patient Safeguards</strong>: Strict ISMP disambiguation (cv08, cv05, ss02) across multilingual clinical summaries.'
           ],
-          css: `/* PocketGull Singapore HSA Quad-Language Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Singapore HSA Quad-Language Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .sg-health-hub {
   font-family: 'PocketGull VF', 'PocketGull', 'Noto Sans CJK SC', 'Noto Sans Tamil', sans-serif;
@@ -14042,8 +14100,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Diacritical Dot Centering</strong>: High-precision centered tittle dots on ċ, ġ, and ż prevent ink clotting on hospital wristbands.',
             '<strong>National EHR Standardization</strong>: Full locl: MLT support for Mater Dei Hospital digital patient registries.'
           ],
-          css: `/* PocketGull Maltese National Health Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Maltese National Health Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 :lang(mt) {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14070,8 +14128,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>High-Latitude Photopic Contrast</strong>: Optimized Sloan 5:1 luminance ratios maintain reading speed in arctic winter low-light settings.',
             '<strong>Nordic e-Health Interoperability</strong>: Zero-CLS metric parity across Icelandic and Scandinavian EHR databases.'
           ],
-          css: `/* PocketGull Icelandic Healthcare Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Icelandic Healthcare Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 :lang(is) {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14097,8 +14155,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Ultra-Light SMoE Delivery</strong>: 15–25 KB subset saves emergency satellite bandwidth for solar-powered rural clinics.',
             '<strong>East African Community Parity</strong>: Harmonized typographic rhythm across Kinyarwanda, Swahili, and French medical records.'
           ],
-          css: `/* PocketGull Rwanda MOH & Digital Health Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Rwanda MOH & Digital Health Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .ubuzima-record {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14124,8 +14182,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Sloan 5:1 Community Legibility</strong>: Calibrated for elderly clinic attendees reading outpatient health instructions.',
             '<strong>CARPHA Island Interoperability</strong>: Unified typographic baseline across all CARICOM member territories.'
           ],
-          css: `/* PocketGull CARPHA / Jamaica MOHW Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull CARPHA / Jamaica MOHW Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .caribbean-health-label {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14152,8 +14210,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Zero-Collision GPOS mark/mkmk Anchors</strong>: Stacking caron-hachek (x̌) and labializer (ʷ) eliminates the +322 UPM rightward displacement error where the ejective comma collides with the labializer.',
             '<strong>Sloan Optotype Ratio for Elder Care</strong>: High-contrast 5:1 Sloan ratios protect elders reading clinic labels in community health centers.'
           ],
-          css: `/* PocketGull Coast Salish / Lushootseed Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Coast Salish / Lushootseed Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .salish-clinic-label {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14180,8 +14238,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Bicameral Casing &amp; Accent Anchoring</strong>: Uppercase and lowercase pairs maintain strict optical x-height harmonization with Latin optotypes.',
             '<strong>EHR &amp; Tribal Clinic Ready</strong>: Ensures zero tofu boxes on health portal records, community signage, and tribal governance documents.'
           ],
-          css: `/* PocketGull Osage Nation Healthcare Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Osage Nation Healthcare Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .osage-health-record {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14208,8 +14266,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Finals &amp; Super-Script Terminals</strong>: Elevated small terminals (ᐟ, ᐠ, ᐨ) preserve Sloan 5:1 legibility without blurring into primary syllabic glyphs.',
             '<strong>Cold-Climate &amp; Field Clinic Contrast</strong>: High-contrast stroke junctions resist optical blooming on low-power outdoor telehealth screens across Nunavut.'
           ],
-          css: `/* PocketGull Inuit Nunangat Syllabics Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Inuit Nunangat Syllabics Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .inuit-health-label {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14236,8 +14294,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Plains &amp; Woods Syllabic Balance</strong>: Optical center-of-mass tuning prevents dot diacritics (w-dot, vowel length) from disappearing at small print sizes.',
             '<strong>Bilingual James Bay EHR Standard</strong>: Synchronized vertical metrics between Cree Syllabics and Latin prevent erratic line shifts in medical records.'
           ],
-          css: `/* PocketGull Cree Health Board Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Cree Health Board Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .cree-health-chart {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14264,8 +14322,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Bicameral Lowercase Support (U+AB70–U+ABBF)</strong>: Full lowercase Cherokee support with matched stroke weights for EHR clinical body copy.',
             '<strong>CNHS Health Informatics Parity</strong>: Zero character loss across Cherokee Nation hospital networks and outpatient clinic terminals.'
           ],
-          css: `/* PocketGull Cherokee Nation Health Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Cherokee Nation Health Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .cherokee-health-record {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14292,8 +14350,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Barred Consonant Aperture (Ł, ł)</strong>: Crossbar optical aperture is 1.4x standard stroke width, eliminating confusion with \'t\' or \'l\' in clinical records.',
             '<strong>Hózhǫ́ Holistic Legibility</strong>: Designed for rural Diné clinics, elder community transport, and sovereign health centers.'
           ],
-          css: `/* PocketGull Navajo Nation Clinical Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Navajo Nation Clinical Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .dine-clinic-record {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14320,8 +14378,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Equal-Aperture Legibility</strong>: Tifinagh letterforms (ⵢ, ⵣ, ⴹ, ⵟ) calibrated against Latin Sloan optotypes to ensure equal clarity on hospital triage charts.',
             '<strong>Multi-Lingual Clinical Concordance</strong>: Harmonized cap-heights with French and Arabic for trilingual health records across the Maghreb.'
           ],
-          css: `/* PocketGull Amazigh / Tifinagh Healthcare Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Amazigh / Tifinagh Healthcare Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .tifinagh-clinic-label {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14348,8 +14406,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Glottal Puso (ʼ) Letter Status</strong>: The puso (U+02BC) is engineered as a first-class alphabetic consonant with full advance width rather than punctuation.',
             '<strong>MERCOSUR Border Health Standard</strong>: Ensures seamless typographic legibility across bilingual Paraguayan and Brazilian clinic records.'
           ],
-          css: `/* PocketGull Guarani Healthcare Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Guarani Healthcare Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .guarani-health-record {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14376,8 +14434,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Tone Diacritic Stacking</strong>: Clear 95 UPM vertical separation between base consonants and short/long tone accents prevents misreadings in clinical instructions.',
             '<strong>Cross-Border WAHO Telemedicine</strong>: Empowers rural community health workers across Guinea, Mali, Côte d\'Ivoire, and Senegal.'
           ],
-          css: `/* PocketGull West African Scripts Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull West African Scripts Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .nko-health-guide {
   font-family: 'PocketGull VF', 'PocketGull', sans-serif;
@@ -14403,8 +14461,8 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             '<strong>Fixed 600 UPM Monospace</strong>: True rounded corners (╭, ╮, ╯, ╰) for flicker-free ICU vitals monitors.',
             '<strong>Zero-Egress SMoE Subsetting</strong>: Rural field clinics download only 15–25 KB per script, preserving emergency satellite bandwidth.'
           ],
-          css: `/* PocketGull Universal Tactile & ICU Telemetry Profile (v4.0.0) */
-@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');
+          css: `/* PocketGull Universal Tactile & ICU Telemetry Profile (v4.0.1) */
+@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');
 
 .braille-signage, .icu-telemetry {
   font-family: 'PocketGull Mono', 'PocketGull Braille', monospace;
@@ -15574,7 +15632,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             const families = Array.from(new Set(activePacks.map(p => p.fontFamily.split(',')[0].trim())));
             const snippet = [
               `/* PocketGull Custom Written Language Mix: ${names} */`,
-              `@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.0/fonts.css');`,
+              `@import url('https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css');`,
               ``,
               `.community-multilingual-card {`,
               `  font-family: ${families.join(', ')}, 'PocketGull', sans-serif;`,

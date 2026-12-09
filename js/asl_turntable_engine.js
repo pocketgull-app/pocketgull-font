@@ -262,14 +262,14 @@ class ASLTurntable {
                   <span>Azimuth Orbit (360° Horizontal)</span>
                   <span id="lblAzim" style="color: var(--cyan); font-weight: 700;">0°</span>
                 </div>
-                <input type="range" id="sliderAzim" min="0" max="360" value="0" style="width: 100%; accent-color: var(--cyan);">
+                <input type="range" id="sliderAzim" aria-label="Turntable Azimuth Angle" min="0" max="360" value="0" style="width: 100%; accent-color: var(--cyan);">
               </div>
               <div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 2px;">
                   <span>Elevation Tilt (-30° to +60° Vertical)</span>
                   <span id="lblElev" style="color: var(--cyan); font-weight: 700;">12°</span>
                 </div>
-                <input type="range" id="sliderElev" min="-30" max="60" value="12" style="width: 100%; accent-color: var(--cyan);">
+                <input type="range" id="sliderElev" aria-label="Turntable Elevation Angle" min="-30" max="60" value="12" style="width: 100%; accent-color: var(--cyan);">
               </div>
             </div>
           </div>

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PocketGull 3D Model Viewer — Clinical & Anatomical Solid Mesh Stage</title>
   <meta name="description" content="Authentic Three.js 3D solid mesh extrusion viewer with Louise Sloan 5:1 optotypes, ISMP glyphs, PBR materials, and IOHA somatosensory glove telemetry.">
-  <link rel="stylesheet" href="fonts.css?v=4.0.0">
+  <link rel="stylesheet" href="fonts.css?v=4.0.1">
   <!-- Three.js + OrbitControls -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
@@ -206,7 +206,7 @@
       font-family: 'PocketGull Mono', monospace;
     }
     .stat-desc {
-      font-size: 0.65rem; color: #64748b; line-height: 1.3;
+      font-size: 0.65rem; color: #94a3b8; line-height: 1.3;
     }
 
     /* GLOVE TOUCH STIMULUS */
@@ -261,15 +261,21 @@
 <body>
 
   <!-- THREE.JS VIEWPORT CONTAINER -->
-  <div id="stage3d-container"></div>
-  <div id="visionFilterOverlay"></div>
+  <main aria-label="3D Anatomical Mesh Stage">
+    <div id="stage3d-container"></div>
+    <div id="visionFilterOverlay"></div>
+    <!-- HINT BANNER -->
+    <div class="hint-banner">
+      🖱️ Left Click Drag: Orbit • Right Click Drag: Pan • Scroll: Zoom • Click Model: Glove Haptic Pulse
+    </div>
+  </main>
 
   <!-- HUD HEADER -->
   <header class="hud-header">
     <div class="hud-badge">
       <span style="font-size: 1.3rem;">🔬</span>
       <div>
-        <div class="hud-title">PocketGull 3D Model Viewer</div>
+        <h1 class="hud-title" style="margin:0;">PocketGull 3D Model Viewer</h1>
         <div class="hud-sub">SOLID MESH EXTRUSION &amp; TACTILE GLOVE STAGE</div>
       </div>
     </div>
@@ -287,7 +293,7 @@
   </header>
 
   <!-- CONTROLS PANEL (LEFT) -->
-  <aside class="controls-panel">
+  <aside class="controls-panel" aria-label="3D Model Controls">
     <div>
       <div class="panel-section-title">
         <span>Optotype &amp; Glyph Selection</span>
@@ -303,7 +309,7 @@
         <span>Solid Extrusion Depth</span>
         <span id="labelExtrude">40 mm</span>
       </div>
-      <input type="range" class="slider-input" id="inputExtrude" min="5" max="120" value="40">
+      <input type="range" class="slider-input" id="inputExtrude" aria-label="3D Extrusion Depth" min="5" max="120" value="40">
     </div>
 
     <div class="slider-group">
@@ -311,7 +317,7 @@
         <span>Bevel Thickness</span>
         <span id="labelBevel">4 mm</span>
       </div>
-      <input type="range" class="slider-input" id="inputBevel" min="0" max="15" value="4">
+      <input type="range" class="slider-input" id="inputBevel" aria-label="Bevel Radius" min="0" max="15" value="4">
     </div>
 
     <div>
@@ -354,13 +360,8 @@
     </div>
   </aside>
 
-  <!-- HINT BANNER -->
-  <div class="hint-banner">
-    🖱️ Left Click Drag: Orbit • Right Click Drag: Pan • Scroll: Zoom • Click Model: Glove Haptic Pulse
-  </div>
-
   <!-- TELEMETRY PANEL (RIGHT) -->
-  <aside class="telemetry-panel">
+  <aside class="telemetry-panel" aria-label="Optical &amp; Tactile Telemetry">
     <div class="panel-section-title">
       <span>Somatosensory Telemetry</span>
       <span style="color: var(--accent-amber); font-size: 0.65rem;">IOHA DISSECTION LAB</span>
