@@ -1,29 +1,29 @@
-# PocketGull Charter on Responsible Typography, Multi-Script Sovereignty & Clinical Life-Safety
+# PocketGull Charter on Responsible Typography, Multi-Script Sovereignty & Clinical Legibility
 
 **The PocketGull Font Superfamily**  
-*An Open-Source Ethical Framework for Human Factors Precision, Vision Science Invariants, and Indigenous Script Sovereignty*
+*An Open-Source Ethical Framework for Human Factors Clarity, Vision Science Invariants, and Indigenous Script Sovereignty*
 
 **Lead Architect**: Phil Gear & The PocketGull Project Authors  
-**Version**: 3.0.0 (Tier 6 Sovereign Scripts & Unified Foundry Pipeline)  
-**License**: Apache License, Version 2.0  
-**Standard**: Google Fonts Specifications, OpenType 1.9, Louise Sloan 5:1 Optotypes, ISMP / FDA CDRH Guidelines, WCAG 2.1 AAA  
+**Version**: 4.0.1 (Unified Foundry Pipeline & Sovereign Multi-Script Coverage)  
+**License**: SIL Open Font License 1.1 (Fonts) · Apache License, Version 2.0 (Code & Documentation)  
+**Standard**: Google Fonts Specifications, OpenType 1.9, Louise Sloan 5:1 Optotypes, ISMP Character Disambiguation Guidelines, WCAG 2.1 AAA  
 **Permanent Archival**: CERN Zenodo Open Science Repository (`DOI: 10.5281/zenodo.22309379`)  
 
 ---
 
-## 🏛️ Preamble: The Sacred Responsibility of the Letterform
+## 🏛️ Preamble: Quiet Craft & Passive Optometric Clarity
 
-In safety-critical healthcare, medical software, and acute clinical environments, typography is not an aesthetic indulgence—it is a **diagnostic instrument and a life-preservation interface**.
+In healthcare software, documentation, and clinical work environments, typography is **not a medical device (SaMD) or an active diagnostic instrument**—it is passive reading infrastructure whose job is to stay clear, calm, and out of the reader's way.
 
-A blurred numeral on a high-throughput thermal patient wristband, a missing decimal point on a 12-hour overnight ICU monitor, an ambiguous character collision between `0` and `O` or `1` and `l`, or a missing-glyph "tofu" (`.notdef`) square box in an Arctic telemedicine consult can precipitate a catastrophic ten-fold medication overdose, misdirected therapeutic intervention, or clinical communication breakdown.
+A blurred numeral on a low-DPI thermal wristband, a cramped decimal point on an overnight monitor, an ambiguous character collision between `0` and `O` or `1` and `l`, or a missing-glyph "tofu" (`.notdef`) square box in a telehealth note adds avoidable cognitive friction under fatigue. While no passive typeface can guarantee zero human error or substitute for clinical verification, well-crafted letterforms can remove unnecessary visual ambiguity.
 
-PocketGull was born from the conviction that **letterforms must protect life**. Originating from an authentic hand-drawn felt-tip marker drawing created on heavyweight cotton cardstock for GearArts, PocketGull elevates the organic warmth, compassion, and human breath of analog handwriting into a mathematically deterministic, optotypically calibrated, multi-script typefoundry.
+PocketGull was built on that modest, verifiable premise: **letterforms should reduce reading friction without overclaiming what a font can do**. Originating from a hand-drawn felt-tip marker alphabet created on heavyweight cotton cardstock for GearArts, PocketGull brings analog stroke warmth into a deterministic, optotypically proportioned, multi-script typefoundry.
 
-This charter sets forth the seven irrevocable pillars governing the creation, validation, and distribution of the PocketGull Font Superfamily.
+This charter sets forth the guiding invariants governing the creation, validation, and libre distribution of the PocketGull Font Superfamily.
 
 ---
 
-## 🛡️ Pillar I: Clinical Life-Safety & ISMP Disambiguation (Zero Confusion Invariant)
+## 🛡️ Pillar I: ISMP Character Disambiguation (Passive Legibility Invariant)
 
 PocketGull directly incorporates the clinical safety directives of the **Institute for Safe Medication Practices (ISMP)** and the **U.S. Food and Drug Administration Center for Devices and Radiological Health (FDA CDRH)**:
 
@@ -55,9 +55,9 @@ Every capital glyph, numeral, and syllabic nucleus is proportioned according to 
 * **Bouma’s Law**: In peripheral vision and in patients with low vision, diabetic retinopathy, or macular degeneration, characters crowd each other within a critical spacing radius $r \approx 0.5 \times \text{eccentricity}$.
 * PocketGull engineers expanded side-bearings and dedicated Bouma Spacing ($0.12\text{em}$ lateral expansion) across critical vitals, prescription orders, and medication labels to prevent peripheral letter interference.
 
-### 3. 670nm Retinal Photobiomodulation (PBM) Spectrum
-* PocketGull incorporates a statutory **670nm Retinal PBM Mode** in its interactive specimen and clinical dark theme.
-* Scientific literature (Prof. Glen Jeffery, UCL Institute of Ophthalmology) demonstrates that 670nm deep-red photons recharge mitochondrial adenosine triphosphate (ATP) production in aged or stressed retinal photoreceptors without suppressing nocturnal melatonin secretion, preserving circadian biological rhythm during overnight hospital shifts.
+### 3. Deep-Red Scotopic Low-Glare Mode (650–670nm Inspired)
+* PocketGull includes an optional **Deep-Red Scotopic Low-Glare Mode** in its interactive web specimens and dark clinical UI tokens.
+* Inspired by darkroom and astronomy red-light ergonomics, shifting UI accents to long-wavelength deep red minimizes short-wavelength blue-light glare and visual harshness during dim or overnight shift reading. *(Note: Standard sRGB/OLED monitors provide passive low-glare visual comfort only and do not emit narrowband therapeutic photobiomodulation irradiance.)*
 
 ### 4. WCAG 2.1 AAA Contrast & Asymmetric Gravity
 * Calibrated to achieve $\ge 7:1$ contrast ratio against dark obsidian backgrounds (`#09090b`), exceeding WCAG 2.1 AAA accessibility benchmarks.
@@ -159,7 +159,7 @@ Harmonic golden ratio circles are inscribed in the numeral anatomy of `8`, `9`, 
 
 ## ⚖️ Pillar VI: Open Science, Provenance & Ethical Non-Appropriation
 
-1. **SIL Open Font License 1.1**: PocketGull is, and will forever remain, 100% free and open-source software. No hospital, clinic, open-source EHR developer, or indigenous community will ever be charged a licensing fee or locked out of accessing their own typography.
+1. **SIL Open Font License 1.1 (Core Superfamily Always Free)**: All 41 core clinical, telemetry, and multi-script font binaries in the PocketGull superfamily are 100% free and open-source software under `SIL OFL 1.1` (with zero Reserved Font Names). No hospital, clinic, open-source developer, school, or Indigenous community is required to pay a licensing fee to deploy, bundle, or self-host the core superfamily. Optional paid commercial offerings—such as specialty decorative cuts (`PocketGull-Kinpaku` 24k Gold COLR), custom procurement invoicing, or enterprise indemnity agreements—are strictly separate add-ons and never gate clinical or multi-script font access.
 2. **CERN Zenodo Archival**: Every major release is immutably archived with open science metadata, full UFO source files, and permanent digital object identifiers (DOI) on CERN Zenodo.
 3. **Radical Transparency & Provenance**: All font binaries must pass 100% of pre-flight checks (0 duplicate nodes, valid STAT, OS/2 `USE_TYPO_METRICS`, OTS safe) before distribution.
 4. **Cultural Sovereignty & Non-Appropriation**: Indigenous writing systems are integrated through consultation with historical archives, community dictionaries, and language preservation offices. PocketGull provides an open-source technical conduit for language sovereignty—never commercial exploitation.
@@ -184,8 +184,8 @@ To safeguard the distinct interests of Indigenous Elders, professional typograph
 * **Hermetic Pure Dart Foundry Pipeline**: Type transformation, table re-indexing, font surgical operations, and audit reporting are built natively in sound Dart 3.11 (`tool/foundry/`), providing deterministic, cross-platform builds without fragile external C-extension build chains.
 
 ### 3. For Upstream Google Fonts & The Open-Source Commons: Zero Technical Debt
-* **Google Fonts Option 5 Minimalist Versioning**: Every release strictly follows Google Fonts Option 5: `Version 3.000; The PocketGull Project Authors; Apache 2.0`, with `head.fontRevision` locked to exact float `3.0` matching `nameID 5` and UFO `fontinfo.plist` sources.
-* **Zero Reserved Font Names (RFN)**: Released under pure Apache 2.0 without RFN restrictions, ensuring Linux distributions, hospital operating systems, and open-source applications can freely redistribute, bundle, and subset the superfamily without legal encumbrance.
+* **Minimalist Versioning (`nameID 5`)**: Every release follows minimalist OpenType metadata hygiene: `Version 4.000; The PocketGull Project Authors; OFL 1.1`, with `head.fontRevision` locked to exact float `4.0` (and repository SemVer `4.0.1` tracked in `package.json`).
+* **Zero Reserved Font Names (RFN)**: Released under pure SIL Open Font License 1.1 without RFN restrictions (with repository tooling and docs under Apache 2.0), ensuring Linux distributions, hospital workstations, and open-source applications can freely redistribute, bundle, and subset the superfamily without legal friction.
 * **Repository & Vector Hygiene**: Git tracks pure vector SVGs as the single source of truth (SSOT). High-resolution 300 DPI raster broadsides ($>90\text{ MB}$) are excluded from Git history via `.gitignore` and published strictly as GitHub Release distribution bundles, keeping repository clone sizes lean ($<20\text{ MB}$).
 ---
 
@@ -265,7 +265,7 @@ Embedding clinical, biological, and mathematical symbols directly into the **fon
 <div align="center">
 
 ### The Quiet Workshop Voice
-*“Typography in medicine is a quiet promise: that the words written with care will be read with certainty, and that no human being will be harmed by the silence of an ambiguous letter.”*
+*“Typography in medicine is a quiet toolmaker's craft: making honest, unambiguous letters so words written with care can be read without unnecessary friction.”*
 
 **The PocketGull Project Authors**  
 [pocketgull.app](https://pocketgull.app) • [github.com/pocketgull-app/pocketgull-font](https://github.com/pocketgull-app/pocketgull-font)

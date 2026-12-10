@@ -1,9 +1,9 @@
 # Case Study 02: Chinuk Pipa (Duployan Shorthand for Chinuk Wawa)
-## Sovereign Typography, Clinical Life-Safety & Procedural Acceleration
+## Sovereign Typography, Optical Calibration & OpenType Verification
 
 **Author**: The PocketGull Project Authors & Typefoundry Engineering Team  
 **Date**: 2026-09-18T15:15:01Z  
-**Status**: Peer-Reviewed Empirical Case Study  
+**Status**: Foundry Technical Monograph & Verification Report  
 **Artifacts**: `PocketGull-Bold.ttf`, `PocketGull-Fineliner.ttf`, `PocketGull-Chiseltip.ttf`, `PocketGullMono-Regular.ttf`  
 **Standard**: Google Fonts Specifications (34/34 Passed), OpenType 1.9, Louise Sloan 5:1 Optotypes, WCAG AAA, UNDRIP (Articles 11, 13, 14, 31)  
 
@@ -17,13 +17,12 @@ In this case study, we document the architectural synthesis, optical calibration
 3. `PocketGull-Chiseltip` (Weight 900, Proportional)
 4. `PocketGullMono-Regular` (Fixed 600 UPM Advance, Medical Telemetry)
 
-### Empirical Performance Summary
-- **Codepoints Synthesized**: 143 assigned Unicode points
+### Build & Geometry Summary
+- **Codepoints Covered**: 143 assigned Unicode points
 - **Concrete Glyphs Compiled**: 1,859 across 4 font cuts
-- **Pipeline Runtime**: 148976.90 ms (148.98 seconds)
-- **Manual Designer Benchmark**: 1394.2 person-hours (at 45 min/glyph)
-- **Empirical Acceleration Factor**: **33,691x faster** than traditional manual tracing
+- **Deterministic Build Runtime**: 148.98 seconds via standalone Dart 3 foundry pipeline
 - **Node Precision**: 0 duplicate nodes, 100% OTS and Google Fonts specification compliance
+- **Community Stewardship**: Released under SIL OFL 1.1; welcomes ongoing orthographic feedback from native readers and language keepers
 
 ---
 

@@ -1,20 +1,20 @@
 # PocketGull™ Typeface Superfamily
-### Commercial & Enterprise Edition — Version 3.1.0
-**Designed by Phillip Gear | Geararts LLC**  
+### Optional Commercial & Enterprise Support Edition — Version 4.0.1
+**Designed by Phillip Gear | PocketGull LLC / GearArts LLC**  
 *Optotypically Calibrated Clinical & Telemetry Superfamily*
 
-Thank you for licensing the **PocketGull™ Typeface Superfamily**. PocketGull was born on physical cardstock with felt markers and rigorously engineered into an industrial-grade, 38-cut typeface designed for high-stress reading environments, life-critical clinical telemetry, and human-centered design.
+Thank you for supporting the **PocketGull™ Typeface Superfamily**. While all 41 core clinical, Braille, and multi-script cuts remain 100% free and open-source under the **SIL Open Font License 1.1 (`OFL-1.1`)**, this Commercial & Enterprise bundle provides formal vendor procurement documentation, counter-signed IP indemnification, priority foundry support, and optional commercial collector assets for studios, EHR vendors, and hardware teams. PocketGull was born on physical cardstock with felt markers and engineered into a 41-cut superfamily for high-focus reading environments and 600 UPM clinical telemetry.
 
 ---
 
 ## 📁 Package Contents
 
 ```text
-PocketGull-v3.1.0-Commercial/
+PocketGull-v4.0.1-Commercial/
 ├── fonts/
-│   ├── ttf/                     # 38 TrueType Desktop cuts (Print, Office, Desktop apps)
-│   ├── woff2/                   # 38 WOFF2 Web cuts (High compression for modern web)
-│   └── variable/                # 2-Axis Continuous Variable Fonts (Weight: 100-900, Slant)
+│   ├── ttf/                     # 41 TrueType Desktop cuts (Print, Office, Desktop apps)
+│   ├── woff2/                   # 41 WOFF2 Web cuts (Brotli Q11 compression for modern web)
+│   └── variable/                # 16-Axis Continuous Variable Fonts (Weight: 100-900, Slant & Optical Axes)
 ├── css/
 │   ├── pocketgull.css           # Complete pre-compiled CSS font-face declarations
 │   └── pocketgull-telemetry.css # Monospace ICU and lab telemetry styles

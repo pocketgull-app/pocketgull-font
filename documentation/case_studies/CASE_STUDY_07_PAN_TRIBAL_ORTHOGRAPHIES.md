@@ -3,7 +3,7 @@
 
 **Author**: The PocketGull Project Authors & Typefoundry Engineering Team  
 **Date**: 2026-09-04T09:12:00Z  
-**Status**: Peer-Reviewed Empirical Case Study (Case Study 07)  
+**Status**: Foundry Technical Monograph & Verification Report (Case Study 07)  
 **Artifacts**: PocketGull-Bold.ttf, PocketGull-Fineliner.ttf, PocketGull-Chiseltip.ttf, PocketGullMono-Regular.ttf  
 **Standards**: Google Fonts Specifications (34/34 Passed), OpenType 1.9, Louise Sloan 5:1 Optotypes, WCAG AAA, ISMP 2026, UNDRIP (Articles 11, 13, 14, 24, 31)  
 
@@ -13,13 +13,13 @@
 
 While the initial milestones of **Tier 6 (Indigenous & African Sovereign Scripts)** successfully synthesized dedicated non-Latin writing systems (Canadian Aboriginal Syllabics, Chinuk Pipa, Cherokee Syllabary, Neo-Tifinagh, Ethiopic, Adlam, and Vai), the vast majority of the **574+ federally recognized American Indian Tribes in the United States**, **630+ First Nations in Canada**, and Indigenous communities across the Pacific write their living languages using **specialized Indigenous Latin orthographies**.
 
-In clinical electronic prescribing, Indian Health Service (IHS) Resource and Patient Management System (RPMS) and commercial Epic EHR interfaces, standard operating system typefaces create severe life-safety hazards:
+In clinical electronic prescribing, Indian Health Service (IHS) Resource and Patient Management System (RPMS) and commercial Epic EHR interfaces, standard operating system typefaces create recurring legibility and rendering defects:
 1. **Stacked Diacritic Truncation**: High-tone acute marks over nasal hooks (e.g., Navajo **ą́**, **ę́**, **į́**, **ǫ́**) exceed standard font vertical bounding boxes, causing thermal pharmacy wristband and pill bottle printers to clip the tone mark entirely.
 2. **Homoglyph & Bar Collisions**: Barred consonants (**Ł**, **ł**, **ƛ**, **đ**) lose crossbar contrast at 6pt–9pt Medication Administration Record (MAR) sizes, blurring into standard unbarred letters.
 3. **Glottal Stop Punctuation Demotion**: Saltillos (**ʼ**), ʻokinas (**ʻ**), and phonetic glottal stops (**ʔ**) are frequently misinterpreted as typographical curly quotes or apostrophes, causing database word-boundary breaks and search failures.
 4. **Phonetic Consonant Blurring**: Salishan lateral fricatives (**ɬ**), schwas (**ə**), and labialized velars (**kʷ**, **xʷ**) trigger un-prompted font fallback, introducing catastrophic baseline jitter into live telemetry HUDs.
 
-This case study establishes the empirical optical metrics, vertical margin reservations, and typographic invariants engineered into the **PocketGull Superfamily** to guarantee zero-error clinical legibility across all **12 IHS Administrative Areas**.
+This case study documents the optical metrics, vertical margin reservations, and typographic invariants engineered into the **PocketGull Superfamily** to support clear, unclipped clinical legibility across all **12 IHS Administrative Areas**.
 
 ---
 
@@ -27,7 +27,7 @@ This case study establishes the empirical optical metrics, vertical margin reser
 
 The Indian Health Service (IHS), an agency within the U.S. Department of Health and Human Services, provides healthcare to approximately 2.6 million American Indians and Alaska Natives across 12 regional administrative areas:
 
-| IHS Administrative Area | Primary Sovereign Jurisdictions | Orthography Focus | Life-Critical Clinical Touchpoint |
+| IHS Administrative Area | Primary Sovereign Jurisdictions | Orthography Focus | Orthographic & Clinical Touchpoint |
 | :--- | :--- | :--- | :--- |
 | **1. Navajo Area** | Navajo Nation (NDOH, Tséhootsooí, Tuba City, Gallup) | **Diné Bizaad** | High-tone nasals (ą́, ę́, į́, ǫ́), barred Ł/ł, saltillo ʼ. |
 | **2. Great Plains Area** | Očhéthi Šakówiŋ (Pine Ridge, Rosebud, Standing Rock, Cheyenne River) | **Lakȟótiyapi / Dakhótiyapi** | Consonantal carons (č, ȟ, ǩ, p̌, š, ť, ž), eng (ŋ), tone acutes. |

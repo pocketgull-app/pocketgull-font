@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T08:12:45.924600",
+  "timestamp": "2026-12-10T07:54:12.154006",
   "standards": [
     "ISO/IEC 14496-22 (OpenType)",
     "W3C OpenType Sanitizer (OTS)",
@@ -8,8 +8,8 @@
     "ISO/TR 11548 Braille Geometry",
     "Dieter Rams & HCI Invariants"
   ],
-  "totalFonts": 87,
-  "passedFonts": 87,
+  "totalFonts": 91,
+  "passedFonts": 91,
   "sloanAcuityCompliant": true,
   "allPillarsSatisfied": true,
   "audits": [
@@ -176,6 +176,24 @@
       }
     },
     {
+      "font": "PocketGull-Design.ttf",
+      "format": "TTF",
+      "passed": true,
+      "totalGlyphs": 546,
+      "oddLocaOffsets": 0,
+      "badBit7Flags": 0,
+      "bboxErrors": 0,
+      "pillars": {
+        "1000_UPM_EmSquare": true,
+        "Word_Alignment_loca": true,
+        "Bit7_Flag_Masking": true,
+        "Bounding_Box_Integrity": true,
+        "ISMP_Disambiguation": true,
+        "Full_Braille_Coverage": true,
+        "DirectWrite_GASP_Smoothing": true
+      }
+    },
+    {
       "font": "PocketGull-Emoji.ttf",
       "format": "TTF",
       "passed": true,
@@ -234,6 +252,24 @@
       "format": "TTF",
       "passed": true,
       "totalGlyphs": 8516,
+      "oddLocaOffsets": 0,
+      "badBit7Flags": 0,
+      "bboxErrors": 0,
+      "pillars": {
+        "1000_UPM_EmSquare": true,
+        "Word_Alignment_loca": true,
+        "Bit7_Flag_Masking": true,
+        "Bounding_Box_Integrity": true,
+        "ISMP_Disambiguation": true,
+        "Full_Braille_Coverage": true,
+        "DirectWrite_GASP_Smoothing": true
+      }
+    },
+    {
+      "font": "PocketGull-Icons.ttf",
+      "format": "TTF",
+      "passed": true,
+      "totalGlyphs": 614,
       "oddLocaOffsets": 0,
       "badBit7Flags": 0,
       "bboxErrors": 0,
@@ -821,6 +857,12 @@
       "message": "W3C WOFF2 (Brotli compressed, magic wOF2 valid)"
     },
     {
+      "font": "PocketGull-Design.woff2",
+      "format": "WOFF2",
+      "passed": true,
+      "message": "W3C WOFF2 (Brotli compressed, magic wOF2 valid)"
+    },
+    {
       "font": "PocketGull-Emoji.woff2",
       "format": "WOFF2",
       "passed": true,
@@ -846,6 +888,12 @@
     },
     {
       "font": "PocketGull-Halftone.woff2",
+      "format": "WOFF2",
+      "passed": true,
+      "message": "W3C WOFF2 (Brotli compressed, magic wOF2 valid)"
+    },
+    {
+      "font": "PocketGull-Icons.woff2",
       "format": "WOFF2",
       "passed": true,
       "message": "W3C WOFF2 (Brotli compressed, magic wOF2 valid)"

@@ -13,7 +13,7 @@
 [![W3C OTS Validated](https://img.shields.io/badge/W3C_OTS-100%25_Valid-emerald.svg?style=flat-square)](https://github.com/googlefonts/ots)
 [![WCAG 2.1 AAA](https://img.shields.io/badge/WCAG_2.1-AAA_100%25-emerald.svg?style=flat-square)](https://font.pocketgull.app)
 
-**[🧭 3-Minute Walkthrough](TUTORIAL.md)** &nbsp;•&nbsp; **[🌐 Live Specimen](https://font.pocketgull.app)** &nbsp;•&nbsp; **[💾 Download v4.0.1 (.ZIP)](https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.1/pocketgull-typeface-v4.0.1.zip)** &nbsp;•&nbsp; **[🌿 Artisan Foundry 5-Edition Suite ($29–$199)](https://font.pocketgull.app/artisan_foundry.html)** &nbsp;•&nbsp; **[🏥 Commercial &amp; Enterprise Store ($49–$499)](https://font.pocketgull.app/commercial.html)** &nbsp;•&nbsp; **[💓 Philocardia Lab](https://font.pocketgull.app/philocardia_tactile_lab.html)** &nbsp;•&nbsp; **[🤟 Sign Studio](https://font.pocketgull.app/asl_studio.html)** &nbsp;•&nbsp; **[🛠️ STEM Studio](https://font.pocketgull.app/stem_studio.html)** &nbsp;•&nbsp; **[🎼 Music Studio](https://font.pocketgull.app/music_studio.html)** &nbsp;•&nbsp; **[📺 Caption &amp; Sinus Studio](https://font.pocketgull.app/closed_caption_studio.html)**
+**[🧭 3-Minute Walkthrough](TUTORIAL.md)** &nbsp;•&nbsp; **[🌐 Live Specimen](https://font.pocketgull.app)** &nbsp;•&nbsp; **[💾 Free OFL Download v4.0.1 (.ZIP)](https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.0.1/pocketgull-typeface-v4.0.1.zip)** &nbsp;•&nbsp; **[🌿 Optional Artisan COLR Packs ($29–$199)](https://font.pocketgull.app/artisan_foundry.html)** &nbsp;•&nbsp; **[🏥 Optional Enterprise Indemnity ($49–$499)](https://font.pocketgull.app/commercial.html)** &nbsp;•&nbsp; **[💓 Philocardia Lab](https://font.pocketgull.app/philocardia_tactile_lab.html)** &nbsp;•&nbsp; **[🤟 Sign Studio](https://font.pocketgull.app/asl_studio.html)** &nbsp;•&nbsp; **[🛠️ STEM Studio](https://font.pocketgull.app/stem_studio.html)** &nbsp;•&nbsp; **[🎼 Music Studio](https://font.pocketgull.app/music_studio.html)** &nbsp;•&nbsp; **[📺 Caption &amp; Sinus Studio](https://font.pocketgull.app/closed_caption_studio.html)**
 
 <br/>
 
@@ -29,7 +29,7 @@
 
 > **🧭 New to PocketGull?** Skip the wall of technical specs and start with the **[3-Minute Cognitive Walkthrough (`TUTORIAL.md`)](TUTORIAL.md)**—4 short levels covering how PocketGull reduces eye strain, prevents `1 / l / I` and `0 / O` reading errors, exposes hidden Unicode tricks (`[!]`), and helps you pick the single font file you need.
 
-**PocketGull** is an open-source clinical sans-serif, display, and telemetry monospace font superfamily designed by Phil Gear. Originating from felt-marker lettering created on physical cardstock, PocketGull synthesizes organic stroke warmth with Louise Sloan 5:1 optotypes and Institute for Safe Medication Practices (ISMP) character disambiguation for life-critical healthcare, scientific computing, and comfortable long-form reading.
+**PocketGull** is an open-source clinical sans-serif, display, and telemetry monospace font superfamily designed by Phil Gear (**100% free for personal, hospital, and commercial use under `SIL OFL 1.1`**; optional collector COLR editions and vendor indemnity agreements sustain the foundry). Originating from felt-marker lettering created on physical cardstock, PocketGull synthesizes organic stroke warmth with Louise Sloan 5:1 optotypes and Institute for Safe Medication Practices (ISMP) character disambiguation for healthcare interfaces, scientific computing, and comfortable long-form reading.
 
 ---
 

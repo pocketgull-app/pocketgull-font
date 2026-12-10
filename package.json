@@ -5,7 +5,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "Optotypically calibrated clinical and ophthalmological vector font superfamily bridging tactile humanist warmth with zero-error clinical precision.",
+  "description": "Optotypically calibrated clinical and telemetry vector font superfamily bridging tactile humanist warmth with ISMP character disambiguation and passive reading clarity.",
   "main": "./css/npm/index.css",
   "style": "./css/npm/index.css",
   "sideEffects": [

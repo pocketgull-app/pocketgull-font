@@ -1,9 +1,9 @@
 # Case Study 03: Neo-Tifinagh (Amazigh / Berber)
-## Sovereign Typography, Clinical Life-Safety & Procedural Acceleration
+## Sovereign Typography, Optical Calibration & OpenType Verification
 
 **Author**: The PocketGull Project Authors & Typefoundry Engineering Team  
 **Date**: 2026-09-18T15:17:28Z  
-**Status**: Peer-Reviewed Empirical Case Study  
+**Status**: Foundry Technical Monograph & Verification Report  
 **Artifacts**: `PocketGull-Bold.ttf`, `PocketGull-Fineliner.ttf`, `PocketGull-Chiseltip.ttf`, `PocketGullMono-Regular.ttf`  
 **Standard**: Google Fonts Specifications (34/34 Passed), OpenType 1.9, Louise Sloan 5:1 Optotypes, WCAG AAA  
 
@@ -17,13 +17,12 @@ In this case study, we document the architectural synthesis, optical calibration
 3. `PocketGull-Chiseltip` (Weight 900, Proportional)
 4. `PocketGullMono-Regular` (Fixed 600 UPM Advance, Medical Telemetry)
 
-### Empirical Performance Summary
-- **Codepoints Synthesized**: 59 assigned Unicode points
+### Build & Geometry Summary
+- **Codepoints Covered**: 59 assigned Unicode points
 - **Concrete Glyphs Compiled**: 767 across 4 font cuts
-- **Pipeline Runtime**: 147741.52 ms (147.74 seconds)
-- **Manual Designer Benchmark**: 575.2 person-hours (at 45 min/glyph)
-- **Empirical Acceleration Factor**: **14,017x faster** than traditional manual tracing
+- **Deterministic Build Runtime**: 147.74 seconds via standalone Dart 3 foundry pipeline
 - **Node Precision**: 0 duplicate nodes, 100% OTS and Google Fonts specification compliance
+- **Community Stewardship**: Released under SIL OFL 1.1; welcomes ongoing orthographic feedback from native readers and language keepers
 
 ---
 
