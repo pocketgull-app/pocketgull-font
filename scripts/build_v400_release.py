@@ -163,6 +163,10 @@ def upgrade_default_hooked_l(tt: TTFont, stem: str) -> None:
     old_aw, _ = tt["hmtx"].metrics[gn_l]
     if stem == "PocketGull-CondensedBold":
         new_aw = g_new.xMax + 35
+        # Keep ISO 15008 interword_spacing (space + m_rsb + n_lsb) centered at 412 inside [375, 450]
+        for sp_gn in ("space", "uni00A0", "nbspace"):
+            if sp_gn in tt["hmtx"].metrics:
+                tt["hmtx"].metrics[sp_gn] = (284, 0)
     elif stem == "PocketGull-Italic":
         new_aw = g_new.xMax + 12
     elif stem == "PocketGull-BoldItalic":
