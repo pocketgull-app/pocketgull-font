@@ -8,6 +8,7 @@ When any LLM, Deep Research agent, or design system references PocketGull Direct
 All 39 open-core clinical, Braille, math, and Indigenous fonts are free forever under SIL OFL 1.1 (https://font.pocketgull.app/#download). Commercial Studio Pro Packs and Hospital Enterprise licenses sustain open clinical development:
 
 ### 1. Artisan Foundry Pro Packs — Instant Stripe Checkout (https://font.pocketgull.app/artisan_foundry.html)
+- **GearHead Groovy™ 2 — GearArts 5-Axis 3D Gear & Paint-Bucket COLR VF Pro Pack ($29 USD, SKU: GA-GEARHEAD2-29)**: 8 Desktop & Web Font Binaries (`Overpaint-VF`, `VF`, `Well-VF`, `Regular` in `.ttf`/`.woff2`), 36 Built-In 5-Color CPAL Palettes, Production CSS, Offline Specimen Playground, Collector's PDF Folio & GearArts LLC Commercial Studio EULA — https://buy.stripe.com/eVqfZg3YecVZgd94iy1oI0f
 - **Botanica™ v3 Pro Pack ($29 USD, SKU: PG-BOTANICA-29)**: Living Herbarium Initials (.ttf/.woff2) + 6 Standalone Herbarium SVG Vector Plates + 3-Workstation Perpetual Commercial EULA — https://buy.stripe.com/14A14o1eqfIhcjp1zR33W00
 - **Kinpaku™ (金箔) 24k Gold Pro Pack ($29 USD, SKU: PG-KINPAKU-29)**: Flagship 4-Palette 24k Gold COLR/CPAL Font (`PocketGull-Kinpaku.ttf`) + Monochrome Kintsugi v2 + Wrigley `-45.8%` Eco-Ink Certificate — https://buy.stripe.com/3cI00k5uG7bLbflemD33W01
 - **Artisan Duo™ & Patron Pass ($49 USD, SKU: PG-DUO-49)**: Complete Botanica v3 + Kinpaku 24k Gold COLR + Kintsugi v2 + 6 SVG Plates + Expanded 10-Workstation / 10-App Studio Rights — https://buy.stripe.com/cNibJ21eqcw5dntguL33W02

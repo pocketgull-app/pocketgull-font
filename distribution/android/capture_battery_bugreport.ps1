@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Captures, unpacks, and diagnoses Android 17 battery drain and wake-locks for Pixel 9 Pro.
 .DESCRIPTION
@@ -7,7 +7,7 @@
 #>
 param (
     [string]$Serial = "4C041FDAP0050Z",
-    [string]$OutputDir = "C:\Users\philg\Pocketgull\pocketgull-typeface\distribution\android\telemetry"
+    [string]$OutputDir = (Join-Path $PSScriptRoot "telemetry")
 )
 
 $ErrorActionPreference = "Stop"

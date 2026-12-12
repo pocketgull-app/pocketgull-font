@@ -1,0 +1,117 @@
+GEARARTS LLC — COMMERCIAL FONT SOFTWARE LICENSE AGREEMENT (EULA)
+================================================================================
+Product:           GearHead Groovy(TM) 2 — 5-Axis 3D Gear & Liquid Fill Suite
+Version:           2.0.0 (OpenType Variable COLR/CPAL Foundry Edition, 2026)
+Licensor:          GearArts LLC (Portland, Oregon, USA | https://geararts.dev)
+Typeface Designer: Phil Gear (Vendor ID: GART)
+Studio Storefront: https://font.pocketgull.app/artisan_foundry.html | https://philgear.biz
+================================================================================
+
+THANK YOU FOR COLLECTING AN ORIGINAL GEARARTS FOUNDRY EDITION!
+Born from hand-inked felt-marker cardstock drawings in Portland, Oregon, GearHead
+Groovy 2 sets every headline in solid 3D machined gear letterforms whose hollow
+interiors fill smoothly from floor to brim while keeping their liquid waterline
+level in the wind.
+
+1. COVERED FONT SOFTWARE & PRO PACK DELIVERABLES
+------------------------------------------------
+This Commercial Studio License covers the finished font software and studio assets
+included in GearArts-GearHead-Groovy-2-Pro-v2.0.0.zip:
+
+  * fonts/ttf/GearHeadGroovy-Overpaint-VF.ttf & fonts/woff2/GearHeadGroovy-Overpaint-VF.woff2
+    Flagship 3D Extruded Metal + Rising Paint-Bucket COLR/CPAL Variable Font with
+    36 built-in 5-color palettes (Clan Ross 32-stop stream wave, Heraldic Night,
+    Ancient Madder, Silver-Steel Chassis, and Crest-Gold Chassis).
+  * fonts/ttf/GearHeadGroovy-VF.ttf & fonts/woff2/GearHeadGroovy-VF.woff2
+    5-Axis Monochrome Variable Font for single-ink print, signage, and headlines.
+  * fonts/ttf/GearHeadGroovy-Well-VF.ttf & fonts/woff2/GearHeadGroovy-Well-VF.woff2
+    Companion Inner-Cavity Mask Variable Font for custom backdrop compositing.
+  * fonts/ttf/GearHeadGroovy-Regular.ttf & fonts/woff2/GearHeadGroovy-Regular.woff2
+    Static 1000-UPM Meshed-Gear Desktop & Web Cut for standard print and DTP apps.
+  * css/gearhead-groovy-2.css
+    Ready-to-use @font-face, @font-palette-values, and 5-axis CSS custom properties.
+  * specimen/GearHead-Groovy-2-Playground.html
+    Offline interactive 5-axis studio specimen for previewing axes and palettes.
+  * 00_THANK_YOU_AND_STUDIO_GUIDE.pdf & .txt
+    Signed GearArts Collector's Folio & CSS Utilization Card.
+
+2. PERPETUAL COMMERCIAL GRANT OF RIGHTS
+---------------------------------------
+Upon confirmed checkout via Stripe (or authorized GearArts LLC / PocketGull LLC
+invoice), GearArts LLC grants Licensee a non-exclusive, worldwide, perpetual,
+royalty-free commercial license with zero recurring subscription fees:
+
+  a) Desktop & Studio Workstations (Up to 5 Seats; Unlimited under Agency Tier):
+     Install the .ttf binaries on up to five (5) workstations owned or controlled by
+     Licensee to create unlimited commercial and editorial works, including brand
+     identities, logos, posters, album art, packaging, book covers, apparel, decals,
+     automotive/shop liveries, and physical signage.
+  b) Webfont Self-Hosting (Unlimited Pageviews & Domains):
+     Self-host the .woff2 binaries via CSS @font-face across unlimited websites owned
+     or operated by Licensee with zero monthly traffic meters or telemetry calls.
+  c) Broadcast, Film, Streaming & Social Media (Unlimited Impressions):
+     Render static or animated titles, lower thirds, music videos, trailers, and
+     motion graphics across broadcast, cinema, and streaming platforms.
+  d) Commercial App & Game UI Embedding (Up to 2 Titles; Unlimited under Agency Tier):
+     Embed the font binaries inside up to two (2) commercial desktop, mobile, or
+     console applications or video games, provided the raw font files are packaged
+     as protected application resources rather than exposed for end-user extraction.
+  e) Document & Prepress Embedding (OS/2.fsType = 0x0008 — Editable Embedding):
+     Embed the font software in PDF proofs, print press files, and client deliverables
+     for viewing and commercial printing.
+
+3. RESTRICTIONS & INTELLECTUAL PROPERTY PROTECTION
+--------------------------------------------------
+  a) Finished Font License Only (No Reverse Engineering or Source Extraction):
+     This license grants rights to use the compiled font software to render typography.
+     You may NOT decompile, reverse-engineer, extract glyph generation logic from, or
+     adapt the font binaries to create derivative fonts or font-generation tools.
+  b) No Raw Font Redistribution or Resale:
+     You may NOT upload, mirror, share, sublicense, or resell the raw .ttf or .woff2
+     font binaries (or this .zip archive) on public repositories, CDNs open to third-
+     party hotlinking, free-font sites, torrent trackers, or template marketplaces
+     where end users can extract the standalone font software.
+  c) No Competing Font Packs or AI Training Scraping:
+     You may convert individual words or logos to vector outlines in design tools
+     (Illustrator, Figma, Affinity, Inkscape, Blender, CAD) for client deliverables,
+     but you may NOT repackage or sell the alphabet outlines as a font product,
+     vector alphabet pack, or generative AI training dataset.
+  d) Third-Party Client Handoff:
+     Printers and prepress bureaus may receive embedded PDFs or outlined artwork at
+     no extra cost. If a client or external agency requires installable .ttf/.woff2
+     files on their own machines, they must hold their own GearArts license.
+  e) Export & Sanctions Compliance:
+     Commercial licenses and paid support services are not offered to entities or
+     jurisdictions subject to comprehensive U.S. OFAC sanctions.
+
+4. BINARY QUALITY ATTESTATION & LIMITED WARRANTY
+------------------------------------------------
+GearArts LLC warrants that all GearHead Groovy 2 font binaries are original works
+validated against W3C OpenType Sanitizer (OTS) standards with zero embedded VM
+bytecode and zero telemetry egress.
+
+EXCEPT FOR THE EXPRESS PROVENANCE WARRANTY ABOVE, THE FONT SOFTWARE IS PROVIDED "AS IS"
+WITHOUT OTHER WARRANTY OF ANY KIND. IN NO EVENT SHALL GEARARTS LLC OR PHIL GEAR BE
+LIABLE FOR INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, OR FOR ANY AMOUNT EXCEEDING
+THE LICENSE FEE ACTUALLY PAID BY LICENSEE FOR THIS PRODUCT.
+
+5. 5-AXIS & 36-PALETTE CSS QUICK-START
+--------------------------------------
+  @import url('css/gearhead-groovy-2.css');
+
+  .gearhead-title {
+    font-family: 'GearHead Groovy Overpaint', 'GearHead Groovy', display;
+    font-palette: --gearhead-heraldic-night; /* or --gearhead-crimson / --gearhead-crest-gold */
+    font-feature-settings: "calt" 1, "kern" 1;
+    font-variation-settings:
+      "GEAR" 95,   /* 0..100   Outer Gear Teeth */
+      "DPTH" 85,   /* 0..100   3D Extruded Metal Depth */
+      "FILL" 62,   /* 0..100   Rising Liquid Enamel Level */
+      "SPIN" 0,    /* 0..100   Interlocking Gear-Train Rotation */
+      "TORQ" 8;    /* -15..15  Wind & Torque Lean (waterline stays level) */
+  }
+
+Governing Law: State of Oregon, USA.
+Questions, multi-seat upgrades, or custom foundry commissions:
+phil@geararts.dev | leads@pocketgull.app | https://geararts.dev
+================================================================================

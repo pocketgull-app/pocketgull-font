@@ -1,10 +1,11 @@
 // Pure Dart 3 Asset Synchronizer
 import 'dart:io';
 
-void main() async {
-  final brainDir = r'C:\Users\philg\.gemini\antigravity\brain\b0cfcd5e-71a2-47af-8d62-ae8f90a0c9ab';
-  final typefaceMasterDir = r'C:\Users\philg\Pocketgull\pocketgull-typeface\documentation\masterworks';
-  final phototrekDestDir = r'C:\Users\philg\Dev\pgphototrek\public\images\destinations';
+void main(List<String> args) async {
+  final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
+  final brainDir = args.isNotEmpty ? args[0] : (Platform.environment['POCKETGULL_BRAIN_DIR'] ?? '$home${Platform.pathSeparator}scratch');
+  final typefaceMasterDir = '${Directory.current.path}${Platform.pathSeparator}documentation${Platform.pathSeparator}masterworks';
+  final phototrekDestDir = Platform.environment['PGPHOTOTREK_DEST_DIR'] ?? '$home${Platform.pathSeparator}Dev${Platform.pathSeparator}pgphototrek${Platform.pathSeparator}public${Platform.pathSeparator}images${Platform.pathSeparator}destinations';
 
   final assets = [
     // Pacific Northwest Suite

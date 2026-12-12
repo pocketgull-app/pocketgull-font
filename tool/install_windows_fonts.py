@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
-SOURCE_DIR = Path(r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf")
+SOURCE_DIR = Path(__file__).resolve().parents[0] / "fonts/ttf"
 DEST_DIR = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "Windows" / "Fonts"
 
 user32 = ctypes.WinDLL('user32', use_last_error=True)

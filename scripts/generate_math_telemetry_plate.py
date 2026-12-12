@@ -6,6 +6,7 @@ Generates a standalone, high-precision SVG & HTML test plate proving PocketGull 
 - Host Hardware Telemetry (i7-14700KF, 28 threads, RX 6650 XT 8GB VRAM)
 - pgphototrek Optical Telemetry (Hyperfocal Distance, Solar Altitude/Azimuth, Bortle Class)
 """
+from pathlib import Path
 
 import os
 
@@ -15,7 +16,7 @@ DOC_IMG_DIR = os.path.join(ROOT_DIR, "documentation", "images")
 os.makedirs(DOC_IMG_DIR, exist_ok=True)
 
 TARGET_DIRS = [DOC_IMG_DIR]
-WEB_OUTPUT_DIR = r"c:\Users\philg\Pocketgull\pocketgull\scripts\output"
+WEB_OUTPUT_DIR = str(Path(__file__).resolve().parents[0].parent / "pocketgull" / "scripts/output")
 if os.path.isdir(os.path.dirname(WEB_OUTPUT_DIR)):
     os.makedirs(WEB_OUTPUT_DIR, exist_ok=True)
     TARGET_DIRS.append(WEB_OUTPUT_DIR)

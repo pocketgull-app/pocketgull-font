@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 PocketGull Typefoundry: Marker Raw Display Font Compiler v4.0 (Singer Porsche Vector Engine)
 =============================================================================================
@@ -13,6 +13,7 @@ Key Architectural Invariants:
 5. TrueType Word Alignment: Every glyph record padded to even bytes (loca[i] % 2 == 0).
 6. Google Fonts Option 5 Naming: head.fontRevision == 3.0, OFL 1.1 license compliance.
 """
+from pathlib import Path
 
 import os
 import sys
@@ -26,7 +27,7 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.basePen import BasePen
 from fontTools.svgLib.path import SVGPath
 
-ROOT_DIR = r"c:\Users\philg\Pocketgull\pocketgull-typeface"
+ROOT_DIR = str(Path(__file__).resolve().parents[0])
 
 # Phil Gear's original hand-lettered cardstock wordmark SVG paths (y=79 baseline)
 MASTER_WORDMARK_PATHS = {

@@ -10,7 +10,7 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
-ROOT_DIR = Path(r"c:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT_DIR = Path(__file__).resolve().parents[0]
 TTF_DIR = ROOT_DIR / "fonts" / "ttf"
 OUTPUT_HTML = ROOT_DIR / "specimen_proofs.html"
 

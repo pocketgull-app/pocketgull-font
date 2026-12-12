@@ -579,7 +579,7 @@ def compile_pocketgull_emoji():
     print(f"  • Saved TTF to: {OUT_TTF}")
 
     # Public mirror copy
-    public_fonts = Path(r"C:\Users\philg\Pocketgull\pocketgull\public\fonts")
+    public_fonts = Path(__file__).resolve().parents[0].parent / "pocketgull" / "public/fonts"
     if public_fonts.exists():
         shutil.copyfile(str(OUT_TTF), str(public_fonts / "PocketGull-Emoji.ttf"))
 

@@ -41,7 +41,7 @@ In modern scientific computing—dominated by 4K/5K displays, dark-mode IDEs, OL
 LaTeX remains the primary toolchain for pure mathematics, theoretical physics, and computer science.
 
 ### 2.1 Package Architecture
-The repository packages [`distribution/latex/`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/distribution/latex/) ready for CTAN:
+The repository packages [`distribution/latex/`](../distribution/latex/) ready for CTAN:
 * `pocketgull-math.sty`: Keyval options (`slashedzero`, `curvedl`, `serifedI`, `tabular`, `fontpath`).
 * `pocketgull-math.tex`: Comprehensive demonstration document.
 * `README.md`: CTAN metadata specifications.
@@ -72,11 +72,11 @@ Typst and Quarto represent the rapid migration vector for next-generation resear
 
 ### 3.1 Typst Universe (`@preview/pocketgull-math:3.1.0`)
 * Native integration with Typst's rust-based math layout engine.
-* Configured in [`distribution/typst/`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/distribution/typst/) with `typst.toml`, `lib.typ`, and `example.typ`.
+* Configured in [`distribution/typst/`](../distribution/typst/) with `typst.toml`, `lib.typ`, and `example.typ`.
 * Allows researchers to toggle dark clinical obsidian mode and ISMP features with a single `#show` rule.
 
 ### 3.2 Quarto Academic Extension
-* Defined in [`distribution/quarto/`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/distribution/quarto/).
+* Defined in [`distribution/quarto/`](../distribution/quarto/).
 * Seamless dual-compilation to HTML (using `@font-face` WOFF2) and PDF (using XeLaTeX + OpenType TrueType).
 
 ---
@@ -86,7 +86,7 @@ Typst and Quarto represent the rapid migration vector for next-generation resear
 For applied mathematicians, data scientists, and ML researchers in Jupyter/VS Code:
 
 ### 4.1 PyPI Package (`pocketgull-math`)
-* Available in [`distribution/python/`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/distribution/python/).
+* Available in [`distribution/python/`](../distribution/python/).
 * Delivers:
   ```python
   import pocketgull_math
@@ -103,9 +103,9 @@ For applied mathematicians, data scientists, and ML researchers in Jupyter/VS Co
 To convince math departments and journal editors, demonstrate clear visual evidence:
 
 ### 5.1 The Comparative Proof Plate
-Generated via [`scripts/generate_math_comparison_plate.py`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/scripts/generate_math_comparison_plate.py) and permanently documented at:
-* [`documentation/images/math_comparison_plate.svg`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/math_comparison_plate.svg)
-* [`documentation/images/math_comparison_plate_embedded.svg`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/math_comparison_plate_embedded.svg)
+Generated via [`scripts/generate_math_comparison_plate.py`](../scripts/generate_math_comparison_plate.py) and permanently documented at:
+* [`documentation/images/math_comparison_plate.svg`](images/math_comparison_plate.svg)
+* [`documentation/images/math_comparison_plate_embedded.svg`](images/math_comparison_plate_embedded.svg)
 
 ### 5.2 Key Pain-Point Benchmarks
 | Benchmark | Computer Modern / STIX Two | PocketGull Math Solution |

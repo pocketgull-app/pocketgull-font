@@ -238,7 +238,7 @@ def main():
             cure_binary_font(path, weight)
 
     # 3. philgear.dev Binaries
-    dev_fonts_dir = Path("C:/Users/philg/Dev/philgear.dev/public/fonts/pocketgull")
+    dev_fonts_dir = Path.home() / "Dev/philgear.dev/public/fonts/pocketgull"
     if dev_fonts_dir.exists():
         dev_files = [
             (dev_fonts_dir / "PocketGull-Bold.ttf", "bold"),
@@ -251,7 +251,7 @@ def main():
                 cure_binary_font(path, weight)
 
     # 4. philgear.biz Binaries (if present)
-    biz_fonts_dir = Path("C:/Users/philg/Dev/philgear.biz/public/fonts/pocketgull")
+    biz_fonts_dir = Path.home() / "Dev/philgear.biz/public/fonts/pocketgull"
     if biz_fonts_dir.exists():
         biz_files = [
             (biz_fonts_dir / "PocketGull-Bold.ttf", "bold"),

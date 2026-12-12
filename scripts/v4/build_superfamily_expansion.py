@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 scripts/v4/build_superfamily_expansion.py
 =========================================
@@ -31,7 +31,7 @@ from fontTools.pens.basePen import BasePen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.woff2 import compress
 
-ROOT_DIR = Path(r"c:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT_DIR = Path(__file__).resolve().parents[1]
 TTF_DIR = ROOT_DIR / "fonts" / "ttf"
 WOFF2_DIR = ROOT_DIR / "fonts" / "woff2"
 PUBLIC_DIR = ROOT_DIR.parent / "pocketgull" / "public" / "fonts"

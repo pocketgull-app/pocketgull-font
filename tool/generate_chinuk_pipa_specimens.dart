@@ -25,7 +25,7 @@ import 'dart:io';
 void main() async {
   stdout.writeln('=== POCKETGULL CHINUK PIPA SPECIMEN GENERATOR (DART 3.11) ===');
 
-  final repoDir = Directory('c:/Users/philg/Pocketgull/pocketgull-typeface');
+  final repoDir = Directory.current;
   final targetDir = Directory('${repoDir.path}/documentation/images/chinuk_pipa');
   if (!targetDir.existsSync()) {
     targetDir.createSync(recursive: true);
@@ -109,8 +109,8 @@ void main() async {
   ];
 
   for (final (svgName, pngName, width, height) in specs) {
-    final wslSvgPath = '/mnt/c/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/chinuk_pipa/$svgName';
-    final wslPngPath = '/mnt/c/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/chinuk_pipa/$pngName';
+    final wslSvgPath = 'documentation/images/chinuk_pipa/$svgName';
+    final wslPngPath = 'documentation/images/chinuk_pipa/$pngName';
 
     stdout.write('Rendering $pngName (${width}x$height, 300 DPI)... ');
     final result = await Process.run('wsl', [

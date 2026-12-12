@@ -10,6 +10,7 @@
  */
 
 import http from 'node:http';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,12 +32,18 @@ const RELEASE_DOWNLOAD_URL = `https://github.com/pocketgull-app/pocketgull-font/
 const ZIP_PATH = path.join(ROOT_DIR, RELEASE_ZIP_NAME);
 
 const PORT = process.env.PORT || 8780;
+const IS_SANDBOX_MODE = String(process.env.IS_SANDBOX ?? 'true').toLowerCase() === 'true';
+const IS_TEST_MODE = process.env.NODE_ENV === 'test';
+if (!IS_SANDBOX_MODE && !IS_TEST_MODE && !process.env.DOWNLOAD_HMAC_SECRET) {
+  throw new Error('Fatal: DOWNLOAD_HMAC_SECRET environment variable must be set when IS_SANDBOX=false.');
+}
+const EPHEMERAL_DEV_SECRET = crypto.randomBytes(32).toString('hex');
 const ENV = {
   PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID || '',
   PAYPAL_CLIENT_SECRET: process.env.PAYPAL_CLIENT_SECRET || '',
   PAYPAL_WEBHOOK_ID: process.env.PAYPAL_WEBHOOK_ID || '',
-  DOWNLOAD_HMAC_SECRET: process.env.DOWNLOAD_HMAC_SECRET || 'pocketgull-foundry-secret-key-change-in-prod',
-  IS_SANDBOX: process.env.IS_SANDBOX || 'true'
+  DOWNLOAD_HMAC_SECRET: process.env.DOWNLOAD_HMAC_SECRET || EPHEMERAL_DEV_SECRET,
+  IS_SANDBOX: IS_SANDBOX_MODE ? 'true' : 'false'
 };
 
 const server = http.createServer(async (req, res) => {

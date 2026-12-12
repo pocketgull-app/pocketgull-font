@@ -851,7 +851,7 @@ def process_font(ttf_path: Path, fs_bin: str) -> None:
 
 
 def main():
-    fs_candidates = list(Path("/Users/philgear/.gemini/antigravity/brain/269b824a-05d9-45a8-9077-90bbb7eb6ceb/scratch/bin").rglob("fontspector"))
+    fs_candidates = list(Path(__file__).resolve().parents[0] / "scratch" / "scratch/bin".rglob("fontspector"))
     fs_bin = str(fs_candidates[0])
     ttf_files = sorted(TTF_DIR.glob("*.ttf"))
     print(f"Curing all 4 WARN gaps across {len(ttf_files)} superfamily TTFs...", flush=True)

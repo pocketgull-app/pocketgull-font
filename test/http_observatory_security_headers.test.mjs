@@ -144,9 +144,29 @@ test('Storefront SEO & Discoverability Invariant: Product JSON-LD, OpenGraph, St
   // 4. Sitemap & llms.txt catalog parity
   assert.match(sitemapXml, /artisan_foundry\.html/, 'sitemap.xml must index artisan_foundry.html');
   assert.match(sitemapXml, /commercial\.html/, 'sitemap.xml must index commercial.html');
+  assert.match(llmsTxt, /GA-GEARHEAD2-29/, 'llms.txt must index GearHead Groovy 2 GearArts SKU');
   assert.match(llmsTxt, /PG-BOTANICA-29/, 'llms.txt must index Botanica SKU');
   assert.match(llmsTxt, /PG-KINPAKU-29/, 'llms.txt must index Kinpaku SKU');
   assert.match(llmsTxt, /PG-ENTERPRISE-499/, 'llms.txt must index Enterprise SKU');
+
+  // 5. GearHead Groovy 2 (GearArts LLC) Pro Pack & License Integrity
+  assert.match(artisanHtml, /id="gearhead-groovy-2"/, 'artisan_foundry.html must showcase GearHead Groovy 2');
+  assert.match(artisanHtml, /GA-GEARHEAD2-29/, 'artisan_foundry.html JSON-LD must declare GA-GEARHEAD2-29');
+  assert.match(
+    artisanHtml,
+    /https:\/\/buy\.stripe\.com\/eVqfZg3YecVZgd94iy1oI0f/,
+    'artisan_foundry.html must wire live GearArts Stripe Payment Link for GearHead Groovy 2'
+  );
+  const artisanJs = fs.readFileSync(path.join('js', 'artisan_foundry.js'), 'utf8');
+  assert.match(artisanJs, /gearhead_groovy_2:/, 'js/artisan_foundry.js must deliver gearhead_groovy_2 bundle');
+  assert.ok(
+    fs.existsSync(path.join('fonts', 'foundry', 'GearArts-GearHead-Groovy-2-Pro-v2.0.0.zip')),
+    'GearArts-GearHead-Groovy-2-Pro-v2.0.0.zip must exist in fonts/foundry/'
+  );
+  assert.ok(
+    fs.existsSync(path.join('fonts', 'foundry', 'GEARARTS_COMMERCIAL_FOUNDRY_LICENSE.txt')),
+    'GEARARTS_COMMERCIAL_FOUNDRY_LICENSE.txt must exist in fonts/foundry/'
+  );
 });
 
 

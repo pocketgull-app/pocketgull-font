@@ -20,7 +20,7 @@ void main() async {
   stdout.writeln('=== POCKETGULL PAN-TRIBAL SOVEREIGN SPECIMEN GENERATOR ===');
   stdout.writeln('Honoring the 574+ Sovereign Tribes, First Nations & Circumpolar Communities\n');
 
-  final repoDir = Directory('c:/Users/philg/Pocketgull/pocketgull-typeface');
+  final repoDir = Directory.current;
 
   // Load high-resolution masterwork substrates
   final pebblePath = '${repoDir.path}/documentation/masterworks/pacific_northwest/pebble_pnw_biodiversity.webp';
@@ -104,8 +104,8 @@ void main() async {
     ];
 
     for (final (svgName, pngName, width, height) in specs) {
-      final wslSvgPath = '/mnt/c/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/${t.id}/$svgName';
-      final wslPngPath = '/mnt/c/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/${t.id}/$pngName';
+      final wslSvgPath = 'documentation/images/${t.id}/$svgName';
+      final wslPngPath = 'documentation/images/${t.id}/$pngName';
 
       stdout.write('    -> $pngName (${width}x$height)... ');
       final result = await Process.run('wsl', [

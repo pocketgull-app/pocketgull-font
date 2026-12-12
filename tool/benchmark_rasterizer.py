@@ -4,10 +4,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 FONTS = {
-    "PocketGull VF (16-Axis + HVAR + BASE)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGull-VF.ttf",
-    "PocketGull Fineliner (Unhinted Direct Curve)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGull-Fineliner.ttf",
-    "PocketGull Bold (Unhinted Direct Curve)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGull-Bold.ttf",
-    "PocketGull Mono (Fixed 600 UPM Telemetry)": r"c:\Users\philg\Pocketgull\pocketgull-typeface\fonts\ttf\PocketGullMono-Regular.ttf",
+    "PocketGull VF (16-Axis + HVAR + BASE)": str(Path(__file__).resolve().parents[0] / "fonts/ttf/PocketGull-VF.ttf"),
+    "PocketGull Fineliner (Unhinted Direct Curve)": str(Path(__file__).resolve().parents[0] / "fonts/ttf/PocketGull-Fineliner.ttf"),
+    "PocketGull Bold (Unhinted Direct Curve)": str(Path(__file__).resolve().parents[0] / "fonts/ttf/PocketGull-Bold.ttf"),
+    "PocketGull Mono (Fixed 600 UPM Telemetry)": str(Path(__file__).resolve().parents[0] / "fonts/ttf/PocketGullMono-Regular.ttf"),
     "Arial (Hinted Bytecode VM)": r"C:\Windows\Fonts\arial.ttf",
     "Calibri (Hinted Bytecode VM)": r"C:\Windows\Fonts\calibri.ttf",
     "Times New Roman (Hinted Bytecode VM)": r"C:\Windows\Fonts\times.ttf",

@@ -108,7 +108,7 @@ In multi-sequence alignments (MSA) with thousands of rows:
 * **Phred Quality Score Matrix**: ASCII characters $33\text{--}126$ share the exact same pitch for aligning Sanger / Illumina base-call quality.
 
 ### 2.2 CRISPR-Cas9 & Genetic Architecture (`PocketGull-Genome.ttf`)
-Compiled in [`scripts/compile_genome_font.py`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/scripts/compile_genome_font.py), PocketGull Genome includes dedicated molecular architecture symbols:
+Compiled in [`scripts/compile_genome_font.py`](../scripts/compile_genome_font.py), PocketGull Genome includes dedicated molecular architecture symbols:
 * **Double-Strand Break (DSB) Cleavage Scissors**: `U+2702` / `U+E920`
 * **PAM Motif Recognition Badge `[NGG]`**: `U+E921`
 * **sgRNA Hairpin Stem-Loop**: `U+E922`
@@ -117,7 +117,7 @@ Compiled in [`scripts/compile_genome_font.py`](file:///c:/Users/philg/Pocketgull
 * **Centromere Constriction & Telomere End-Caps**: `U+E926`, `U+E927`
 
 ### 2.3 Chemical Kinetics & Pharmacology (`PocketGull-Chem.ttf`)
-Compiled in [`scripts/compile_chem_font.py`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/scripts/compile_chem_font.py):
+Compiled in [`scripts/compile_chem_font.py`](../scripts/compile_chem_font.py):
 * **Reaction Arrows**: Forward ($\to$), reverse ($\gets$), equilibrium ($\rightleftharpoons$), resonance ($\leftrightarrow$).
 * **Transition State Marker**: $\ddagger$ (`U+2021`).
 * **Enzyme Kinetics**:

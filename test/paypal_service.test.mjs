@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   POCKETGULL_TIERS,
   generateSignedLicensePayload,
   verifySignedLicensePayload,
   generateLicenseCertificate
 } from '../api/paypal_service.mjs';
+import { handlePayPalWebhook } from '../api/paypal_webhook.mjs';
 
 test('PayPal Service: Tier definitions integrity', () => {
   assert.ok(POCKETGULL_TIERS.solo, 'Solo tier must exist');
@@ -93,4 +95,18 @@ test('PayPal Service: EULA certificate generation contains required indemnificat
   assert.match(cert, /ISMP 2026/);
   assert.match(cert, /Louise Sloan 5:1/);
   assert.match(cert, /Verification Fingerprint/);
+});
+
+test('PayPal Security Invariant: Fail-closed DOWNLOAD_HMAC_SECRET in live mode & zero static fallback secrets', async () => {
+  const res = await handlePayPalWebhook({
+    headers: {},
+    body: { id: 'WH-1', event_type: 'PAYMENT.CAPTURE.COMPLETED', resource: { id: 'ORD-1' } },
+    env: { IS_SANDBOX: 'false', DOWNLOAD_HMAC_SECRET: '' }
+  });
+  assert.equal(res.status, 500, 'Live-mode webhook must fail closed if DOWNLOAD_HMAC_SECRET is missing');
+
+  const serverSrc = fs.readFileSync('api/server.mjs', 'utf8');
+  const webhookSrc = fs.readFileSync('api/paypal_webhook.mjs', 'utf8');
+  assert.doesNotMatch(serverSrc, /change-in-prod/i, 'api/server.mjs must not hardcode a static HMAC fallback string');
+  assert.doesNotMatch(webhookSrc, /change-in-prod/i, 'api/paypal_webhook.mjs must not hardcode a static HMAC fallback string');
 });

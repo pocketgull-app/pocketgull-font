@@ -598,10 +598,11 @@ class WebFontSiteAuditor {
   /// Audits candidate Foundry Vault fonts on disk so only certified v3.1+ 0-fail
   /// faces enter horizons.philgear.dev.
   static void auditVaultCandidates({required String typefaceRoot}) {
+    final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
     final vaultDirs = [
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}foundry'),
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf'),
-      Directory(r'C:\Users\philg\Dev\pgphoto-fonts\dist'),
+      if (home.isNotEmpty) Directory('$home${Platform.pathSeparator}Dev${Platform.pathSeparator}pgphoto-fonts${Platform.pathSeparator}dist'),
     ];
 
     print('\n============================================================================');
@@ -816,12 +817,13 @@ class WebFontSiteAuditor {
   }
 
   static List<Directory> _buildMasterSearchDirs(String typefaceRoot) {
+    final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
     return [
-      Directory(r'C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts'),
+      if (home.isNotEmpty) Directory('$home${Platform.pathSeparator}Dev${Platform.pathSeparator}horizons.philgear.dev${Platform.pathSeparator}public${Platform.pathSeparator}downloads${Platform.pathSeparator}orthogonal-fonts'),
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf'),
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}foundry'),
       Directory('$typefaceRoot${Platform.pathSeparator}experiments${Platform.pathSeparator}geararts-2k26${Platform.pathSeparator}GearheadGroovy${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf'),
-      Directory(r'C:\Users\philg\Dev\pgphoto-fonts\dist'),
+      if (home.isNotEmpty) Directory('$home${Platform.pathSeparator}Dev${Platform.pathSeparator}pgphoto-fonts${Platform.pathSeparator}dist'),
     ].where((d) => d.existsSync()).toList();
   }
 

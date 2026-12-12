@@ -24,7 +24,8 @@ class UpstreamCureEngine {
     final root = Directory(projectRoot);
     final pyVenv1 = File('${root.path}${Platform.pathSeparator}sources${Platform.pathSeparator}.venv${Platform.pathSeparator}Scripts${Platform.pathSeparator}python.exe');
     final pyVenv2 = File('${root.path}${Platform.pathSeparator}.venv${Platform.pathSeparator}Scripts${Platform.pathSeparator}python.exe');
-    final anaconda = File(r'C:\Users\philg\anaconda3\python.exe');
+    final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
+    final anaconda = File('$home${Platform.pathSeparator}anaconda3${Platform.pathSeparator}python.exe');
 
     String pythonCmd = 'python';
     if (pyVenv1.existsSync()) {

@@ -301,3 +301,56 @@ test('CI Invariant: deploy-pages.yml splits build/deploy jobs and waits for arti
   assert.ok(runBlockIdx !== -1, 'Wait step must contain a run block');
   assert.ok(!waitStep.slice(runBlockIdx).includes('${{'), 'run block must not interpolate raw ${{ expressions (use env: variables)');
 });
+
+test('OpSec & Release Manifest Parity Invariant: zero hardcoded local user paths and v4.0.1 SSOT sync', () => {
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  const zenodo = JSON.parse(fs.readFileSync('.zenodo.json', 'utf8'));
+  assert.equal(zenodo.version, pkg.version, '.zenodo.json version must match package.json SSOT');
+
+  const pyInit = fs.readFileSync(path.join('distribution', 'python', 'pocketgull_math', '__init__.py'), 'utf8');
+  assert.match(pyInit, new RegExp(`__version__\\s*=\\s*"${pkg.version.replace(/\./g, '\\.')}"`), 'Python package __version__ must match package.json SSOT');
+
+  const sty = fs.readFileSync(path.join('distribution', 'latex', 'pocketgull-math.sty'), 'utf8');
+  assert.ok(sty.includes(`v${pkg.version}`), 'LaTeX pocketgull-math.sty must match package.json SSOT');
+
+  // Commercial Foundry IP Guard: Sell finished fonts only — never expose commercial font-builder scripts in public tree
+  const bannedPublicBuilders = [
+    path.join('tool', 'compile_gearhead.dart'),
+    path.join('tool', 'generate_gearhead_specimens.dart'),
+    path.join('tool', 'foundry', 'groovy_sdf_engine.dart'),
+    path.join('tool', 'foundry', 'gearhead_ufo_builder.dart'),
+    path.join('scripts', 'package_gearhead_groovy_2_pro.py'),
+    path.join('scripts', 'build_astrolabe_vf.py'),
+    path.join('scripts', 'build_kumiko_font.py'),
+    path.join('scripts', 'build_kumiko_vf.py'),
+    path.join('scripts', 'build_secession_font.py'),
+    path.join('scripts', 'build_secession_vf.py'),
+    path.join('scripts', 'build_upcycled_botanica_kintsugi.py')
+  ];
+  for (const relBuilder of bannedPublicBuilders) {
+    assert.equal(
+      fs.existsSync(relBuilder),
+      false,
+      `${relBuilder} must reside in gitignored private/commercial-foundry-builders/, never in the public repository`
+    );
+  }
+
+  const pathLeakPattern = /(?:[cC]:[\\/]Users[\\/]philg|\/mnt\/c\/Users\/philg|\/Users\/philgear)/;
+  for (const dir of ['scripts', 'tool', 'documentation', 'standards', 'api']) {
+    if (!fs.existsSync(dir)) continue;
+    const stack = [dir];
+    while (stack.length > 0) {
+      const cur = stack.pop();
+      for (const entry of fs.readdirSync(cur, { withFileTypes: true })) {
+        const full = path.join(cur, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === 'directml' || entry.name === '__pycache__' || entry.name === '.venv') continue;
+          stack.push(full);
+        } else if (/\.(py|mjs|js|dart|md|ps1)$/i.test(entry.name)) {
+          const content = fs.readFileSync(full, 'utf8');
+          assert.doesNotMatch(content, pathLeakPattern, `${full} must not contain hardcoded local workstation paths`);
+        }
+      }
+    }
+  }
+});

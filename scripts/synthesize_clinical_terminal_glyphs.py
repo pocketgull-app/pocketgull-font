@@ -30,7 +30,7 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.woff2 import compress
 
-ROOT_DIR = Path(r"C:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT_DIR = Path(__file__).resolve().parents[0]
 TTF_DIR = ROOT_DIR / "fonts" / "ttf"
 WOFF2_DIR = ROOT_DIR / "fonts" / "woff2"
 

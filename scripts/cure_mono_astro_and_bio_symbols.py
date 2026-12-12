@@ -15,6 +15,7 @@ Strictly preserves:
 2. 2-byte word alignment on loca/glyf (Quality Pillar 2).
 3. Bit-7 flag clearing on all points (Quality Pillar 3).
 """
+from pathlib import Path
 
 import os
 import sys
@@ -28,7 +29,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 TTF_DIR = os.path.join(ROOT_DIR, "fonts", "ttf")
 WOFF2_DIR = os.path.join(ROOT_DIR, "fonts", "woff2")
-PUBLIC_FONTS = r"c:\Users\philg\Pocketgull\pocketgull\public\fonts"
+PUBLIC_FONTS = str(Path(__file__).resolve().parents[0].parent / "pocketgull" / "public/fonts")
 
 ADVANCE = 600
 AXIS_HEIGHT = 260

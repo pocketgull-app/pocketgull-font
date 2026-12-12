@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import path from 'node:path';
 
-const ARTIFACT_DIR = 'C:/Users/philg/.gemini/antigravity/brain/b0fbcb78-bfcd-49ed-b814-64138625d977';
+const ARTIFACT_DIR = process.env.ARTIFACT_DIR || './scratch';
 
 async function runPixel9Audit() {
   console.log('🚀 Starting Google Pixel 9 Mobile E2E Audit...');

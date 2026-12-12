@@ -470,7 +470,8 @@ void runEmbed() {
 
   SpecimenEmbedder.embedFonts(typefaceDir: typefaceRoot, htmlFile: htmlFile);
 
-  final dlFile = File(r'C:\Users\philg\Downloads\PocketGull — The Clinical font superfamily & Interactive Specimen.html1.html');
+  final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
+  final dlFile = File('$home${Platform.pathSeparator}Downloads${Platform.pathSeparator}PocketGull — The Clinical font superfamily & Interactive Specimen.html1.html');
   if (dlFile.existsSync()) {
     SpecimenEmbedder.embedFonts(typefaceDir: typefaceRoot, htmlFile: dlFile);
     print('  [SUCCESS] Also embedded fonts into ${dlFile.path}');
@@ -689,7 +690,8 @@ void runInspect(String? fontPath, String? chars) {
 
   // Export visual proof SVG
   final svg = GlyphInspector.generateSvgSheet(fontFile, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789');
-  final outSvg = File(r'C:\Users\philg\.gemini\antigravity-ide\brain\555824f7-b8ba-4d8f-81d9-71abc72967cc\scratch\dart_full_alphabet_proof.svg');
+  final scratchDir = Directory('${findProjectRoot()}${Platform.pathSeparator}scratch')..createSync(recursive: true);
+  final outSvg = File('${scratchDir.path}${Platform.pathSeparator}dart_full_alphabet_proof.svg');
   outSvg.writeAsStringSync(svg);
   print('\n[PROOF] Exported pure Dart alphabet proof to: ${outSvg.path}\n');
 }
@@ -714,7 +716,8 @@ void runRepair() {
 }
 
 String resolvePythonCmd(String root) {
-  final conda = File(r'C:\Users\philg\anaconda3\python.exe');
+  final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
+  final conda = File('$home${Platform.pathSeparator}anaconda3${Platform.pathSeparator}python.exe');
   if (conda.existsSync()) return conda.path;
   final pyVenv = File('${root}${Platform.pathSeparator}.venv${Platform.pathSeparator}Scripts${Platform.pathSeparator}python.exe');
   if (pyVenv.existsSync()) return pyVenv.path;
@@ -976,15 +979,17 @@ Future<void> main(List<String> args) async {
       break;
     case 'site':
     case 'horizons':
+      final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
+      final horizonsRoot = '$home${Platform.pathSeparator}Dev${Platform.pathSeparator}horizons.philgear.dev';
       final url = args.length > 1 ? args[1] : 'http://127.0.0.1:4324/';
       final jsonOut = args.length > 2
           ? args[2]
-          : r'C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\dart_font_quality_report.json';
+          : '$horizonsRoot${Platform.pathSeparator}public${Platform.pathSeparator}downloads${Platform.pathSeparator}dart_font_quality_report.json';
       final ok = await WebFontSiteAuditor.auditSite(
         baseUrl: url,
         typefaceRoot: findProjectRoot(),
         extraPages: const ['/', '/almanac.html'],
-        localPublicFontsDir: r'C:\Users\philg\Dev\horizons.philgear.dev\public\fonts',
+        localPublicFontsDir: '$horizonsRoot${Platform.pathSeparator}public${Platform.pathSeparator}fonts',
         jsonOutPath: jsonOut,
       );
       if (!ok) exitCode = 1;
@@ -995,7 +1000,8 @@ Future<void> main(List<String> args) async {
     case 'sixtype':
     case '6type':
       final tfRoot = findProjectRoot();
-      final gearArtsDir = r'C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts';
+      final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
+      final gearArtsDir = '$home${Platform.pathSeparator}Dev${Platform.pathSeparator}horizons.philgear.dev${Platform.pathSeparator}public${Platform.pathSeparator}downloads${Platform.pathSeparator}orthogonal-fonts';
       final sixCanonical = <(String, File, bool)>[
         ('1. Serif (Garalde)', File('$gearArtsDir${Platform.pathSeparator}GearArts-Garalde-VF.ttf'), true),
         ('2. Slab Serif', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGull-Slab-Bold.ttf'), false),

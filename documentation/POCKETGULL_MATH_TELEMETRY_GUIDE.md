@@ -322,8 +322,8 @@ For rich markdown reports, Astro static sites, and web applications, PocketGull 
 
 ### 4.1 Master Telemetry Plate Reference
 The verified master plate is available in the repository at:
-* **Interactive SVG**: [`documentation/images/pocketgull_math_telemetry_plate.svg`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/pocketgull_math_telemetry_plate.svg)
-* **HTML Standalone Viewer**: [`documentation/images/pocketgull_math_telemetry_plate.html`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/pocketgull_math_telemetry_plate.html)
+* **Interactive SVG**: [`documentation/images/pocketgull_math_telemetry_plate.svg`](images/pocketgull_math_telemetry_plate.svg)
+* **HTML Standalone Viewer**: [`documentation/images/pocketgull_math_telemetry_plate.html`](images/pocketgull_math_telemetry_plate.html)
 
 ### 4.2 Telemetry Plate Architecture
 The plate proves four concurrent domains rendered in dark obsidian (`#09090b` / `#121217`):
@@ -348,7 +348,7 @@ The plate proves four concurrent domains rendered in dark obsidian (`#09090b` / 
 
 ## 5. Mathematical OpenType Table Parameters
 
-Compiled via [`scripts/compile_math_font.py`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/scripts/compile_math_font.py), PocketGull Math strictly adheres to the ISO/IEC 14496-22 specification:
+Compiled via [`scripts/compile_math_font.py`](../scripts/compile_math_font.py), PocketGull Math strictly adheres to the ISO/IEC 14496-22 specification:
 
 ```python
 AXIS_HEIGHT = 260       # Half of Latin x-height (520 UPM)

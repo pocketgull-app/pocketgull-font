@@ -50,14 +50,14 @@ from fontTools.varLib.builder import buildVarStore
 from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(r"C:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT = Path(__file__).resolve().parents[0]
 SRC_REG = ROOT / "fonts" / "ttf" / "PocketGull-Regular.ttf"
 OUT_TTF = ROOT / "fonts" / "ttf" / "PocketGull-Icons.ttf"
 OUT_WOFF2 = ROOT / "fonts" / "woff2" / "PocketGull-Icons.woff2"
-HORIZONS_WOFF2 = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\fonts\PocketGull-Icons.woff2")
-BRANDDESK_WOFF2 = Path(r"c:\Users\philg\branddesk\branddesk\public\fonts\PocketGull-Icons.woff2")
-PROOF_PNG = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts\pocketgull_icons_60_proof.png")
-VF_PROOF_PNG = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts\pocketgull_icons_vf_colr_proof.png")
+HORIZONS_WOFF2 = Path.home() / "Dev/horizons.philgear.dev/public/fonts/PocketGull-Icons.woff2"
+BRANDDESK_WOFF2 = Path.home() / "branddesk/branddesk/public/fonts/PocketGull-Icons.woff2"
+PROOF_PNG = Path.home() / "Dev/horizons.philgear.dev/public/downloads/orthogonal-fonts/pocketgull_icons_60_proof.png"
+VF_PROOF_PNG = Path.home() / "Dev/horizons.philgear.dev/public/downloads/orthogonal-fonts/pocketgull_icons_vf_colr_proof.png"
 
 GF_LATIN_CORE = (
     list(range(32, 127))

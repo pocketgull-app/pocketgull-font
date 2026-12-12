@@ -18,7 +18,7 @@ from fontTools.ttLib.tables.ttProgram import Program
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
-ROOT_DIR = Path(r"c:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT_DIR = Path(__file__).resolve().parents[0]
 TTF_DIR = ROOT_DIR / "fonts" / "ttf"
 
 def cure_mono_family(mono_name, prop_name):

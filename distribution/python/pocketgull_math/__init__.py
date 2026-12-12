@@ -14,7 +14,7 @@ except ImportError:
     plt = None
     fm = None
 
-__version__ = "4.0.0"
+__version__ = "4.0.1"
 
 _PACKAGE_DIR = os.path.dirname(os.path.abspath(__file__))
 _REPO_FONTS_DIR = os.path.abspath(os.path.join(_PACKAGE_DIR, "..", "..", "..", "fonts", "ttf"))

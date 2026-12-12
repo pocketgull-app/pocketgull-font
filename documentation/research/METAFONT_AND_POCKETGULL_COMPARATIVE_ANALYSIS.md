@@ -226,7 +226,7 @@ TeX combined these via complex internal math codes (`\mathcode`, `\delcode`). De
 ### PocketGull Math and the OpenType MATH Table
 In 2007, Microsoft and the TeX Users Group established the ISO/IEC 14496-22 `MATH` table standard, allowing a single Unicode font to specify all mathematical metrics natively.
 
-PocketGull Math (`PocketGull-Math.ttf`), packaged for CTAN in [`distribution/latex/pocketgull-math.sty`](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/distribution/latex/pocketgull-math.sty), implements this table natively for **LuaLaTeX** and **XeLaTeX** via `unicode-math`:
+PocketGull Math (`PocketGull-Math.ttf`), packaged for CTAN in [`distribution/latex/pocketgull-math.sty`](../../distribution/latex/pocketgull-math.sty), implements this table natively for **LuaLaTeX** and **XeLaTeX** via `unicode-math`:
 
 ```latex
 \documentclass{article}

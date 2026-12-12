@@ -9,7 +9,7 @@ Google Pixel devices feature high-refresh OLED / LTPO displays. OLED subpixels e
 ---
 
 ## 2. Option A: Web App / Reading Experience (Zero Root Required)
-Import [pixel_oled_battery_saver.css](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/distribution/android/pixel_oled_battery_saver.css) into any PWA, local reader, or browser:
+Import [pixel_oled_battery_saver.css](pixel_oled_battery_saver.css) into any PWA, local reader, or browser:
 
 ```html
 <link rel="stylesheet" href="fonts.css">

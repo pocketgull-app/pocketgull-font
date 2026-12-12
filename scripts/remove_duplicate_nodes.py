@@ -11,7 +11,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
 from fontTools.ttLib.tables.ttProgram import Program
 
-ROOT_DIR = Path(r"c:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT_DIR = Path(__file__).resolve().parents[0]
 TTF_DIR = ROOT_DIR / "fonts" / "ttf"
 
 def sanitize_font_nodes(font_path):

@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
-ROOT_DIR = Path(r"c:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT_DIR = Path(__file__).resolve().parents[0]
 TTF_DIR = ROOT_DIR / "fonts" / "ttf"
 
 def audit_mono(mono_name, prop_name):

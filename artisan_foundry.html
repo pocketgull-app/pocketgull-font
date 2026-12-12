@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PocketGull Artisan Foundry Studio: Interactive specimens &amp; licensing for 5 craft editions — Botanica v3, Kinpaku 24k Gold COLR, Secession VF, Kumiko Shoji VF, and Astrolabe 3-Color Orrery VF (12–19 KB WOFF2).">
-  <meta name="keywords" content="PocketGull Botanica, PocketGull Kinpaku, PocketGull Kumiko, PocketGull Astrolabe, PocketGull Secession, Variable COLR font, Japanese Shoji font, 24k Gold COLR font, Kintsugi eco-ink font, commercial font license, Phil Gear">
+  <meta name="description" content="PocketGull &amp; GearArts Artisan Foundry Studio: Interactive specimens &amp; licensing for 6 craft editions — GearHead Groovy 2 (5-Axis 3D Gear &amp; Paint-Bucket COLR VF), Botanica v3, Kinpaku 24k Gold COLR, Secession VF, Kumiko Shoji VF, and Astrolabe 3-Color Orrery VF.">
+  <meta name="keywords" content="GearHead Groovy 2, GearArts font, 5-axis variable color font, PocketGull Botanica, PocketGull Kinpaku, PocketGull Kumiko, PocketGull Astrolabe, PocketGull Secession, Variable COLR font, commercial font license, Phil Gear">
   <meta name="author" content="Phil Gear">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://font.pocketgull.app/artisan_foundry.html">
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="PocketGull Typefoundry">
-  <meta property="og:title" content="PocketGull™ Artisan Foundry · 5-Edition Kinetic COLR Suite (Kumiko, Astrolabe, Secession, Kinpaku &amp; Botanica)">
-  <meta property="og:description" content="Type live in 5 Artisan OpenType editions — including 12–19 KB Variable COLR/CPAL Kumiko Shoji &amp; 3-Color Astrolabe Orrery fonts. License any pack ($29) or the Complete 5-Edition Suite ($49).">
+  <meta property="og:title" content="PocketGull™ &amp; GearArts · 6-Edition Kinetic COLR Suite (GearHead Groovy 2, Kumiko, Astrolabe, Secession, Kinpaku &amp; Botanica)">
+  <meta property="og:description" content="Type live in 6 Artisan OpenType editions — including GearHead Groovy 2 (5-Axis 3D Turned-Gear &amp; Paint-Bucket COLR VF), Kumiko Shoji &amp; 3-Color Astrolabe Orrery fonts. License any pack ($29) or the Complete Suite ($49).">
   <meta property="og:url" content="https://font.pocketgull.app/artisan_foundry.html">
   <meta property="og:image" content="https://font.pocketgull.app/documentation/images/social_github_preview.png">
   <meta property="og:image:alt" content="PocketGull Artisan Foundry — 5-Edition Kinetic COLR &amp; Herbarium Suite">
@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="PocketGull™ Artisan Foundry · 5-Edition Kinetic COLR Suite">
   <meta name="twitter:description" content="Interactive specimens &amp; perpetual Stripe licensing ($29–$199) for Botanica v3, Kinpaku 24k Gold, Secession VF, Kumiko Shoji VF &amp; Astrolabe 3-Color Orrery VF.">
   <meta name="twitter:image" content="https://font.pocketgull.app/documentation/images/social_github_preview.png">
-  <title>PocketGull™ Artisan Foundry · 5-Edition Kinetic COLR Suite</title>
+  <title>PocketGull™ &amp; GearArts · 6-Edition Kinetic COLR Foundry Storefront</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="fonts.css?v=4.0.1">
   <script type="application/ld+json">
@@ -56,9 +56,18 @@
       "lowPrice": "29.00",
       "highPrice": "199.00",
       "priceCurrency": "USD",
-      "offerCount": "6",
+      "offerCount": "7",
       "availability": "https://schema.org/InStock",
       "offers": [
+        {
+          "@type": "Offer",
+          "name": "GearHead Groovy 2 (GearArts 5-Axis 3D Gear & Paint-Bucket COLR VF Pro Pack)",
+          "sku": "GA-GEARHEAD2-29",
+          "price": "29.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.stripe.com/eVqfZg3YecVZgd94iy1oI0f"
+        },
         {
           "@type": "Offer",
           "name": "Botanica v3 Pro Pack",
@@ -409,6 +418,48 @@
       background: #f59e0b;
       border-color: #f59e0b;
       color: #0b1426;
+    }
+    @font-face {
+      font-family: 'GearHead Groovy Overpaint';
+      src: url('fonts/foundry/GearHeadGroovy-Overpaint-VF.woff2?v=2.0.0') format('woff2');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-palette-values --gearhead-heraldic-night {
+      font-family: 'GearHead Groovy Overpaint';
+      base-palette: 32;
+    }
+    @font-palette-values --gearhead-crimson {
+      font-family: 'GearHead Groovy Overpaint';
+      base-palette: 0;
+    }
+    @font-palette-values --gearhead-loch-azure {
+      font-family: 'GearHead Groovy Overpaint';
+      base-palette: 8;
+    }
+    @font-palette-values --gearhead-crest-gold {
+      font-family: 'GearHead Groovy Overpaint';
+      base-palette: 16;
+    }
+    .specimen-gearhead {
+      background: #090d14;
+      color: #f8fafc;
+      border: 2px solid #e5b83b;
+      grid-column: 1 / -1;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .gearhead-stage {
+      font-family: 'GearHead Groovy Overpaint', 'PocketGull', sans-serif;
+      font-palette: --gearhead-heraldic-night;
+      font-feature-settings: "calt" 1, "kern" 1;
+      font-kerning: normal;
+      font-variation-settings: "GEAR" 95, "DPTH" 85, "FILL" 62, "SPIN" 0, "TORQ" 6;
+      font-size: clamp(2.4rem, 5.2vw, 4.35rem);
+      line-height: 1.24;
+      padding: 0.75rem 0;
+      outline: none;
+      border-bottom: 1px dashed rgba(229, 184, 59, 0.45);
     }
     .composer-card {
       background: #0f172a;
@@ -914,16 +965,16 @@
 
   <main>
     <section id="paidDeliveryBanner" class="paid-banner" role="region" aria-live="polite" aria-label="Commercial Pro Pack Download Ready">
-      <div style="font-family:var(--mono-stack); font-size:0.76rem; font-weight:700; color:var(--gold-bright); text-transform:uppercase; letter-spacing:0.06em;">
+      <div id="paidEyebrow" style="font-family:var(--mono-stack); font-size:0.76rem; font-weight:700; color:var(--gold-bright); text-transform:uppercase; letter-spacing:0.06em;">
         ✓ Stripe Payment Confirmed &bull; PocketGull LLC Commercial Studio License
       </div>
       <h2 id="paidTitle" style="font-size:1.45rem; font-weight:800; margin-top:0.35rem;">Thank you! Your Artisan Pro Pack is ready.</h2>
       <p id="paidMeta" style="font-size:0.9rem; color:var(--muted); margin-top:0.35rem;">
-        Includes perpetual Commercial Studio EULA &amp; Wrigley Sustainability Eco-Ink Attestation. Save your archive below:
+        Includes perpetual Commercial Studio EULA &amp; Collector's Studio Folio. Save your archive below:
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
         <a id="paidDownloadLink" class="paid-dl-btn" href="fonts/foundry/PocketGull-Artisan-Pro-Pack-v4.0.0.zip" download>⬇ Download Pro Pack (.ZIP)</a>
-        <a href="fonts/foundry/COMMERCIAL_FOUNDRY_LICENSE.txt" target="_blank" style="font-size:0.84rem; color:#fde68a; margin-top:0.9rem;">View Commercial EULA (.TXT) &nearr;</a>
+        <a id="paidLicenseLink" href="fonts/foundry/COMMERCIAL_FOUNDRY_LICENSE.txt" target="_blank" style="font-size:0.84rem; color:#fde68a; margin-top:0.9rem;">View Commercial EULA (.TXT) &nearr;</a>
       </div>
     </section>
 
@@ -931,7 +982,7 @@
       <h1>Artisan Craft That Sustains<br>Open-Source Clinical Typography</h1>
       <p class="lead">
         All 39 clinical, Braille, mathematical, and sovereign Indigenous fonts remain <strong>100% free forever</strong> under SIL OFL 1.1.
-        Try our 5 artisan editions—<strong>Botanica™ v3</strong>, <strong>Kinpaku™ 24k Gold</strong>, <strong>Secession™ VF</strong>, <strong>Kumiko™ Shoji VF</strong>, and <strong>Astrolabe™ 3-Color Orrery VF</strong>—live below, or license the complete suite via Stripe to fund the open-source foundry.
+        Try our 6 artisan editions—including the new <strong>GearHead Groovy™ 2</strong> (GearArts 5-Axis 3D Turned-Gear &amp; Paint-Bucket COLR VF), <strong>Botanica™ v3</strong>, <strong>Kinpaku™ 24k Gold</strong>, <strong>Secession™ VF</strong>, <strong>Kumiko™ Shoji VF</strong>, and <strong>Astrolabe™ Orrery VF</strong>—live below.
       </p>
       <div class="mission-banner">
         <span>🪵 Kumiko Shoji &amp; Astrolabe 3-Color Kinetic VFs (12–19 KB)</span>
@@ -1120,10 +1171,47 @@
         </div>
       </article>
 
+      <!-- GearHead Groovy 2 (GearArts LLC 5-Axis 3D Turned-Gear & Paint-Bucket COLR VF) -->
+      <article id="gearhead-groovy-2" class="specimen-card specimen-gearhead">
+        <div>
+          <div class="eyebrow gearhead-eyebrow" style="color:#fbbf24;">6. GearHead Groovy™ 2 (GearArts Edition) &bull; 5-Axis 3D Turned-Gear &amp; Rising Paint-Bucket COLR/CPAL VF</div>
+          <div id="gearheadTester" class="gearhead-stage" contenteditable="true" role="textbox" aria-multiline="false" spellcheck="false" aria-label="Type live in GearHead Groovy 2">PHIL GEAR 2026</div>
+          <div class="vf-controls" id="gearheadControls">
+            <label class="vf-slider-label">GEAR <input type="range" min="0" max="100" value="95" data-gh-axis="GEAR" aria-label="AGMA Spur Gear Teeth"><span data-gh-val="GEAR">95</span></label>
+            <label class="vf-slider-label">DPTH <input type="range" min="0" max="100" value="85" data-gh-axis="DPTH" aria-label="3D Extruded Metal Depth"><span data-gh-val="DPTH">85</span></label>
+            <label class="vf-slider-label">FILL <input type="range" min="0" max="100" value="62" data-gh-axis="FILL" aria-label="Rising Paint-Bucket Liquid Fill"><span data-gh-val="FILL">62%</span></label>
+            <label class="vf-slider-label">SPIN <input type="range" min="0" max="100" value="0" data-gh-axis="SPIN" aria-label="Quadrature Gear-Train Spin"><span data-gh-val="SPIN">0°</span></label>
+            <label class="vf-slider-label">TORQ <input type="range" min="-15" max="15" value="6" data-gh-axis="TORQ" aria-label="Wind and Launch Torque Lean"><span data-gh-val="TORQ">+6°</span></label>
+            <button type="button" id="gearheadAnimBtn" class="vf-breath-btn" aria-pressed="false">▶ Rain &amp; Gear Train (0.1 Hz)</button>
+          </div>
+          <p class="gearhead-desc" style="font-size:0.86rem; color:#cbd5e1; margin-top:0.55rem;">
+            <strong>GearArts LLC Release (v2.0.0):</strong> Every letter is a 3D machined gear that meshes with its neighbors (<code>calt</code> + <code>kern</code>). Drag <strong>FILL</strong> to pour liquid enamel from floor to brim, and tilt <strong>TORQ</strong> into the wind while the internal waterline stays level!
+          </p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
+          <div>
+            <div class="gearhead-pal-title" style="font-family:var(--mono-stack); font-size:0.72rem; font-weight:700; color:#fde68a; margin-bottom:0.45rem;">
+              SWITCH BUILT-IN 5-COLOR GEARARTS CPAL PALETTE (36 INCLUDED):
+            </div>
+            <div class="palette-bar">
+              <button type="button" class="pal-btn gh-pal-btn active" aria-pressed="true" data-palette="--gearhead-heraldic-night" data-bg="#090d14">32: Heraldic Night &amp; Crest Gold</button>
+              <button type="button" class="pal-btn gh-pal-btn" aria-pressed="false" data-palette="--gearhead-crimson" data-bg="#141110">0: Peat Steel &amp; Ross Crimson</button>
+              <button type="button" class="pal-btn gh-pal-btn" aria-pressed="false" data-palette="--gearhead-loch-azure" data-bg="#0c1524">8: Vellum Steel &amp; Loch Azure</button>
+              <button type="button" class="pal-btn gh-pal-btn" aria-pressed="false" data-palette="--gearhead-crest-gold" data-bg="#17130c">16: Bog Oak &amp; Lion Crest Gold</button>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+            <a href="fonts/foundry/GEARARTS_COMMERCIAL_FOUNDRY_LICENSE.txt" target="_blank" class="dl-pill">📜 GearArts EULA (.TXT)</a>
+            <a id="gearheadHeroBuyBtn" href="https://buy.stripe.com/eVqfZg3YecVZgd94iy1oI0f" class="paid-dl-btn" style="margin-top:0; padding:0.62rem 1.05rem; font-size:0.86rem;">⚙ Buy GearHead Groovy 2 ($29) &rarr;</a>
+          </div>
+        </div>
+      </article>
+
       <!-- Interactive Sentence & Haiku Composer -->
       <article class="specimen-card composer-card" aria-label="Interactive Kinetic Poetry and Sentence Composer">
         <div>
-          <div class="eyebrow" style="color:#7dd3fc;">6. Interactive Poetry &amp; Haiku Composer &bull; Write 1&ndash;3 Lines &amp; Hear Your Meter</div>
+          <div class="eyebrow" style="color:#7dd3fc;">7. Interactive Poetry &amp; Haiku Composer &bull; Write 1&ndash;3 Lines &amp; Hear Your Meter</div>
           <div class="composer-row">
             <textarea id="composerInput" class="composer-input" rows="3" maxlength="120" aria-label="Type a poem, haiku, or sentence to typeset in PocketGull Kinetic fonts" placeholder="Write a 3-line haiku or sentence...">Warm cedar lantern
 Hush, listen to the quiet
@@ -1240,6 +1328,7 @@ Where does starlight rest?</textarea>
           </div>
           <div>
             <div class="mini-buy-grid">
+              <a id="gearheadPackBuyBtn" class="btn-stripe-sm" style="grid-column: 1 / -1; background: var(--gold-bright); color: #111827;" href="https://buy.stripe.com/eVqfZg3YecVZgd94iy1oI0f">⚙ GearHead Groovy 2 (GearArts 5-Axis Pack) &rarr;</a>
               <a class="btn-stripe-sm" href="https://buy.stripe.com/14A14o1eqfIhcjp1zR33W00">Botanica &rarr;</a>
               <a class="btn-stripe-sm" href="https://buy.stripe.com/3cI00k5uG7bLbflemD33W01">Kinpaku &rarr;</a>
               <a class="btn-stripe-sm" href="https://buy.stripe.com/28E14p1neflA9fz50ybV608">Secession &rarr;</a>
@@ -1296,6 +1385,6 @@ Where does starlight rest?</textarea>
     <a href="https://pocketgull.com/foundry">pocketgull.com/foundry</a>
   </footer>
 
-  <script src="js/artisan_foundry.js?v=4.0.5"></script>
+  <script src="js/artisan_foundry.js?v=4.0.6"></script>
 </body>
 </html>

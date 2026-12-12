@@ -570,7 +570,7 @@ While purpose-built bedside carousels and raku dishes provide stationary sanctua
 10. **Schmidt, R.** (2002). *Refreshable braille display system*. U.S. Patent No. 6,354,839 B1 (Expired). Washington, DC: U.S. Patent and Trademark Office.
 11. **Yairi, M., Saal, N., & Ciesla, C. (Tactus Technology)** (2013). *Dynamic tactile interface*. U.S. Patent No. 8,547,339 B2. Washington, DC: U.S. Patent and Trademark Office.
 12. **Johnson, K. O., & Phillips, J. R.** (1988). *A rotating drum stimulator for scanning embossed patterns and textures across the skin*. Journal of Neuroscience Methods, 22(3), 221–231.
-13. **PocketGull LLC** (2026). *USPTO Patent Prior Art Search & Patentability Assessment Report (Docket POCK-PAT-2026-001)*. See [USPTO_PRIOR_ART_AND_PATENTABILITY_REPORT.md](file:///c:/Users/philg/Pocketgull/pocketgull-typeface/standards/USPTO_PRIOR_ART_AND_PATENTABILITY_REPORT.md).
+13. **PocketGull LLC** (2026). *USPTO Patent Prior Art Search & Patentability Assessment Report (Docket POCK-PAT-2026-001)*. See [USPTO_PRIOR_ART_AND_PATENTABILITY_REPORT.md](USPTO_PRIOR_ART_AND_PATENTABILITY_REPORT.md).
 
 ---
 

@@ -5,6 +5,7 @@ PocketGull Typefoundry: Master OpenType Math Font Compiler
 Compiles 'PocketGull-Math.ttf' and 'PocketGull-Math.woff2'
 World's First Humanist Clinical Sans-Serif OpenType Math Font
 """
+from pathlib import Path
 
 import os
 import sys
@@ -1093,7 +1094,7 @@ def build_math_font():
     shutil.copyfile(OUT_TTF, ROOT_TTF)
 
     # Sync to public web directory if present
-    public_fonts = r"c:\Users\philg\Pocketgull\pocketgull\public\fonts"
+    public_fonts = str(Path(__file__).resolve().parents[0].parent / "pocketgull" / "public/fonts")
     if os.path.isdir(public_fonts):
         shutil.copyfile(OUT_TTF, os.path.join(public_fonts, "PocketGull-Math.ttf"))
 

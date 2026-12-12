@@ -4,12 +4,15 @@
  * signatures, issues signed 48-hour download links, and logs commercial fulfillment.
  */
 
+import crypto from 'node:crypto';
 import {
   verifyWebhookSignature,
   generateSignedLicensePayload,
   generateLicenseCertificate,
   POCKETGULL_TIERS
 } from './paypal_service.mjs';
+
+const EPHEMERAL_WEBHOOK_DEV_SECRET = crypto.randomBytes(32).toString('hex');
 
 /**
  * Main Webhook Dispatcher
@@ -24,11 +27,18 @@ export async function handlePayPalWebhook({ headers, body, env }) {
     PAYPAL_CLIENT_ID,
     PAYPAL_CLIENT_SECRET,
     PAYPAL_WEBHOOK_ID,
-    DOWNLOAD_HMAC_SECRET = 'pocketgull-default-hmac-salt-dev-change-in-prod',
+    DOWNLOAD_HMAC_SECRET,
     IS_SANDBOX = 'true'
   } = env;
 
   const isSandbox = String(IS_SANDBOX).toLowerCase() === 'true';
+  if (!isSandbox && !DOWNLOAD_HMAC_SECRET) {
+    return {
+      status: 500,
+      body: { error: 'Server misconfiguration: DOWNLOAD_HMAC_SECRET is required in live mode.' }
+    };
+  }
+  const activeHmacSecret = DOWNLOAD_HMAC_SECRET || EPHEMERAL_WEBHOOK_DEV_SECRET;
 
   // 1. Parse body if passed as string
   const rawBody = typeof body === 'string' ? body : JSON.stringify(body);
@@ -98,7 +108,7 @@ export async function handlePayPalWebhook({ headers, body, env }) {
       tierKey: tier.id,
       licenseeName,
       customerEmail,
-      secret: DOWNLOAD_HMAC_SECRET,
+      secret: activeHmacSecret,
       expiresInMs: 48 * 60 * 60 * 1000 // 48 hours
     });
 

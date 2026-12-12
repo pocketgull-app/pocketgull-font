@@ -19,7 +19,7 @@ import 'dart:io';
 void main() async {
   stdout.writeln('=== POCKETGULL INUKTITUT SPECIMEN & VEXILLOLOGY GENERATOR ===');
 
-  final repoDir = Directory('c:/Users/philg/Pocketgull/pocketgull-typeface');
+  final repoDir = Directory.current;
   final targetDir = Directory('${repoDir.path}/documentation/images/inuktitut');
   if (!targetDir.existsSync()) {
     targetDir.createSync(recursive: true);
@@ -115,8 +115,8 @@ void main() async {
   ];
 
   for (final (svgName, pngName, width, height) in specs) {
-    final wslSvgPath = '/mnt/c/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/inuktitut/$svgName';
-    final wslPngPath = '/mnt/c/Users/philg/Pocketgull/pocketgull-typeface/documentation/images/inuktitut/$pngName';
+    final wslSvgPath = 'documentation/images/inuktitut/$svgName';
+    final wslPngPath = 'documentation/images/inuktitut/$pngName';
 
     stdout.write('Rendering $pngName (${width}x$height, 300 DPI)... ');
     final result = await Process.run('wsl', [

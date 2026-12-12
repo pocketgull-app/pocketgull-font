@@ -25,7 +25,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 ROOT_DIR = Path(__file__).resolve().parent.parent
 TTF_DIR = ROOT_DIR / "fonts" / "ttf"
 POSTERS_DIR = ROOT_DIR / "documentation" / "posters"
-ARTIFACT_DIR = Path("/mnt/c/Users/philg/.gemini/antigravity/brain/d9f81d45-ac62-4064-80f3-e88e63f45edc")
+ARTIFACT_DIR = Path(__file__).resolve().parents[0] / "scratch"
 
 # Font paths
 F_REG = str(TTF_DIR / "PocketGull-Regular.ttf")

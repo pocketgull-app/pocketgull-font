@@ -12,6 +12,7 @@ Anatomical Invariants:
 - True thenar eminence & first interdigital web space.
 - 100% self-contained diagnostic comparisons and layered telemetry.
 """
+from pathlib import Path
 
 import os
 import json
@@ -943,7 +944,7 @@ def get_sloan_acuity_comparison():
 # MAIN EXPORT ENGINE
 # ==========================================
 def main():
-    root_dir = r'C:\Users\philg\Pocketgull\pocketgull-typeface'
+    root_dir = str(Path(__file__).resolve().parents[0])
     js_dir = os.path.join(root_dir, 'js')
     assets_dir = os.path.join(root_dir, 'assets', 'hand_types')
     os.makedirs(js_dir, exist_ok=True)

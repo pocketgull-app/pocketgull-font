@@ -55,12 +55,12 @@ from fontTools.ttLib.tables import otTables as ot
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(r"C:\Users\philg\Pocketgull\pocketgull-typeface")
+ROOT = Path(__file__).resolve().parents[0]
 SRC_REG = ROOT / "fonts" / "ttf" / "PocketGull-Regular.ttf"
 OUT_TTF = ROOT / "fonts" / "ttf" / "PocketGull-Design.ttf"
 OUT_WOFF2 = ROOT / "fonts" / "woff2" / "PocketGull-Design.woff2"
-HORIZONS_WOFF2 = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\fonts\PocketGull-Design.woff2")
-PROOF_PNG = Path(r"C:\Users\philg\Dev\horizons.philgear.dev\public\downloads\orthogonal-fonts\pocketgull_design_calibration_proof.png")
+HORIZONS_WOFF2 = Path.home() / "Dev/horizons.philgear.dev/public/fonts/PocketGull-Design.woff2"
+PROOF_PNG = Path.home() / "Dev/horizons.philgear.dev/public/downloads/orthogonal-fonts/pocketgull_design_calibration_proof.png"
 
 # GF Latin Core essentials + Latin-1 + punctuation + 256 Braille
 GF_LATIN_CORE = (

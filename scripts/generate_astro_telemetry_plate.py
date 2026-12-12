@@ -8,6 +8,7 @@ Generates the official Astronomical Observatory Night-Vision Telemetry Plate:
 3. Astronomical Constants: Solar Mass M_☉, Earth Mass M_⊕, Jupiter Mass M_♃.
 4. FITS 80-Column Header Matrix in fixed 600 UPM pitch (PocketGull-Mono).
 """
+from pathlib import Path
 
 import os
 from generate_self_contained_math_svg import embed_font_in_svg
@@ -18,7 +19,7 @@ DOC_IMG_DIR = os.path.join(ROOT_DIR, "documentation", "images")
 os.makedirs(DOC_IMG_DIR, exist_ok=True)
 
 TARGET_DIRS = [DOC_IMG_DIR]
-WEB_OUTPUT_DIR = r"c:\Users\philg\Pocketgull\pocketgull\scripts\output"
+WEB_OUTPUT_DIR = str(Path(__file__).resolve().parents[0].parent / "pocketgull" / "scripts/output")
 if os.path.isdir(os.path.dirname(WEB_OUTPUT_DIR)):
     os.makedirs(WEB_OUTPUT_DIR, exist_ok=True)
     TARGET_DIRS.append(WEB_OUTPUT_DIR)

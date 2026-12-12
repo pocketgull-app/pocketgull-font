@@ -144,7 +144,7 @@ if font is not None:
     font.save(export_path, "OpenTypeTT")
     
     # Run PocketGull Phinney Mentor
-    repo_path = "c:/Users/philg/Pocketgull/pocketgull-typeface"
+    repo_path = "."
     cmd = ["dart", "run", f"{repo_path}/tool/pocketgull_foundry.dart", "mentor", export_path]
     result = subprocess.run(cmd, capture_output=True, text=True)
     print(result.stdout)

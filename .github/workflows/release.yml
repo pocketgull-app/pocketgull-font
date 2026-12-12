@@ -42,7 +42,7 @@ jobs:
 
       - name: Create Release Package
         run: |
-          TAG_NAME="${GITHUB_REF_NAME:-v4.0.0}"
+          TAG_NAME="${GITHUB_REF_NAME:-v4.0.1}"
           ZIP_NAME="pocketgull-typeface-${TAG_NAME}.zip"
           rm -f "${ZIP_NAME}"
           
@@ -154,10 +154,11 @@ jobs:
             ## 🕊️ PocketGull Font Superfamily Release
 
             ### 📦 Included Deliverables
-            - **TrueType (.ttf)**: `PocketGull-Bold.ttf`, `PocketGull-Fineliner.ttf`, `PocketGull-Chiseltip.ttf`, `PocketGullMono-Regular.ttf`
-            - **Webfonts (.woff2)**: W3C OTS validated, brotli compressed
-            - **Web Embeds**: `fonts.css`, `pocketgull.css`
-            - **Licensing & Citation**: `OFL.txt` (SIL Open Font License 1.1), `CITATION.cff` (v1.2.0), `.zenodo.json`
+            - **TrueType (.ttf)**: All 41+ superfamily cuts (`PocketGull-VF.ttf` 16-axis variable master, `Regular`, `Bold`, `Italic`, `Slab`, `Serif`, `PocketGullMono`, `Math`, `Chem`, `Genome`, `ASL`/`Sign`, and display cuts)
+            - **Webfonts (.woff2)**: W3C OTS validated, Brotli Q11 compressed, plus self-hosted OFL multi-script companions
+            - **Web & Package Embeds**: `fonts.css`, `pocketgull.css`, Python/Matplotlib, LaTeX/CTAN, and Typst stylesheets
+            - **Supply Chain & Provenance**: CycloneDX 1.6 SBOM (`.cdx.json`), SHA-256 manifests, Sigstore Cosign OIDC signatures, and SLSA Level 2+ build attestations
+            - **Licensing & Citation**: `OFL.txt` (SIL Open Font License 1.1), `LICENSE-APACHE-2.0.txt`, `CITATION.cff` (v1.2.0), `.zenodo.json`
 
             ### 🔬 CERN / Zenodo Archival & DOI
             This release is automatically captured and preserved in the **CERN Data Centre (Geneva, Switzerland)** via the Zenodo integration.
