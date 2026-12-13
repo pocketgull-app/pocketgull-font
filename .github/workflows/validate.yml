@@ -199,3 +199,110 @@ jobs:
         working-directory: distribution/apple/swift
         run: swift test
 
+  windows-installer:
+    name: Microsoft Windows Inno Setup, Defender & Font Install Gate (x64)
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile Inno Setup 6 Windows Font Installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $candidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            $cmd = Get-Command iscc -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+          }
+          if (-not $iscc) {
+            choco install innosetup --no-progress -y
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          Write-Host "Using Inno Setup Compiler: $iscc"
+          & $iscc "distribution\windows-installer\PocketGullFont.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "ISCC.exe failed with exit code $LASTEXITCODE"
+          }
+          $exe = Get-ChildItem "distribution\windows-installer\dist\PocketGull-Font-Setup-v*.exe" | Select-Object -First 1
+          if (-not $exe) {
+            throw "Expected compiled PocketGull-Font-Setup installer in distribution\windows-installer\dist\"
+          }
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $exe.FullName).Hash
+          Write-Host "Compiled $($exe.Name) ($($exe.Length) bytes) SHA-256: $hash"
+
+      - name: Microsoft Defender Antivirus Scan Gate (MpCmdRun.exe)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Get-ChildItem "distribution\windows-installer\dist\PocketGull-Font-Setup-v*.exe" | Select-Object -First 1
+          $mpCmd = Get-ChildItem "C:\ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe" -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $mpCmd -and (Test-Path "C:\Program Files\Windows Defender\MpCmdRun.exe")) {
+            $mpCmd = "C:\Program Files\Windows Defender\MpCmdRun.exe"
+          }
+          if (-not $mpCmd) {
+            throw "MpCmdRun.exe not found on windows-latest runner"
+          }
+          Write-Host "Scanning $($exe.FullName) with Microsoft Defender ($mpCmd)..."
+          & $mpCmd -SignatureUpdate | Out-Host
+          $global:LASTEXITCODE = 0
+          & $mpCmd -Scan -ScanType 3 -File $exe.FullName
+          if ($LASTEXITCODE -ne 0) {
+            throw "Microsoft Defender scan flagged or failed on $($exe.Name) (exit code $LASTEXITCODE)"
+          }
+          Write-Host "Microsoft Defender Scan Gate PASSED (0 threats detected)."
+
+      - name: Live Silent WinGet-Mode Install, Registry Audit & Clean Uninstall Smoke Test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Get-ChildItem "distribution\windows-installer\dist\PocketGull-Font-Setup-v*.exe" | Select-Object -First 1
+          $pkgVersion = (Get-Content "package.json" -Raw | ConvertFrom-Json).version
+          $logFile = Join-Path $env:RUNNER_TEMP "pocketgull-inno-install.log"
+
+          $proc = Start-Process -FilePath $exe.FullName -ArgumentList "/SP-","/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/LOG=$logFile" -Wait -PassThru
+          if ($proc.ExitCode -ne 0) {
+            if (Test-Path $logFile) { Get-Content $logFile | Select-Object -Last 40 | Out-Host }
+            throw "Silent Inno Setup installation failed with exit code $($proc.ExitCode)"
+          }
+
+          foreach ($fontFile in @("PocketGull-Regular.ttf", "PocketGull-Bold.ttf", "PocketGullMono-Regular.ttf", "PocketGull-VF.ttf", "PocketGull-Icons.ttf")) {
+            $installedFont = Join-Path "$env:WINDIR\Fonts" $fontFile
+            if (-not (Test-Path $installedFont)) {
+              throw "Expected font not installed in Windows Fonts directory: $installedFont"
+            }
+          }
+
+          $uninstKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{8D692F2F-D44B-451D-A62F-E95528567C5F}_is1"
+          if (-not (Test-Path $uninstKey)) {
+            throw "Missing Inno Setup Uninstall registry key: $uninstKey"
+          }
+          $regProps = Get-ItemProperty -Path $uninstKey
+          if ($regProps.DisplayVersion -ne $pkgVersion) {
+            throw "Registry DisplayVersion mismatch: expected $pkgVersion, got $($regProps.DisplayVersion)"
+          }
+          if ($regProps.Publisher -ne "The PocketGull Project Authors") {
+            throw "Registry Publisher mismatch: $($regProps.Publisher)"
+          }
+
+          $uninstExe = "C:\Program Files\PocketGull Font\unins000.exe"
+          if (-not (Test-Path $uninstExe)) {
+            throw "Missing Inno Setup uninstaller binary: $uninstExe"
+          }
+          $uproc = Start-Process -FilePath $uninstExe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait -PassThru
+          if ($uproc.ExitCode -ne 0) {
+            throw "Silent uninstallation failed with exit code $($uproc.ExitCode)"
+          }
+          Write-Host "Silent install, font registration, and clean uninstall smoke test PASSED."
+
+
