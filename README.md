@@ -124,7 +124,7 @@ Add the global, high-performance webfont stylesheet directly to your `<head>`:
 | :--- | :--- | :--- |
 | **macOS (Homebrew Tap)** | `brew install --cask pocketgull-app/tap/font-pocketgull` | 39-style TrueType superfamily cask |
 | **Apple (SwiftPM &amp; MDM)** | `distribution/apple/swift/` &amp; `build_apple_bundle.py` | Zero-dep `PocketGullFont` + watchOS `PocketGullClinicalCore` Swift Package &amp; signed `.mobileconfig` ([Guide](distribution/apple/README.md)) |
-| **Windows (Winget)** | `winget install PocketGull.Font` | Native Windows NSIS font installer ([PR #451307](https://github.com/microsoft/winget-pkgs/pull/451307)) |
+| **Windows (Winget)** | `winget install PocketGull.Font` | Native Windows NSIS font installer ([merged #451307](https://github.com/microsoft/winget-pkgs/pull/451307)) |
 | **Web (NPM)** | `npm install @pocketgull/font` | Official lean WOFF2 package with granular CSS exports ([npmjs](https://www.npmjs.com/package/@pocketgull/font)) |
 | **Fontsource (NPM)** | `npm install @fontsource/pocketgull` | Live via [fontsource/font-files#229](https://github.com/fontsource/font-files/pull/229) — also `@fontsource/pocketgull-mono`, `-slab`, `-inline` ([Fontsource](https://fontsource.org/fonts/pocketgull)) |
 | **Scientific (PyPI)** | `pip install pocketgull-math` | Matplotlib stylesheets &amp; telemetry |
