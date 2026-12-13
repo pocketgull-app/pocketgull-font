@@ -73,6 +73,15 @@ test('Microsoft WinGet Manifests: v4.0.1 Inno Setup schema, institutional metada
     installerYaml.includes("ProductCode: '{8D692F2F-D44B-451D-A62F-E95528567C5F}_is1'"),
     'WinGet ProductCode must match Inno Setup AppId_is1'
   );
+  assert.match(
+    installerYaml,
+    /^  InstallerSha256:\s*[A-F0-9]{64}\s*$/m,
+    'WinGet InstallerSha256 must be a valid 64-char uppercase SHA-256 digest'
+  );
+  assert.ok(
+    !installerYaml.includes('0000000000000000000000000000000000000000000000000000000000000000'),
+    'WinGet InstallerSha256 must not be an all-zero placeholder'
+  );
 
   const identityLeakPattern = /\bphil(?:lip)?\s+gear\b|philgear@|\bgeararts\b|philgear\.(?:dev|biz)/i;
   for (const content of [versionYaml, localeYaml, installerYaml]) {
