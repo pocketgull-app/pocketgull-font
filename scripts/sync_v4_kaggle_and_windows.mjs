@@ -137,13 +137,20 @@ function collectAllTtfs() {
   const ttfDir = path.join(ROOT, 'fonts', 'ttf');
   const upcycledDir = path.join(ROOT, 'distribution', 'upcycled');
   const files = [];
+  const seenNames = new Set();
 
   for (const f of fs.readdirSync(ttfDir).sort()) {
-    if (f.endsWith('.ttf')) files.push(path.join(ttfDir, f));
+    if (f.endsWith('.ttf')) {
+      files.push(path.join(ttfDir, f));
+      seenNames.add(f);
+    }
   }
   if (fs.existsSync(upcycledDir)) {
     for (const f of fs.readdirSync(upcycledDir).sort()) {
-      if (f.endsWith('.ttf')) files.push(path.join(upcycledDir, f));
+      if (f.endsWith('.ttf') && !seenNames.has(f)) {
+        files.push(path.join(upcycledDir, f));
+        seenNames.add(f);
+      }
     }
   }
   return files.map(parseSfnt);
@@ -215,10 +222,12 @@ function writeKaggleTelemetryCsv(records) {
 }
 
 function syncWindowsInstallerManifests(records) {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const semver = pkg.version;
+  const ver4 = `${semver}.0`;
   const outDir = path.join(ROOT, 'distribution', 'windows-installer');
   const stageDir = path.join(outDir, 'stage_ttf');
   fs.rmSync(stageDir, { recursive: true, force: true });
-  fs.mkdirSync(stageDir, { recursive: true });
 
   const skipAliases = new Set([
     'PocketGullSerif[wght].ttf',
@@ -230,9 +239,9 @@ function syncWindowsInstallerManifests(records) {
   const entries = [];
   for (const r of records) {
     if (skipAliases.has(r.fileName)) continue;
+    if (!fs.existsSync(path.join(ROOT, 'fonts', 'ttf', r.fileName))) continue;
     if (seenFullNames.has(r.fullName)) continue;
     seenFullNames.add(r.fullName);
-    fs.copyFileSync(path.join(ROOT, r.relPath), path.join(stageDir, r.fileName));
     entries.push({ fileName: r.fileName, fullName: r.fullName });
   }
 
@@ -241,37 +250,37 @@ function syncWindowsInstallerManifests(records) {
     '{\\rtf1\\ansi\\deff0',
     '{\\fonttbl{\\f0\\fswiss\\fcharset0 Segoe UI;}{\\f1\\fmodern\\fcharset0 Consolas;}}',
     '{\\colortbl;\\red15\\green118\\blue110;\\red24\\green24\\blue27;\\red180\\green83\\blue9;}',
-    '\\viewkind4\\uc1\\pard\\cf1\\b\\f0\\fs24 PocketGull Typeface Superfamily (v4.0.0)\\par',
+    `\\viewkind4\\uc1\\pard\\cf1\\b\\f0\\fs24 PocketGull Typeface Superfamily (v${semver})\\par`,
     '\\cf2\\b0\\fs18 Sans, Serif, Slab, Monospace, Upcycled Display, and Technical Fonts\\par',
     '\\pard\\sa120\\sl276\\slmult1\\cf2\\fs18\\par',
-    'Designed by \\b The PocketGull Project Authors\\b0  (\\i The PocketGull Project Authors\\i0 ). PocketGull is an open-source typeface ',
+    'Designed by \\b The PocketGull Project Authors\\b0 . PocketGull is an open-source typeface ',
     'family engineered for clinical interfaces, scientific publishing, and high-legibility technical documentation, ',
     'with explicit character disambiguation (\\b 0/O\\b0 , \\b 1/l/I\\b0 , \\b Z/2\\b0 , \\b b/d\\b0 , \\b p/q\\b0 ).\\par',
     `\\cf1\\b Included in this package (${entries.length} TrueType fonts):\\b0\\cf2\\par`,
     '\\f1\\fs16  - PocketGull Sans (Regular, Italic, Bold, BoldItalic, Black, Condensed)\\par',
-    ' - PocketGull Display (Fineliner, Chiseltip, MarkerRaw, Halftone, Inline, Outline, Micro, Botanica, Kintsugi)\\par',
+    ' - PocketGull Display (Fineliner, Chiseltip, MarkerRaw, Halftone, Inline, Outline, Micro, Botanica, Kintsugi, Design)\\par',
     ' - PocketGull Serif, Slab & Soft (Regular, Bold, Variable Fonts)\\par',
     ' - PocketGull Mono (Regular, Italic, Bold Fixed-Width Monospace)\\par',
-    ' - PocketGull Technical & Accessibility (Math, Chem, Lab, Genome, Algo, Music, Numerics, Learn, Sign, ASL)\\par',
+    ' - PocketGull Technical & Accessibility (Math, Chem, Lab, Genome, Algo, Music, Numerics, Learn, Sign, ASL, Icons)\\par',
     '\\pard\\sa120\\sl276\\slmult1\\f0\\fs18\\par',
     '\\cf3\\b License:\\b0\\cf2  SIL Open Font License 1.1 (OFL-1.1) \\emdash  Free for commercial, clinical, academic, and personal use.\\par',
     '}',
   ].join('');
   fs.writeFileSync(path.join(outDir, 'assets', 'specimen-info.rtf'), rtf, 'ascii');
 
-  // 2. Write Inno Setup (.iss)
+  // 2. Write Inno Setup (.iss) — self-contained paths against fonts/ttf/ (no stage_ttf step required)
   const issLines = [
-    '; PocketGull Font Superfamily v4.0.0 — Official Windows & WinGet Installer',
+    `; PocketGull Font Superfamily v${semver} — Official Windows & WinGet Installer`,
     '[Setup]',
     'AppId={{8D692F2F-D44B-451D-A62F-E95528567C5F}',
     'AppName=PocketGull Font',
-    'AppVersion=4.0.0',
-    'AppVerName=PocketGull Font 4.0.0',
+    `AppVersion=${semver}`,
+    `AppVerName=PocketGull Font ${semver}`,
     'AppPublisher=The PocketGull Project Authors',
     'AppPublisherURL=https://font.pocketgull.app',
     'AppSupportURL=https://github.com/pocketgull-app/pocketgull-font/issues',
     'AppUpdatesURL=https://github.com/pocketgull-app/pocketgull-font/releases',
-    'VersionInfoVersion=4.0.0.0',
+    `VersionInfoVersion=${ver4}`,
     'VersionInfoCompany=The PocketGull Project Authors',
     'VersionInfoDescription=PocketGull Clinical & Scientific Typeface Installer',
     'VersionInfoCopyright=Copyright (c) 2026 The PocketGull Project Authors (OFL-1.1)',
@@ -281,8 +290,8 @@ function syncWindowsInstallerManifests(records) {
     'PrivilegesRequired=admin',
     'PrivilegesRequiredOverridesAllowed=dialog commandline',
     'OutputDir=dist',
-    'OutputBaseFilename=PocketGull-Font-Setup-v4.0.0',
-    'Compression=lzma2/ultra64',
+    `OutputBaseFilename=PocketGull-Font-Setup-v${semver}`,
+    'Compression=lzma2',
     'SolidCompression=yes',
     'WizardStyle=modern',
     'WizardImageFile=assets\\wizard-banner.bmp',
@@ -292,6 +301,7 @@ function syncWindowsInstallerManifests(records) {
     'UninstallDisplayName=PocketGull Font',
     'LicenseFile=..\\..\\OFL.txt',
     'InfoBeforeFile=assets\\specimen-info.rtf',
+    'ArchitecturesAllowed=x64compatible',
     'ArchitecturesInstallIn64BitMode=x64compatible',
     '',
     '[Languages]',
@@ -303,30 +313,30 @@ function syncWindowsInstallerManifests(records) {
     'Source: "..\\..\\README.md"; DestDir: "{app}"; Flags: ignoreversion',
   ];
   for (const e of entries) {
-    issLines.push(`Source: "stage_ttf\\${e.fileName}"; DestDir: "{autofonts}"; FontInstall: "${e.fullName}"; Flags: ignoreversion restartreplace`);
+    issLines.push(`Source: "..\\..\\fonts\\ttf\\${e.fileName}"; DestDir: "{autofonts}"; FontInstall: "${e.fullName}"; Flags: ignoreversion restartreplace`);
   }
-  fs.writeFileSync(path.join(outDir, 'PocketGullFont.iss'), issLines.join('\r\n') + '\r\n', 'utf8');
+  fs.writeFileSync(path.join(outDir, 'PocketGullFont.iss'), issLines.join('\n') + '\n', 'utf8');
 
   // 3. Write NSIS (.nsi)
   const nsiLines = [
-    '; PocketGull Font Superfamily v4.0.0 — Open-Source NSIS Installer (zlib/libpng license)',
+    `; PocketGull Font Superfamily v${semver} — Open-Source NSIS Installer (zlib/libpng license)`,
     '!include "MUI2.nsh"',
     '!include "WinMessages.nsh"',
     '',
     'Name "PocketGull Font"',
-    'OutFile "dist\\PocketGull-Font-Setup-v4.0.0.exe"',
+    `OutFile "dist\\PocketGull-Font-Setup-v${semver}.exe"`,
     'Unicode True',
     'SetCompressor /SOLID lzma',
     'InstallDir "$PROGRAMFILES64\\PocketGull Font"',
     'RequestExecutionLevel admin',
-    'BrandingText "PocketGull Typeface v4.0.0 (SIL OFL-1.1)"',
+    `BrandingText "PocketGull Typeface v${semver} (SIL OFL-1.1)"`,
     '',
-    'VIProductVersion "4.0.0.0"',
+    `VIProductVersion "${ver4}"`,
     'VIAddVersionKey "ProductName" "PocketGull Font"',
     'VIAddVersionKey "CompanyName" "The PocketGull Project Authors"',
     'VIAddVersionKey "FileDescription" "PocketGull Clinical & Scientific Typeface Installer"',
-    'VIAddVersionKey "FileVersion" "4.0.0.0"',
-    'VIAddVersionKey "ProductVersion" "4.0.0"',
+    `VIAddVersionKey "FileVersion" "${ver4}"`,
+    `VIAddVersionKey "ProductVersion" "${semver}"`,
     'VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 The PocketGull Project Authors (OFL-1.1)"',
     '',
     '!define MUI_ICON "assets\\pocketgull.ico"',
@@ -337,8 +347,8 @@ function syncWindowsInstallerManifests(records) {
     '!define MUI_HEADERIMAGE_BITMAP "assets\\nsis-header.bmp"',
     '!define MUI_HEADERIMAGE_RIGHT',
     '',
-    '!define MUI_WELCOMEPAGE_TITLE "PocketGull Typeface Superfamily (v4.0.0)"',
-    `!define MUI_WELCOMEPAGE_TEXT "This package installs ${entries.length} PocketGull TrueType fonts (Sans, Serif, Slab, Rounded, Fixed-Width Monospace, Upcycled Display, Mathematics, Sciences, Braille, and Sign Language) to your Windows Fonts folder.$\\r$\\n$\\r$\\nDesigned by The PocketGull Project Authors (The PocketGull Project Authors) with explicit character disambiguation (0/O, 1/l/I, Z/2, b/d, p/q).$\\r$\\n$\\r$\\nLicense: SIL Open Font License 1.1 (OFL-1.1).$\\r$\\n$\\r$\\nClick Install to register the fonts on your system."`,
+    `!define MUI_WELCOMEPAGE_TITLE "PocketGull Typeface Superfamily (v${semver})"`,
+    `!define MUI_WELCOMEPAGE_TEXT "This package installs ${entries.length} PocketGull TrueType fonts (Sans, Serif, Slab, Rounded, Fixed-Width Monospace, Upcycled Display, Mathematics, Sciences, Braille, and Sign Language) to your Windows Fonts folder.$\\r$\\n$\\r$\\nDesigned by The PocketGull Project Authors with explicit character disambiguation (0/O, 1/l/I, Z/2, b/d, p/q).$\\r$\\n$\\r$\\nLicense: SIL Open Font License 1.1 (OFL-1.1).$\\r$\\n$\\r$\\nClick Install to register the fonts on your system."`,
     '!define MUI_PAGE_CUSTOMFUNCTION_SHOW WelcomeChangeNextToInstall',
     '!insertmacro MUI_PAGE_WELCOME',
     '!insertmacro MUI_PAGE_INSTFILES',
@@ -366,7 +376,7 @@ function syncWindowsInstallerManifests(records) {
   ];
 
   for (const e of entries) {
-    nsiLines.push(`  File "stage_ttf\\${e.fileName}"`);
+    nsiLines.push(`  File "..\\..\\fonts\\ttf\\${e.fileName}"`);
     nsiLines.push(`  WriteRegStr HKLM "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts" "${e.fullName} (TrueType)" "${e.fileName}"`);
   }
 
@@ -374,7 +384,7 @@ function syncWindowsInstallerManifests(records) {
     '',
     '  WriteUninstaller "$INSTDIR\\Uninstall.exe"',
     '  WriteRegStr HKLM "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PocketGull.Font" "DisplayName" "PocketGull Font"',
-    '  WriteRegStr HKLM "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PocketGull.Font" "DisplayVersion" "4.0.0"',
+    `  WriteRegStr HKLM "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PocketGull.Font" "DisplayVersion" "${semver}"`,
     '  WriteRegStr HKLM "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PocketGull.Font" "Publisher" "The PocketGull Project Authors"',
     '  WriteRegStr HKLM "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PocketGull.Font" "URLInfoAbout" "https://font.pocketgull.app"',
     '  WriteRegStr HKLM "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PocketGull.Font" "DisplayIcon" "$INSTDIR\\pocketgull.ico"',
@@ -406,7 +416,7 @@ function syncWindowsInstallerManifests(records) {
     'SectionEnd',
   );
 
-  fs.writeFileSync(path.join(outDir, 'PocketGullFont.nsi'), nsiLines.join('\r\n') + '\r\n', 'utf8');
+  fs.writeFileSync(path.join(outDir, 'PocketGullFont.nsi'), nsiLines.join('\n') + '\n', 'utf8');
   return entries;
 }
 

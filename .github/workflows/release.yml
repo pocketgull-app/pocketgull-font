@@ -11,6 +11,11 @@ on:
         required: false
         default: 'v4.0.1'
         type: string
+      windows_only:
+        description: 'Build, Defender-scan, sign, and upload only the Windows Inno Setup installer to an existing GitHub Release'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -22,6 +27,7 @@ concurrency:
 jobs:
   release:
     name: Package & Publish GitHub Release (CERN/Zenodo Ingest)
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.windows_only }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -193,3 +199,155 @@ jobs:
             - **Companion Suite**: [Pocket-Gull Clinical Intelligence](https://doi.org/10.5281/zenodo.20647514)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  windows-release:
+    name: Build, Defender-Scan & Publish Windows Inno Setup Installer
+    if: ${{ always() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    needs: release
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout Repository (Installer Tooling)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve Release Tag & Sync Installer Manifest
+        id: meta
+        shell: pwsh
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $resolved = if ($env:INPUT_TAG) { $env:INPUT_TAG } else { $env:REF_NAME }
+          $semver = $resolved.TrimStart('v')
+          "tag=$resolved" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "semver=$semver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+          $pkgVersion = (Get-Content "package.json" -Raw | ConvertFrom-Json).version
+          if ($semver -ne $pkgVersion) {
+            Remove-Item -Recurse -Force fonts/ttf
+            git checkout $resolved -- fonts/ttf OFL.txt README.md
+            if ($LASTEXITCODE -ne 0) {
+              throw "Failed to checkout fonts/ttf from tag $resolved"
+            }
+          }
+
+          node scripts/sync_v4_kaggle_and_windows.mjs
+          if ($LASTEXITCODE -ne 0) {
+            throw "sync_v4_kaggle_and_windows.mjs failed"
+          }
+          if (Test-Path "local") { Remove-Item -Recurse -Force "local" }
+
+          $issPath = "distribution\windows-installer\PocketGullFont.iss"
+          $iss = Get-Content $issPath -Raw
+          $iss = $iss -replace '(?m)^AppVersion=.*$', "AppVersion=$semver"
+          $iss = $iss -replace '(?m)^AppVerName=.*$', "AppVerName=PocketGull Font $semver"
+          $iss = $iss -replace '(?m)^VersionInfoVersion=.*$', "VersionInfoVersion=$semver.0"
+          $iss = $iss -replace '(?m)^OutputBaseFilename=.*$', "OutputBaseFilename=PocketGull-Font-Setup-$resolved"
+          Set-Content -Path $issPath -Value $iss -Encoding utf8 -NoNewline
+
+      - name: Compile Inno Setup 6 Installer & Run Microsoft Defender Scan Gate
+        shell: pwsh
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $candidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup --no-progress -y
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc "distribution\windows-installer\PocketGullFont.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "ISCC.exe compilation failed with exit code $LASTEXITCODE"
+          }
+
+          $exeName = "PocketGull-Font-Setup-$($env:TAG_NAME).exe"
+          $builtExe = Join-Path "distribution\windows-installer\dist" $exeName
+          if (-not (Test-Path $builtExe)) {
+            throw "Missing compiled installer: $builtExe"
+          }
+          Copy-Item -Path $builtExe -Destination $exeName -Force
+
+          $mpCmd = Get-ChildItem "C:\ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe" -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $mpCmd -and (Test-Path "C:\Program Files\Windows Defender\MpCmdRun.exe")) {
+            $mpCmd = "C:\Program Files\Windows Defender\MpCmdRun.exe"
+          }
+          if (-not $mpCmd) {
+            throw "MpCmdRun.exe not found on windows-latest runner"
+          }
+          & $mpCmd -SignatureUpdate | Out-Host
+          $global:LASTEXITCODE = 0
+          & $mpCmd -Scan -ScanType 3 -File (Resolve-Path $exeName).Path
+          if ($LASTEXITCODE -ne 0) {
+            throw "Microsoft Defender scan flagged or failed on $exeName (exit code $LASTEXITCODE)"
+          }
+
+          # Silent install & clean uninstall smoke verification
+          $proc = Start-Process -FilePath (Resolve-Path $exeName).Path -ArgumentList "/SP-","/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait -PassThru
+          if ($proc.ExitCode -ne 0) {
+            throw "Silent install verification failed ($($proc.ExitCode))"
+          }
+          $uproc = Start-Process -FilePath "C:\Program Files\PocketGull Font\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait -PassThru
+          if ($uproc.ExitCode -ne 0) {
+            throw "Silent uninstall verification failed ($($uproc.ExitCode))"
+          }
+
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $exeName).Hash.ToLower()
+          "$hash  $exeName" | Set-Content -Path "$exeName.sha256" -Encoding ascii
+          Write-Host "Verified $exeName SHA-256: $hash"
+
+      - name: Install Cosign (Keyless Release Signing)
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign Windows Installer & Checksum (Sigstore Cosign OIDC)
+        shell: pwsh
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exeName = "PocketGull-Font-Setup-$($env:TAG_NAME).exe"
+          foreach ($artifact in @($exeName, "$exeName.sha256")) {
+            cosign sign-blob --yes --output-signature "$artifact.sig" --output-certificate "$artifact.pem" $artifact
+            if ($LASTEXITCODE -ne 0) {
+              throw "cosign sign-blob failed for $artifact"
+            }
+          }
+
+      - name: Attest Windows Installer Build Provenance (SLSA Level 2+)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            PocketGull-Font-Setup-${{ steps.meta.outputs.tag }}.exe
+            PocketGull-Font-Setup-${{ steps.meta.outputs.tag }}.exe.sha256
+
+      - name: Upload Windows Installer Assets to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exeName = "PocketGull-Font-Setup-$($env:TAG_NAME).exe"
+          gh release upload $env:TAG_NAME `
+            $exeName `
+            "$exeName.sha256" `
+            "$exeName.sig" `
+            "$exeName.pem" `
+            --clobber
+          if ($LASTEXITCODE -ne 0) {
+            throw "gh release upload failed for $($env:TAG_NAME)"
+          }
+
