@@ -82,7 +82,7 @@
     "CITATION.cff"
   ],
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.65.2",
     "axe-core": "^4.14.1",
     "playwright": "^1.65.2"
   }
