@@ -11,8 +11,8 @@ body:
     id: font_cut
     attributes:
       label: Font Cut & Version
-      description: Exact font file(s) and version (e.g., PocketGull-VF.woff2 v4.0.0, PocketGullMono-Regular.ttf).
-      placeholder: "PocketGull-VF.woff2 v4.0.0"
+      description: Exact font file(s) and version (e.g., PocketGull-VF.woff2 v4.0.1, PocketGullMono-Regular.ttf).
+      placeholder: "PocketGull-VF.woff2 v4.0.1"
     validations:
       required: true
   - type: input

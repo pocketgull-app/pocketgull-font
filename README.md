@@ -255,6 +255,8 @@ See **[THANKS.md](THANKS.md)** for our full community and sovereign language kee
 
 Free for personal, academic, clinical, and commercial use.
 
+**Institutional Commitments**: **[Accessibility Statement (`ACCESSIBILITY.md`)](ACCESSIBILITY.md)** · **[Responsible Typography Charter (`RESPONSIBLE_TYPOGRAPHY.md`)](RESPONSIBLE_TYPOGRAPHY.md)** · **[Governance & UNDRIP Accord (`GOVERNANCE.md`)](GOVERNANCE.md)** · **[Security Policy (`SECURITY.md`)](SECURITY.md)**
+
 ### ✨ Commercial Studio Pro Packs &amp; Enterprise Indemnification
 While all 41 open-core clinical, Braille, Artisan OFL, and Indigenous fonts remain 100% free forever under SIL OFL 1.1, studios and health systems can sustain the project and unlock exclusive craft editions via our direct storefronts:
 * **[🌿 Artisan Foundry 5-Edition Kinetic COLR Suite ($29/pack · $49 Complete Suite · $199 Unlimited Agency via Stripe)](https://font.pocketgull.app/artisan_foundry.html)**: Includes **Botanica™ v3** Living Herbarium Initials (+ 6 standalone SVG plates), **Kinpaku™ (金箔) 24k Gold COLR** (+ Wrigley `-45.8%` Eco-Ink Print Certificate), plus three 12–19 KB Kinetic Variable-COLR editions — **Secession 1897 VF**, **Kumiko Shoji VF**, and **Astrolabe 3-Color Orrery VF** — delivered with `v4_pro_kit` Emily Post collector folios and the interactive Poetry Composer (Japanese 5-7-5 Haiku, Joined Persian RTL Rubaiyat &amp; Stroke Trace audio).

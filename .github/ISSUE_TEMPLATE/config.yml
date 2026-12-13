@@ -9,6 +9,9 @@ contact_links:
   - name: Artisan Foundry 5-Edition Pro Packs
     url: https://font.pocketgull.app/artisan_foundry.html
     about: License Botanica v3, Kinpaku 24k Gold COLR, Secession VF, Kumiko Shoji VF, and Astrolabe VF.
+  - name: Accessibility Commitment & Conformance Statement (ACCESSIBILITY.md)
+    url: https://github.com/pocketgull-app/pocketgull-font/blob/main/ACCESSIBILITY.md
+    about: Review WCAG 2.2, motor/ataxia, Braille, Voice Control, and non-SaMD accessibility commitments or email dpo@pocketgull.app directly.
   - name: Report a Security Vulnerability (Private Advisory)
     url: https://github.com/pocketgull-app/pocketgull-font/security/advisories/new
     about: Please report OTS/FreeType/HarfBuzz/BiDi security issues privately rather than in public issues.
