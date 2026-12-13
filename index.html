@@ -15350,7 +15350,7 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             g.dataset.id = c.id;
             g.setAttribute('tabindex', '0');
             g.setAttribute('role', 'button');
-            g.setAttribute('aria-label', `${getDisplayTitle(c)} — ${c.scriptFamily}`);
+            g.setAttribute('aria-label', `${c.flag} ${c.name} — ${getDisplayTitle(c)} (${c.scriptFamily})`);
             if (c.id === activeCountryId) g.classList.add('active');
 
             // Large 44px transparent touch hitbox for mobile precision (WCAG 2.5.5 / 2.5.8)
