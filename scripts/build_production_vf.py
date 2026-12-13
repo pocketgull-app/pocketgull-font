@@ -91,7 +91,7 @@ def compile_production_vf():
     add_n(4, "Pocket Gull Regular")
     add_n(5, "Version 3.100; The PocketGull Project Authors; OFL 1.1")
     add_n(6, "PocketGull-Regular")
-    add_n(9, "Phil Gear")
+    add_n(9, "The PocketGull Project Authors")
     add_n(16, "Pocket Gull")
     add_n(17, "Regular")
     add_n(25, "PocketGull")

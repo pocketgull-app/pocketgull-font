@@ -330,7 +330,7 @@ String generateSocialGithubPreview(
     <!-- Seven Generations & Humour Note + Colophon -->
     <g transform="translate(0, 442)">
       <text x="0" y="16" class="font-body" font-size="12" fill="#57534E">ᓯᕗᓂᒃᓴᕗᑦ ᑭᖑᕚᒃᓴᕗᑦ ᐱᓪᓗᒋᑦ: "Without humor, you freeze twice—once in body, once in spirit."</text>
-      <text x="0" y="38" class="font-mono" font-size="11" fill="#78716C">PHILLIP GEAR // UNIVERSAL WORLD SCRIPTS INITIATIVE // OFL 1.1 // CA-NU 🇨🇦 // POCKETGULL.APP</text>
+      <text x="0" y="38" class="font-mono" font-size="11" fill="#78716C">THE POCKETGULL PROJECT AUTHORS // UNIVERSAL WORLD SCRIPTS INITIATIVE // OFL 1.1 // CA-NU 🇨🇦 // POCKETGULL.APP</text>
     </g>
   </g>
 </svg>
@@ -568,7 +568,7 @@ String generateSynapticSpecimenDark(String quillingBase64) {
   <!-- 8. Bottom Colophon -->
   <g transform="translate(60, 1585)">
     <line x1="0" y1="0" x2="1080" y2="0" stroke="#334155" stroke-width="0.8"/>
-    <text x="0" y="28" class="font-meta" font-size="11" fill="#94A3B8">DESIGNED BY PHILLIP GEAR // THE POCKETGULL PROJECT // ROOTED IN EMPIRICAL OPTICS. ENGINEERED FOR LIFE.</text>
+    <text x="0" y="28" class="font-meta" font-size="11" fill="#94A3B8">DESIGNED BY THE POCKETGULL PROJECT AUTHORS // THE POCKETGULL PROJECT // ROOTED IN EMPIRICAL OPTICS. ENGINEERED FOR LIFE.</text>
     <text x="1080" y="28" class="font-mono" font-size="11" fill="#FFD100" text-anchor="end" font-weight="bold">SIL OPEN FONT LICENSE 1.1 // ISO 3166-2: CA-NU 🇨🇦 // POCKETGULL.APP</text>
   </g>
 </svg>
@@ -1117,7 +1117,7 @@ String generatePermaThoughtsCard() {
   <g transform="translate(60, 1050)">
     <line x1="0" y1="0" x2="1080" y2="0" stroke="#E2DACB" stroke-width="1.5"/>
     <text x="0" y="26" class="mono" font-size="10" fill="#78716C">POCKETGULL TYPEFOUNDRY // UNIVERSAL WORLD SCRIPTS INITIATIVE // ARCTIC HEALTH TELEMETRY</text>
-    <text x="1080" y="26" class="mono" font-size="10" fill="#003896" text-anchor="end" font-weight="bold">SIL OPEN FONT LICENSE 1.1 // ISO 3166-2: CA-NU 🇨🇦 // PHILGEAR.BIZ</text>
+    <text x="1080" y="26" class="mono" font-size="10" fill="#003896" text-anchor="end" font-weight="bold">SIL OPEN FONT LICENSE 1.1 // ISO 3166-2: CA-NU 🇨🇦 // font.pocketgull.app</text>
   </g>
 </svg>
 ''';
@@ -1316,7 +1316,7 @@ String generatePrintGalleryExhibition(String deviceBase64, String quillingBase64
   <!-- Exhibition Colophon -->
   <g transform="translate(50, 1500)">
     <line x1="0" y1="0" x2="1100" y2="0" stroke="#E7E2D6" stroke-width="1.5"/>
-    <text x="0" y="32" class="font-mono" font-size="11" fill="#78716C">CURATED BY PHILLIP GEAR // THE POCKETGULL TYPEFOUNDRY // PORTLAND, OR &amp; IQALUIT, NU</text>
+    <text x="0" y="32" class="font-mono" font-size="11" fill="#78716C">CURATED BY THE POCKETGULL PROJECT AUTHORS // THE POCKETGULL TYPEFOUNDRY // PORTLAND, OR &amp; IQALUIT, NU</text>
     <text x="1100" y="32" class="font-mono" font-size="11" fill="#003896" text-anchor="end" font-weight="bold">SIL OPEN FONT LICENSE 1.1 // ISO 3166-2: CA-NU 🇨🇦 // OPEN RESEARCH ARCHIVE</text>
   </g>
 </svg>

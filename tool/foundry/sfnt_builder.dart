@@ -415,12 +415,12 @@ class SfntBuilder {
   }
   Uint8List _buildNameTable() {
     final records = <(int, String)>[
-      (0, 'Copyright 2026 GearArts (Phil Gear). OFL 1.1.'),
+      (0, 'Copyright 2026 PocketGull LLC. OFL 1.1.'),
       (1, familyName),
       (2, subFamilyName),
       (3, '$familyName-$subFamilyName'),
       (4, '$familyName $subFamilyName'),
-      (5, 'Version 1.000; GearArts 2k26; OFL 1.1'),
+      (5, 'Version 1.000; PocketGull Foundry; OFL 1.1'),
       (6, '${familyName.replaceAll(' ', '')}-${subFamilyName.replaceAll(' ', '')}'),
     ];
     final count = records.length;

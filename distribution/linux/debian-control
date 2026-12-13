@@ -1,7 +1,7 @@
 Source: fonts-pocketgull
 Section: fonts
 Priority: optional
-Maintainer: Phil Gear <phil@geararts.com>
+Maintainer: The PocketGull Project Authors <licensing@pocketgull.app>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.6.2
 Homepage: https://font.pocketgull.app

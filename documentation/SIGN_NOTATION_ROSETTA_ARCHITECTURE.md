@@ -126,7 +126,7 @@ Every notation symbol in PocketGull—whether rendered as a TrueType glyph, a WO
 When rendering handshapes for clinical signage or EHR software:
 1. **Minimum Stroke Width**: Never less than 20% of bounding box height.
 2. **Minimum Interdigital Space**: Never less than 1 stroke width (prevents ink clotting / optical blurring under fatigue or 20/200 low-vision conditions).
-3. **Corner Radii**: Locked to 25 UPM fillets, preserving Phil Gear's humanist felt-marker cardstock DNA.
+3. **Corner Radii**: Locked to 25 UPM fillets, preserving PocketGull's humanist felt-marker cardstock DNA.
 
 ---
 

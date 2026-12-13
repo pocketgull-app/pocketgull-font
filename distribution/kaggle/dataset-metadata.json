@@ -1,7 +1,7 @@
 {
   "title": "PocketGull Clinical & Scientific Font Superfamily",
   "subtitle": "Optotypically calibrated 1000 UPM vector fonts for EHRs, ICU telemetry & STEM",
-  "id": "philgear/pocketgull-font",
+  "id": "pocketgull/pocketgull-font",
   "licenses": [
     {
       "name": "other"
@@ -10,12 +10,8 @@
   "description": "PocketGull (v4.0.1) is an open-source clinical sans-serif, serif, slab, mathematical, upcycled display, and telemetry monospace font superfamily (SIL Open Font License 1.1) engineered on a standardized 1000 UPM em-square. Grounded in Louise Sloan 5:1 optotypic visual acuity standards, ISO 15008 automotive/telemetry ergonomics, and Institute for Safe Medication Practices (ISMP) look-alike character disambiguation (default base-cmap curved clinical l and bilateral serifed I, slashed zero, crossbar Z), v4.0.1 ships OpenType 1.9 Variable Font engineering (BASE v1.0, zero-CLS MVAR v1.0, STAT Format 3 bold linking, Apple meta tables, ordered calt/zero->tnum, ss01 Spore Trap, cv11 crossbar Z), native multi-script shaping (Devanagari, Bengali, Gujarati, Gurmukhi, Dravidian, Thai, Tibetan, Khmer, Myanmar, Syriac, Adlam RTL), usWinDescent=1107 clipping fixes, 0 WARN / 0 FAIL across all 39 core cuts in Rust fontspector v1.9.0, 2 circular-economy upcycled display cuts (Botanica v3 & Kintsugi v2 -45.8% eco-ink), 16-axis PocketGull-VF, Z-layered anatomical ASL/Sign handshapes, 256 ISO/TR 11548 Braille cells, gapless 600 UPM ICU telemetry waveforms, and OpenType MATH tables.",
   "authors": [
     {
-      "name": "Phil Gear",
-      "bio": "American graphic designer, computer scientist, and photographer in the Pacific Northwest; founder of GearArts and Lead Architect of PocketGull LLC (ORCID: 0009-0008-1372-5381)."
-    },
-    {
       "name": "The PocketGull Project Authors",
-      "bio": "Open-source clinical typography, vision science, and sovereign Indigenous script contributors (https://font.pocketgull.app)."
+      "bio": "Open-source clinical typography, vision science, and sovereign Indigenous script contributors stewarded by PocketGull LLC (https://font.pocketgull.app)."
     }
   ],
   "keywords": [

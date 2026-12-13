@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright (c) 2026 PocketGull LLC & Phillip Gear (GearArts Foundry)
+// Copyright (c) 2026 PocketGull LLC & The PocketGull Project Authors
 //
 // Pure Dart 3.11 Live HTTP + Binary SFNT/WOFF2 Font Quality Gate.
 // Crawls a live local or production web origin (e.g. http://127.0.0.1:4324/),
@@ -212,7 +212,7 @@ class WebFontSiteAuditor {
       };
 
     print('\n============================================================================');
-    print('  POCKETGULL x GEARARTS: LIVE WEB FONT QUALITY GATE (DART 3.11)');
+    print('  POCKETGULL TYPEFOUNDRY: LIVE WEB FONT QUALITY GATE (DART 3.11)');
     print('  Target Origin: $normalizedBase');
     print('============================================================================\n');
 
@@ -418,7 +418,7 @@ class WebFontSiteAuditor {
           if (prov.hasLegacyMetadata) {
             violations.add('Rule 7 LEGACY FONT DETECTED: ${prov.versionString}');
           }
-          if (prov.versionNumber != null && prov.versionNumber! < 3.1 && !fileName.startsWith('Gearhead')) {
+          if (prov.versionNumber != null && prov.versionNumber! < 3.1) {
             violations.add('Rule 7 version gate failed: ${prov.versionString} < 3.100');
           }
           if (prov.cmapCodepoints < 95) {
@@ -596,13 +596,11 @@ class WebFontSiteAuditor {
   }
 
   /// Audits candidate Foundry Vault fonts on disk so only certified v3.1+ 0-fail
-  /// faces enter horizons.philgear.dev.
+  /// faces enter production distribution.
   static void auditVaultCandidates({required String typefaceRoot}) {
-    final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
     final vaultDirs = [
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}foundry'),
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf'),
-      if (home.isNotEmpty) Directory('$home${Platform.pathSeparator}Dev${Platform.pathSeparator}pgphoto-fonts${Platform.pathSeparator}dist'),
     ];
 
     print('\n============================================================================');
@@ -817,13 +815,9 @@ class WebFontSiteAuditor {
   }
 
   static List<Directory> _buildMasterSearchDirs(String typefaceRoot) {
-    final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
     return [
-      if (home.isNotEmpty) Directory('$home${Platform.pathSeparator}Dev${Platform.pathSeparator}horizons.philgear.dev${Platform.pathSeparator}public${Platform.pathSeparator}downloads${Platform.pathSeparator}orthogonal-fonts'),
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf'),
       Directory('$typefaceRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}foundry'),
-      Directory('$typefaceRoot${Platform.pathSeparator}experiments${Platform.pathSeparator}geararts-2k26${Platform.pathSeparator}GearheadGroovy${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf'),
-      if (home.isNotEmpty) Directory('$home${Platform.pathSeparator}Dev${Platform.pathSeparator}pgphoto-fonts${Platform.pathSeparator}dist'),
     ].where((d) => d.existsSync()).toList();
   }
 
@@ -831,7 +825,6 @@ class WebFontSiteAuditor {
     final stem = woff2FileName.replaceAll(RegExp(r'\.(woff2|ttf|otf)$', caseSensitive: false), '');
     final candidateNames = <String>[
       '$stem.ttf',
-      if (stem == 'GearheadGroovy-VF') 'GearheadGroovy-Regular.ttf',
     ];
     for (final dir in searchDirs) {
       for (final name in candidateNames) {

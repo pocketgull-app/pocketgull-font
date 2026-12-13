@@ -1,6 +1,6 @@
 # PocketGull™ Typeface Superfamily
 ### Optional Commercial & Enterprise Support Edition — Version 4.0.1
-**Designed by Phillip Gear | PocketGull LLC / GearArts LLC**  
+**Designed by The PocketGull Project Authors | PocketGull LLC / PocketGull LLC**  
 *Optotypically Calibrated Clinical & Telemetry Superfamily*
 
 Thank you for supporting the **PocketGull™ Typeface Superfamily**. While all 41 core clinical, Braille, and multi-script cuts remain 100% free and open-source under the **SIL Open Font License 1.1 (`OFL-1.1`)**, this Commercial & Enterprise bundle provides formal vendor procurement documentation, counter-signed IP indemnification, priority foundry support, and optional commercial collector assets for studios, EHR vendors, and hardware teams. PocketGull was born on physical cardstock with felt markers and engineered into a 41-cut superfamily for high-focus reading environments and 600 UPM clinical telemetry.
@@ -68,6 +68,6 @@ Activate cardiac heart tittles on lowercase `i` and `j` to reduce pediatric anxi
 ## 🛠️ Need Custom Cuts, Assistance, or Enterprise Invoicing?
 
 For enterprise vendor compliance, custom weights, or procurement invoicing:
-* **Designer & Engineer:** Phillip Gear
-* **Email:** `licensing@pocketgull.app` / `philgear@gmail.com`
+* **Designer & Engineer:** The PocketGull Project Authors
+* **Email:** `licensing@pocketgull.app` / `licensing@pocketgull.app`
 * **Portfolio & Live Specimen:** [https://font.pocketgull.app](https://font.pocketgull.app)

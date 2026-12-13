@@ -8,8 +8,8 @@ Basic Font Information
 ======================
 
 PocketGull is an open-source clinical sans-serif, display, and telemetry
-monospace font superfamily engineered by Phil Gear. Originating from tactile
-felt marker lettering created on physical cardstock for GearArts, PocketGull
+monospace font superfamily engineered by The PocketGull Project Authors. Originating from tactile
+felt marker lettering created on physical cardstock for PocketGull Atelier, PocketGull
 synthesizes humanist stroke warmth with Louise Sloan 5:1 optotypic legibility
 and Institute for Safe Medication Practices (ISMP) character disambiguation
 standards for life-critical healthcare environments.
@@ -32,7 +32,7 @@ All styles conform strictly to:
 ChangeLog
 =========
 
-18 Sep 2026 (Phil Gear & The PocketGull Project Authors) PocketGull Version 3.1.0
+18 Sep 2026 (The PocketGull Project Authors & The PocketGull Project Authors) PocketGull Version 3.1.0
 - Clean-Room Upstream Remediation: Completely eliminated all dependencies on proprietary Microsoft Windows system fonts (Segoe UI, Nirmala, Gadugi, Ebrima, MV Boli).
 - The Grand Blend: Harmonized multi-script glyph coverage under 100% certified open-source upstream masters under the SIL Open Font License 1.1 (OFL 1.1):
   * Google Noto Sans (Canadian Aboriginal, Duployan / Chinuk Pipa, Tifinagh, Cherokee, Ethiopic, Adlam, Vai, Arabic, Hebrew, Syriac, Thaana, Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam, Sinhala).
@@ -44,18 +44,18 @@ ChangeLog
 - Fixed Inuktitut syllabics composite double-scaling defect and injected clinical Diameter symbol (⌀ U+2300) across all weights.
 - Standardized entire repository to SIL Open Font License 1.1 (OFL 1.1) with Zero Reserved Font Names (No RFN).
 
-15 Sep 2026 (Phil Gear) PocketGull Version 3.0.0
+15 Sep 2026 (The PocketGull Project Authors) PocketGull Version 3.0.0
 - Introduction of PocketGull Variable Font (PocketGull-VF.ttf) with continuous weight axis (400–900).
 - Monospace fixed 600 UPM telemetry HUD with sub-cell ECG waveforms and full box-drawing coverage.
 - Louise Sloan 5:1 optotype calibration and ISMP medication safety disambiguation.
 - 256-glyph Unicode Braille cell coverage (U+2800–U+28FF).
 
-01 Aug 2026 (Phil Gear) PocketGull Version 2.0.0
+01 Aug 2026 (The PocketGull Project Authors) PocketGull Version 2.0.0
 - Expanded weight spectrum: Fineliner (400), Regular (400), Bold (700), Chiseltip (900).
 - Pure Dart SFNT typefoundry compiler and Phinney forensic auditor.
 
-15 Jun 2026 (Phil Gear) PocketGull Version 1.0.0
-- Initial open-source release based on tactile felt-marker drawings created on physical cardstock for GearArts.
+15 Jun 2026 (The PocketGull Project Authors) PocketGull Version 1.0.0
+- Initial open-source release based on tactile felt-marker drawings created on physical cardstock for PocketGull Atelier.
 
 Acknowledgements
 ================
@@ -63,7 +63,7 @@ Acknowledgements
 If you make modifications be sure to add your name (N), email (E), web-address
 (if any) and description (D) to the list below.
 
-N: Phil Gear
+N: The PocketGull Project Authors
 E: phil@pocketgull.app
 W: https://pocketgull.app
 D: Original Type Designer, Foundry Engineer, and Project Author

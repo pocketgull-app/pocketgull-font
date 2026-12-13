@@ -1,6 +1,6 @@
-﻿# 🕊️ The Radical Clinical Inclusion Charter
+# 🕊️ The Radical Clinical Inclusion Charter
 ## PocketGull Font Superfamily — The Founding Typographic Covenant
-**Lead Type Designer & Foundry Director:** Phil Gear  
+**Lead Type Designer & Foundry Director:** The PocketGull Project Authors  
 **Classification:** Universal Clinical Sans-Serif, Display, and Telemetry Monospace Superfamily  
 **License:** SIL Open Font License 1.1 (Zero Reserved Font Name Debt)  
 **Permanent Registry DOI:** [10.5281/zenodo.22309379](https://doi.org/10.5281/zenodo.22309379)  
@@ -33,7 +33,7 @@ On every medical chart, 6pt direct-thermal prescription wristband, laboratory fl
 
 ### 2. Warmth Is an Active Ingredient in Healing
 Medicine is not merely the calculation of pharmacokinetics; it is the human encounter between a caregiver and a suffering person:
-* **Tactile Felt-Marker Humanism:** Preserves the subtle, empathetic stroke modulation and generous apertures of Phil Gear's original physical cardstock lettering, counteracting the sterile, threatening atmosphere of clinical spaces.
+* **Tactile Felt-Marker Humanism:** Preserves the subtle, empathetic stroke modulation and generous apertures of PocketGull's original physical cardstock lettering, counteracting the sterile, threatening atmosphere of clinical spaces.
 * **Intentional Affection (OpenType `ss07` Philocardia Tittles):** In pediatric oncology, neonatal intensive care (NICU), child bereavement literature, and mental health sanctuaries, cold bureaucratic fonts heighten feelings of institutional dread. By providing the **`ss07` Stylistic Set ("Philocardia Heart Tittles")**, caregivers can intentionally opt into heart-accented lowercase `i` and `j` (`i.heart`, `j.heart`). Crucially, base ASCII text encoding remains 100% pure (`0x0069`, `0x006A`), protecting database and search integrity while transforming the visual surface into an instrument of reassurance.
 
 ---

@@ -20,7 +20,7 @@ Preserves 100% of:
 - Math & General Punctuation
 
 Also fixes:
-- nameID 9 (Designer: Phil Gear)
+- nameID 9 (Designer: The PocketGull Project Authors)
 - .notdef contour geometry (non-blank)
 - OS/2 xAvgCharWidth
 """
@@ -93,7 +93,7 @@ def clean_font(ttf_path):
         if 'name' in font:
             names = font['name']
             if not any(n.nameID == 9 for n in names.names):
-                names.addMultilingualName({'en': 'Phil Gear'}, font, nameID=9)
+                names.addMultilingualName({'en': 'The PocketGull Project Authors'}, font, nameID=9)
                 changed = True
         ensure_notdef_drawing(font)
         if changed:
@@ -114,7 +114,7 @@ def clean_font(ttf_path):
     if 'name' in font:
         names = font['name']
         if not any(n.nameID == 9 for n in names.names):
-            names.addMultilingualName({'en': 'Phil Gear'}, font, nameID=9)
+            names.addMultilingualName({'en': 'The PocketGull Project Authors'}, font, nameID=9)
 
     # Ensure .notdef drawing
     ensure_notdef_drawing(font)

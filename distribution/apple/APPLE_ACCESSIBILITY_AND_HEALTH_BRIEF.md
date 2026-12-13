@@ -1,7 +1,7 @@
 # PocketGull v4.0.0 — Apple Accessibility, Health & CoreText Technical Brief
 
 **Prepared for**: Apple Accessibility, Health/CareKit, Multilingual Typography & CoreText Engineering Teams  
-**Author**: Phil Gear · PocketGull LLC ([ORCID 0009-0008-1372-5381](https://orcid.org/0009-0008-1372-5381))  
+**Author**: The PocketGull Project Authors · PocketGull LLC ([ORCID pocketgull-authors](https://font.pocketgull.app))  
 **Release**: `v4.0.0` (`41` production OpenType/TrueType cuts · `342,631` glyphs · `1000 UPM`)  
 **Licensing**: Fonts **SIL Open Font License 1.1 (Zero Reserved Font Names)** · Swift Package **Apache 2.0**  
 **Source & Specimen**: [github.com/pocketgull-app/pocketgull-font](https://github.com/pocketgull-app/pocketgull-font) · [font.pocketgull.app](https://font.pocketgull.app)

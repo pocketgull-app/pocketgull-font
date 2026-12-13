@@ -102,7 +102,7 @@ def build_serif_vf():
     add_n(4, f"{family_name} Regular")
     add_n(5, version_str)
     add_n(6, ps_name)
-    add_n(9, "Phil Gear")
+    add_n(9, "The PocketGull Project Authors")
     add_n(16, family_name)
     add_n(17, "Regular")
     add_n(25, "PocketGullSerif")

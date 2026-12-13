@@ -128,7 +128,7 @@ export async function createOrder({
       }
     ],
     application_context: {
-      brand_name: 'PocketGull Typefoundry (GearArts)',
+      brand_name: 'PocketGull Typefoundry',
       landing_page: 'NO_PREFERENCE',
       user_action: 'PAY_NOW',
       return_url: returnUrl,
@@ -318,12 +318,12 @@ PURCHASED TIER         : ${tier.name.toUpperCase()} ($${tier.price} USD)
 CONFERRED SEAT COUNT   : ${tier.seats === -1 ? 'UNLIMITED (ENTERPRISE-WIDE)' : `${tier.seats} User(s) / ${tier.workstations} Workstations`}
 EMBEDDED APPLICATIONS  : ${tier.apps === -1 ? 'UNLIMITED APPLICATIONS & FIRMWARE' : `Up to ${tier.apps} Applications`}
 MONTHLY WEBPAGE VIEWS  : UNLIMITED (Zero Impression Caps)
-SUPERFAMILY VERSION    : 3.1.0 (38 Cuts + Variable VF Suite)
+SUPERFAMILY VERSION    : 4.0.1 (41 Cuts + Variable VF Suite)
 GOVERNING JURISDICTION : State of Oregon, United States of America
-DESIGNER & FOUNDRY     : Phillip Gear / Geararts LLC (https://font.pocketgull.app)
+DESIGNER & FOUNDRY     : The PocketGull Project Authors / PocketGull LLC (https://font.pocketgull.app)
 
 TERMS & INDEMNIFICATION SUMMARY:
-1. Grant of License: Phillip Gear / Geararts LLC grants the Authorized Licensee a perpetual,
+1. Grant of License: PocketGull LLC grants the Authorized Licensee a perpetual,
    worldwide, non-exclusive license to utilize PocketGull in branding, software, print, web,
    and telemetry systems within the parameters of the purchased tier.
 2. Life-Critical & Clinical Acuity: Fully validated against ISMP 2026 character disambiguation

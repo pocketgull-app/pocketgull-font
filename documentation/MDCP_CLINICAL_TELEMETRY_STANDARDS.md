@@ -98,5 +98,5 @@ Administered by the **International Trade Administration (ITA)** under 15 U.S.C.
 | **Pillar VII: ClearType GASP** | Anti-Aliasing | `GASP_DOGRAY | GASP_SYMMETRIC` | `dart run tool/pocketgull_foundry.dart audit` |
 
 ---
-*Authored by Phil Gear and the PocketGull Typefoundry Core Team.*  
+*Authored by The PocketGull Project Authors and the PocketGull Typefoundry Core Team.*  
 *Permanent Archival Identifier: `10.5281/zenodo.22309379`.*

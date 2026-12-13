@@ -3,7 +3,7 @@
 **The PocketGull Font Superfamily**  
 *A Clinical, Optometric & Neuro-Ergonomic Typographic Architecture for Life-Critical Environments*
 
-**Lead Architect**: Phil Gear & The PocketGull Project Authors  
+**Lead Architect**: The PocketGull Project Authors & The PocketGull Project Authors  
 **Standard**: Google Fonts Specification, OpenType 1.9, Louise Sloan 5:1 Optotypes, ISMP / FDA CDRH Guidelines, WCAG 2.2 AAA  
 **Version**: 3.2.0  
 

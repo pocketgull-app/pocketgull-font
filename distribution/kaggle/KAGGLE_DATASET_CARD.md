@@ -1,6 +1,6 @@
 # 🕊️ PocketGull Clinical, Mathematical & Telemetry Font Superfamily (`v4.0.1`)
 
-**Canonical Kaggle Dataset Slug**: [`https://www.kaggle.com/datasets/philgear/pocketgull-font`](https://www.kaggle.com/datasets/philgear/pocketgull-font)  
+**Canonical Kaggle Dataset Slug**: [`https://www.kaggle.com/datasets/pocketgull/pocketgull-font`](https://www.kaggle.com/datasets/pocketgull/pocketgull-font)  
 **Subtitle** *(80 chars max for Kaggle)*:  
 `Optotypically calibrated 1000 UPM vector fonts for EHRs, ICU telemetry & STEM`
 
@@ -12,7 +12,7 @@
 
 | Author Name | Bio |
 | :--- | :--- |
-| **Phil Gear** | `American graphic designer, computer scientist, and photographer based in the Pacific Northwest; founder of GearArts and Lead Architect of the PocketGull Font Superfamily (ORCID: 0009-0008-1372-5381). Engineered PocketGull from physical cardstock felt-marker lettering to unite humanist warmth with Louise Sloan 5:1 optotypes, ISO tactile Braille, and ISMP medication safety standards.` |
+| **The PocketGull Project Authors** | `American graphic designer, computer scientist, and photographer based in the Pacific Northwest; founder of PocketGull Atelier and Lead Architect of the PocketGull Font Superfamily . Engineered PocketGull from physical cardstock felt-marker lettering to unite humanist warmth with Louise Sloan 5:1 optotypes, ISO tactile Braille, and ISMP medication safety standards.` |
 | **The PocketGull Project Authors** | `Open-source clinical typography, optometry, and UNDRIP sovereign orthography collective (https://font.pocketgull.app).` |
 
 ---
@@ -32,7 +32,7 @@
 - **License**: **SIL Open Font License 1.1 (`OFL-1.1`)** for all 41 font binaries (`OFL.txt`, zero Reserved Font Name restrictions); **Apache License 2.0** for companion verification/telemetry scripts (`LICENSE-APACHE-2.0.txt`).
 - **CERN / Zenodo Permanent DOI**: [`10.5281/zenodo.22309379`](https://doi.org/10.5281/zenodo.22309379)
 - **Source Provenance**:
-  > Originating from physical cardstock felt-marker lettering drawn by Phil Gear at GearArts, digitized into 1000 UPM quadratic TrueType (`glyf`) outlines conforming to ISO/IEC 14496-22, ISO 15008 telemetry ergonomics, and Google Fonts / Rust `fontspector v1.9.0` (`0 FAIL` across `39/39` core + `2/2` upcycled cuts). Validated at 100% pass rate against W3C OpenType Sanitizer (OTS), OpenType 2-byte word-boundary alignment (`loca[i] % 2 == 0`), Zero-VM bytecode safety (`0` `fpgm`/`cvt ` bytes), Louise Sloan 5:1 optotype geometry, and Institute for Safe Medication Practices (ISMP) character disambiguation standards.
+  > Originating from physical cardstock felt-marker lettering drawn by The PocketGull Project Authors at PocketGull Atelier, digitized into 1000 UPM quadratic TrueType (`glyf`) outlines conforming to ISO/IEC 14496-22, ISO 15008 telemetry ergonomics, and Google Fonts / Rust `fontspector v1.9.0` (`0 FAIL` across `39/39` core + `2/2` upcycled cuts). Validated at 100% pass rate against W3C OpenType Sanitizer (OTS), OpenType 2-byte word-boundary alignment (`loca[i] % 2 == 0`), Zero-VM bytecode safety (`0` `fpgm`/`cvt ` bytes), Louise Sloan 5:1 optotype geometry, and Institute for Safe Medication Practices (ISMP) character disambiguation standards.
 
 ---
 

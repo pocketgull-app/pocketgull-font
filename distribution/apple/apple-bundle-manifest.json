@@ -11,8 +11,8 @@
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
       "glyphCount": 16477,
-      "sizeBytes": 4676660,
-      "sha256": "bc5abec70ae07e6f89ed285d265ddff7d7b724e1af5981ce75096ecdd3e383b1",
+      "sizeBytes": 4676736,
+      "sha256": "6c925eceb5863c38d7e3cf264aaa2fc751788588832f373248e20c70c443f5b9",
       "isVariable": false,
       "axisCount": 0
     },
@@ -22,8 +22,8 @@
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
       "glyphCount": 16477,
-      "sizeBytes": 4725116,
-      "sha256": "4b6ff03a7d4e58012fedf8ea30ee0d85eb80221bce2239f3fb64f4cf89a63680",
+      "sizeBytes": 4725192,
+      "sha256": "5337e623552010d4e06816e5d848f74506babf3b348c611c6d1fd3c4b3f210cc",
       "isVariable": false,
       "axisCount": 0
     },
@@ -33,8 +33,8 @@
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
       "glyphCount": 8549,
-      "sizeBytes": 2547048,
-      "sha256": "54b346d66c0ff60f626c13e6c3eed952175d60e16200628abc193a2771949d28",
+      "sizeBytes": 2547124,
+      "sha256": "fc8111d5fca05fd7a181458531d84d9325ed87365417b0745f18e670751b7ced",
       "isVariable": false,
       "axisCount": 0
     },
@@ -44,8 +44,8 @@
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
       "glyphCount": 6870,
-      "sizeBytes": 1145716,
-      "sha256": "f59f1ce20e6b372fe2fee2a0acee99912d3f20b636cac7b7cffece8abce49e54",
+      "sizeBytes": 1145792,
+      "sha256": "1475b0d91a83e4c4e01e6dcabffc0107a640de56b726191cf5ec2e350ba7821c",
       "isVariable": false,
       "axisCount": 0
     },
@@ -55,8 +55,8 @@
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
       "glyphCount": 8750,
-      "sizeBytes": 19371632,
-      "sha256": "46308d4607129ca4d1a531e19fe76fa3c3c5dca061010da175cdd981364a102d",
+      "sizeBytes": 19371708,
+      "sha256": "1400b5491345348aad7e3ea04c2b1533080a6f904d0c2e9ef67588dcd698120e",
       "isVariable": true,
       "axisCount": 16
     }
@@ -72,8 +72,8 @@
         "PocketGull-Micro.ttf",
         "PocketGullMono-Regular.ttf"
       ],
-      "sizeBytes": 18806362,
-      "sha256": "d94ead286bb1dc837f4f347529bf1a43f72d5c63bc1b74f8908f058f2ba44f84"
+      "sizeBytes": 18806798,
+      "sha256": "507ce5061b4fe910c250316173eaf228d824be17885562b382bdcdaa2d10529d"
     }
   ]
 }

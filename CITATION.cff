@@ -1,14 +1,12 @@
 cff-version: 1.2.0
 title: "PocketGull DirectCurves™ v4.0 Typeface Foundry & Neuro-Ergonomic Typography"
-message: "If you reference, subset, or cite PocketGull DirectCurves™ v4.0, Sloan 5:1 Optotype legibility engineering, Kinpaku 24k COLR/CPAL color fonts, or Kintsugi Eco-Ink (-45.8% LCA) typography, please cite Phil Gear as the original designer and foundry architect."
+message: "If you reference, subset, or cite PocketGull DirectCurves™ v4.0, Sloan 5:1 Optotype legibility engineering, Kinpaku 24k COLR/CPAL color fonts, or Kintsugi Eco-Ink (-45.8% LCA) typography, please cite The PocketGull Project Authors."
 type: software
 version: 4.0.1
 authors:
-  - family-names: Gear
-    given-names: Phil
-    email: philgear@gmail.com
+  - name: "The PocketGull Project Authors"
+    email: dpo@pocketgull.app
     website: https://font.pocketgull.app
-    affiliation: PocketGull Artisan Typeface Foundry / PhilGear Studio
 url: "https://font.pocketgull.app"
 repository-code: "https://github.com/pocketgull-app/pocketgull-font"
 keywords:

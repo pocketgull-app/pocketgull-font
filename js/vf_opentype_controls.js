@@ -32,9 +32,9 @@
   };
 
   const MATRIX_LENSES = {
-    geararts: {
-      key: 'geararts',
-      title: 'GearArts Studio',
+    atelier: {
+      key: 'atelier',
+      title: 'Cardstock Atelier',
       x: 'CHIS',
       y: 'SOFT',
       quadrants: {
@@ -203,7 +203,7 @@
       baseGuides: false,
       savedTextBeforeBase: null,
       baselineBoxHeight: null,
-      lensKey: 'geararts',
+      lensKey: 'atelier',
       xAxisKey: 'CHIS',
       yAxisKey: 'SOFT',
       orbitActive: false,
@@ -398,7 +398,7 @@
     function prepareLensCompanionContext(lensKey) {
       const vals = readAxisValues();
       internalOrbitTick = true;
-      if (lensKey === 'geararts' && (vals.wght || 400) < 550) {
+      if (lensKey === 'atelier' && (vals.wght || 400) < 550) {
         // Give Chisel & Felt Cushion rich marker stroke mass so 0..45 deg & cushion shine
         setSliderProgrammatically('slider-wght', 650);
       } else if (lensKey === 'optics') {

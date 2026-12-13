@@ -2,7 +2,7 @@
 
 **Subject**: Dynamic Tactile Lathe, Rotary Mandrel Architecture, Soft-Robotic Inflatable Elastomeric Nibs, and Sub-Nociceptive Reading Mechanics  
 **Assignee & IP Holding Entity**: PocketGull LLC (Portland, Oregon, USA)  
-**Lead Inventor**: Phil Gear  
+**Lead Inventor**: The PocketGull Project Authors  
 **Docket Number**: `POCK-PAT-2026-001`  
 **Search Date**: October 8, 2026  
 **Jurisdictions Searched**: United States Patent and Trademark Office (USPTO Patent Public Search), European Patent Office (Espacenet), World Intellectual Property Organization (WIPO / PCT), and Google Patents  

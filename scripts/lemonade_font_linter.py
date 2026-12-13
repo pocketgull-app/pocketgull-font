@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 PocketGull Typefoundry - Automated Visual Font Proofreader & Optical Linter (v3 100% Calibrated)
 =============================================================================================
@@ -353,7 +353,7 @@ def render_battery_5_superfamily_matrix(out_path: Path) -> Path:
         ("Chiseltip", "PocketGull-Chiseltip", "wght 900 · Calligraphic Black Signage & Emergency Placards"),
         ("Black",     "PocketGull-Black",     "wght 950 · Heavy Display Contrast"),
         ("Soft",      "PocketGull-Soft",      "wght 500 · Tactile Felt-Tip Organic Rounded Terminals"),
-        ("MarkerRaw", "PocketGull-MarkerRaw", "wght 600 · Raw Authentic GearArts Cardstock Heritage"),
+        ("MarkerRaw", "PocketGull-MarkerRaw", "wght 600 · Raw Authentic PocketGull Atelier Cardstock Heritage"),
         ("Mono-Reg",  "PocketGullMono-Regular","pitch 600 · ICU Telemetry HUD, Waveforms & Box Drawing"),
     ]
 

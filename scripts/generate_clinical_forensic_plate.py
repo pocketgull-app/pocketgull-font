@@ -207,7 +207,7 @@ html_wrapper = f"""<!DOCTYPE html>
 <body>
   <div class="container">
     {svg_content}
-    <div class="caption">POCKETGULL CLINICAL SUPERFAMILY • AAMI/ISMP CDTS-1 CONSENSUS SPECIFICATION • PHIL GEAR PHOTOGRAPHY &amp; TYPEFOUNDRY</div>
+    <div class="caption">POCKETGULL CLINICAL SUPERFAMILY • AAMI/ISMP CDTS-1 CONSENSUS SPECIFICATION • PocketGull Visual Atelier &amp; TYPEFOUNDRY</div>
   </div>
 </body>
 </html>

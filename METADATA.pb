@@ -1,5 +1,5 @@
 name: "PocketGull"
-designer: "Phil Gear"
+designer: "The PocketGull Project Authors"
 license: "OFL"
 category: "SANS_SERIF"
 date_added: "2026-08-04"

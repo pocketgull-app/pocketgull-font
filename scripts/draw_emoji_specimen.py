@@ -50,7 +50,7 @@ def render_specimen():
     # Header
     draw.text((60, 48), "POCKETGULL TYPEFOUNDRY · PROCEDURAL UNICODE EMOJI MATRIX", fill=(190, 20, 20, 255), font=f_sub)
     draw.text((60, 80), "PocketGull Emoji: Clinical, Telemetry & Life-Support Hieroglyphs", fill=(15, 23, 42, 255), font=f_title)
-    draw.text((60, 130), "Procedural vector generation with Phil Gear felt-marker warmth (25 UPM fillets), Susan Kare archetypes, and Louise Sloan 5:1 acuity", fill=(70, 85, 105, 255), font=f_sub)
+    draw.text((60, 130), "Procedural vector generation with The PocketGull Project Authors felt-marker warmth (25 UPM fillets), Susan Kare archetypes, and Louise Sloan 5:1 acuity", fill=(70, 85, 105, 255), font=f_sub)
     draw.line((60, 165, width - 60, 165), fill=(215, 220, 230, 255), width=2)
 
     # -------------------------------------------------------------------------

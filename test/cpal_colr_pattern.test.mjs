@@ -146,7 +146,7 @@ test('Solar System Astrometric Ephemeris & Optical Glare Invariant', () => {
   assert.ok(html.includes('solarInspectorBox'), 'index.html must embed solarInspectorBox');
 });
 
-test('Full 88-Key Stretched Rainbow Piano & GearArts Physical Watercolor Atelier Invariants', () => {
+test('Full 88-Key Stretched Rainbow Piano & PocketGull Physical Watercolor Atelier Invariants', () => {
   const htmlPath = path.join(ROOT_DIR, 'index.html');
   const html = fs.readFileSync(htmlPath, 'utf8');
 
@@ -157,8 +157,8 @@ test('Full 88-Key Stretched Rainbow Piano & GearArts Physical Watercolor Atelier
   assert.ok(html.includes('piano-keys-wrapper-full'), 'index.html must declare piano-keys-wrapper-full CSS class');
   assert.ok(html.includes('ribbon-gradient-rainbow'), 'index.html must declare ribbon-gradient-rainbow CSS class');
 
-  // 2. Physical GearArts Atelier Cardstock & Watercolor Invariants
-  assert.ok(html.includes('id="atelier"'), 'index.html must include the GearArts Atelier section');
+  // 2. Physical PocketGull Atelier Cardstock & Watercolor Invariants
+  assert.ok(html.includes('id="atelier"'), 'index.html must include the PocketGull Atelier section');
   assert.ok(html.includes('The Felt-Marker &amp; Watercolor Atelier'), 'index.html must title the Atelier');
   assert.ok(html.includes('300 GSM • 140 LB'), 'index.html must feature 300 GSM cold-press cardstock');
   assert.ok(html.includes('Heavyweight Artist Cardstock'), 'index.html must list heavyweight cardstock');

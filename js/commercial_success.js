@@ -49,18 +49,18 @@ Authorized Licensee  : ${licensee}
 Registered Email     : ${email}
 License Tier         : ${(tierLabels[tier.toLowerCase()] || tier).toUpperCase()}
 Superfamily Version  : 4.0.1 (41 Cuts + 16-Axis Variable VF Suite)
-Foundry & Designer   : Phillip Gear / Geararts LLC (https://font.pocketgull.app)
+Foundry & Authors    : The PocketGull Project Authors / PocketGull LLC (https://font.pocketgull.app)
 Governing Law        : State of Oregon, United States of America
 
 SUMMARY OF PERMITTED USE & COMMERCIAL WARRANTY:
-1. Grant of License: Phillip Gear / Geararts LLC grants the Licensee a perpetual,
+1. Grant of License: PocketGull LLC grants the Licensee a perpetual,
    worldwide, non-exclusive license to utilize PocketGull under the purchased tier.
 2. Clinical Disambiguation: Adheres to ISMP (Institute for Safe Medication Practices)
    and Louise Sloan 5:1 optotype legibility standards.
 3. Open Source Coexistence: Incorporates full 41-cut suite (Telemetry,
    Math, Chem, Genome, ASL, Slab, Soft, Halftone, and 16-Axis Variable builds).
 
-Counter-signed: Phillip Gear, Type Designer & Foundry Director
+Counter-signed: PocketGull Typefoundry Licensing Desk (PocketGull LLC)
 ================================================================================
 `;
         const blob = new Blob([certText], { type: 'text/plain;charset=utf-8' });

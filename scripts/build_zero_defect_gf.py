@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 scripts/build_zero_defect_gf.py
 ================================
@@ -9,7 +9,7 @@ Flow:
 1. Scope the Google Fonts repertoire (Latin Core+Plus+Vietnamese, Cyrillic, Greek, Braille, ISMP, Box Drawing).
 2. Cleanly subset the 3 masters (Fineliner, Bold, Black) to identical scoped glyphs.
 3. Run fontTools.varLib.build() to generate deltas across the scoped masters (0 incompatibility skips).
-4. Configure Name table (Phil Gear credited in nameID 8, 9, 12; zero duplicate records).
+4. Configure Name table (The PocketGull Project Authors credited in nameID 8, 9, 12; zero duplicate records).
 5. Configure STAT table with Format 3 style linking (Regular 400 linked to Bold 700).
 6. Configure fvar with all 6 standard 100-step instances (Regular..Black).
 7. Configure avar, meta, and post format 2.0.
@@ -179,7 +179,7 @@ doc.addSource(s_black)
 
 vf, model, _ = build(doc)
 
-print("=== 4. CONFIGURING NAME TABLE (PHIL GEAR CREDITS) ===")
+print("=== 4. CONFIGURING NAME TABLE (POCKETGULL AUTHORS CREDITS) ===")
 vf['name'].names = [n for n in vf['name'].names if n.nameID not in [0, 1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 16, 17, 25]]
 
 def add_n(nid, val):
@@ -192,10 +192,10 @@ add_n(3, "3.100;GOOG;PocketGull-Regular")
 add_n(4, "Pocket Gull Regular")
 add_n(5, "Version 3.100; The PocketGull Project Authors; OFL 1.1")
 add_n(6, "PocketGull-Regular")
-add_n(8, "Phil Gear")
-add_n(9, "Phil Gear")
+add_n(8, "The PocketGull Project Authors")
+add_n(9, "The PocketGull Project Authors")
 add_n(11, "https://github.com/pocketgull-app/pocketgull-font")
-add_n(12, "https://orcid.org/0009-0008-1372-5381")
+add_n(12, "https://font.pocketgull.app")
 add_n(25, "PocketGull")
 
 print("=== 5. BUILDING STAT TABLE WITH FORMAT 3 STYLE LINKING ===")

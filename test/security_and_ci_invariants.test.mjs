@@ -354,3 +354,47 @@ test('OpSec & Release Manifest Parity Invariant: zero hardcoded local user paths
     }
   }
 });
+
+test('Institutional Attribution Invariant: zero personal identity, GearArts, or personal ORCID/Registry leaks in public manifests and storefronts', () => {
+  const identityLeakPattern = /\bphil(?:lip)?\s+gear\b|philgear@(?:gmail\.com)|phil@geararts|\bgeararts\b|philgear\.(?:dev|biz)|258869891|0009-0008-1372-5381/i;
+  const criticalFiles = [
+    'package.json',
+    'CITATION.cff',
+    '.zenodo.json',
+    'METADATA.pb',
+    'AUTHORS.txt',
+    'CONTRIBUTORS.txt',
+    'SECURITY.md',
+    'GOVERNANCE.md',
+    'TRADEMARKS.md',
+    'FONTLOG.txt',
+    'llms.txt',
+    'index.html',
+    'artisan_foundry.html',
+    'commercial.html',
+    'commercial-success.html',
+    'philocardia_tactile_lab.html',
+    'fonts.css',
+    'fonts/foundry/COMMERCIAL_FOUNDRY_LICENSE.txt'
+  ];
+  for (const rel of criticalFiles) {
+    assert.equal(fs.existsSync(rel), true, `${rel} must exist`);
+    const content = fs.readFileSync(rel, 'utf8');
+    assert.doesNotMatch(
+      content,
+      identityLeakPattern,
+      `${rel} must use institutional PocketGull Project Authors / PocketGull LLC attribution`
+    );
+  }
+  assert.equal(fs.existsSync('.mailmap'), false, '.mailmap must not exist in public repository');
+  assert.equal(
+    fs.existsSync(path.join('documentation', 'designer', 'philgear')),
+    false,
+    'documentation/designer/philgear must be replaced by institutional documentation/designer/pocketgull'
+  );
+  assert.equal(
+    fs.existsSync(path.join('documentation', 'designer', 'pocketgull', 'info.pb')),
+    true,
+    'documentation/designer/pocketgull/info.pb must exist'
+  );
+});

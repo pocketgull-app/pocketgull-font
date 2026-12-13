@@ -11,7 +11,6 @@ Applies cures across:
   1. UFO source master glyphs (.glif)
   2. Master Glyphs file (PocketGull.glyphs)
   3. Typefoundry TTF & Brotli WOFF2 webfonts (fonts/ttf, fonts/woff2)
-  4. philgear.dev and philgear.biz webfont distributions
 """
 
 import os
@@ -236,30 +235,6 @@ def main():
     for path, weight in tf_files:
         if path.exists():
             cure_binary_font(path, weight)
-
-    # 3. philgear.dev Binaries
-    dev_fonts_dir = Path.home() / "Dev/philgear.dev/public/fonts/pocketgull"
-    if dev_fonts_dir.exists():
-        dev_files = [
-            (dev_fonts_dir / "PocketGull-Bold.ttf", "bold"),
-            (dev_fonts_dir / "PocketGull-Bold.woff2", "bold"),
-            (dev_fonts_dir / "PocketGull-Chiseltip.ttf", "chiseltip"),
-            (dev_fonts_dir / "PocketGull-Chiseltip.woff2", "chiseltip"),
-        ]
-        for path, weight in dev_files:
-            if path.exists():
-                cure_binary_font(path, weight)
-
-    # 4. philgear.biz Binaries (if present)
-    biz_fonts_dir = Path.home() / "Dev/philgear.biz/public/fonts/pocketgull"
-    if biz_fonts_dir.exists():
-        biz_files = [
-            (biz_fonts_dir / "PocketGull-Bold.ttf", "bold"),
-            (biz_fonts_dir / "PocketGull-Chiseltip.ttf", "chiseltip"),
-        ]
-        for path, weight in biz_files:
-            if path.exists():
-                cure_binary_font(path, weight)
 
     print("\n[SUCCESS] All PocketGull Bold and Chiseltip fonts cured with authentic 151 UPM / 191 UPM geometry!")
 

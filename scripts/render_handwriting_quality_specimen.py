@@ -3,7 +3,7 @@
 PocketGull Typefoundry: Handwriting & Tactile Felt-Tip Quality Inspector
 ========================================================================
 Generates a comprehensive masterwork specimen plate to inspect:
-1. Authenticity of Phil Gear's felt-marker cardstock heritage (MarkerRaw & Soft)
+1. Authenticity of PocketGull's felt-marker cardstock heritage (MarkerRaw & Soft)
 2. Stroke flow, pen angle, and terminal curvature across the humanist cuts
 3. Single-story vs double-story humanist rhythm
 4. Clinical handwriting legibility in bedside prescriptions
@@ -32,7 +32,7 @@ def get_font(name: str, size: int):
 
 def render_specimen():
     width, height = 2000, 1600
-    # Warm cardstock cream background reminiscent of GearArts physical cardstock
+    # Warm cardstock cream background reminiscent of PocketGull Atelier physical cardstock
     bg_cardstock = (249, 247, 242, 255)
     ink_obsidian = (18, 22, 30, 255)
     ink_crimson = (185, 28, 28, 255)
@@ -47,7 +47,7 @@ def render_specimen():
     draw.rectangle((32, 32, width - 32, height - 32), outline=(225, 215, 195, 255), width=1)
 
     # Header
-    draw.text((60, 50), "GEARARTS HERITAGE & POCKETGULL FOUNDRY", fill=ink_crimson, font=get_font("PocketGull-Bold", 20))
+    draw.text((60, 50), "POCKETGULL ATELIER HERITAGE & POCKETGULL FOUNDRY", fill=ink_crimson, font=get_font("PocketGull-Bold", 20))
     draw.text((60, 80), "Humanist Tactile Handwriting & Felt-Tip Ink Flow Inspection", fill=ink_obsidian, font=get_font("PocketGull-Bold", 42))
     draw.text((60, 135), "Forensic review of cardstock felt-marker warmth, organic stroke terminals, fluid curvature, and clinical legibility", fill=(90, 85, 80, 255), font=get_font("PocketGull-Regular", 22))
     draw.line((60, 175, width - 60, 175), fill=border_gold, width=2)
@@ -99,7 +99,7 @@ def render_specimen():
     rx_text_1 = "Rx: CEFazolin 2 g IV q8h STAT · SpO2 098% · BP 120/80 mmHg · HR 72 bpm"
     rx_text_2 = "Pediatric: Fentanyl 0.05 mcg/kg/min IV titr · Morphine 1.25 mg IV q3h prn"
     rx_text_3 = "Allergy: Penicillin (Severe Anaphylaxis) · Note: Never write '.5 mg' or '5.0 mg'"
-    rx_text_4 = "Dr. Phil Gear, MD / BC-EM · Disp: 100 mL IV Infusion Bag @ 0.1 mL/hr"
+    rx_text_4 = "Dr. E. Vance, MD / BC-EM · Disp: 100 mL IV Infusion Bag @ 0.1 mL/hr"
 
     draw.text((80, y + 55), rx_text_1, fill=ink_obsidian, font=get_font("PocketGull-Soft-Bold", 26))
     draw.text((80, y + 100), rx_text_2, fill=ink_obsidian, font=get_font("PocketGull-Soft-Regular", 26))
@@ -113,7 +113,7 @@ def render_specimen():
 
     rubrics = [
         ("Tactile Felt-Marker Organic Softness", "R=28–40 UPM quadratic Bézier fillets smoothly round vertex junctions without melting letterform geometry.", "100%"),
-        ("Single-Story 'a' and 'g' Authentic Proportions", "Faithful to Phil Gear's Berlin cardstock broadside; humanist warmth without mechanical stiffness.", "100%"),
+        ("Single-Story 'a' and 'g' Authentic Proportions", "Faithful to PocketGull's Berlin cardstock broadside; humanist warmth without mechanical stiffness.", "100%"),
         ("Louise Sloan 5:1 Optotypic Ratio Alignment", "Cap-height (700 UPM), x-height (520 UPM), and stroke-width ratios prevent glyph crowding at distance.", "100%"),
         ("ISMP Disambiguation Harmony", "Slashed zero, curved l, and serifed I blend naturally into handwritten felt strokes with zero typographic discord.", "100%"),
     ]

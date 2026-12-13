@@ -102,7 +102,7 @@ class EllenLuptonAuditor {
         // Calligraphic Script: slanted copperplate capitals span wider italic envelopes (0.50..1.40)
         valid = ratio >= 0.48 && ratio <= 1.45;
       } else if (isDisplay || isMedallionTile) {
-        // Expressive Display marks & 1000x1000 Medallion Tiles (Gearhead Groovy, Astrolabe, Kumiko, Secession)
+        // Expressive Display marks & 1000x1000 Medallion Tiles (PocketGull Display, Astrolabe, Kumiko, Secession)
         valid = ratio >= 0.45 && ratio <= 1.40;
       } else {
         // Proportional Latin (Humanist Sans, Garalde Serif, Soft, Slab):

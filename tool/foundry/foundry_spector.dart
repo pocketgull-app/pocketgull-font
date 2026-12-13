@@ -298,11 +298,16 @@ class FoundrySpector {
     final nameId5 = nameRecords[5] ?? '';
     final nameId6 = nameRecords[6] ?? '';
 
-    // 6. NameID 0 (Copyright match — PocketGull Authors or PocketGull LLC / GearArts OFL 1.1)
+    // 6. NameID 0 (Copyright match — PocketGull Authors or PocketGull LLC Commercial Studio Edition)
     final expectedCopyright = oflExpectedLine1 ?? 'Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)';
-    final isGearArtsImprint = filename.contains('GearArts') || filename.contains('Gearhead');
+    final isArtisanImprint = filename.contains('Astrolabe') ||
+        filename.contains('Kumiko') ||
+        filename.contains('Secession') ||
+        filename.contains('Botanica') ||
+        filename.contains('Kinpaku') ||
+        filename.contains('Kintsugi');
     final validCopyright = nameId0.trim() == expectedCopyright.trim() ||
-        (isGearArtsImprint && (nameId0.contains('PocketGull LLC') || nameId0.contains('GearArts')));
+        (isArtisanImprint && nameId0.contains('PocketGull LLC'));
     if (validCopyright) {
       checks.add(SpectorCheckResult(
         checkId: 'name_copyright_match',
@@ -682,7 +687,7 @@ class FoundrySpector {
       ));
     }
 
-    // 19. Full 256 Braille Coverage (U+2800 - U+28FF) — mandatory on PocketGull clinical/UI cuts, optional bonus on GearArts studio Display/Script cuts
+    // 19. Full 256 Braille Coverage (U+2800 - U+28FF) — mandatory on PocketGull clinical/UI cuts, optional bonus on Artisan Display/Ornament cuts
     int brailleCount = 0;
     for (int cp = 0x2800; cp <= 0x28FF; cp++) {
       if (encodedChars.contains(cp)) brailleCount++;
@@ -694,12 +699,12 @@ class FoundrySpector {
         status: SpectorStatus.pass,
         details: '256/256 Braille codepoints encoded (ISO/TR 11548 tactile compliance)',
       ));
-    } else if (isGearArtsImprint) {
+    } else if (isArtisanImprint) {
       checks.add(SpectorCheckResult(
         checkId: 'braille_full_coverage',
-        description: 'Unicode Braille coverage (exempt for GearArts editorial/display/script imprints)',
+        description: 'Unicode Braille coverage (exempt for Artisan display/ornament imprints)',
         status: SpectorStatus.pass,
-        details: 'GearArts studio imprint ($brailleCount/256 Braille — exempt from clinical Braille gate)',
+        details: 'Artisan studio imprint ($brailleCount/256 Braille — exempt from clinical Braille gate)',
       ));
     } else {
       checks.add(SpectorCheckResult(

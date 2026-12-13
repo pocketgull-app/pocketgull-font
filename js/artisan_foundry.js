@@ -1193,112 +1193,6 @@
       }
     });
 
-    // GearHead Groovy 2 (GearArts 5-Axis 3D Turned-Gear & Rising Paint-Bucket COLR VF)
-    var ghStage = document.getElementById('gearheadTester');
-    var ghCard = document.querySelector('.specimen-gearhead');
-    var ghBtns = document.querySelectorAll('.gh-pal-btn');
-    var ghCtrls = document.getElementById('gearheadControls');
-    var ghAnimBtn = document.getElementById('gearheadAnimBtn');
-
-    ghBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        ghBtns.forEach(function (b) {
-          b.classList.remove('active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
-        var pal = btn.getAttribute('data-palette');
-        var bg = btn.getAttribute('data-bg');
-        if (ghStage && pal) {
-          ghStage.style.fontPalette = pal;
-        }
-        if (ghCard && bg) {
-          ghCard.style.background = bg;
-        }
-      });
-    });
-
-    if (ghStage && ghCtrls) {
-      var ghAxes = { GEAR: 95, DPTH: 85, FILL: 62, SPIN: 0, TORQ: 6 };
-      var ghRaf = null;
-      var ghInputs = ghCtrls.querySelectorAll('input[data-gh-axis]');
-
-      function applyGearheadAxes() {
-        ghStage.style.fontVariationSettings =
-          '"GEAR" ' + ghAxes.GEAR.toFixed(1) +
-          ', "DPTH" ' + ghAxes.DPTH.toFixed(1) +
-          ', "FILL" ' + ghAxes.FILL.toFixed(1) +
-          ', "SPIN" ' + ghAxes.SPIN.toFixed(1) +
-          ', "TORQ" ' + ghAxes.TORQ.toFixed(1);
-        ghInputs.forEach(function (inp) {
-          var tag = inp.getAttribute('data-gh-axis');
-          var out = ghCtrls.querySelector('span[data-gh-val="' + tag + '"]');
-          if (!out || ghAxes[tag] === undefined) { return; }
-          var v = Math.round(ghAxes[tag]);
-          if (tag === 'FILL') {
-            out.textContent = v + '%';
-          } else if (tag === 'SPIN') {
-            out.textContent = v + '°';
-          } else if (tag === 'TORQ') {
-            out.textContent = (v > 0 ? '+' : '') + v + '°';
-          } else {
-            out.textContent = String(v);
-          }
-        });
-      }
-
-      function stopGearheadAnim() {
-        if (ghRaf) {
-          cancelAnimationFrame(ghRaf);
-          ghRaf = null;
-        }
-        if (ghAnimBtn) {
-          ghAnimBtn.classList.remove('active');
-          ghAnimBtn.setAttribute('aria-pressed', 'false');
-          ghAnimBtn.textContent = '▶ Rain & Gear Train (0.1 Hz)';
-        }
-      }
-
-      ghInputs.forEach(function (inp) {
-        inp.addEventListener('input', function () {
-          stopGearheadAnim();
-          var tag = inp.getAttribute('data-gh-axis');
-          ghAxes[tag] = parseFloat(inp.value) || 0;
-          applyGearheadAxes();
-        });
-      });
-
-      if (ghAnimBtn) {
-        ghAnimBtn.addEventListener('click', function () {
-          if (ghRaf) {
-            stopGearheadAnim();
-            return;
-          }
-          ghAnimBtn.classList.add('active');
-          ghAnimBtn.setAttribute('aria-pressed', 'true');
-          ghAnimBtn.textContent = '■ Pause Gear Train';
-          var t0 = performance.now();
-          function tickGh(now) {
-            var elapsed = (now - t0) / 1000.0;
-            var phase = elapsed * 2.0 * Math.PI * 0.1; // 0.1 Hz calm cycle
-            ghAxes.FILL = 52 + 44 * Math.sin(phase);
-            ghAxes.SPIN = (elapsed * 18.0) % 100.0;
-            ghAxes.TORQ = 11 * Math.sin(phase * 0.5);
-            ghInputs.forEach(function (inp) {
-              var tag = inp.getAttribute('data-gh-axis');
-              if (ghAxes[tag] !== undefined) {
-                inp.value = String(Math.round(ghAxes[tag]));
-              }
-            });
-            applyGearheadAxes();
-            ghRaf = requestAnimationFrame(tickGh);
-          }
-          ghRaf = requestAnimationFrame(tickGh);
-        });
-      }
-    }
-
     // Post-Checkout Instant ZIP Delivery Handler (?paid=1&tier=...&session_id=...)
     var params = new URLSearchParams(window.location.search);
     if (params.get('paid') === '1') {
@@ -1329,14 +1223,6 @@
           title: 'PocketGull Kumiko™ (組子) — Japanese Wood-Lattice COLR Pro Pack Ready!',
           zip: 'fonts/foundry/PocketGull-Kumiko-Pro-v4.0.0.zip',
           btn: '⬇ Download Kumiko Lattice Pro Pack (.ZIP)'
-        },
-        gearhead_groovy_2: {
-          title: 'GearHead Groovy™ 2 (GearArts LLC) — 5-Axis 3D Gear & Paint-Bucket Pro Pack Ready!',
-          zip: 'fonts/foundry/GearArts-GearHead-Groovy-2-Pro-v2.0.0.zip',
-          btn: '⬇ Download GearHead Groovy 2 Pro Pack (.ZIP)',
-          license: 'fonts/foundry/GEARARTS_COMMERCIAL_FOUNDRY_LICENSE.txt',
-          licenseLabel: 'View GearArts Commercial EULA (.TXT) ↗',
-          eyebrow: '✓ Stripe Payment Confirmed • GearArts LLC Commercial Studio License'
         },
         v4_pro_kit: {
           title: 'PocketGull™ v4.0 Pro Web & Desktop Kit (All 39 Fonts + CSS) Ready!',

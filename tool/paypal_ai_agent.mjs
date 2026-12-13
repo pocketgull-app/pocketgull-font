@@ -41,10 +41,10 @@ export async function createFoundryInvoice({
     },
     invoicer: {
       name: {
-        given_name: 'Phillip',
-        surname: 'Gear'
+        given_name: 'PocketGull',
+        surname: 'Typefoundry'
       },
-      business_name: 'Geararts LLC / PocketGull Typefoundry',
+      business_name: 'PocketGull LLC / PocketGull Typefoundry',
       email_address: 'licensing@pocketgull.app',
       website: 'https://font.pocketgull.app'
     },

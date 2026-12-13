@@ -978,18 +978,16 @@ Future<void> main(List<String> args) async {
       }
       break;
     case 'site':
-    case 'horizons':
-      final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
-      final horizonsRoot = '$home${Platform.pathSeparator}Dev${Platform.pathSeparator}horizons.philgear.dev';
-      final url = args.length > 1 ? args[1] : 'http://127.0.0.1:4324/';
+      final tfRoot = findProjectRoot();
+      final url = args.length > 1 ? args[1] : 'http://127.0.0.1:8770/';
       final jsonOut = args.length > 2
           ? args[2]
-          : '$horizonsRoot${Platform.pathSeparator}public${Platform.pathSeparator}downloads${Platform.pathSeparator}dart_font_quality_report.json';
+          : '$tfRoot${Platform.pathSeparator}private${Platform.pathSeparator}dart_font_quality_report.json';
       final ok = await WebFontSiteAuditor.auditSite(
         baseUrl: url,
-        typefaceRoot: findProjectRoot(),
-        extraPages: const ['/', '/almanac.html'],
-        localPublicFontsDir: '$horizonsRoot${Platform.pathSeparator}public${Platform.pathSeparator}fonts',
+        typefaceRoot: tfRoot,
+        extraPages: const ['/', '/artisan_foundry.html', '/commercial.html'],
+        localPublicFontsDir: '$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}woff2',
         jsonOutPath: jsonOut,
       );
       if (!ok) exitCode = 1;
@@ -1000,18 +998,16 @@ Future<void> main(List<String> args) async {
     case 'sixtype':
     case '6type':
       final tfRoot = findProjectRoot();
-      final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
-      final gearArtsDir = '$home${Platform.pathSeparator}Dev${Platform.pathSeparator}horizons.philgear.dev${Platform.pathSeparator}public${Platform.pathSeparator}downloads${Platform.pathSeparator}orthogonal-fonts';
       final sixCanonical = <(String, File, bool)>[
-        ('1. Serif (Garalde)', File('$gearArtsDir${Platform.pathSeparator}GearArts-Garalde-VF.ttf'), true),
+        ('1. Serif (Garalde)', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGull-Serif-Regular.ttf'), false),
         ('2. Slab Serif', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGull-Slab-Bold.ttf'), false),
         ('3. Sans Serif', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGull-VF.ttf'), true),
-        ('4. Script (Copperplate)', File('$gearArtsDir${Platform.pathSeparator}GearArts-Script-VF.ttf'), true),
-        ('5. Display (Gearhead)', File('$tfRoot${Platform.pathSeparator}experiments${Platform.pathSeparator}geararts-2k26${Platform.pathSeparator}GearheadGroovy${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}GearheadGroovy-Regular.ttf'), true),
+        ('4. Calligraphic Display', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGull-Chiseltip.ttf'), false),
+        ('5. Artisan Display (VF)', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}foundry${Platform.pathSeparator}PocketGull-Astrolabe-VF.ttf'), true),
         ('6. Monospace', File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}PocketGullMono-Regular.ttf'), false),
       ];
       print('\n==========================================================================');
-      print('  POCKETGULL x GEARARTS: 6-CANONICAL-TYPE COMMERCIAL FOUNDRY MATRIX AUDIT');
+      print('  POCKETGULL TYPEFOUNDRY: 6-CANONICAL-TYPE COMMERCIAL FOUNDRY MATRIX AUDIT');
       print('==========================================================================\n');
       var allGreen = true;
       for (final (label, f, isVar) in sixCanonical) {

@@ -39,7 +39,8 @@ async function validateMetadata() {
         console.log(`  📦 Title:        ${data.title}`);
         console.log(`  🏷️  Version:      ${data.version}`);
         console.log(`  ⚖️  License:      ${data.license} (SIL Open Font License 1.1)`);
-        console.log(`  👤 Lead Author:  ${data.creators[0].name} (ORCID: ${data.creators[0].orcid})`);
+        const orcidSuffix = data.creators[0].orcid ? ` (ORCID: ${data.creators[0].orcid})` : '';
+        console.log(`  👤 Lead Author:  ${data.creators[0].name}${orcidSuffix}`);
         console.log(`  🏢 Affiliation:  ${data.creators[0].affiliation}`);
         console.log(`  🔑 Keywords:     ${data.keywords ? data.keywords.length : 0} tags mapped`);
         console.log(`  🔗 Related:      ${data.related_identifiers ? data.related_identifiers.length : 0} citations mapped`);
@@ -58,13 +59,13 @@ async function validateCitationCff() {
         return false;
     }
     const content = fs.readFileSync(cffPath, 'utf8');
-    const hasOrcid = content.includes('0009-0008-1372-5381');
+    const hasAuthors = content.includes('The PocketGull Project Authors');
     const hasTitle = content.includes('PocketGull Font Superfamily');
     const hasLicense = content.includes('OFL-1.1');
     const hasPrefCitation = content.includes('preferred-citation:');
 
-    if (hasOrcid && hasTitle && hasLicense && hasPrefCitation) {
-        console.log('  ✅ CITATION.cff aligned with CFF 1.2.0, ORCID, and Zenodo.');
+    if (hasAuthors && hasTitle && hasLicense && hasPrefCitation) {
+        console.log('  ✅ CITATION.cff aligned with CFF 1.2.0 and Zenodo.');
         return true;
     } else {
         console.warn('  ⚠️ CITATION.cff missing expected fields.');

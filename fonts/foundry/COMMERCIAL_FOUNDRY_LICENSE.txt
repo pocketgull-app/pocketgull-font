@@ -1,8 +1,8 @@
 POCKETGULL ARTISAN TYPEFOUNDRY — COMMERCIAL STUDIO & PATRON LICENSE AGREEMENT
 =============================================================================
-Licensor: PocketGull LLC (Oregon Registry: 258869891 | Portland, OR, USA)
-Typeface Designer: Phillip Gear
-Version: 4.0.0 (2026)
+Licensor: PocketGull LLC (Portland, OR, USA | https://pocketgull.com)
+Typeface Engineering: The PocketGull Project Authors
+Version: 4.0.1 (2026)
 
 THANK YOU FOR SUSTAINING OPEN-SOURCE CLINICAL & INDIGENOUS TYPOGRAPHY!
 100% of net proceeds from PocketGull Artisan Pro Packs directly fund the ongoing

@@ -51,7 +51,7 @@
   function buildPayPalDirectUrl(tier, licenseeName) {
     const url = new URL('https://www.paypal.com/cgi-bin/webscr');
     url.searchParams.set('cmd', '_xclick');
-    url.searchParams.set('business', 'philgear@gmail.com');
+    url.searchParams.set('business', 'licensing@pocketgull.app');
     const suffix = licenseeName ? ` (${licenseeName})` : '';
     url.searchParams.set('item_name', `PocketGull Commercial License - ${tier.name}${suffix}`);
     url.searchParams.set('item_number', tier.sku);

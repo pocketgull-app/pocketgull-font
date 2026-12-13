@@ -162,7 +162,7 @@ jobs:
 
             ### 🔬 CERN / Zenodo Archival & DOI
             This release is automatically captured and preserved in the **CERN Data Centre (Geneva, Switzerland)** via the Zenodo integration.
-            - **Lead Architect**: Phillip Gear ([ORCID: 0009-0008-1372-5381](https://orcid.org/0009-0008-1372-5381))
+            - **Authoring Collective**: The PocketGull Project Authors (<https://font.pocketgull.app>)
             - **Publisher**: PocketGull LLC
             - **Companion Suite**: [Pocket-Gull Clinical Intelligence](https://doi.org/10.5281/zenodo.20647514)
         env:

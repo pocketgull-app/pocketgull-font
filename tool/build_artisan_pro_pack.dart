@@ -134,14 +134,14 @@ Uint8List buildNameTable({
 }) {
   final fullName = subFamilyName == 'Regular' ? familyName : '$familyName $subFamilyName';
   final records = <(int, String)>[
-    (0, 'Copyright 2026 PocketGull LLC & Phil Gear (https://pocketgull.com). Commercial Studio Edition.'),
+    (0, 'Copyright 2026 PocketGull LLC & The PocketGull Project Authors (https://pocketgull.com). Commercial Studio Edition.'),
     (1, familyName),
     (2, subFamilyName),
     (3, '4.000;PGUL;$postScriptName'),
     (4, fullName),
     (5, 'Version 4.000; PocketGull Artisan Foundry'),
     (6, postScriptName),
-    (9, 'Phil Gear'),
+    (9, 'The PocketGull Project Authors'),
     (11, 'https://pocketgull.com/foundry'),
     (13, 'PocketGull Commercial Studio & Patron License (https://pocketgull.com/foundry)'),
     (14, 'https://pocketgull.com/foundry'),
@@ -553,7 +553,7 @@ void exportHerbariumSvgKit(RawSfntFont botanica, Directory svgOutDir) {
 
     final svg = '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- PocketGull Botanica v3 Herbarium Vector Plate: $title -->
-<!-- Copyright (c) 2026 PocketGull LLC & Phil Gear (https://pocketgull.com/foundry) -->
+<!-- Copyright (c) 2026 PocketGull LLC & The PocketGull Project Authors (https://pocketgull.com/foundry) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="$vbX $vbY $vbW $vbH" width="1000" height="1000" role="img" aria-label="$title">
   <title>$title — PocketGull Botanica Herbarium</title>
   <path fill="#166534" fill-rule="nonzero" d="${pathBuf.toString().trim()}"/>

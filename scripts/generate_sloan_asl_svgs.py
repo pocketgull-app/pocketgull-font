@@ -9,7 +9,7 @@ Generates ultra-high visibility, bold humanist felt-marker hand shapes conformin
    - Distinct, unmistakable finger separation (every single digit counts at a glance).
 2. ISMP Life-Critical Clinical Acuity:
    - Immediate recognition of digits under stress, low light, and fatigue.
-3. Phil Gear Felt-Marker Cardstock DNA:
+3. The PocketGull Project Authors Felt-Marker Cardstock DNA:
    - 25 UPM corner fillets and organic, tactile weight.
 """
 

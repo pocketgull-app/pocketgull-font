@@ -1,7 +1,7 @@
 # Google Bug Hunters (VRP) & Google Fonts Upstream Technical Brief
 
 **Document ID**: `PG-VRP-BRIEF-2026`  
-**Author**: Phil Gear (The PocketGull Project Authors / GearArts)  
+**Author**: The PocketGull Project Authors (The PocketGull Project Authors / PocketGull Atelier)  
 **Repository**: `https://github.com/pocketgull-app/pocketgull-font`  
 **Reference Commit**: `c4196d3e`  
 **Target Portals**:
