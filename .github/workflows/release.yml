@@ -5,6 +5,12 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to backfill/publish (e.g., v4.0.1)'
+        required: false
+        default: 'v4.0.1'
+        type: string
 
 permissions:
   contents: read
@@ -25,7 +31,17 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag || github.ref_name }}
           persist-credentials: false
+
+      - name: Resolve Release Tag
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          RESOLVED="${INPUT_TAG:-$REF_NAME}"
+          echo "tag=${RESOLVED}" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python 3.11
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -41,15 +57,21 @@ jobs:
           python sources/validate_fonts.py
 
       - name: Create Release Package
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
         run: |
-          TAG_NAME="${GITHUB_REF_NAME:-v4.0.1}"
           ZIP_NAME="pocketgull-typeface-${TAG_NAME}.zip"
           rm -f "${ZIP_NAME}"
           
+          # Build deterministic Apple Configuration Profiles (.mobileconfig)
+          python distribution/apple/build_apple_bundle.py --mono-only
+
           # Bundle release artifacts
           zip -r "${ZIP_NAME}" \
             fonts/ttf/*.ttf \
             fonts/woff2/*.woff2 \
+            distribution/apple/PocketGull.mobileconfig \
+            distribution/apple/PocketGull-Mono.mobileconfig \
             distribution/python/dist/* \
             distribution/latex/pocketgull-math.zip \
             distribution/typst/* \
@@ -65,16 +87,18 @@ jobs:
 
           # Generate cryptographic SHA-256 checksums
           sha256sum "${ZIP_NAME}" > SHA256SUMS.txt
+          sha256sum distribution/apple/PocketGull.mobileconfig distribution/apple/PocketGull-Mono.mobileconfig >> SHA256SUMS.txt
           sha256sum fonts/ttf/*.ttf fonts/woff2/*.woff2 >> SHA256SUMS.txt
 
       - name: Generate Release-Only CycloneDX 1.6 SBOM
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
         run: |
-          TAG_NAME="${GITHUB_REF_NAME:-v4.0.1}"
           SBOM_FILE="pocketgull-font-${TAG_NAME}.cdx.json"
           python - <<'PY'
           import hashlib, json, os, pathlib, datetime
 
-          tag = os.environ.get("GITHUB_REF_NAME") or "v4.0.1"
+          tag = os.environ.get("TAG_NAME") or "v4.0.1"
           pkg = json.loads(pathlib.Path("package.json").read_text(encoding="utf-8"))
           components = []
           for p in sorted(pathlib.Path("fonts").rglob("*")):
@@ -113,8 +137,9 @@ jobs:
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Sign Release Archive, Checksums & SBOM (Sigstore Cosign OIDC)
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
         run: |
-          TAG_NAME="${GITHUB_REF_NAME:-v4.0.1}"
           for artifact in \
             "pocketgull-typeface-${TAG_NAME}.zip" \
             "SHA256SUMS.txt" \
@@ -129,27 +154,28 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            pocketgull-typeface-${{ github.ref_name }}.zip
+            pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip
             SHA256SUMS.txt
-            pocketgull-font-${{ github.ref_name }}.cdx.json
+            pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
-          name: "PocketGull Font ${{ github.ref_name }}"
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "PocketGull Font ${{ steps.meta.outputs.tag }}"
           generate_release_notes: true
           draft: false
           prerelease: false
           files: |
-            pocketgull-typeface-${{ github.ref_name }}.zip
-            pocketgull-typeface-${{ github.ref_name }}.zip.sig
-            pocketgull-typeface-${{ github.ref_name }}.zip.pem
+            pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip
+            pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip.sig
+            pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip.pem
             SHA256SUMS.txt
             SHA256SUMS.txt.sig
             SHA256SUMS.txt.pem
-            pocketgull-font-${{ github.ref_name }}.cdx.json
-            pocketgull-font-${{ github.ref_name }}.cdx.json.sig
-            pocketgull-font-${{ github.ref_name }}.cdx.json.pem
+            pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json
+            pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json.sig
+            pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json.pem
           body: |
             ## 🕊️ PocketGull Font Superfamily Release
 

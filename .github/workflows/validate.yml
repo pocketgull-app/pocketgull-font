@@ -169,3 +169,33 @@ jobs:
         with:
           name: fontspector-qa-report
           path: fontspector-report.md
+
+  apple-coretext:
+    name: Apple CoreText & Swift Package Gate (macOS arm64)
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python Dependencies (Cryptographically Hash-Pinned)
+        run: python -m pip install --require-hashes -r requirements-ci.txt
+
+      - name: Build Apple Font Bundle & Lint Configuration Profiles
+        run: |
+          python distribution/apple/build_apple_bundle.py --mono-only
+          plutil -lint distribution/apple/PocketGull.mobileconfig distribution/apple/PocketGull-Mono.mobileconfig
+
+      - name: Run Live Apple CoreText XCTest Suite (12 Forensic Gates)
+        working-directory: distribution/apple/swift
+        run: swift test
+

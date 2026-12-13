@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -162,5 +163,41 @@ test('Storefront SEO & Discoverability Invariant: Product JSON-LD, OpenGraph, St
     assert.doesNotMatch(content, /\bPhil(?:lip)?\s+Gear\b/i, `${name} must use institutional PocketGull Project Authors attribution`);
   }
 });
+
+test('Observatory 125+ Zero-Drift Invariant: every root HTML executable inline <script> SHA-256 hash matches _headers and firebase.json', () => {
+  const headersContent = fs.readFileSync(path.join('_headers'), 'utf8');
+  const firebaseConfig = JSON.parse(fs.readFileSync(path.join('firebase.json'), 'utf8'));
+  const firebaseCsp = new Map(firebaseConfig.hosting.headers[0].headers.map(h => [h.key, h.value])).get('Content-Security-Policy') || '';
+
+  const htmlFiles = fs.readdirSync('.').filter(f => f.endsWith('.html')).sort();
+  assert.ok(htmlFiles.length >= 10, 'Expected root HTML studio and specimen files');
+
+  const inlineScriptRegex = /<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/gi;
+  let verifiedCount = 0;
+
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    let match;
+    while ((match = inlineScriptRegex.exec(html)) !== null) {
+      // HTML5 §13.2.3.5 input stream preprocessing: CRLF -> LF, then remaining CR -> LF
+      const normalized = match[1].replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      const sha256 = crypto.createHash('sha256').update(normalized, 'utf8').digest('base64');
+      const token = `'sha256-${sha256}'`;
+
+      assert.ok(
+        headersContent.includes(token),
+        `_headers CSP script-src is missing ${token} for executable inline <script> in ${file}`
+      );
+      assert.ok(
+        firebaseCsp.includes(token),
+        `firebase.json CSP script-src is missing ${token} for executable inline <script> in ${file}`
+      );
+      verifiedCount++;
+    }
+  }
+
+  assert.ok(verifiedCount >= 14, `Expected >= 14 verified inline script CSP hashes across root HTML pages, got ${verifiedCount}`);
+});
+
 
 
