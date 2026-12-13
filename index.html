@@ -15168,7 +15168,6 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             card.dataset.id = c.id;
             card.tabIndex = 0;
             card.setAttribute('role', 'button');
-            card.setAttribute('aria-label', `${getDisplayTitle(c)} Card`);
 
             const header = document.createElement('div');
             header.className = 'flag-card-header';
@@ -15379,9 +15378,10 @@ Keep answers clear, educational, and structured in 2-3 paragraphs with markdown 
             dot.setAttribute('fill', isIndig ? '#f59e0b' : (c.id === activeCountryId ? '#38bdf8' : '#06b6d4'));
             dot.setAttribute('filter', 'url(#puckGlow)');
 
-            // Elevated Callout Badge on Hover / Active
+            // Elevated Callout Badge on Hover / Active (aria-hidden prevents WCAG 2.5.3 mismatch on Osage/Tifinagh letter emblems)
             const callout = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             callout.classList.add('map-pin-callout');
+            callout.setAttribute('aria-hidden', 'true');
             callout.style.pointerEvents = 'none';
 
             const labelStr = `${c.flag} ${c.name}`;

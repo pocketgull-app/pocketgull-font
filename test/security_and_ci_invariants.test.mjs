@@ -308,7 +308,8 @@ test('OpSec & Release Manifest Parity Invariant: zero hardcoded local user paths
   assert.equal(zenodo.version, pkg.version, '.zenodo.json version must match package.json SSOT');
 
   const pyInit = fs.readFileSync(path.join('distribution', 'python', 'pocketgull_math', '__init__.py'), 'utf8');
-  assert.match(pyInit, new RegExp(`__version__\\s*=\\s*"${pkg.version.replace(/\./g, '\\.')}"`), 'Python package __version__ must match package.json SSOT');
+  const escapedPkgVer = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  assert.match(pyInit, new RegExp(`__version__\\s*=\\s*"${escapedPkgVer}"`), 'Python package __version__ must match package.json SSOT');
 
   const sty = fs.readFileSync(path.join('distribution', 'latex', 'pocketgull-math.sty'), 'utf8');
   assert.ok(sty.includes(`v${pkg.version}`), 'LaTeX pocketgull-math.sty must match package.json SSOT');

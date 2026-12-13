@@ -10,7 +10,7 @@ test('Quarto Extension: manifest _extension.yml structure and formats', () => {
 
   // Verify extension metadata
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-  const escapedVer = pkg.version.replace(/\./g, '\\.');
+  const escapedVer = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   assert.match(yamlContent, /title:\s*PocketGull Math Academic Format/, 'Extension title must match');
   assert.match(yamlContent, new RegExp(`version:\\s*${escapedVer}`), `Version must match SemVer ${pkg.version}`);
   assert.match(yamlContent, /quarto-required:\s*">=1\.4\.0"/, 'Must require Quarto >= 1.4.0');

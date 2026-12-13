@@ -102,7 +102,7 @@ test('Lighthouse & WCAG Audit: 100/100 Accessibility & Best Practices Invariants
 
     // Navigate to page (gracefully handle air-gapped sandbox loopback restrictions)
     try {
-      await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+      await page.goto(baseUrl, { waitUntil: 'load' });
     } catch (navErr) {
       const msg = navErr?.message || '';
       if (msg.includes('ERR_NETWORK_ACCESS_DENIED') || msg.includes('Could not connect to server')) {
@@ -152,7 +152,9 @@ test('Lighthouse & WCAG Audit: 100/100 Accessibility & Best Practices Invariants
     );
 
     if (seriousOrCritical.length > 0) {
-      const summary = seriousOrCritical.map(v => `[${v.impact.toUpperCase()}] ${v.id}: ${v.description} (${v.nodes.length} occurrences)`).join('\n');
+      const summary = seriousOrCritical
+        .map(v => `[${v.impact.toUpperCase()}] ${v.id}: ${v.description} (${v.nodes.length} occurrences: ${v.nodes.map(n => n.target.join(' ')).join('; ')})`)
+        .join('\n');
       assert.fail(`Lighthouse/Axe Accessibility Violations Detected:\n${summary}`);
     }
 
