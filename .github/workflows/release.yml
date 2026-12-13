@@ -151,8 +151,7 @@ jobs:
             "SHA256SUMS.txt" \
             "pocketgull-font-${TAG_NAME}.cdx.json"; do
             cosign sign-blob --yes \
-              --output-signature "${artifact}.sig" \
-              --output-certificate "${artifact}.pem" \
+              --bundle "${artifact}.sigstore.json" \
               "${artifact}"
           done
 
@@ -174,14 +173,11 @@ jobs:
           prerelease: false
           files: |
             pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip
-            pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip.sig
-            pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip.pem
+            pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip.sigstore.json
             SHA256SUMS.txt
-            SHA256SUMS.txt.sig
-            SHA256SUMS.txt.pem
+            SHA256SUMS.txt.sigstore.json
             pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json
-            pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json.sig
-            pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json.pem
+            pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json.sigstore.json
           body: |
             ## 🕊️ PocketGull Font Superfamily Release
 
@@ -320,7 +316,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $exeName = "PocketGull-Font-Setup-$($env:TAG_NAME).exe"
           foreach ($artifact in @($exeName, "$exeName.sha256")) {
-            cosign sign-blob --yes --output-signature "$artifact.sig" --output-certificate "$artifact.pem" $artifact
+            cosign sign-blob --yes --bundle "$artifact.sigstore.json" $artifact
             if ($LASTEXITCODE -ne 0) {
               throw "cosign sign-blob failed for $artifact"
             }
@@ -343,9 +339,9 @@ jobs:
           $exeName = "PocketGull-Font-Setup-$($env:TAG_NAME).exe"
           gh release upload $env:TAG_NAME `
             $exeName `
+            "$exeName.sigstore.json" `
             "$exeName.sha256" `
-            "$exeName.sig" `
-            "$exeName.pem" `
+            "$exeName.sha256.sigstore.json" `
             --clobber
           if ($LASTEXITCODE -ne 0) {
             throw "gh release upload failed for $($env:TAG_NAME)"
