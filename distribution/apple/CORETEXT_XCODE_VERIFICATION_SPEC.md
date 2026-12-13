@@ -1,26 +1,26 @@
-# PocketGull v4.0.0 — Apple CoreText & Xcode Verification Specification
+# PocketGull v4.0.1 — Apple CoreText & Xcode Verification Specification
 
-**Document ID**: `PG-APPLE-CORETEXT-SPEC-4.0.0`  
-**Target Engines**: Apple CoreText (macOS 12+, iOS 15+, iPadOS 15+, watchOS 8+, tvOS 15+, visionOS 1+), TextKit 2, SwiftUI, Xcode 15/16  
-**Companion Test Suite**: [`swift/Tests/PocketGullFontTests/PocketGullCoreTextTests.swift`](swift/Tests/PocketGullFontTests/PocketGullCoreTextTests.swift)  
-**Source Binaries Audited**: `fonts/ttf/` (`v4.0.0`, authoritative foundry root)
+**Document ID**: `PG-APPLE-CORETEXT-SPEC-4.0.1`  
+**Target Engines**: Apple CoreText (macOS 12+, iOS 15+, iPadOS 15+, watchOS 8+, tvOS 15+, visionOS 1+), TextKit 2, SwiftUI, Xcode 15/16+  
+**Companion Test Suite**: [`swift/Tests/PocketGullFontTests/PocketGullCoreTextTests.swift`](swift/Tests/PocketGullFontTests/PocketGullCoreTextTests.swift) (`12` forensic CoreText XCTests)  
+**Source Binaries Audited**: `fonts/ttf/` (`v4.0.1`, commit `b0ea1d23`, authoritative foundry root)
 
 ---
 
-## 1. Verified Binary & Table Baseline (`v4.0.0`)
+## 1. Verified Binary & Table Baseline (`v4.0.1`)
 
-All metrics below were empirically extracted directly from the production `fonts/ttf/` binaries using `fontTools`:
+All metrics below were empirically extracted directly from the production `v4.0.1` `fonts/ttf/` binaries using `fontTools` and live Apple CoreText (`CTFont`):
 
-| Binary File | PostScript (`nameID 6`) | Family (`nameID 1` / `16`) | Size | SHA-256 (Prefix) | `cmap` Formats | Platform 1 (`Mac`) Names | `OS/2 == hhea` Metrics |
-| :--- | :--- | :--- | ---: | :--- | :---: | :---: | :---: |
-| `PocketGull-Regular.ttf` | `PocketGull-Regular` | `PocketGull` / *(none)* | `2.47 MB` | `eae4b51d5cb9...` | `4 + 12` | `false` *(modern Win/Unicode)* | `1069 / -293 / 0` |
-| `PocketGull-Bold.ttf` | `PocketGull-Bold` | `PocketGull` / *(none)* | `2.42 MB` | `e1017b8143a7...` | `4 + 12` | `false` | `1069 / -293 / 0` |
-| `PocketGull-Micro.ttf` | `PocketGull-Micro` | `PocketGull Micro` / `PocketGull` | `2.53 MB` | `aa11ea0d85e6...` | `4 + 12` | `false` | `1069 / -293 / 0` |
-| `PocketGullMono-Regular.ttf` | `PocketGullMono-Regular` | `PocketGull Mono` / *(none)* | `1.14 MB` | `38e08fbb36a9...` | `4 + 12` | `false` | `1069 / -293 / 0` |
-| `PocketGull-VF.ttf` | `PocketGull-VF` | `PocketGull VF` / *(none)* | `17.44 MB` | `2b0797082957...` | `4 + 12` | `false` | `1069 / -293 / 0` |
+| Binary File | PostScript (`nameID 6`) | Glyphs | Size | SHA-256 (Prefix) | `cmap` Formats | Platform 1 (`Mac`) Names | CoreText `hhea` Metrics |
+| :--- | :--- | ---: | ---: | :--- | :---: | :---: | :---: |
+| `PocketGull-Regular.ttf` | `PocketGull-Regular` | `16,477` | `4.46 MiB` (`4.68 MB`) | `6c925eceb586...` | `4 + 12` | `false` *(modern Win/Unicode)* | `1069 / -293 / 0` |
+| `PocketGull-Bold.ttf` | `PocketGull-Bold` | `16,477` | `4.51 MiB` (`4.73 MB`) | `5337e6235520...` | `4 + 12` | `false` | `1069 / -293 / 0` |
+| `PocketGull-Micro.ttf` | `PocketGull-Micro` | `8,549` | `2.43 MiB` (`2.55 MB`) | `fc8111d5fca0...` | `4 + 12` | `false` | `1069 / -293 / 0` |
+| `PocketGullMono-Regular.ttf` | `PocketGullMono-Regular` | `6,870` | `1.09 MiB` (`1.15 MB`) | `1475b0d91a83...` | `4 + 12` | `false` | `1069 / -293 / 0` |
+| `PocketGull-VF.ttf` | `PocketGull-VF` | `8,750` | `18.47 MiB` (`19.37 MB`) | `1400b5491345...` | `4 + 12` | `false` | `1069 / -293 / 0` |
 
 ### CoreText Structural Notes
-- **Zero Vertical Line-Height Drift**: `OS/2.sTypoAscender` (`1069`), `sTypoDescender` (`-293`), and `sTypoLineGap` (`0`) match `hhea.ascent`, `hhea.descent`, and `hhea.lineGap` identically, eliminating historical macOS vs. Windows baseline shifts in CoreText and WebKit.
+- **Zero Vertical Line-Height Drift (`hhea` Priority)**: `OS/2.sTypoAscender` (`1069`), `sTypoDescender` (`-293`), and `sTypoLineGap` (`0`) match `hhea.ascent`, `hhea.descent`, and `hhea.lineGap` identically. Although `v4.0.1` expanded `OS/2.usWinDescent` to `1107` to prevent GDI clipping on deep Indic/Tibetan stacked subjoined conjuncts, live `CTFontGetAscent` / `CTFontGetDescent` verification confirms Apple CoreText binds strictly to `hhea` (`1069 / -293 / 0`) with zero UI line-height inflation.
 - **No Legacy Mac Roman `name` Table**: All cuts use Platform 3 (UTF-16BE) English records only (`has_mac_names: false`), conforming to OpenType 1.8+ and Fontbakery best practices; CoreText on macOS 10.12+ / iOS 10+ resolves these natively.
 - **Family Grouping (`nameID 16`)**: `PocketGull-Micro.ttf` sets `nameID 16 = "PocketGull"` and `nameID 17 = "Micro"`, so Apple Font Book and iOS Fonts cleanly group it under the `PocketGull` family alongside `Regular` and `Bold`.
 - **Zero AAT Legacy Tables (`morx`/`kerx`/`trak`)**: Shaping relies exclusively on standard OpenType `GSUB`/`GPOS`. In CoreText, features MUST be activated via **`kCTFontOpenTypeFeatureTag`** (`CTFeatureOpenTypeTag`) and **`kCTFontOpenTypeFeatureValue`** (`CTFeatureOpenTypeValue`) rather than legacy AAT numeric selectors.
@@ -29,7 +29,7 @@ All metrics below were empirically extracted directly from the production `fonts
 
 ## 2. Verification Domain 1: 16-Axis Variable Font (`PocketGull-VF.ttf`) in CoreText
 
-`PocketGull-VF.ttf` includes `fvar`, `gvar`, `HVAR`, `avar`, and `STAT` (`33` named instances, `0` `MVAR` table). CoreText addresses axes by big-endian 32-bit FourCC integer inside `kCTFontVariationAttribute`:
+`PocketGull-VF.ttf` (`v4.0.1`) includes `fvar`, `gvar`, `HVAR`, `MVAR`, `BASE`, `avar`, and `STAT`. CoreText addresses axes by big-endian 32-bit FourCC integer inside `kCTFontVariationAttribute`:
 
 | # | Axis Tag | CoreText FourCC (`UInt32`) | Axis Name (`fvar`) | Min | Default | Max | Clinical / Apple Platform Role |
 | :-: | :---: | :---: | :--- | ---: | ---: | ---: | :--- |
@@ -51,8 +51,8 @@ All metrics below were empirically extracted directly from the production `fonts
 | 16 | `BRLS` | `0x42524C53` | Braille Tactile Elevation | `40` | `78` | `96` | Co-reading Braille dot diameter tuning |
 
 ### CoreText VF Guardrails & Known Constraints
-1. **Memory Budget Split**: At `17.44 MB`, `PocketGull-VF.ttf` should NOT be bundled into **WidgetKit** extensions (`30 MB` hard Jetsam kill limit) or watchOS complications. The Swift Package splits `PocketGullClinicalCore` (`~8.5 MB`, static only) from `PocketGullFont` (adds `VF`).
-2. **No `MVAR` Table (`has_MVAR: false`)**: Because `MVAR` is omitted, vertical ascent/descent metrics stay fixed (`1069 / -293`) when animating `wght`, `APTR`, or `SMRN`—preventing line-box vertical bouncing during SwiftUI animations.
+1. **Memory Budget Split**: At `18.47 MiB` (`19.37 MB`), `PocketGull-VF.ttf` should NOT be bundled into **WidgetKit** extensions (`30 MB` hard Jetsam kill limit) or watchOS complications. The Swift Package splits `PocketGullClinicalCore` (static only) from `PocketGullFont` (adds `VF`).
+2. **`BASE` & `MVAR` Stability (`v4.0.1`)**: `PocketGull-VF.ttf` exposes both `BASE` and `MVAR` tables to CoreText while holding vertical ascent/descent metrics anchored at `1069 / -293` across default and clinical presets—preventing line-box vertical bouncing during SwiftUI animations.
 3. **`opsz` Auto-Tracking**: CoreText can implicitly bind `opsz` to point size unless overridden; `PocketGullVariableModifier` explicitly synchronizes `opsz` to `@ScaledMetric` (`syncOpticalSize: true`) so Dynamic Type scaling stays deterministic.
 
 ---
@@ -97,7 +97,7 @@ CoreText silently ignores unsupported `kCTFontOpenTypeFeatureTag` values, so the
 | `zero` / `cv08` | Slashed zero (`0̸` vs `O`) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `cv05` | Curved foot lowercase `l` | ✅ | ✅ | ✅ | *(default in `cmap`)* | ✅ |
 | `ss02` | Bilobe serif capital `I` | ✅ | ✅ | ✅ | *(default in `cmap`)* | ✅ |
-| `cv11` | Crossbar slashed `Z` / `z` | ✅ | ✅ | ⚠️ *(v4.1.0)* | ✅ | ⚠️ *(v4.1.0)* |
+| `cv11` | Crossbar slashed `Z` / `z` | ✅ | ✅ | ⚠️ *(v4.1.0)* | ✅ | ✅ *(added in `v4.0.1`)* |
 | `tnum` | Tabular fixed-width numerals | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `cv09` / `ss07` | Philocardia heart tittles / punctuation | ✅ | ✅ | ✅ | ✅ | ✅ |
 
@@ -111,7 +111,7 @@ When running live verification on macOS (`Xcode 15+` or Swift `5.9+` toolchain):
 # 1. Regenerate verified resources & mobileconfig from authoritative fonts/ttf/
 python3 distribution/apple/build_apple_bundle.py
 
-# 2. Execute live CoreText XCTest verification suite (7 forensic test groups)
+# 2. Execute live CoreText XCTest verification suite (12 forensic test groups)
 cd distribution/apple/swift
 swift test --verbose
 
@@ -146,4 +146,19 @@ Executed live on Apple Silicon (`arm64`, **macOS 27.3 Build 26C5035r**, **Xcode 
 3. **Full-Axis `opsz` & `BRLS` (`PASS`)**: Live CoreText advances confirmed `adv(opsz=72) < adv(opsz=14) < adv(opsz=6)` on `'H'` (`7,631` glyphs) and `adv(BRLS=40) < adv(BRLS=78) < adv(BRLS=96)` on `'⣿'` (`279` glyphs), with rebuilt `HVAR == gvar` and `0px` `THRM` reflow.
 4. **Salishan `GPOS` & Micro Balance (`PASS`)**: All 5 cuts shape `x̌ k̓ q̓ ƛ̓` and stacked `ą́ ę́ į́ ǫ́` with zero system-font fallback; `PocketGull-Micro` `"Metoprolol"` / `"Atenolol"` renders with balanced `'o'` RSB (`61 UPM`) and `+14 UPM` `o+l` kerning.
 5. **Minor Visual Note for `v4.1.0`**: `PocketGull-VF.ttf`'s existing `U+0313` glyph outline is taller/more slanted than `Regular`/`Bold`'s compact glottal comma; consider harmonizing its contour weight in `v4.1.0`.
+
+---
+
+## 8. Live macOS `v4.0.1` (`b0ea1d23`) CoreText & Multilingual Shaping Verification Log (`2026-12-13`)
+
+Executed live on Apple Silicon (`arm64e`) against `v4.0.1` (`main` @ `b0ea1d23`):
+
+| Check | Command / Target | Result |
+| :--- | :--- | :--- |
+| **Apple Profile Lint & CMS Decode** | `security cms -D` + `plutil -lint` on `PocketGull-Signed.mobileconfig` (`18 MB`) & `PocketGull-Mono-Signed.mobileconfig` (`1.6 MB`) | **PASS (`OK`)** |
+| **Expanded Native CoreText XCTest** | `swift test` (`PocketGullCoreTextTests`, **12** forensic test methods) | **PASS (`12 / 12`, `0.071 s`)** |
+| **18-Script World & Indigenous Shaping** | `PocketGull-Regular` & `PocketGull-Bold` (`16,477` glyphs): Devanagari, Bengali, Gujarati, Gurmukhi, Tamil, Oriya, Sinhala, Thai, Lao, Khmer, Myanmar, Tibetan, Syriac RTL, **Adlam Cursive RTL**, Canadian Syllabics, Cherokee, Duployan/Chinuk Pipa, Salishan | **PASS (`36 / 36` pairs, `0` system-font fallbacks, `0` `.notdef`)** |
+| **VF `BASE` / `MVAR` / `STAT` & `cv11`** | `CTFontCopyTable` + `.ismpClinical` (`0Z`) on `PocketGull-VF` (`8,750` glyphs) | **PASS** |
+| **`PocketGull-Icons v4.200` CoreText Smoke** | `CTFont` registration (`617` glyphs), 2-axis `fvar` (`wght × THRM`), `COLR`+`CPAL`, OpenType `liga` collapsing (`bolt`, `crest_shield`, `era_1790` → `1` glyph) | **PASS** |
+
 

@@ -1,4 +1,4 @@
-# PocketGull v4.0.0 — Apple Ecosystem Distribution (`iOS`, `iPadOS`, `macOS`, `watchOS`, `visionOS`)
+# PocketGull v4.0.1 — Apple Ecosystem Distribution (`iOS`, `iPadOS`, `macOS`, `watchOS`, `visionOS`)
 
 Native Apple packaging, configuration profiles, executive technical dossier, and CoreText verification artifacts for the **PocketGull Font Superfamily** (`SIL OFL 1.1`, zero Reserved Font Names).
 
@@ -9,7 +9,7 @@ Native Apple packaging, configuration profiles, executive technical dossier, and
 | Artifact | Purpose |
 | :--- | :--- |
 | [`swift/`](swift/) | Zero-dependency Swift Package (`PocketGullFont` + watchOS/WidgetKit lean `PocketGullClinicalCore`) with CoreText auto-registration, 16-axis `PocketGull-VF` API, Dynamic Type SwiftUI modifiers (`.pocketGullClinical()`), and XCTest CoreText suite. |
-| [`PocketGull.mobileconfig`](PocketGull.mobileconfig) | One-tap Apple `com.apple.font` Configuration Profile (`11.72 MB`) installing `PocketGull-Regular`, `PocketGull-Bold`, `PocketGull-Micro`, and `PocketGullMono-Regular` system-wide for Pages, Keynote, Mail, Safari, and MDM fleets. |
+| [`PocketGull.mobileconfig`](PocketGull.mobileconfig) | One-tap Apple `com.apple.font` Configuration Profile (`17.94 MiB`) installing `PocketGull-Regular` (`16,477` glyphs), `PocketGull-Bold` (`16,477` glyphs), `PocketGull-Micro`, and `PocketGullMono-Regular` system-wide for Pages, Keynote, Mail, Safari, and MDM fleets. |
 | [`build_apple_bundle.py`](build_apple_bundle.py) | Deterministic SSOT packager reading `package.json`, enforcing zero-VM & `loca` alignment gates against `fonts/ttf/`, syncing SPM resources, and emitting validated `.mobileconfig` profiles + [`apple-bundle-manifest.json`](apple-bundle-manifest.json). |
 | [`APPLE_ACCESSIBILITY_AND_HEALTH_BRIEF.md`](APPLE_ACCESSIBILITY_AND_HEALTH_BRIEF.md) | 1-page non-SaMD technical brief tailored for Apple Accessibility, Health/CareKit, Multilingual Typography, and CoreText teams. |
 | [`CORETEXT_XCODE_VERIFICATION_SPEC.md`](CORETEXT_XCODE_VERIFICATION_SPEC.md) | Empirical binary audit of `PocketGull-VF` 16-axis FourCC bounds, Salishan `GPOS` parity, `uni202E.guard` CoreText behavior, and macOS/Xcode verification checklist. |
@@ -30,8 +30,8 @@ Native Apple packaging, configuration profiles, executive technical dossier, and
 3. Open **Pages**, **Keynote**, **Mail**, or any clinical app—`PocketGull`, `PocketGull Micro`, and `PocketGull Mono` appear immediately in the font picker.
 
 ### Hospital & Enterprise MDM (Apple Business Manager / Jamf Pro / Intune)
-- **Jamf Pro / Apple Business Manager**: Upload a signed `PocketGull-Signed.mobileconfig` directly as a Custom Configuration Profile (`11.73 MB`, all 4 static clinical cuts).
-- **Microsoft Intune (strict `< 2 MB` XML policy cap)**: Generate an ultra-lean `PocketGullMono-Regular` profile (`~1.5 MB`):
+- **Jamf Pro / Apple Business Manager**: Upload a signed `PocketGull-Signed.mobileconfig` directly as a Custom Configuration Profile (`17.94 MiB`, all 4 static clinical cuts).
+- **Microsoft Intune (strict `< 2 MB` XML policy cap)**: Generate an ultra-lean `PocketGullMono-Regular` profile (`1.57 MiB`):
   ```bash
   python distribution/apple/build_apple_bundle.py --mono-only
   ```

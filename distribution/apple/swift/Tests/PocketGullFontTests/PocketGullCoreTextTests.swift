@@ -277,6 +277,130 @@ final class PocketGullCoreTextTests: XCTestCase {
         XCTAssertGreaterThan(bAdv96, bAdv78, "BRLS=96 Elevated half-axis must expand advance/dot diameter vs BRLS=78 (\(bAdv96) vs \(bAdv78)).")
     }
 
+    /// 10. v4.0.1 Vertical Metrics & Glyph Inventory Gate:
+    /// Verify all 5 cuts lock CoreText vertical metrics to `hhea` (1069 / -293 / 0) without
+    /// line-height inflation from `OS/2.usWinDescent = 1107`, and Regular/Bold carry >= 16,000 glyphs.
+    func testVerticalMetricsHoldCleanHheaWithoutWinDescentInflation() {
+        let cuts: [(String, CTFont, Int)] = [
+            ("PocketGull-Regular", PocketGullCoreRegistry.ctFont(cut: .regular, size: 100, preset: .standard), 16_000),
+            ("PocketGull-Bold", PocketGullCoreRegistry.ctFont(cut: .bold, size: 100, preset: .standard), 16_000),
+            ("PocketGull-Micro", PocketGullCoreRegistry.ctFont(cut: .micro, size: 100, preset: .standard), 8_500),
+            ("PocketGullMono-Regular", PocketGullCoreRegistry.ctFont(cut: .mono, size: 100, preset: .standard), 6_800),
+            ("PocketGull-VF", PocketGullFont.variableCTFont(size: 100, preset: .standard), 8_700)
+        ]
+
+        for (label, font, minGlyphs) in cuts {
+            let glyphCount = CTFontGetGlyphCount(font)
+            XCTAssertGreaterThanOrEqual(
+                glyphCount,
+                minGlyphs,
+                "\(label) glyph count (\(glyphCount)) fell below v4.0.1 floor (\(minGlyphs))."
+            )
+            XCTAssertEqual(
+                CTFontGetAscent(font),
+                106.9,
+                accuracy: 0.25,
+                "\(label) CoreText ascent drifted from hhea 1069 UPM."
+            )
+            XCTAssertEqual(
+                CTFontGetDescent(font),
+                29.3,
+                accuracy: 0.25,
+                "\(label) CoreText descent drifted from hhea -293 UPM (possible usWinDescent leakage)."
+            )
+            XCTAssertEqual(
+                CTFontGetLeading(font),
+                0.0,
+                accuracy: 0.05,
+                "\(label) CoreText leading drifted from hhea 0 UPM."
+            )
+        }
+    }
+
+    /// 11. v4.0.1 World & Indigenous Script Shaping Gate (18 Scripts x Regular & Bold):
+    /// Verify Indic conjuncts, SE-Asian scripts, Tibetan, Syriac RTL, Adlam cursive RTL,
+    /// and Indigenous North American scripts shape natively in CoreText with zero system-font fallback
+    /// and zero `.notdef` (glyph 0) tofu.
+    func testWorldAndIndigenousScriptShapingWithoutSystemFallback() {
+        let scriptSamples: [(String, String)] = [
+            ("Devanagari", "औषधि २५ मि.ग्रा. नमस्ते"),
+            ("Bengali", "রোগী ২৫ মিগ্রা"),
+            ("Gujarati", "દવા ૨૫ મિ.ગ્રા."),
+            ("Gurmukhi", "ਦਵਾਈ ੨੫ ਮਿ.ਗ੍ਰਾ."),
+            ("Tamil", "மருந்து 25 மி.கி"),
+            ("Oriya", "ଔଷଧ ୨୫ ମି.ଗ୍ରା."),
+            ("Sinhala", "ඖଷධ 25 මි.ග්‍රෑ."),
+            ("Thai", "ผู้ป่วย ยา 25 มก."),
+            ("Lao", "ຢາ 25 ມກ"),
+            ("Khmer", "ថ្នាំ ២៥ ម.ក្រ"),
+            ("Myanmar", "ဆေးဝါး ၂၅"),
+            ("Tibetan", "སྨན་ཐོ། ༢༥"),
+            ("Syriac RTL", "ܣܡܐ 25"),
+            ("Adlam Cursive RTL", "𞤅𞤢𞤬𞤢𞤪𞤫 25"),
+            ("Canadian Syllabics", "ᓀᐦᐃᔭᐍᐏᐣ"),
+            ("Cherokee", "ᎠᏂᏴᏫᏯ"),
+            ("Duployan / Chinuk Pipa", "𛰅𛱁𛰙𛱜"),
+            ("Salishan Combining", "x\u{030C} k\u{0313} q\u{0313} \u{019B}\u{0313}")
+        ]
+
+        let ctFontKey = NSAttributedString.Key(kCTFontAttributeName as String)
+        let targetCuts: [(String, CTFont)] = [
+            (PocketGullCut.regular.postScriptName, PocketGullCoreRegistry.ctFont(cut: .regular, size: 24, preset: .standard)),
+            (PocketGullCut.bold.postScriptName, PocketGullCoreRegistry.ctFont(cut: .bold, size: 24, preset: .standard))
+        ]
+
+        for (scriptName, sample) in scriptSamples {
+            for (expectedPS, font) in targetCuts {
+                let attr = NSAttributedString(string: sample, attributes: [ctFontKey: font])
+                let line = CTLineCreateWithAttributedString(attr)
+                let runs = CTLineGetGlyphRuns(line) as? [CTRun] ?? []
+                XCTAssertFalse(runs.isEmpty, "\(expectedPS) produced 0 CTRuns for \(scriptName).")
+
+                for run in runs {
+                    let runAttrs = CTRunGetAttributes(run) as NSDictionary
+                    if let runFontObj = runAttrs[kCTFontAttributeName as String] {
+                        let resolvedPS = CTFontCopyPostScriptName(runFontObj as! CTFont) as String
+                        XCTAssertEqual(
+                            resolvedPS,
+                            expectedPS,
+                            "\(scriptName) fell back to system font '\(resolvedPS)' instead of '\(expectedPS)'."
+                        )
+                    }
+                    let count = CTRunGetGlyphCount(run)
+                    var glyphBuffer = Array(repeating: CGGlyph(0), count: count)
+                    CTRunGetGlyphs(run, CFRangeMake(0, count), &glyphBuffer)
+                    XCTAssertFalse(
+                        glyphBuffer.contains(0),
+                        "\(expectedPS) emitted .notdef (glyph 0) while shaping \(scriptName)."
+                    )
+                }
+            }
+        }
+    }
+
+    /// 12. v4.0.1 Variable Font SFNT & Feature Parity Gate:
+    /// Verify `PocketGull-VF` exposes `BASE`, `MVAR`, and `STAT` tables to CoreText
+    /// and activates ISMP `zero` + `cv11` crossbar-Z substitutions via `.ismpClinical`.
+    func testVariableFontExposesBaseMvarStatAndCv11InCoreText() {
+        let vfStandard = PocketGullFont.variableCTFont(size: 24, preset: .standard)
+        let vfISMP = PocketGullFont.variableCTFont(size: 24, preset: .ismpClinical)
+
+        let baseTag: CTFontTableTag = 0x42415345 // 'BASE'
+        let mvarTag: CTFontTableTag = 0x4D564152 // 'MVAR'
+        let statTag: CTFontTableTag = 0x53544154 // 'STAT'
+
+        XCTAssertNotNil(CTFontCopyTable(vfStandard, baseTag, []), "PocketGull-VF must expose 'BASE' table in CoreText.")
+        XCTAssertNotNil(CTFontCopyTable(vfStandard, mvarTag, []), "PocketGull-VF must expose 'MVAR' table in CoreText.")
+        XCTAssertNotNil(CTFontCopyTable(vfStandard, statTag, []), "PocketGull-VF must expose 'STAT' table in CoreText.")
+
+        let stdGlyphs = shapedGlyphIDs(for: "0Z", font: vfStandard)
+        let ismpGlyphs = shapedGlyphIDs(for: "0Z", font: vfISMP)
+        XCTAssertEqual(stdGlyphs.count, 2)
+        XCTAssertEqual(ismpGlyphs.count, 2)
+        XCTAssertNotEqual(stdGlyphs[0], ismpGlyphs[0], "PocketGull-VF .ismpClinical must substitute slashed zero ('zero'/'cv08').")
+        XCTAssertNotEqual(stdGlyphs[1], ismpGlyphs[1], "PocketGull-VF v4.0.1 .ismpClinical must substitute crossbar-Z ('cv11').")
+    }
+
     private func shapedGlyphIDs(for text: String, font: CTFont) -> [CGGlyph] {
         let ctFontKey = NSAttributedString.Key(kCTFontAttributeName as String)
         let attr = NSAttributedString(string: text, attributes: [ctFontKey: font])
