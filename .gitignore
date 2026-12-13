@@ -71,12 +71,17 @@ npm-debug.log*
 
 # Tooling & Agent Workspaces
 bin/
+.agent/
 .agents/
 .antigravity/
 .gemini/
 .gsd/
 .claude/
 .cursor/
+AGENTS.md
+CLAUDE.md
+.sandbox.json
+gull_lens_audit_receipt.json
 
 # Swift / Xcode Build Artifacts (distribution/apple/swift/)
 .build/
@@ -166,8 +171,20 @@ ui-debug*.log
 !.env.example
 *.pem
 *.p12
+*.pfx
 *.key
+*.csr
+*.certSigningRequest
+*.cer
+*.crt
+*.der
+*.jks
+*.keystore
+*.sig
+*.bundle
+*.mobileconfig
 *.mobileprovision
+*.command
 private/
 local/
 temp/
