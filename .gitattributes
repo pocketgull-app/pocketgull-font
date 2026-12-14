@@ -39,8 +39,8 @@ article/** linguist-vendored
 ofl/** linguist-vendored
 apache/** linguist-vendored
 
-# Exclude repo meta/test/draft files from GitHub source archive downloads
-.github export-ignore
+# Exclude local AI/editor draft metadata from GitHub source archive downloads
+# (Keep .github/ and test/ in archives so OpenSSF Scorecard can audit workflows, pinning, tokens, packaging, and fuzzers)
 .gitattributes export-ignore
 .gitignore export-ignore
 .aiignore export-ignore
@@ -50,5 +50,4 @@ apache/** linguist-vendored
 .mailmap export-ignore
 .sandbox.json export-ignore
 GEMINI.md export-ignore
-test export-ignore
 documentation/drafts export-ignore

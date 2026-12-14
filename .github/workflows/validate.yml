@@ -60,7 +60,7 @@ jobs:
       - name: Install Node Dependencies
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          ./node_modules/.bin/playwright install --with-deps chromium
 
       - name: 1. Thomas Phinney Forensic Font Invariant Audit (Dart 3.11)
         run: dart run tool/pocketgull_foundry.dart audit
