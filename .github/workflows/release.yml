@@ -16,6 +16,11 @@ on:
         required: false
         default: false
         type: boolean
+      backfill_provenance:
+        description: 'Backfill Sigstore OIDC signatures and SLSA .intoto.jsonl provenance bundles across the last 5 GitHub Releases'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -27,7 +32,7 @@ concurrency:
 jobs:
   release:
     name: Package & Publish GitHub Release (CERN/Zenodo Ingest)
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.windows_only }}
+    if: ${{ github.event_name != 'workflow_dispatch' || (!inputs.windows_only && !inputs.backfill_provenance) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -156,12 +161,20 @@ jobs:
           done
 
       - name: Attest Build Provenance (SLSA Level 2+)
+        id: attest_release
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
             pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip
             SHA256SUMS.txt
             pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json
+
+      - name: Stage SLSA In-Toto Provenance Bundle Asset
+        env:
+          BUNDLE_PATH: ${{ steps.attest_release.outputs.bundle-path }}
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+        run: |
+          cp "${BUNDLE_PATH}" "pocketgull-typeface-${TAG_NAME}.intoto.jsonl"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
@@ -174,6 +187,7 @@ jobs:
           files: |
             pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip
             pocketgull-typeface-${{ steps.meta.outputs.tag }}.zip.sigstore.json
+            pocketgull-typeface-${{ steps.meta.outputs.tag }}.intoto.jsonl
             SHA256SUMS.txt
             SHA256SUMS.txt.sigstore.json
             pocketgull-font-${{ steps.meta.outputs.tag }}.cdx.json
@@ -198,7 +212,7 @@ jobs:
 
   windows-release:
     name: Build, Defender-Scan & Publish Windows Inno Setup Installer
-    if: ${{ always() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    if: ${{ !inputs.backfill_provenance && always() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
     needs: release
     runs-on: windows-latest
     permissions:
@@ -323,6 +337,7 @@ jobs:
           }
 
       - name: Attest Windows Installer Build Provenance (SLSA Level 2+)
+        id: attest_win
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
@@ -332,18 +347,119 @@ jobs:
       - name: Upload Windows Installer Assets to GitHub Release
         shell: pwsh
         env:
+          BUNDLE_PATH: ${{ steps.attest_win.outputs.bundle-path }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ steps.meta.outputs.tag }}
         run: |
           $ErrorActionPreference = 'Stop'
           $exeName = "PocketGull-Font-Setup-$($env:TAG_NAME).exe"
+          Copy-Item -Path $env:BUNDLE_PATH -Destination "$exeName.intoto.jsonl" -Force
           gh release upload $env:TAG_NAME `
             $exeName `
             "$exeName.sigstore.json" `
+            "$exeName.intoto.jsonl" `
             "$exeName.sha256" `
             "$exeName.sha256.sigstore.json" `
             --clobber
           if ($LASTEXITCODE -ne 0) {
             throw "gh release upload failed for $($env:TAG_NAME)"
           }
+
+  backfill-release-provenance:
+    name: Backfill Sigstore Signatures & SLSA Provenance (.intoto.jsonl)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.backfill_provenance }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Cosign (Keyless Release Signing)
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Download Last 5 Releases & Sign Unsigned Assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for tag in v4.0.1 v4.0.0 v3.1.4 v3.1.3 v3.1.2; do
+            dir="rel-${tag}"
+            rm -rf "${dir}"
+            mkdir -p "${dir}"
+            gh release download "${tag}" --dir "${dir}"
+            (
+              cd "${dir}"
+              : > "provenance-checksums.txt"
+              for f in *; do
+                case "${f}" in
+                  *.sigstore.json|*.sig|*.asc|*.intoto.jsonl|provenance-checksums.txt)
+                    continue
+                    ;;
+                esac
+                sha256sum "${f}" >> "provenance-checksums.txt"
+                if [ ! -f "${f}.sigstore.json" ]; then
+                  cosign sign-blob --yes --bundle "${f}.sigstore.json" "${f}"
+                fi
+              done
+            )
+          done
+
+      - name: Attest v4.0.1 Release Assets (SLSA Provenance)
+        id: attest_v401
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: rel-v4.0.1/provenance-checksums.txt
+
+      - name: Attest v4.0.0 Release Assets (SLSA Provenance)
+        id: attest_v400
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: rel-v4.0.0/provenance-checksums.txt
+
+      - name: Attest v3.1.4 Release Assets (SLSA Provenance)
+        id: attest_v314
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: rel-v3.1.4/provenance-checksums.txt
+
+      - name: Attest v3.1.3 Release Assets (SLSA Provenance)
+        id: attest_v313
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: rel-v3.1.3/provenance-checksums.txt
+
+      - name: Attest v3.1.2 Release Assets (SLSA Provenance)
+        id: attest_v312
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: rel-v3.1.2/provenance-checksums.txt
+
+      - name: Upload Sigstore Bundles & SLSA .intoto.jsonl Provenance to Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          B_401: ${{ steps.attest_v401.outputs.bundle-path }}
+          B_400: ${{ steps.attest_v400.outputs.bundle-path }}
+          B_314: ${{ steps.attest_v314.outputs.bundle-path }}
+          B_313: ${{ steps.attest_v313.outputs.bundle-path }}
+          B_312: ${{ steps.attest_v312.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          cp "${B_401}" "rel-v4.0.1/pocketgull-font-v4.0.1.intoto.jsonl"
+          cp "${B_400}" "rel-v4.0.0/pocketgull-font-v4.0.0.intoto.jsonl"
+          cp "${B_314}" "rel-v3.1.4/pocketgull-font-v3.1.4.intoto.jsonl"
+          cp "${B_313}" "rel-v3.1.3/pocketgull-font-v3.1.3.intoto.jsonl"
+          cp "${B_312}" "rel-v3.1.2/pocketgull-font-v3.1.2.intoto.jsonl"
+
+          for tag in v4.0.1 v4.0.0 v3.1.4 v3.1.3 v3.1.2; do
+            dir="rel-${tag}"
+            gh release upload "${tag}" \
+              "${dir}"/*.sigstore.json \
+              "${dir}/pocketgull-font-${tag}.intoto.jsonl" \
+              --clobber
+          done
 
