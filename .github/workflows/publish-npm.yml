@@ -40,4 +40,8 @@ jobs:
           npm pack --dry-run
 
       - name: Publish Package to npm with OIDC Provenance
-        run: npm publish --provenance --access public
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN:-}" ] && [ -n "${NPM_CONFIG_USERCONFIG:-}" ] && [ -f "${NPM_CONFIG_USERCONFIG}" ]; then
+            sed -i '/_authToken/d' "${NPM_CONFIG_USERCONFIG}"
+          fi
+          npm publish --provenance --access public
