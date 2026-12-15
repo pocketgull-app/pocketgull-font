@@ -30,6 +30,27 @@
   font-feature-settings: "tnum" 1, "zero" 1;
 }
 
+.font-pocketgull-algo {
+  font-family: 'PocketGull Algo', 'PocketGull Mono', monospace;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size-adjust: from-font;
+}
+
+.font-pocketgull-genome {
+  font-family: 'PocketGull Genome', 'PocketGull Mono', monospace;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size-adjust: from-font;
+}
+
+@supports not (font-size-adjust: from-font) {
+  .font-pocketgull-algo,
+  .font-pocketgull-genome {
+    line-height: 1.5;
+  }
+}
+
 /* ISMP / FDA Clinical Disambiguation Safety Preset */
 .clinical-ismp-safe,
 .pocketgull-safe {

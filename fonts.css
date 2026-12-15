@@ -382,7 +382,7 @@
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0020-007E, U+2702, U+E000-F8FF;
+  unicode-range: U+0020-007E, U+00A0-024F, U+2702, U+E000-F8FF, U+1F9EC;
 }
 
 /* PocketGull Music (W3C SMuFL Notation, Music Therapy & Audiology Telemetry Typeface) */
@@ -396,7 +396,7 @@
   unicode-range: U+0020-007E, U+1D100-1D1FF, U+2660-267F, U+E000-F8FF;
 }
 
-/* PocketGull Algo (Computer Science, AST Graphs & Algorithm Monospace Typeface) */
+/* PocketGull Algo (3-Cut CS, Landau Complexity, AST Graphs & Zero-Kern Monospace Family) */
 @font-face {
   font-family: 'PocketGull Algo';
   src: url('fonts/woff2/PocketGull-Algo.woff2?v=4.0.1') format('woff2'),
@@ -404,7 +404,27 @@
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0020-007E, U+03BB, U+2190-21FF, U+22A2, U+22A8, U+2500-257F, U+27E6-27E7, U+E000-F8FF;
+  unicode-range: U+0020-007E, U+00A0-024F, U+03BB, U+2100-21FF, U+22A2, U+22A8, U+2500-257F, U+27E6-27E7, U+E000-F8FF, U+1D400-1D4FF;
+}
+
+@font-face {
+  font-family: 'PocketGull Algo';
+  src: url('fonts/woff2/PocketGull-Algo-Bold.woff2?v=4.0.1') format('woff2'),
+       url('fonts/ttf/PocketGull-Algo-Bold.ttf?v=4.0.1') format('truetype');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F, U+03BB, U+2100-21FF, U+22A2, U+22A8, U+2500-257F, U+27E6-27E7, U+E000-F8FF, U+1D400-1D4FF;
+}
+
+@font-face {
+  font-family: 'PocketGull Algo';
+  src: url('fonts/woff2/PocketGull-Algo-Italic.woff2?v=4.0.1') format('woff2'),
+       url('fonts/ttf/PocketGull-Algo-Italic.ttf?v=4.0.1') format('truetype');
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F, U+03BB, U+2100-21FF, U+22A2, U+22A8, U+2500-257F, U+27E6-27E7, U+E000-F8FF, U+1D400-1D4FF;
 }
 
 /* PocketGull Learn (K-12 Elementary Literacy, Dyslexia Grounded & TouchMath Typeface) */
@@ -2464,7 +2484,15 @@ body.eco-dark-canopy {
    ========================================================================== */
 .font-algo {
   font-family: 'PocketGull Algo', 'PocketGull Mono', monospace !important;
-  font-feature-settings: "calt" 1, "liga" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size-adjust: from-font;
+}
+
+@supports not (font-size-adjust: from-font) {
+  .font-algo {
+    line-height: 1.5;
+  }
 }
 
 .font-learn {
@@ -2494,12 +2522,12 @@ body.eco-dark-canopy {
   ascent-override: 80%;
   descent-override: 20%;
   line-gap-override: 0%;
-  unicode-range: U+1F48A, U+1F489, U+1FA78, U+1FAC0, U+1FAC1, U+1F691, U+1FA7A, U+1F3E5, U+1F6A8, U+1F600-1F64F, U+1F441, U+1F44D, U+1F44E, U+1F50B, U+1F4E1, U+1F514, U+1F50D;
+  unicode-range: U+1F48A, U+1F489, U+1FA78, U+1FAC0, U+1FAC1, U+1F691, U+1FA7A, U+1F3E5, U+1F6A8, U+1F9EC, U+1F600-1F64F, U+1F441, U+1F44D, U+1F44E, U+1F50B, U+1F4E1, U+1F514, U+1F50D;
 }
 
 .font-emoji, .pg-emoji {
   font-family: 'PocketGull Emoji', 'PocketGull Mono', monospace !important;
-  font-feature-settings: "calt" 1, "liga" 1;
+  font-feature-settings: "calt" 1, "tnum" 1, "zero" 1;
   font-variant-numeric: tabular-nums;
   display: inline-block;
   vertical-align: middle;
