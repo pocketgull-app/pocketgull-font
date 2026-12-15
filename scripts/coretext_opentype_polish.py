@@ -76,6 +76,7 @@ STYLE_LINKED_REGULAR_MASTERS = {
     "PocketGull-Slab-Regular.ttf",
     "PocketGull-Soft-Regular.ttf",
     "PocketGullMono-Regular.ttf",
+    "PocketGull-Algo.ttf",
 }
 
 # Script detection ranges for OpenType / Apple CoreText `meta` table (`slng` / `dlng`)
