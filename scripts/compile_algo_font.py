@@ -748,31 +748,11 @@ def compile_cut(spec: dict) -> Path:
     font.setGlyphOrder(glyph_order)
 
     # -------------------------------------------------------------------------
-    # 4. Enforce Zero-Kerning GPOS & Compile `calt` + `dlig` GSUB Features
+    # 4. Enforce Zero-Kerning GPOS & Merge `calt` + `dlig` Non-Destructively into GSUB
     # -------------------------------------------------------------------------
-    removed_kern = strip_horizontal_gpos_kerning(font)
-
-    # Remove any proportional 1-cell 'liga' feature if inherited
-    if "GSUB" in font and font["GSUB"].table.FeatureList:
-        gsub = font["GSUB"].table
-        old_to_new: dict[int, int] = {}
-        kept = []
-        for idx, frec in enumerate(gsub.FeatureList.FeatureRecord):
-            if frec.FeatureTag == "liga":
-                continue
-            old_to_new[idx] = len(kept)
-            kept.append(frec)
-        if len(kept) != len(gsub.FeatureList.FeatureRecord):
-            gsub.FeatureList.FeatureRecord = kept
-            gsub.FeatureList.FeatureCount = len(kept)
-            for srec in gsub.ScriptList.ScriptRecord:
-                for ls in [srec.Script.DefaultLangSys] + [r.LangSys for r in (srec.Script.LangSysRecord or [])]:
-                    if ls:
-                        ls.FeatureIndex = [old_to_new[i] for i in ls.FeatureIndex if i in old_to_new]
-                        ls.FeatureCount = len(ls.FeatureIndex)
-
+    removed_kern = polish.strip_horizontal_gpos_kerning(font)
     fea_src = build_fea_code(set(glyph_order))
-    addOpenTypeFeaturesFromString(font, fea_src, tables=["GSUB"])
+    polish.merge_gsub_features_from_fea(font, fea_src, drop_tags=("liga", "calt", "dlig"))
 
     # -------------------------------------------------------------------------
     # 5. Update Naming, Monospace Flags, OS/2 Bitmasks, STAT, Meta & OTS Hygiene

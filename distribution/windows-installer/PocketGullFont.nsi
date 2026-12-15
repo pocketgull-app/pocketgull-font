@@ -27,7 +27,7 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 The PocketGull Project Auth
 !define MUI_HEADERIMAGE_RIGHT
 
 !define MUI_WELCOMEPAGE_TITLE "PocketGull Typeface Superfamily (v4.0.1)"
-!define MUI_WELCOMEPAGE_TEXT "This package installs 40 PocketGull TrueType fonts (Sans, Serif, Slab, Rounded, Fixed-Width Monospace, Upcycled Display, Mathematics, Sciences, Braille, and Sign Language) to your Windows Fonts folder.$\r$\n$\r$\nDesigned by The PocketGull Project Authors with explicit character disambiguation (0/O, 1/l/I, Z/2, b/d, p/q).$\r$\n$\r$\nLicense: SIL Open Font License 1.1 (OFL-1.1).$\r$\n$\r$\nClick Install to register the fonts on your system."
+!define MUI_WELCOMEPAGE_TEXT "This package installs 42 PocketGull TrueType fonts (Sans, Serif, Slab, Rounded, Fixed-Width Monospace, Upcycled Display, Mathematics, Sciences, Braille, and Sign Language) to your Windows Fonts folder.$\r$\n$\r$\nDesigned by The PocketGull Project Authors with explicit character disambiguation (0/O, 1/l/I, Z/2, b/d, p/q).$\r$\n$\r$\nLicense: SIL Open Font License 1.1 (OFL-1.1).$\r$\n$\r$\nClick Install to register the fonts on your system."
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW WelcomeChangeNextToInstall
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -56,6 +56,10 @@ Section "Install" SecMain
   WriteRegStr HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull ASL (TrueType)" "PocketGull-ASL.ttf"
   File "..\..\fonts\ttf\PocketGull-Algo.ttf"
   WriteRegStr HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Algo (TrueType)" "PocketGull-Algo.ttf"
+  File "..\..\fonts\ttf\PocketGull-Algo-Bold.ttf"
+  WriteRegStr HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Algo Bold (TrueType)" "PocketGull-Algo-Bold.ttf"
+  File "..\..\fonts\ttf\PocketGull-Algo-Italic.ttf"
+  WriteRegStr HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Algo Italic (TrueType)" "PocketGull-Algo-Italic.ttf"
   File "..\..\fonts\ttf\PocketGull-Black.ttf"
   WriteRegStr HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Black (TrueType)" "PocketGull-Black.ttf"
   File "..\..\fonts\ttf\PocketGull-Bold.ttf"
@@ -153,6 +157,10 @@ Section "Uninstall"
   Delete /REBOOTOK "$FONTS\PocketGull-ASL.ttf"
   DeleteRegValue HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Algo (TrueType)"
   Delete /REBOOTOK "$FONTS\PocketGull-Algo.ttf"
+  DeleteRegValue HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Algo Bold (TrueType)"
+  Delete /REBOOTOK "$FONTS\PocketGull-Algo-Bold.ttf"
+  DeleteRegValue HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Algo Italic (TrueType)"
+  Delete /REBOOTOK "$FONTS\PocketGull-Algo-Italic.ttf"
   DeleteRegValue HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Black (TrueType)"
   Delete /REBOOTOK "$FONTS\PocketGull-Black.ttf"
   DeleteRegValue HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" "PocketGull Bold (TrueType)"
