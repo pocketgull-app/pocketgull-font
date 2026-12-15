@@ -1,338 +1,452 @@
 #!/usr/bin/env python3
 """
-PocketGull Typefoundry: Master Genome & Bioinformatics Font Compiler
-===================================================================
-Compiles 'PocketGull-Genome.ttf' and 'PocketGull-Genome.woff2'
-World's First Humanist Clinical Genomics, Bioinformatics & CRISPR/Cas9 Monospace Typeface
+PocketGull Typefoundry: Master Genome & Bioinformatics Font Compiler (v4.000)
+=============================================================================
+Compiles 'PocketGull-Genome.ttf' and 'PocketGull-Genome.woff2' from the v4.0.1
+'PocketGullMono-Regular.ttf' master (6,870+ glyphs) with:
+  1. Strict 600 UPM fixed-pitch monospace cell (preserving 0-advance combining marks).
+  2. Zero horizontal GPOS PairPos kerning & zero proportional 1-cell 'liga' collapse.
+  3. Column-preserving N * 600 UPM OpenType `calt` rules (`->`, `<-`, Watson-Crick
+     `A==T` / `A==U` double H-bond rungs, `G===C` triple H-bond rungs) + opt-in
+     `dlig` 1-cell badges (`[NGG]`, `m5C`, `m6A`, `/DSB/`), merged non-destructively
+     into all 32 inherited superfamily GSUB features.
+  4. Full BMP Format 4 + SMP Format 12 `cmap` registration (including U+1F9EC DNA),
+     OpenType 1.9 `STAT`/`OS/2`/`meta` hygiene, 2-byte `loca` alignment, and W3C OTS safety.
 """
 
-import os
-import sys
-import math
+from __future__ import annotations
+
+import importlib.util
 import shutil
-from fontTools.ttLib import TTFont
+import sys
+from pathlib import Path
+
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib.woff2 import compress
+from fontTools.ttLib import TTFont
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TTF_DIR = os.path.join(ROOT_DIR, "fonts", "ttf")
-WOFF2_DIR = os.path.join(ROOT_DIR, "fonts", "woff2")
+ROOT_DIR = Path(__file__).resolve().parents[1]
+TTF_DIR = ROOT_DIR / "fonts" / "ttf"
+WOFF2_DIR = ROOT_DIR / "fonts" / "woff2"
 
-SRC_MONO = os.path.join(TTF_DIR, "PocketGullMono-Regular.ttf")
+SRC_MONO = TTF_DIR / "PocketGullMono-Regular.ttf"
+OUT_TTF = TTF_DIR / "PocketGull-Genome.ttf"
+OUT_WOFF2 = WOFF2_DIR / "PocketGull-Genome.woff2"
+ROOT_TTF = ROOT_DIR / "PocketGull-Genome.ttf"
+ROOT_WOFF2 = ROOT_DIR / "PocketGull-Genome.woff2"
 
-OUT_TTF = os.path.join(TTF_DIR, "PocketGull-Genome.ttf")
-OUT_WOFF2 = os.path.join(WOFF2_DIR, "PocketGull-Genome.woff2")
-ROOT_TTF = os.path.join(ROOT_DIR, "PocketGull-Genome.ttf")
-ROOT_WOFF2 = os.path.join(ROOT_DIR, "PocketGull-Genome.woff2")
+_polish_spec = importlib.util.spec_from_file_location(
+    "coretext_opentype_polish", Path(__file__).with_name("coretext_opentype_polish.py")
+)
+assert _polish_spec and _polish_spec.loader
+polish = importlib.util.module_from_spec(_polish_spec)
+_polish_spec.loader.exec_module(polish)
 
-ADVANCE = 600      # Strict 600 UPM fixed pitch monospace
-AXIS_HEIGHT = 260  # Reading centerline
+ADVANCE = 600      # Strict 600 UPM fixed-pitch monospace cell
+AXIS_HEIGHT = 340  # Mathematical & operator alignment centerline
 STROKE_W = 68      # Standard stroke weight
-hw = STROKE_W // 2
+HW = STROKE_W // 2
 
-def draw_rect(pen, x0, y0, x1, y1):
-    pen.moveTo((x0, y0))
-    pen.lineTo((x1, y0))
-    pen.lineTo((x1, y1))
-    pen.lineTo((x0, y1))
+
+def draw_rect(pen, x0: int, y0: int, x1: int, y1: int, clockwise: bool = True) -> None:
+    if x0 == x1 or y0 == y1:
+        return
+    lx, rx = min(x0, x1), max(x0, x1)
+    by, ty = min(y0, y1), max(y0, y1)
+    if clockwise:
+        pen.moveTo((lx, by))
+        pen.lineTo((lx, ty))
+        pen.lineTo((rx, ty))
+        pen.lineTo((rx, by))
+    else:
+        pen.moveTo((lx, by))
+        pen.lineTo((rx, by))
+        pen.lineTo((rx, ty))
+        pen.lineTo((lx, ty))
     pen.closePath()
 
-def draw_circle(pen, cx, cy, r, clockwise=True):
+
+def draw_poly(pen, pts: list[tuple[int, int]]) -> None:
+    clean: list[tuple[int, int]] = []
+    for p in pts:
+        ip = (int(round(p[0])), int(round(p[1])))
+        if not clean or clean[-1] != ip:
+            clean.append(ip)
+    if len(clean) > 1 and clean[0] == clean[-1]:
+        clean.pop()
+    if len(clean) < 3:
+        return
+    pen.moveTo(clean[0])
+    for p in clean[1:]:
+        pen.lineTo(p)
+    pen.closePath()
+
+
+def draw_circle(pen, cx: int, cy: int, r: int, clockwise: bool = True) -> None:
     if clockwise:
         pen.moveTo((cx + r, cy))
         pen.qCurveTo((cx + r, cy - r), (cx, cy - r))
         pen.qCurveTo((cx - r, cy - r), (cx - r, cy))
         pen.qCurveTo((cx - r, cy + r), (cx, cy + r))
         pen.qCurveTo((cx + r, cy + r), (cx + r, cy))
-        pen.closePath()
     else:
         pen.moveTo((cx + r, cy))
         pen.qCurveTo((cx + r, cy + r), (cx, cy + r))
         pen.qCurveTo((cx - r, cy + r), (cx - r, cy))
         pen.qCurveTo((cx - r, cy - r), (cx, cy - r))
         pen.qCurveTo((cx + r, cy - r), (cx + r, cy))
-        pen.closePath()
+    pen.closePath()
 
-def build_genome_font():
-    print("=" * 76)
-    print("  POCKETGULL TYPEFOUNDRY: CLINICAL GENOMICS & BIOINFORMATICS COMPILER")
-    print("=" * 76)
 
-    if not os.path.isfile(SRC_MONO):
+def build_genome_fea() -> str:
+    """Column-preserving N*600 UPM `calt` rules + opt-in 1-cell `dlig` bioinformatics badges."""
+    return """
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@WC_DOUBLE = [A T U a t u];
+@WC_TRIPLE = [G C g c];
+
+lookup calt_genome_rarrow {
+  ignore sub hyphen hyphen' greater;
+  ignore sub less hyphen' greater;
+  sub hyphen' greater by genome_arrow_stem_l;
+  sub genome_arrow_stem_l greater' by genome_arrow_head_r;
+} calt_genome_rarrow;
+
+lookup calt_genome_larrow {
+  ignore sub less' hyphen hyphen;
+  ignore sub less' hyphen greater;
+  sub less' hyphen by genome_arrow_head_l;
+  sub genome_arrow_head_l hyphen' by genome_arrow_stem_r;
+} calt_genome_larrow;
+
+# Watson-Crick 3-cell triple hydrogen bond (G===C / C===G -> 1800 UPM, zero code side-effects)
+lookup calt_genome_hbond3 {
+  sub @WC_TRIPLE equal' equal equal @WC_TRIPLE by genome_hbond3_l;
+  sub genome_hbond3_l equal' equal @WC_TRIPLE by genome_hbond3_m;
+  sub genome_hbond3_m equal' @WC_TRIPLE by genome_hbond3_r;
+} calt_genome_hbond3;
+
+# Watson-Crick 2-cell double hydrogen bond (A==T / T==A / A==U / U==A -> 1200 UPM)
+lookup calt_genome_hbond2 {
+  ignore sub @WC_DOUBLE equal' equal equal;
+  sub @WC_DOUBLE equal' equal @WC_DOUBLE by genome_hbond2_l;
+  sub genome_hbond2_l equal' @WC_DOUBLE by genome_hbond2_r;
+} calt_genome_hbond2;
+
+feature calt {
+  lookup calt_genome_rarrow;
+  lookup calt_genome_larrow;
+  lookup calt_genome_hbond3;
+  lookup calt_genome_hbond2;
+} calt;
+
+feature dlig {
+  sub bracketleft N G G bracketright by pam_motif_badge;
+  sub m five C by epigenetic_m5c;
+  sub m six A by epigenetic_m6a;
+  sub slash D S B slash by crispr_dsb_scissors;
+} dlig;
+"""
+
+
+def build_genome_font() -> Path:
+    print("=" * 78)
+    print("  POCKETGULL TYPEFOUNDRY: CLINICAL GENOMICS & BIOINFORMATICS COMPILER (v4.000)")
+    print("=" * 78)
+
+    if not SRC_MONO.is_file():
         print(f"[ERROR] Master monospace font missing: {SRC_MONO}")
         sys.exit(1)
 
-    print("\n1. Loading master monospace font source...")
-    font = TTFont(SRC_MONO)
-
+    font = TTFont(str(SRC_MONO))
     glyf = font["glyf"]
     hmtx = font["hmtx"]
-    cmap = font.getBestCmap()
+    cmap_subtables = font["cmap"].tables
     glyph_order = list(font.getGlyphOrder())
+    gdef_classes = None
+    if "GDEF" in font and getattr(font["GDEF"].table, "GlyphClassDef", None):
+        gdef_classes = font["GDEF"].table.GlyphClassDef.classDefs
 
-    def register_glyph(gname, codepoints, pen):
+    def register_glyph(gname: str, codepoints: list[int], pen: TTGlyphPen) -> None:
         g = pen.glyph()
+        polish.purge_duplicate_contour_nodes(g, glyf)
         glyf[gname] = g
         g.recalcBounds(glyf)
-        lsb = g.xMin if g.numberOfContours > 0 else 50
+        lsb = g.xMin if g.numberOfContours > 0 else 0
         hmtx[gname] = (ADVANCE, lsb)
         if gname not in glyph_order:
             glyph_order.append(gname)
-        for cp in codepoints:
-            cmap[cp] = gname
+        if gdef_classes is not None:
+            gdef_classes[gname] = 1  # BaseGlyph (spacing 600 UPM)
+        for st in cmap_subtables:
+            for cp in codepoints:
+                if st.format == 4:
+                    if cp <= 0xFFFF:
+                        st.cmap[cp] = gname
+                elif st.format == 12:
+                    st.cmap[cp] = gname
 
-    print("\n2. Synthesizing CRISPR-Cas9 & Genetic Engineering Glyphs...")
-
-    # Glyph 1: CRISPR Double-Strand Break (DSB) Cleavage Scissors U+2702 & PUA U+E920
+    # -------------------------------------------------------------------------
+    # 1. Standalone CRISPR-Cas9, Epigenetics & Genomics Glyphs (600 UPM)
+    # -------------------------------------------------------------------------
+    # Glyph 1: CRISPR Double-Strand Break (DSB) Cleavage Scissors (U+2702, U+E920)
     pen = TTGlyphPen(None)
-    # Pivot screw at center (300, 350)
     draw_circle(pen, 300, 350, 42, clockwise=True)
-    draw_circle(pen, 300, 350, 42 - hw, clockwise=False)
-    # Left blade angled up-right
-    pen.moveTo((290, 350))
-    pen.lineTo((490, 620))
-    pen.lineTo((470, 635))
-    pen.lineTo((275, 365))
-    pen.closePath()
-    # Right blade angled down-right
-    pen.moveTo((290, 350))
-    pen.lineTo((490, 80))
-    pen.lineTo((470, 65))
-    pen.lineTo((275, 335))
-    pen.closePath()
-    # Finger loop upper-left: center (180, 520)
-    draw_circle(pen, 180, 520, 80, clockwise=True)
-    draw_circle(pen, 180, 520, 80 - STROKE_W, clockwise=False)
-    pen.moveTo((235, 465))
-    pen.lineTo((295, 365))
-    pen.lineTo((280, 350))
-    pen.lineTo((220, 450))
-    pen.closePath()
-    # Finger loop lower-left: center (180, 180)
-    draw_circle(pen, 180, 180, 80, clockwise=True)
-    draw_circle(pen, 180, 180, 80 - STROKE_W, clockwise=False)
-    pen.moveTo((235, 235))
-    pen.lineTo((295, 335))
-    pen.lineTo((280, 350))
-    pen.lineTo((220, 250))
-    pen.closePath()
+    draw_circle(pen, 300, 350, 42 - HW, clockwise=False)
+    draw_poly(pen, [(290, 350), (490, 620), (466, 638), (272, 366)])
+    draw_poly(pen, [(290, 350), (490, 80), (466, 62), (272, 334)])
+    draw_circle(pen, 175, 525, 78, clockwise=True)
+    draw_circle(pen, 175, 525, 78 - 44, clockwise=False)
+    draw_poly(pen, [(232, 472), (294, 366), (276, 350), (214, 456)])
+    draw_circle(pen, 175, 175, 78, clockwise=True)
+    draw_circle(pen, 175, 175, 78 - 44, clockwise=False)
+    draw_poly(pen, [(232, 228), (294, 334), (276, 350), (214, 244)])
     register_glyph("crispr_dsb_scissors", [0x2702, 0xE920], pen)
 
-    # Glyph 2: PAM Motif Bracket Badge [NGG] PUA U+E921
+    # Glyph 2: PAM Motif Bracket Badge [NGG] (U+E921)
     pen = TTGlyphPen(None)
-    # Left bracket [
-    draw_rect(pen, 80, 100, 80 + STROKE_W, 600)
-    draw_rect(pen, 80, 600 - STROKE_W, 160, 600)
-    draw_rect(pen, 80, 100, 160, 100 + STROKE_W)
-    # Right bracket ]
-    draw_rect(pen, 520 - STROKE_W, 100, 520, 600)
-    draw_rect(pen, 440, 600 - STROKE_W, 520, 600)
-    draw_rect(pen, 440, 100, 520, 100 + STROKE_W)
-    # Center PAM symbol: Bold P-A-M dots or recognition chevron
-    pen.moveTo((220, 200))
-    pen.lineTo((300, 350))
-    pen.lineTo((380, 200))
-    pen.lineTo((380 - STROKE_W, 200))
-    pen.lineTo((300, 350 - STROKE_W))
-    pen.lineTo((220 + STROKE_W, 200))
-    pen.closePath()
-    draw_rect(pen, 200, 420, 400, 420 + STROKE_W)
-    draw_rect(pen, 250, 500, 350, 500 + STROKE_W)
+    draw_poly(pen, [(76, 100), (76, 600), (168, 600), (168, 540), (136, 540), (136, 160), (168, 160), (168, 100)])
+    draw_poly(pen, [(432, 100), (432, 160), (464, 160), (464, 540), (432, 540), (432, 600), (524, 600), (524, 100)])
+    draw_poly(pen, [(215, 200), (300, 355), (385, 200), (325, 200), (300, 255), (275, 200)])
+    draw_rect(pen, 205, 415, 395, 467)
+    draw_rect(pen, 245, 500, 355, 552)
     register_glyph("pam_motif_badge", [0xE921], pen)
 
-    # Glyph 3: sgRNA Hairpin Stem-Loop PUA U+E922
+    # Glyph 3: sgRNA Hairpin Stem-Loop (U+E922)
     pen = TTGlyphPen(None)
-    # Two vertical stem strands at x = 240 and x = 360
-    draw_rect(pen, 240 - hw, 50, 240 + hw, 450)
-    draw_rect(pen, 360 - hw, 50, 360 + hw, 450)
-    # Transverse base-pair rungs connecting stems
-    draw_rect(pen, 240, 120 - hw, 360, 120 + hw)
-    draw_rect(pen, 240, 220 - hw, 360, 220 + hw)
-    draw_rect(pen, 240, 320 - hw, 360, 320 + hw)
-    draw_rect(pen, 240, 420 - hw, 360, 420 + hw)
-    # Hairpin loop at top: center (300, 480), outer radius 120, inner radius 120 - STROKE_W
-    draw_circle(pen, 300, 480, 120, clockwise=True)
-    draw_circle(pen, 300, 480, 120 - STROKE_W, clockwise=False)
+    draw_circle(pen, 300, 505, 115, clockwise=True)
+    draw_circle(pen, 300, 505, 115 - 52, clockwise=False)
+    draw_rect(pen, 212, 60, 260, 395)
+    draw_rect(pen, 340, 60, 388, 395)
+    for ry in (120, 210, 300):
+        draw_rect(pen, 260, ry - 20, 340, ry + 20)
     register_glyph("sgrna_hairpin_loop", [0xE922], pen)
 
-    # Glyph 4: Hydrogen Bond Pairing Badges: Double H-Bond (A=T) PUA U+E923
+    # Glyph 4: Hydrogen Bond Pairing Badge: Double H-Bond A=T (U+E923)
     pen = TTGlyphPen(None)
-    # Left pillar at x = 120, right pillar at x = 480
-    draw_rect(pen, 120 - hw, 150, 120 + hw, 550)
-    draw_rect(pen, 480 - hw, 150, 480 + hw, 550)
-    # Two dashed/solid horizontal H-bonds
-    hgap = 60
-    draw_rect(pen, 120, 350 + hgap - hw, 480, 350 + hgap + hw)
-    draw_rect(pen, 120, 350 - hgap - hw, 480, 350 - hgap + hw)
+    draw_rect(pen, 96, 140, 152, 560)
+    draw_rect(pen, 448, 140, 504, 560)
+    draw_rect(pen, 152, 390, 448, 438)
+    draw_rect(pen, 152, 262, 448, 310)
     register_glyph("hbond_double_at", [0xE923], pen)
 
-    # Glyph 5: Hydrogen Bond Pairing Badges: Triple H-Bond (G≡C) PUA U+E924
+    # Glyph 5: Hydrogen Bond Pairing Badge: Triple H-Bond G≡C (U+E924)
     pen = TTGlyphPen(None)
-    draw_rect(pen, 120 - hw, 150, 120 + hw, 550)
-    draw_rect(pen, 480 - hw, 150, 480 + hw, 550)
-    # Three horizontal H-bonds
-    hgap3 = 70
-    draw_rect(pen, 120, 350 + hgap3 - hw, 480, 350 + hgap3 + hw)
-    draw_rect(pen, 120, 350 - hw, 480, 350 + hw)
-    draw_rect(pen, 120, 350 - hgap3 - hw, 480, 350 - hgap3 + hw)
+    draw_rect(pen, 96, 140, 152, 560)
+    draw_rect(pen, 448, 140, 504, 560)
+    draw_rect(pen, 152, 426, 448, 470)
+    draw_rect(pen, 152, 328, 448, 372)
+    draw_rect(pen, 152, 230, 448, 274)
     register_glyph("hbond_triple_gc", [0xE924], pen)
 
-    # Glyph 6: Wobble Base Pair (G·U) PUA U+E925
+    # Glyph 6: Wobble Base Pair G·U (U+E925)
     pen = TTGlyphPen(None)
-    draw_rect(pen, 120 - hw, 150, 120 + hw, 550)
-    draw_rect(pen, 480 - hw, 150, 480 + hw, 550)
-    draw_circle(pen, 300, 350, 40, clockwise=True)
+    draw_rect(pen, 96, 140, 152, 560)
+    draw_rect(pen, 448, 140, 504, 560)
+    draw_circle(pen, 300, 350, 46, clockwise=True)
     register_glyph("wobble_pair_gu", [0xE925], pen)
 
-    # Glyph 7: Centromere Constriction Symbol PUA U+E926
+    # Glyph 7: Centromere Constriction Symbol (U+E926)
     pen = TTGlyphPen(None)
-    # Hourglass chromosome constriction
-    pen.moveTo((160, 600))
-    pen.lineTo((440, 600))
-    pen.lineTo((330, 350))
-    pen.lineTo((440, 100))
-    pen.lineTo((160, 100))
-    pen.lineTo((270, 350))
-    pen.closePath()
-    # Hollow center constriction cutout
-    pen.moveTo((200, 560))
-    pen.lineTo((280, 365))
-    pen.lineTo((200, 140))
-    pen.lineTo((400, 140))
-    pen.lineTo((320, 365))
-    pen.lineTo((400, 560))
-    pen.closePath()
+    draw_poly(pen, [(155, 600), (445, 600), (336, 350), (445, 100), (155, 100), (264, 350)])
+    draw_poly(pen, [(215, 548), (288, 370), (312, 370), (385, 548)][::-1])
+    draw_poly(pen, [(215, 152), (385, 152), (312, 330), (288, 330)][::-1])
     register_glyph("chromosome_centromere", [0xE926], pen)
 
-    # Glyph 8: Telomere Cap Symbol PUA U+E927
+    # Glyph 8: Telomere Cap Symbol (U+E927) — Non-overlapping hollow U-dome
     pen = TTGlyphPen(None)
-    # Rounded domed chromosome end cap
-    draw_rect(pen, 160, 100, 440, 350)
-    draw_circle(pen, 300, 350, 140, clockwise=True)
-    draw_circle(pen, 300, 350, 140 - STROKE_W, clockwise=False)
-    draw_rect(pen, 160 + STROKE_W, 100 + STROKE_W, 440 - STROKE_W, 350)
+    pen.moveTo((160, 100))
+    pen.lineTo((160, 380))
+    pen.qCurveTo((160, 520), (300, 520))
+    pen.qCurveTo((440, 520), (440, 380))
+    pen.lineTo((440, 100))
+    pen.closePath()
+    pen.moveTo((224, 164))
+    pen.lineTo((376, 164))
+    pen.lineTo((376, 380))
+    pen.qCurveTo((376, 456), (300, 456))
+    pen.qCurveTo((224, 456), (224, 380))
+    pen.closePath()
     register_glyph("chromosome_telomere", [0xE927], pen)
 
-    # Glyph 9: 5' to 3' Directional Indicator PUA U+E92A
+    # Glyph 9: Epigenetic 5-Methylcytosine m5C Badge (U+E928) — Decomposed non-overlapping contours
     pen = TTGlyphPen(None)
-    draw_rect(pen, 100, AXIS_HEIGHT - hw, 480, AXIS_HEIGHT + hw)
-    # Arrowhead pointing right
-    pen.moveTo((500, AXIS_HEIGHT))
-    pen.lineTo((380, AXIS_HEIGHT + 120))
-    pen.lineTo((380, AXIS_HEIGHT + 120 - STROKE_W))
-    pen.lineTo((440, AXIS_HEIGHT))
-    pen.lineTo((380, AXIS_HEIGHT - 120 + STROKE_W))
-    pen.lineTo((380, AXIS_HEIGHT - 120))
-    pen.closePath()
-    # 5-prime notch at left (x = 100)
-    draw_rect(pen, 100, AXIS_HEIGHT - 80, 100 + STROKE_W, AXIS_HEIGHT + 80)
-    register_glyph("strand_5to3_arrow", [0xE92A], pen)
-
-    # Glyph 10: 3' to 5' Directional Indicator PUA U+E92B
-    pen = TTGlyphPen(None)
-    draw_rect(pen, 120, AXIS_HEIGHT - hw, 500, AXIS_HEIGHT + hw)
-    # Arrowhead pointing left
-    pen.moveTo((100, AXIS_HEIGHT))
-    pen.lineTo((220, AXIS_HEIGHT + 120))
-    pen.lineTo((220, AXIS_HEIGHT + 120 - STROKE_W))
-    pen.lineTo((160, AXIS_HEIGHT))
-    pen.lineTo((220, AXIS_HEIGHT - 120 + STROKE_W))
-    pen.lineTo((220, AXIS_HEIGHT - 120))
-    pen.closePath()
-    # 3-prime notch at right (x = 500)
-    draw_rect(pen, 500 - STROKE_W, AXIS_HEIGHT - 80, 500, AXIS_HEIGHT + 80)
-    register_glyph("strand_3to5_arrow", [0xE92B], pen)
-
-    # Glyph 11: Epigenetic 5-Methylcytosine (m5C) Badge PUA U+E928
-    pen = TTGlyphPen(glyphSet=glyf)
-    # Base letter 'C' component scaled 0.75
-    pen.addComponent("C", (0.75, 0, 0, 0.75, 120, 50))
-    # m5 prefix
-    pen.addComponent("m", (0.45, 0, 0, 0.45, 80, 360))
+    glyf["m"].draw(TransformPen(pen, (0.30, 0, 0, 0.30, 22, 485)), glyf)
+    glyf["five"].draw(TransformPen(pen, (0.26, 0, 0, 0.26, 185, 485)), glyf)
+    glyf["C"].draw(TransformPen(pen, (0.62, 0, 0, 0.62, 215, 0)), glyf)
     register_glyph("epigenetic_m5c", [0xE928], pen)
 
-    # Glyph 12: Epigenetic N6-Methyladenosine (m6A) Badge PUA U+E929
-    pen = TTGlyphPen(glyphSet=glyf)
-    pen.addComponent("A", (0.75, 0, 0, 0.75, 120, 50))
-    pen.addComponent("m", (0.45, 0, 0, 0.45, 80, 360))
+    # Glyph 10: Epigenetic N6-Methyladenosine m6A Badge (U+E929) — Decomposed non-overlapping contours
+    pen = TTGlyphPen(None)
+    glyf["m"].draw(TransformPen(pen, (0.30, 0, 0, 0.30, 22, 485)), glyf)
+    glyf["six"].draw(TransformPen(pen, (0.26, 0, 0, 0.26, 185, 485)), glyf)
+    glyf["A"].draw(TransformPen(pen, (0.60, 0, 0, 0.60, 220, 0)), glyf)
     register_glyph("epigenetic_m6a", [0xE929], pen)
 
-    # Glyph 13: Chromosomal Translocation Reciprocal Symbol PUA U+E92C
+    # Glyph 11: 5' to 3' Directional Indicator (U+E92A)
     pen = TTGlyphPen(None)
-    # Two intersecting curved interchange arrows
-    pen.moveTo((120, 520))
-    pen.qCurveTo((300, 350), (480, 520))
-    pen.lineTo((480, 520 - STROKE_W))
-    pen.qCurveTo((300, 350 - STROKE_W), (120, 520 - STROKE_W))
+    draw_rect(pen, 88, AXIS_HEIGHT - 88, 148, AXIS_HEIGHT + 88)
+    draw_rect(pen, 148, AXIS_HEIGHT - 26, 380, AXIS_HEIGHT + 26)
+    draw_poly(pen, [(380, AXIS_HEIGHT - 125), (528, AXIS_HEIGHT), (380, AXIS_HEIGHT + 125)])
+    register_glyph("strand_5to3_arrow", [0xE92A], pen)
+
+    # Glyph 12: 3' to 5' Directional Indicator (U+E92B)
+    pen = TTGlyphPen(None)
+    draw_poly(pen, [(220, AXIS_HEIGHT - 125), (72, AXIS_HEIGHT), (220, AXIS_HEIGHT + 125)])
+    draw_rect(pen, 220, AXIS_HEIGHT - 26, 452, AXIS_HEIGHT + 26)
+    draw_rect(pen, 452, AXIS_HEIGHT - 88, 512, AXIS_HEIGHT + 88)
+    register_glyph("strand_3to5_arrow", [0xE92B], pen)
+
+    # Glyph 13: Chromosomal Translocation Reciprocal Symbol (U+E92C)
+    pen = TTGlyphPen(None)
+    pen.moveTo((100, 520))
+    pen.qCurveTo((280, 385), (420, 500))
+    pen.lineTo((420, 444))
+    pen.qCurveTo((280, 329), (100, 464))
     pen.closePath()
-    pen.moveTo((120, 180))
-    pen.qCurveTo((300, 350), (480, 180))
-    pen.lineTo((480, 180 + STROKE_W))
-    pen.qCurveTo((300, 350 + STROKE_W), (120, 180 + STROKE_W))
+    draw_poly(pen, [(405, 545), (515, 505), (415, 420)])
+    pen.moveTo((100, 236))
+    pen.qCurveTo((280, 371), (420, 256))
+    pen.lineTo((420, 200))
+    pen.qCurveTo((280, 315), (100, 180))
     pen.closePath()
-    # Arrowhead at top right
-    pen.moveTo((480, 520))
-    pen.lineTo((400, 560))
-    pen.lineTo((410, 480))
-    pen.closePath()
-    # Arrowhead at bottom right
-    pen.moveTo((480, 180))
-    pen.lineTo((400, 140))
-    pen.lineTo((410, 220))
-    pen.closePath()
+    draw_poly(pen, [(415, 280), (515, 195), (405, 155)])
     register_glyph("translocation_symbol", [0xE92C], pen)
 
-    # 3. Monospace pitch verification across all glyphs
-    print("\n3. Enforcing 600 UPM fixed pitch monospace invariant...")
-    font["post"].isFixedPitch = 1
-    font["OS/2"].panose.bProportion = 9
-    for gname in glyf.glyphs.keys():
-        adv, lsb = hmtx.metrics.get(gname, (ADVANCE, 50))
-        hmtx[gname] = (ADVANCE, lsb)
+    # Glyph 14: SMP DNA Double Helix (U+1F9EC 🧬) — Monochrome 600 UPM grid-locked helix
+    pen = TTGlyphPen(None)
+    # Left & right sinusoidal double-helix ribbons + 4 Watson-Crick base-pair rungs
+    pen.moveTo((140, 620))
+    pen.qCurveTo((140, 480), (300, 350))
+    pen.qCurveTo((460, 220), (460, 80))
+    pen.lineTo((402, 80))
+    pen.qCurveTo((402, 195), (255, 320))
+    pen.qCurveTo((82, 465), (82, 620))
+    pen.closePath()
 
-    # 4. Metadata and SemVer 3.100 Versioning
-    print("\n4. Setting metadata, SemVer 3.100, and OFL 1.1 licensing...")
+    pen.moveTo((518, 620))
+    pen.qCurveTo((518, 465), (345, 320))
+    pen.qCurveTo((198, 195), (198, 80))
+    pen.lineTo((140, 80))
+    pen.qCurveTo((140, 220), (300, 350))
+    pen.qCurveTo((460, 480), (460, 620))
+    pen.closePath()
+
+    for ry, lx, rx in ((555, 150, 450), (465, 190, 410), (235, 190, 410), (145, 150, 450)):
+        draw_rect(pen, lx, ry - 18, rx, ry + 18)
+    register_glyph("dna_double_helix", [0x1F9EC], pen)
+
+    # -------------------------------------------------------------------------
+    # 2. Column-Preserving 600 UPM Contextual Joiner Cells (`calt` Operators)
+    # -------------------------------------------------------------------------
+    bh2 = 26
+
+    # `->` 2-cell directional strand arrow (seam at x=600)
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 80, AXIS_HEIGHT - bh2, 600, AXIS_HEIGHT + bh2)
+    register_glyph("genome_arrow_stem_l", [], p_c)
+
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 0, AXIS_HEIGHT - bh2, 360, AXIS_HEIGHT + bh2)
+    draw_poly(p_c, [(360, AXIS_HEIGHT - 130), (535, AXIS_HEIGHT), (360, AXIS_HEIGHT + 130)])
+    register_glyph("genome_arrow_head_r", [], p_c)
+
+    # `<-` 2-cell reverse strand arrow (seam at x=600)
+    p_c = TTGlyphPen(None)
+    draw_poly(p_c, [(240, AXIS_HEIGHT - 130), (65, AXIS_HEIGHT), (240, AXIS_HEIGHT + 130)])
+    draw_rect(p_c, 240, AXIS_HEIGHT - bh2, 600, AXIS_HEIGHT + bh2)
+    register_glyph("genome_arrow_head_l", [], p_c)
+
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 0, AXIS_HEIGHT - bh2, 520, AXIS_HEIGHT + bh2)
+    register_glyph("genome_arrow_stem_r", [], p_c)
+
+    # `A==T` / `A==U` 2-cell Watson-Crick double hydrogen-bond bridge (1200 UPM)
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 70, 392, 600, 438)
+    draw_rect(p_c, 70, 266, 600, 312)
+    register_glyph("genome_hbond2_l", [], p_c)
+
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 0, 392, 530, 438)
+    draw_rect(p_c, 0, 266, 530, 312)
+    register_glyph("genome_hbond2_r", [], p_c)
+
+    # `G===C` 3-cell Watson-Crick triple hydrogen-bond bridge (1800 UPM)
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 70, 432, 600, 474)
+    draw_rect(p_c, 70, 331, 600, 373)
+    draw_rect(p_c, 70, 230, 600, 272)
+    register_glyph("genome_hbond3_l", [], p_c)
+
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 0, 432, 600, 474)
+    draw_rect(p_c, 0, 331, 600, 373)
+    draw_rect(p_c, 0, 230, 600, 272)
+    register_glyph("genome_hbond3_m", [], p_c)
+
+    p_c = TTGlyphPen(None)
+    draw_rect(p_c, 0, 432, 530, 474)
+    draw_rect(p_c, 0, 331, 530, 373)
+    draw_rect(p_c, 0, 230, 530, 272)
+    register_glyph("genome_hbond3_r", [], p_c)
+
     font.setGlyphOrder(glyph_order)
-    font["head"].fontRevision = 3.1
+
+    # -------------------------------------------------------------------------
+    # 3. Enforce Zero-Kerning GPOS & Merge `calt` + `dlig` Non-Destructively
+    # -------------------------------------------------------------------------
+    removed_kern = polish.strip_horizontal_gpos_kerning(font)
+    polish.merge_gsub_features_from_fea(font, build_genome_fea(), drop_tags=("liga", "calt", "dlig"))
+
+    # -------------------------------------------------------------------------
+    # 4. Naming, Monospace Flags, OpenType 1.9 STAT/OS2/meta & W3C OTS Hygiene
+    # -------------------------------------------------------------------------
+    font["head"].fontRevision = 4.0
     family_name = "PocketGull Genome"
     ps_name = "PocketGull-Genome"
-    version_str = "Version 3.100; The PocketGull Project Authors; OFL 1.1"
+    version_str = "Version 4.000; The PocketGull Project Authors; OFL 1.1"
     copyright_str = "Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)"
 
     name_table = font["name"]
-    name_table.names = [n for n in name_table.names if n.nameID not in [0, 1, 2, 3, 4, 5, 6, 16, 17, 25]]
+    name_table.names = [n for n in name_table.names if n.platformID != 1 and n.nameID not in (0, 1, 2, 3, 4, 5, 6, 16, 17, 25)]
+    name_table.setName(copyright_str, 0, 3, 1, 0x409)
+    name_table.setName(family_name, 1, 3, 1, 0x409)
+    name_table.setName("Regular", 2, 3, 1, 0x409)
+    name_table.setName(f"4.000;PKGL;{ps_name}", 3, 3, 1, 0x409)
+    name_table.setName(family_name, 4, 3, 1, 0x409)
+    name_table.setName(version_str, 5, 3, 1, 0x409)
+    name_table.setName(ps_name, 6, 3, 1, 0x409)
 
-    def add_n(nid, val):
-        name_table.setName(val, nid, platformID=3, platEncID=1, langID=0x409)
-        name_table.setName(val, nid, platformID=1, platEncID=0, langID=0x0)
+    font["post"].isFixedPitch = 1
+    font["OS/2"].panose.bProportion = 9
+    font["OS/2"].xAvgCharWidth = ADVANCE
+    font["hhea"].advanceWidthMax = ADVANCE
 
-    add_n(0, copyright_str)
-    add_n(1, family_name)
-    add_n(2, "Regular")
-    add_n(3, f"3.100;PGUL;{ps_name}")
-    add_n(4, family_name)
-    add_n(5, version_str)
-    add_n(6, ps_name)
-    add_n(16, family_name)
-    add_n(17, "Regular")
+    polish.fix_stat_table(font, OUT_TTF.name)
+    polish.fix_os2_and_meta(font, OUT_TTF.name)
 
-    # 5. Serialization and Compression
-    print("\n5. Serializing TrueType binary and compressing Brotli Q11 WOFF2...")
-    os.makedirs(TTF_DIR, exist_ok=True)
-    os.makedirs(WOFF2_DIR, exist_ok=True)
+    TTF_DIR.mkdir(parents=True, exist_ok=True)
+    WOFF2_DIR.mkdir(parents=True, exist_ok=True)
 
-    font.save(OUT_TTF)
-    shutil.copyfile(OUT_TTF, ROOT_TTF)
-    compress(OUT_TTF, OUT_WOFF2)
-    shutil.copyfile(OUT_WOFF2, ROOT_WOFF2)
+    polish.enforce_binary_hygiene(font, OUT_TTF)
+    woff2_path = polish.recompress_woff2(OUT_TTF)
 
-    ttf_sz = os.path.getsize(OUT_TTF)
-    woff2_sz = os.path.getsize(OUT_WOFF2)
-    print(f"   • Output TTF:   {OUT_TTF} ({ttf_sz:,} bytes)")
-    print(f"   • Output WOFF2: {OUT_WOFF2} ({woff2_sz:,} bytes)")
-    print("=" * 76)
-    print("  [SUCCESS] PocketGull Genome Monospace Superfamily compiled!")
-    print("=" * 76)
+    shutil.copy2(OUT_TTF, ROOT_TTF)
+    shutil.copy2(woff2_path, ROOT_WOFF2)
+    synced = polish.sync_tracked_mirrors(OUT_TTF.name)
+
+    print(
+        f"[OK] {OUT_TTF.name} ({OUT_TTF.stat().st_size:,} B) + {woff2_path.name} ({woff2_path.stat().st_size:,} B) "
+        f"| glyphs={len(glyph_order)} | stripped_kern={removed_kern} | mirrors={len(synced)}"
+    )
+    print("=" * 78)
+    print("  [SUCCESS] PocketGull Genome v4.000 Zero-Kern 600 UPM Monospace compiled!")
+    print("=" * 78)
+    return OUT_TTF
+
 
 if __name__ == "__main__":
     build_genome_font()

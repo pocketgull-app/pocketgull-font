@@ -1,9 +1,10 @@
-// Typst library for PocketGull Math
-// Humanist Clinical Sans-Serif Mathematics
+// Typst library for PocketGull Math & PocketGull Algo (v4.0.1)
+// Humanist Clinical Sans-Serif Mathematics & Strict 600 UPM CS Monospace
 
 #let pocketgull-math-rules(
   body,
   font-size: 11pt,
+  code-font: "PocketGull Algo",
   slashed-zero: true,
   curved-l: true,
   serifed-I: true,
@@ -31,14 +32,23 @@
     features: features,
   )
 
+  // Code & algorithm listings (strict 600 UPM zero-kern grid)
+  show raw: set text(
+    font: (code-font, "PocketGull Mono", "monospace"),
+    features: features,
+  )
+
   body
 }
 
-// Math shortcut macros for Clinical and ML workflows
+// Math shortcut macros for Clinical, CS Complexity, and ML workflows
 #let lasl = $cal(L)_"ASL"$
 #let egfr = $"eGFR"$
 #let auc = $"AUC"$
 #let cp(t) = $C_p (#t)$
+#let bigo(expr) = $cal(O)(#expr)$
+#let bigtheta(expr) = $Theta(#expr)$
+#let bigomega(expr) = $Omega(#expr)$
 #let rset = $bb(R)$
 #let nset = $bb(N)$
 #let zset = $bb(Z)$

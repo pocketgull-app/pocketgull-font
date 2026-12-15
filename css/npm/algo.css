@@ -1,0 +1,41 @@
+/**
+ * @pocketgull/font/algo.css — PocketGull Algo 3-Cut CS Monospace Family (WOFF2)
+ * Strict 600 UPM zero-kern grid | Landau complexity & column-preserving calt
+ * SIL Open Font License 1.1 | https://font.pocketgull.app
+ */
+
+@font-face {
+  font-family: 'PocketGull Algo';
+  src: url('../../fonts/woff2/PocketGull-Algo.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'PocketGull Algo';
+  src: url('../../fonts/woff2/PocketGull-Algo-Bold.woff2') format('woff2');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'PocketGull Algo';
+  src: url('../../fonts/woff2/PocketGull-Algo-Italic.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 108%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}

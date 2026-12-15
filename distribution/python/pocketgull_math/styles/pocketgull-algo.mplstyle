@@ -1,0 +1,62 @@
+# PocketGull Algo: Computer Science Complexity & Systems Benchmark Stylesheet
+# Strict 600 UPM zero-kern tabular axis labels + Landau O(n log n) math curves
+
+# Fonts
+font.family: PocketGull Algo, PocketGull Math, PocketGull Mono, monospace
+font.monospace: PocketGull Algo, PocketGull Mono, monospace
+mathtext.fontset: custom
+mathtext.rm: PocketGull Math
+mathtext.it: PocketGull Math:italic
+mathtext.bf: PocketGull Math:bold
+mathtext.sf: PocketGull Math
+mathtext.tt: PocketGull Algo
+
+# Canvas & Background
+figure.facecolor: 09090b
+figure.edgecolor: 09090b
+axes.facecolor: 101218
+axes.edgecolor: 272a36
+axes.linewidth: 1.4
+
+# Colors & Typography
+text.color: f4f4f5
+axes.labelcolor: d4d4d8
+axes.labelsize: 11
+axes.titlesize: 13
+axes.titleweight: bold
+axes.titlecolor: fafafa
+axes.titlepad: 14
+
+# Ticks (Tabular 600 UPM alignment for log-scale latency/throughput axes)
+xtick.color: a1a1aa
+ytick.color: a1a1aa
+xtick.labelsize: 10
+ytick.labelsize: 10
+xtick.direction: out
+ytick.direction: out
+
+# Grids
+axes.grid: True
+grid.color: 232733
+grid.linestyle: :
+grid.linewidth: 0.85
+grid.alpha: 0.8
+
+# Lines & Asymptotic Complexity Curves (Okabe-Ito / High-Acuity Telemetry Palette)
+lines.linewidth: 2.1
+lines.solid_capstyle: round
+axes.prop_cycle: cycler('color', ['38bdf8', '34d399', 'f59e0b', 'f472b6', 'a78bfa', 'fb7185'])
+
+# Legend
+legend.facecolor: 161922
+legend.edgecolor: 272a36
+legend.framealpha: 0.95
+legend.fontsize: 10
+legend.labelcolor: f4f4f5
+
+# Vector Export
+svg.fonttype: path
+pdf.fonttype: 42
+ps.fonttype: 42
+savefig.bbox: tight
+savefig.pad_inches: 0.1

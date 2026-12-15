@@ -41,6 +41,8 @@ Source: "..\..\OFL.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\fonts\ttf\PocketGull-ASL.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull ASL"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-Algo.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Algo"; Flags: ignoreversion restartreplace
+Source: "..\..\fonts\ttf\PocketGull-Algo-Bold.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Algo Bold"; Flags: ignoreversion restartreplace
+Source: "..\..\fonts\ttf\PocketGull-Algo-Italic.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Algo Italic"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-Black.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Black"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-Bold.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Bold"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-BoldItalic.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Bold Italic"; Flags: ignoreversion restartreplace

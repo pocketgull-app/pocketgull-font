@@ -43,14 +43,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import shutil
 import sys
 from pathlib import Path
 from typing import Any
 
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.otlLib import builder as otl_builder
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables import otTables
+from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.ttLib.tables._g_v_a_r import TupleVariation
 from fontTools.varLib import hvar as varlib_hvar
 
@@ -76,6 +79,7 @@ STYLE_LINKED_REGULAR_MASTERS = {
     "PocketGull-Slab-Regular.ttf",
     "PocketGull-Soft-Regular.ttf",
     "PocketGullMono-Regular.ttf",
+    "PocketGull-Algo.ttf",
 }
 
 # Script detection ranges for OpenType / Apple CoreText `meta` table (`slng` / `dlng`)
@@ -613,11 +617,224 @@ def fix_gpos_salishan_and_micro(font: TTFont, filename: str) -> list[str]:
     return notes
 
 
+def purge_duplicate_contour_nodes(glyph: Any, glyf_table: Any) -> None:
+    """Guarantee 0 duplicate consecutive or wrap-around nodes after integer rounding/shear."""
+    if glyph.numberOfContours <= 0:
+        return
+    coords, end_pts, flags = glyph.getCoordinates(glyf_table)
+    new_coords: list[tuple[int, int]] = []
+    new_flags: list[int] = []
+    new_ends: list[int] = []
+    start = 0
+    for end in end_pts:
+        c_pts = [(int(round(coords[i][0])), int(round(coords[i][1]))) for i in range(start, end + 1)]
+        c_flg = [int(flags[i]) & 0x3F for i in range(start, end + 1)]
+        filt_pts: list[tuple[int, int]] = []
+        filt_flg: list[int] = []
+        for pt, fl in zip(c_pts, c_flg):
+            if not filt_pts or filt_pts[-1] != pt:
+                filt_pts.append(pt)
+                filt_flg.append(fl)
+        while len(filt_pts) > 1 and filt_pts[0] == filt_pts[-1]:
+            filt_pts.pop()
+            filt_flg.pop()
+        if len(filt_pts) >= 3:
+            new_coords.extend(filt_pts)
+            new_flags.extend(filt_flg)
+            new_ends.append(len(new_coords) - 1)
+        start = end + 1
+
+    if len(new_coords) != len(coords):
+        glyph.coordinates = GlyphCoordinates(new_coords)
+        glyph.flags = bytearray(new_flags)
+        glyph.endPtsOfContours = new_ends
+        glyph.numberOfContours = len(new_ends)
+
+
+def strip_horizontal_gpos_kerning(font: TTFont) -> int:
+    """Remove any LookupType 2/8 (PairPos) or 'kern' feature so 600 UPM columns never shift."""
+    if "kern" in font:
+        del font["kern"]
+    if "GPOS" not in font:
+        return 0
+    gpos = font["GPOS"].table
+    if not gpos.LookupList or not gpos.FeatureList:
+        return 0
+
+    removed_kern_features = 0
+    keep_frec = []
+    old_to_new_fidx: dict[int, int] = {}
+    for idx, frec in enumerate(gpos.FeatureList.FeatureRecord):
+        has_pairpos = any(
+            lidx < len(gpos.LookupList.Lookup) and gpos.LookupList.Lookup[lidx].LookupType in (2, 8)
+            for lidx in frec.Feature.LookupListIndex
+        )
+        if frec.FeatureTag == "kern" or has_pairpos:
+            removed_kern_features += 1
+            continue
+        old_to_new_fidx[idx] = len(keep_frec)
+        keep_frec.append(frec)
+
+    if removed_kern_features > 0:
+        gpos.FeatureList.FeatureRecord = keep_frec
+        gpos.FeatureList.FeatureCount = len(keep_frec)
+        if gpos.ScriptList:
+            for srec in gpos.ScriptList.ScriptRecord:
+                lang_systems = []
+                if srec.Script.DefaultLangSys:
+                    lang_systems.append(srec.Script.DefaultLangSys)
+                for lrec in srec.Script.LangSysRecord or []:
+                    lang_systems.append(lrec.LangSys)
+                for ls in lang_systems:
+                    ls.FeatureIndex = [old_to_new_fidx[i] for i in ls.FeatureIndex if i in old_to_new_fidx]
+                    ls.FeatureCount = len(ls.FeatureIndex)
+
+    return removed_kern_features
+
+
+def remove_gsub_feature_tags(font: TTFont, drop_tags: set[str]) -> int:
+    """Remove specified GSUB feature tags (e.g. proportional 1-cell 'liga') and remap indices."""
+    if "GSUB" not in font or not font["GSUB"].table.FeatureList:
+        return 0
+    gsub = font["GSUB"].table
+    old_to_new: dict[int, int] = {}
+    kept = []
+    removed = 0
+    for idx, frec in enumerate(gsub.FeatureList.FeatureRecord):
+        if frec.FeatureTag in drop_tags:
+            removed += 1
+            continue
+        old_to_new[idx] = len(kept)
+        kept.append(frec)
+    if removed > 0:
+        gsub.FeatureList.FeatureRecord = kept
+        gsub.FeatureList.FeatureCount = len(kept)
+        if gsub.ScriptList:
+            for srec in gsub.ScriptList.ScriptRecord:
+                for ls in [srec.Script.DefaultLangSys] + [r.LangSys for r in (srec.Script.LangSysRecord or [])]:
+                    if ls:
+                        if ls.ReqFeatureIndex != 0xFFFF:
+                            ls.ReqFeatureIndex = old_to_new.get(ls.ReqFeatureIndex, 0xFFFF)
+                        ls.FeatureIndex = [old_to_new[i] for i in ls.FeatureIndex if i in old_to_new]
+                        ls.FeatureCount = len(ls.FeatureIndex)
+    return removed
+
+
+def sort_gsub_feature_list(gsub: Any) -> None:
+    """Sort GSUB FeatureList alphabetically by FeatureTag and remap all LangSys indices."""
+    if not gsub.FeatureList or not gsub.FeatureList.FeatureRecord:
+        return
+    indexed = list(enumerate(gsub.FeatureList.FeatureRecord))
+    indexed.sort(key=lambda pair: pair[1].FeatureTag)
+    old_to_new = {old_i: new_i for new_i, (old_i, _) in enumerate(indexed)}
+    gsub.FeatureList.FeatureRecord = [frec for _, frec in indexed]
+    gsub.FeatureList.FeatureCount = len(gsub.FeatureList.FeatureRecord)
+    if gsub.ScriptList:
+        for srec in gsub.ScriptList.ScriptRecord:
+            for ls in [srec.Script.DefaultLangSys] + [r.LangSys for r in (srec.Script.LangSysRecord or [])]:
+                if ls:
+                    if ls.ReqFeatureIndex != 0xFFFF and ls.ReqFeatureIndex in old_to_new:
+                        ls.ReqFeatureIndex = old_to_new[ls.ReqFeatureIndex]
+                    ls.FeatureIndex = sorted({old_to_new[i] for i in ls.FeatureIndex if i in old_to_new})
+                    ls.FeatureCount = len(ls.FeatureIndex)
+
+
+def _offset_gsub_lookup_refs(lookup: Any, offset: int) -> None:
+    """Offset nested SubstLookupRecord.LookupListIndex references inside GSUB LookupType 5/6/7."""
+    for st in lookup.SubTable or []:
+        ltype = lookup.LookupType
+        sub = st
+        if ltype == 7:
+            ltype = st.ExtensionLookupType
+            sub = st.ExtSubTable
+        if ltype == 5:
+            fmt = getattr(sub, "Format", 0)
+            if fmt == 1:
+                for srs in getattr(sub, "SubRuleSet", None) or []:
+                    if srs:
+                        for sr in getattr(srs, "SubRule", None) or []:
+                            for rec in getattr(sr, "SubstLookupRecord", None) or []:
+                                rec.LookupListIndex += offset
+            elif fmt == 2:
+                for scs in getattr(sub, "SubClassSet", None) or []:
+                    if scs:
+                        for scr in getattr(scs, "SubClassRule", None) or []:
+                            for rec in getattr(scr, "SubstLookupRecord", None) or []:
+                                rec.LookupListIndex += offset
+            elif fmt == 3:
+                for rec in getattr(sub, "SubstLookupRecord", None) or []:
+                    rec.LookupListIndex += offset
+        elif ltype == 6:
+            fmt = getattr(sub, "Format", 0)
+            if fmt == 1:
+                for csrs in getattr(sub, "ChainSubRuleSet", None) or []:
+                    if csrs:
+                        for csr in getattr(csrs, "ChainSubRule", None) or []:
+                            for rec in getattr(csr, "SubstLookupRecord", None) or []:
+                                rec.LookupListIndex += offset
+            elif fmt == 2:
+                for cscs in getattr(sub, "ChainSubClassSet", None) or []:
+                    if cscs:
+                        for cscr in getattr(cscs, "ChainSubClassRule", None) or []:
+                            for rec in getattr(cscr, "SubstLookupRecord", None) or []:
+                                rec.LookupListIndex += offset
+            elif fmt == 3:
+                for rec in getattr(sub, "SubstLookupRecord", None) or []:
+                    rec.LookupListIndex += offset
+
+
+def merge_gsub_features_from_fea(font: TTFont, fea_src: str, drop_tags: tuple[str, ...] = ("liga", "calt", "dlig")) -> None:
+    """Compile FEA GSUB features and merge them non-destructively into existing GSUB (preserving cv*, ss*, locl, ccmp, zero, tnum)."""
+    if drop_tags:
+        remove_gsub_feature_tags(font, set(drop_tags))
+
+    saved_gsub = copy.deepcopy(font["GSUB"].table) if "GSUB" in font else None
+    saved_gdef = copy.deepcopy(font["GDEF"].table) if "GDEF" in font else None
+
+    addOpenTypeFeaturesFromString(font, fea_src, tables=["GSUB"])
+
+    if saved_gdef is not None and "GDEF" in font:
+        font["GDEF"].table = saved_gdef
+
+    if saved_gsub is None or not saved_gsub.LookupList or not saved_gsub.FeatureList:
+        if "GSUB" in font:
+            sort_gsub_feature_list(font["GSUB"].table)
+        return
+
+    new_gsub = font["GSUB"].table
+    offset = len(saved_gsub.LookupList.Lookup)
+    for lk in new_gsub.LookupList.Lookup:
+        _offset_gsub_lookup_refs(lk, offset)
+        saved_gsub.LookupList.Lookup.append(lk)
+    saved_gsub.LookupList.LookupCount = len(saved_gsub.LookupList.Lookup)
+
+    new_feature_indices: list[int] = []
+    for frec in new_gsub.FeatureList.FeatureRecord:
+        frec.Feature.LookupListIndex = [idx + offset for idx in frec.Feature.LookupListIndex]
+        frec.Feature.LookupCount = len(frec.Feature.LookupListIndex)
+        saved_gsub.FeatureList.FeatureRecord.append(frec)
+        new_feature_indices.append(len(saved_gsub.FeatureList.FeatureRecord) - 1)
+    saved_gsub.FeatureList.FeatureCount = len(saved_gsub.FeatureList.FeatureRecord)
+
+    if saved_gsub.ScriptList:
+        for srec in saved_gsub.ScriptList.ScriptRecord:
+            for ls in [srec.Script.DefaultLangSys] + [r.LangSys for r in (srec.Script.LangSysRecord or [])]:
+                if ls:
+                    ls.FeatureIndex = list(ls.FeatureIndex) + new_feature_indices
+                    ls.FeatureCount = len(ls.FeatureIndex)
+
+    sort_gsub_feature_list(saved_gsub)
+    font["GSUB"].table = saved_gsub
+
+
 def enforce_binary_hygiene(font: TTFont, ttf_path: Path) -> None:
-    """Clear bit-6/bit-7 flags, strip VM tables, save 2-byte aligned TTF, and verify."""
+    """Clear bit-6/bit-7 flags, strip VM tables & legacy Platform 1 names, save 2-byte aligned TTF, and verify."""
     for forbidden in ("fpgm", "prep", "cvt ", "Wasm"):
         if forbidden in font:
             del font[forbidden]
+
+    if "name" in font:
+        font["name"].names = [n for n in font["name"].names if n.platformID != 1]
 
     glyf = font["glyf"]
     # PocketGull Pillar #2 & W3C OTS Invariant: enforce 2-byte word alignment (loca[i] % 2 == 0)

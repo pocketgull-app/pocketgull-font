@@ -147,11 +147,11 @@ test('Apple Documentation: Technical Brief (non-SaMD) & CoreText Verification Sp
   assert.match(spec, /0x77676874/, 'CoreText spec must document wght FourCC');
 });
 
-test('OpenType 1.9 & CoreText Superfamily Invariant: all 41 cuts expose meta table, OS/2 Braille/Syllabics/Cherokee bits & aligned PANOSE', () => {
+test('OpenType 1.9 & CoreText Superfamily Invariant: all 43 cuts expose meta table, OS/2 Braille/Syllabics/Cherokee bits & aligned PANOSE', () => {
   const ttfDir = path.join('fonts', 'ttf');
   const companionCuts = new Set(['PocketGull-Design.ttf', 'PocketGull-Icons.ttf']);
   const cuts = fs.readdirSync(ttfDir).filter((f) => f.endsWith('.ttf') && !companionCuts.has(f)).sort();
-  assert.equal(cuts.length, 41, 'Expected all 41 production TTF binaries in fonts/ttf/');
+  assert.equal(cuts.length, 43, 'Expected all 43 production TTF binaries in fonts/ttf/');
 
   for (const fn of cuts) {
     const buf = fs.readFileSync(path.join(ttfDir, fn));
