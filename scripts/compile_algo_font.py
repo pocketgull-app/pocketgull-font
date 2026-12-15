@@ -758,14 +758,13 @@ def compile_cut(spec: dict) -> Path:
     # 5. Update Naming, Monospace Flags, OS/2 Bitmasks, STAT, Meta & OTS Hygiene
     # -------------------------------------------------------------------------
     name_table = font["name"]
-    name_table.names = [n for n in name_table.names if n.nameID not in (1, 2, 3, 4, 6, 16, 17)]
-    for plat_id, enc_id, lang_id in ((3, 1, 0x409), (1, 0, 0)):
-        name_table.setName("PocketGull Algo", 1, plat_id, enc_id, lang_id)
-        name_table.setName(spec["subfamily"], 2, plat_id, enc_id, lang_id)
-        name_table.setName(f"4.000;PGUL;{spec['ps_name']}", 3, plat_id, enc_id, lang_id)
-        name_table.setName(spec["full_name"], 4, plat_id, enc_id, lang_id)
-        name_table.setName("Version 4.000; The PocketGull Project Authors; OFL 1.1", 5, plat_id, enc_id, lang_id)
-        name_table.setName(spec["ps_name"], 6, plat_id, enc_id, lang_id)
+    name_table.names = [n for n in name_table.names if n.platformID != 1 and n.nameID not in (1, 2, 3, 4, 6, 16, 17)]
+    name_table.setName("PocketGull Algo", 1, 3, 1, 0x409)
+    name_table.setName(spec["subfamily"], 2, 3, 1, 0x409)
+    name_table.setName(f"4.000;PKGL;{spec['ps_name']}", 3, 3, 1, 0x409)
+    name_table.setName(spec["full_name"], 4, 3, 1, 0x409)
+    name_table.setName("Version 4.000; The PocketGull Project Authors; OFL 1.1", 5, 3, 1, 0x409)
+    name_table.setName(spec["ps_name"], 6, 3, 1, 0x409)
 
     font["post"].isFixedPitch = 1
     font["OS/2"].panose.bProportion = 9

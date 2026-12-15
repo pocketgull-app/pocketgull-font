@@ -591,15 +591,14 @@ def compile_pocketgull_emoji():
     copyright_str = "Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)"
 
     name_table = font["name"]
-    name_table.names = [n for n in name_table.names if n.nameID not in (0, 1, 2, 3, 4, 5, 6, 16, 17, 25)]
-    for plat_id, enc_id, lang_id in ((3, 1, 0x409), (1, 0, 0)):
-        name_table.setName(copyright_str, 0, plat_id, enc_id, lang_id)
-        name_table.setName(family_name, 1, plat_id, enc_id, lang_id)
-        name_table.setName("Regular", 2, plat_id, enc_id, lang_id)
-        name_table.setName(f"4.000;PGUL;{ps_name}", 3, plat_id, enc_id, lang_id)
-        name_table.setName(family_name, 4, plat_id, enc_id, lang_id)
-        name_table.setName(version_str, 5, plat_id, enc_id, lang_id)
-        name_table.setName(ps_name, 6, plat_id, enc_id, lang_id)
+    name_table.names = [n for n in name_table.names if n.platformID != 1 and n.nameID not in (0, 1, 2, 3, 4, 5, 6, 16, 17, 25)]
+    name_table.setName(copyright_str, 0, 3, 1, 0x409)
+    name_table.setName(family_name, 1, 3, 1, 0x409)
+    name_table.setName("Regular", 2, 3, 1, 0x409)
+    name_table.setName(f"4.000;PKGL;{ps_name}", 3, 3, 1, 0x409)
+    name_table.setName(family_name, 4, 3, 1, 0x409)
+    name_table.setName(version_str, 5, 3, 1, 0x409)
+    name_table.setName(ps_name, 6, 3, 1, 0x409)
 
     font["post"].isFixedPitch = 1
     font["OS/2"].panose.bProportion = 9

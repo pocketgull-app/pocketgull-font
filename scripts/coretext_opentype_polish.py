@@ -828,10 +828,13 @@ def merge_gsub_features_from_fea(font: TTFont, fea_src: str, drop_tags: tuple[st
 
 
 def enforce_binary_hygiene(font: TTFont, ttf_path: Path) -> None:
-    """Clear bit-6/bit-7 flags, strip VM tables, save 2-byte aligned TTF, and verify."""
+    """Clear bit-6/bit-7 flags, strip VM tables & legacy Platform 1 names, save 2-byte aligned TTF, and verify."""
     for forbidden in ("fpgm", "prep", "cvt ", "Wasm"):
         if forbidden in font:
             del font[forbidden]
+
+    if "name" in font:
+        font["name"].names = [n for n in font["name"].names if n.platformID != 1]
 
     glyf = font["glyf"]
     # PocketGull Pillar #2 & W3C OTS Invariant: enforce 2-byte word alignment (loca[i] % 2 == 0)
