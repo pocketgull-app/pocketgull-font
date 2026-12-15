@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "packageVersion": "4.0.1",
+  "packageVersion": "4.1.0",
   "license": "OFL-1.1",
   "codeLicense": "Apache-2.0",
   "zeroReservedFontNames": true,
@@ -64,7 +64,7 @@
   "profiles": [
     {
       "path": "distribution/apple/PocketGull.mobileconfig",
-      "payloadIdentifier": "app.pocketgull.font.profile.clinical.v4.0.1",
+      "payloadIdentifier": "app.pocketgull.font.profile.clinical.v4.1.0",
       "payloadUUID": "CEFF215D-7271-57EF-A720-07A6DE0EE0D0",
       "embeddedFonts": [
         "PocketGull-Regular.ttf",

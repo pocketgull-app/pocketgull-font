@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "semver": "4.0.1",
+  "semver": "4.1.0",
   "foundry": "PocketGull Typefoundry",
   "license": {
     "fonts": "OFL-1.1",

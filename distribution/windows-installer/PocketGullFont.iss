@@ -1,14 +1,14 @@
-; PocketGull Font Superfamily v4.0.1 — Official Windows & WinGet Installer
+; PocketGull Font Superfamily v4.1.0 — Official Windows & WinGet Installer
 [Setup]
 AppId={{8D692F2F-D44B-451D-A62F-E95528567C5F}
 AppName=PocketGull Font
-AppVersion=4.0.1
-AppVerName=PocketGull Font 4.0.1
+AppVersion=4.1.0
+AppVerName=PocketGull Font 4.1.0
 AppPublisher=The PocketGull Project Authors
 AppPublisherURL=https://font.pocketgull.app
 AppSupportURL=https://github.com/pocketgull-app/pocketgull-font/issues
 AppUpdatesURL=https://github.com/pocketgull-app/pocketgull-font/releases
-VersionInfoVersion=4.0.1.0
+VersionInfoVersion=4.1.0.0
 VersionInfoCompany=The PocketGull Project Authors
 VersionInfoDescription=PocketGull Clinical & Scientific Typeface Installer
 VersionInfoCopyright=Copyright (c) 2026 The PocketGull Project Authors (OFL-1.1)
@@ -18,7 +18,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog commandline
 OutputDir=dist
-OutputBaseFilename=PocketGull-Font-Setup-v4.0.1
+OutputBaseFilename=PocketGull-Font-Setup-v4.1.0
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -40,9 +40,9 @@ Source: "assets\pocketgull.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\OFL.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\fonts\ttf\PocketGull-ASL.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull ASL"; Flags: ignoreversion restartreplace
-Source: "..\..\fonts\ttf\PocketGull-Algo.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Algo"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-Algo-Bold.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Algo Bold"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-Algo-Italic.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Algo Italic"; Flags: ignoreversion restartreplace
+Source: "..\..\fonts\ttf\PocketGull-Algo.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Algo"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-Black.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Black"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-Bold.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Bold"; Flags: ignoreversion restartreplace
 Source: "..\..\fonts\ttf\PocketGull-BoldItalic.ttf"; DestDir: "{autofonts}"; FontInstall: "PocketGull Bold Italic"; Flags: ignoreversion restartreplace

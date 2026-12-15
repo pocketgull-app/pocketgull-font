@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PocketGull Typography for Wikipedia & Wikimedia
 // @namespace    https://pocketgull.app/
-// @version      4.0.0
+// @version      4.1.0
 // @description  Brings Louise Sloan 5:1 optotypes, 540 UPM optical volume parity, ISMP clinical disambiguation, and multi-script vertical stabilization to Wikipedia.
 // @author       The PocketGull Project Authors
 // @match        *://*.wikipedia.org/*
@@ -43,7 +43,7 @@
       :root, html {
         --font-family-sans: 'PocketGull', system-ui, -apple-system, sans-serif !important;
         --font-family-serif: 'PocketGull Serif', 'PocketGull', Georgia, serif !important;
-        --font-family-monospace: 'PocketGull Mono', 'Courier New', monospace !important;
+        --font-family-monospace: 'PocketGull Algo', 'PocketGull Mono', 'Courier New', monospace !important;
         --font-size-browser: 16px;
         --line-height-base: 1.7;
       }
@@ -96,9 +96,9 @@
       /* ======================================================================
          6. FIXED-PITCH TELEMETRY & UNICODE TABLES
          ====================================================================== */
-      code, pre, .mw-code, .monospaced {
+      code, pre, .mw-code, .mw-highlight, .mw-highlight pre, .monospaced {
         font-family: var(--font-family-monospace) !important;
-        font-feature-settings: "zero" 1 !important;
+        font-feature-settings: "calt" 1, "zero" 1 !important;
       }
 
       /* ======================================================================

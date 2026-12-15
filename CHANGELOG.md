@@ -3,8 +3,19 @@
 All notable changes to the **PocketGull Font Superfamily** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`v4.0.1`).
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`v4.1.0`).
 
+## [4.1.0] - 2026-12-15
+
+### Added
+- **3-Cut `PocketGull Algo` (`Regular`, `Bold`, `Italic`) & Zero-Kern `600 UPM` Technical Suite (`#102`)**:
+  - Shipped 3-cut `PocketGull-Algo{,-Bold,-Italic}` (`6,920` / `8,338` / `6,765` glyphs) featuring SMP/BMP Landau Big-O script parity (`U+1D4AA` `𝒪`, `U+1D45C` `𝑜`, `U+2134` `ℴ`), column-preserving `N*600 UPM` contextual operator ligatures (`!==`, `===`, `|>`, `->`, `<-`), and true cursive italic comment forms.
+  - Rebuilt zero-kern `600 UPM` `PocketGull-Genome` (`A==T` / `G===C` hydrogen-bond `calt`, `U+1F9EC` `🧬`) and monochromatic `PocketGull-Emoji` (`6,893` glyphs, clinical Wong-Baker pain-scale & telemetry glyphs) with non-destructive 32-feature superfamily `GSUB` merging.
+  - Added `@pocketgull/font/algo.css`, Typst `#bigo` / `PocketGull Algo` rules, Python `pocketgull-algo.mplstyle` & `use_algo()`, R `theme_pocketgull_algo()`, and outlined `OFL-1.1` SVG specimen plates.
+
+### Fixed
+- Stripped legacy Platform-1 `(1, 0, 0)` MacRoman `name` records across compilers and `coretext_opentype_polish.py` in favor of Platform-3 Windows Unicode `(3, 1, 0x0409)` + `(3, 10, 0x0409)`, passing `fontspector v1.9.0` `no_mac_entries` with `0 FAIL`.
+
 ## [4.0.1] - 2026-12-07
 
 ### Added
