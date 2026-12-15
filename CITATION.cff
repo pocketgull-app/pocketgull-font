@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "PocketGull DirectCurves™ v4.0 Typeface Foundry & Neuro-Ergonomic Typography"
 message: "If you reference, subset, or cite PocketGull DirectCurves™ v4.0, Sloan 5:1 Optotype legibility engineering, Kinpaku 24k COLR/CPAL color fonts, or Kintsugi Eco-Ink (-45.8% LCA) typography, please cite The PocketGull Project Authors."
 type: software
-version: 4.0.1
+version: 4.1.0
 authors:
   - name: "The PocketGull Project Authors"
     email: dpo@pocketgull.app

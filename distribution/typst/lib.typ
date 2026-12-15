@@ -1,4 +1,4 @@
-// Typst library for PocketGull Math & PocketGull Algo (v4.0.1)
+// Typst library for PocketGull Math & PocketGull Algo (v4.1.0)
 // Humanist Clinical Sans-Serif Mathematics & Strict 600 UPM CS Monospace
 
 #let pocketgull-math-rules(

@@ -1,6 +1,6 @@
 title: PocketGull Math Academic Format
 author: The PocketGull Project Authors
-version: 4.0.1
+version: 4.1.0
 quarto-required: ">=1.4.0"
 contributes:
   formats:

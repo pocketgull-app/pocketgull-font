@@ -1,6 +1,6 @@
 [package]
 name = "pocketgull-math"
-version = "4.0.1"
+version = "4.1.0"
 entrypoint = "lib.typ"
 authors = ["The PocketGull Project Authors"]
 license = "OFL-1.1"
