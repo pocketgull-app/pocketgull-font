@@ -21,6 +21,6 @@ AppsAndFeaturesEntries:
 Installers:
 - Architecture: x64
   InstallerUrl: https://github.com/pocketgull-app/pocketgull-font/releases/download/v4.1.0/PocketGull-Font-Setup-v4.1.0.exe
-  InstallerSha256: 00CDC7C3E347ECA8E3EDDEE05B674FE20290F28E77F2D6E75E8E2A792892A88A
+  InstallerSha256: B6FD0E5D67019B47DEE3D82F7DD7F3CF34CA2064BB393C0E4A6EB3A101509E0F
 ManifestType: installer
 ManifestVersion: 1.12.0
