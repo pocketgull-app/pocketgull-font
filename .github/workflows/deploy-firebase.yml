@@ -1,0 +1,87 @@
+# Keyless Workload Identity Federation Deployment to Firebase Hosting (font.pocketgull.app)
+# Zero static FIREBASE_TOKEN or JSON service account keys — authenticates via GitHub OIDC.
+name: Deploy Firebase Hosting (font.pocketgull.app)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-font-pocketgull-app
+  cancel-in-progress: false
+
+jobs:
+  deploy-hosting:
+    name: Keyless WIF Deploy & CORP Edge Verification
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          disable-sudo: true
+          egress-policy: audit
+
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Google Auth (Keyless WIF)
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: '${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}'
+          service_account: '${{ secrets.GCP_SERVICE_ACCOUNT }}'
+          create_credentials_file: true
+
+      - name: Deploy Static Typefoundry Assets to Firebase Hosting
+        env:
+          GCP_PROJECT: ${{ secrets.GCP_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          PROJECT="${GCP_PROJECT:-gen-lang-client-0540208645}"
+          npx --yes firebase-tools@16.0.0 deploy --only hosting --project "$PROJECT" --non-interactive
+
+      - name: Post-Deploy Edge Smoke Check (CORP & CORS Parity)
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for endpoint in "https://font.pocketgull.app/fonts.css" "https://font.pocketgull.app/pocketgull.css"; do
+            CODE=""
+            HEADERS=""
+            for attempt in 1 2 3 4 5; do
+              CODE=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$endpoint" || echo "000")
+              HEADERS=$(curl -sSI --max-time 15 "$endpoint" | tr -d '\r')
+              if [ "$CODE" = "200" ] && echo "$HEADERS" | grep -iq '^cross-origin-resource-policy:[[:space:]]*cross-origin'; then
+                break
+              fi
+              sleep 3
+            done
+            echo "[$CODE] $endpoint"
+            test "$CODE" = "200"
+            echo "$HEADERS" | grep -iq '^access-control-allow-origin:[[:space:]]*\*'
+            echo "$HEADERS" | grep -iq '^cross-origin-resource-policy:[[:space:]]*cross-origin'
+          done
+
+          {
+            echo "## Firebase Hosting Deploy — All Clear Receipt"
+            echo ""
+            echo "- **Live Origin:** https://font.pocketgull.app"
+            echo "- **Verified Commit:** \`${COMMIT_SHA:0:8}\`"
+            echo "- **Stylesheet Probes:** \`/fonts.css\`=HTTP \`200\` | \`/pocketgull.css\`=HTTP \`200\`"
+            echo "- **Edge Headers:** \`Access-Control-Allow-Origin: *\` | \`Cross-Origin-Resource-Policy: cross-origin\`"
+          } >> "$GITHUB_STEP_SUMMARY"
