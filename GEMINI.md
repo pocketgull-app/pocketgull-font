@@ -93,7 +93,7 @@ PocketGull maintains independent typefoundry distribution governed by The Pocket
   - **Windows Package Manager (Winget)**: `distribution/winget/PocketGull.Font/` (`winget install PocketGull.Font`)
   - **Fontsource (NPM)**: `distribution/fontsource/metadata.json` (`npm install @fontsource/pocketgull`)
   - **Adobe Fonts Partner Portfolio**: `distribution/adobe/ADOBE_FONTS_PORTFOLIO.md`
-- **Minimalist Versioning (`nameID 5`)**: `Version 4.000; The PocketGull Project Authors; OFL 1.1`. `head.fontRevision` locked to exact float `4.0` (with repository SemVer `4.0.1` governed by `package.json`).
+- **Minimalist Versioning (`nameID 5`)**: `Version 4.000; The PocketGull Project Authors; OFL 1.1`. `head.fontRevision` locked to exact float `4.0` (with repository SemVer `4.1.0` governed by `package.json`).
 - **Copyright & License**: `nameID 0` matches `OFL.txt` (`Copyright 2026 The PocketGull Project Authors (https://github.com/pocketgull-app/pocketgull-font)`).
 - **Zero Reserved Font Names (RFN)**: SIL Open Font License 1.1 with no RFN restriction.
 - **Brotli Compression**: WOFF2 binaries compressed at Brotli quality 11.
@@ -135,7 +135,7 @@ dart run tool/pocketgull_foundry.dart sync
    - **Windows Package Manager**: `PocketGull.Font` (manifests in `distribution/winget/PocketGull.Font/`).
    - **Apple Ecosystem (SwiftPM & MDM)**: `distribution/apple/swift/` (`PocketGullFont` + `PocketGullClinicalCore`) and signed `.mobileconfig` via `distribution/apple/build_apple_bundle.py`.
    - **npm (`@pocketgull/font`) & Fontsource**: Lean WOFF2-only package published via OIDC trusted publishing (`publish-npm.yml`) plus `@fontsource/pocketgull*`.
-   - **Global Edge CDN (jsDelivr)**: `https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.0.1/fonts.css` (CORS-enabled, zero-quota edge delivery).
+   - **Global Edge CDN (jsDelivr)**: `https://cdn.jsdelivr.net/gh/pocketgull-app/pocketgull-font@4.1.0/fonts.css` (CORS-enabled, zero-quota edge delivery).
    - **Firebase Hosting (`font.pocketgull.app`)**: Deploys under owning Firebase project `gen-lang-client-0540208645` (`firebase deploy --only hosting --project gen-lang-client-0540208645`).
 2. **Dependabot & CI Python Environment Lock**:
    - CI environment is pinned to Python 3.11. Never merge dependency bumps that require Python >= 3.12 (e.g. `networkx >= 3.7`) without migrating the CI runner first.
@@ -151,7 +151,7 @@ dart run tool/pocketgull_foundry.dart sync
 ## 🌐 Universal Adoption & Single-Source-of-Truth (SSOT) Versioning Rules
 
 1. **Single Source of Truth (SSOT) SemVer Invariant**:
-   - `package.json` (`version: "X.Y.Z"`) is the single source of truth for repository SemVer (currently `4.0.1`).
+   - `package.json` (`version: "X.Y.Z"`) is the single source of truth for repository SemVer (currently `4.1.0`).
    - Major/minor binary releases align OpenType `head.fontRevision` to `X.Y` (e.g. `4.0`, `nameID 5` $\to$ `"Version 4.000; The PocketGull Project Authors; OFL 1.1"`); patch releases (`4.0.x`) without glyph binary changes preserve `head.fontRevision = 4.0` while synchronizing all manifests below.
    - Every SemVer bump MUST synchronize `CHANGELOG.md`, `CITATION.cff`, `fonts/opentype-manifest.json`, `data/pocketgull_labs_atlas.json`, `distribution/apple/swift/Sources/PocketGullFont/PocketGullFont.swift`, `distribution/quarto/_extension.yml`, `distribution/r/DESCRIPTION`, and re-run `python distribution/apple/build_apple_bundle.py` (which updates `apple-bundle-manifest.json` and `.mobileconfig` `PayloadIdentifier`).
    - Update `distribution/homebrew/font-pocketgull.rb` with the verified `SHA256SUMS.txt` digest after the GitHub Release workflow publishes `pocketgull-typeface-vX.Y.Z.zip`.
