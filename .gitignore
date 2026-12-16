@@ -72,7 +72,7 @@ npm-debug.log*
 # Tooling & Agent Workspaces
 bin/
 .agent/
-.agents/
+.agents/*
 .antigravity/
 .gemini/
 .gsd/
@@ -80,6 +80,9 @@ bin/
 .cursor/
 AGENTS.md
 CLAUDE.md
+!.agents/AGENTS.md
+!.agents/skills/
+!.agents/skills/**
 .sandbox.json
 gull_lens_audit_receipt.json
 

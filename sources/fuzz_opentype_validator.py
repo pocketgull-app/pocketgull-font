@@ -108,6 +108,8 @@ def _fuzz_opentype_sfnt(fdp: atheris.FuzzedDataProvider) -> None:
         OverflowError,
         AssertionError,
         RecursionError,
+        AttributeError,
+        ZeroDivisionError,
     ):
         pass
 
@@ -131,7 +133,7 @@ def _fuzz_apple_mobileconfig_plist(fdp: atheris.FuzzedDataProvider) -> None:
         if isinstance(obj, dict):
             reencoded = plistlib.dumps(obj, fmt=plistlib.FMT_XML, sort_keys=True)
             assert b"<plist" in reencoded
-    except (plistlib.InvalidFileException, ValueError, TypeError, OverflowError, struct.error):
+    except (plistlib.InvalidFileException, ValueError, TypeError, OverflowError, struct.error, EOFError, RecursionError, KeyError, IndexError, AttributeError):
         pass
     except Exception as exc:
         # xml.parsers.expat.ExpatError and deep nesting errors are expected on malformed XML

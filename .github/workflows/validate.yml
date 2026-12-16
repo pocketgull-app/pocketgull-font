@@ -68,6 +68,9 @@ jobs:
       - name: 2. Automated SWE Unit & Metric Regression Tests (Node)
         run: npm run test:unit
 
+      - name: 2b. Zero-Plaintext Outbound Register Guard (Node)
+        run: npm run register:guard
+
       - name: 3. Seven Pillars Compliance & Dieter Rams Invariants Audit (Dart 3.11)
         run: dart run tool/pocketgull_foundry.dart compliance
 

@@ -59,7 +59,9 @@
     "test:unit": "node --test test/*.test.mjs",
     "test:e2e": "node --test test/specimen_interactions_playwright.test.mjs",
     "test:lighthouse": "node --test test/lighthouse_and_wcag_audit.test.mjs",
-    "benchmark": "node --test test/system_provisions_benchmark.test.mjs"
+    "benchmark": "node --test test/system_provisions_benchmark.test.mjs",
+    "register:guard": "node scripts/outbound_register_guard.mjs",
+    "scope:triage": "node scripts/foundry_scope_guard.mjs"
   },
   "files": [
     "css/npm/*.css",
