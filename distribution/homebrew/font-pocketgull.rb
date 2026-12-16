@@ -8,9 +8,9 @@ cask "font-pocketgull" do
   homepage "https://font.pocketgull.app/"
 
   font "fonts/ttf/PocketGull-ASL.ttf"
-  font "fonts/ttf/PocketGull-Algo.ttf"
   font "fonts/ttf/PocketGull-Algo-Bold.ttf"
   font "fonts/ttf/PocketGull-Algo-Italic.ttf"
+  font "fonts/ttf/PocketGull-Algo.ttf"
   font "fonts/ttf/PocketGull-Black.ttf"
   font "fonts/ttf/PocketGull-Bold.ttf"
   font "fonts/ttf/PocketGull-BoldItalic.ttf"
