@@ -113,3 +113,11 @@ test('Cross-Origin-Resource-Policy: cross-origin parity across _headers and fire
     assert.equal(map.get('Cross-Origin-Resource-Policy'), 'cross-origin', `${src} in firebase.json must set CORP cross-origin`);
   }
 });
+
+test('Atheris OpenType fuzzer hash-pins brotli for WOFF2 (wOF2) coverage and catches malformed brotli errors', () => {
+  const fuzzReqs = fs.readFileSync('requirements-fuzz.txt', 'utf8');
+  assert.match(fuzzReqs, /^brotli==\d+\.\d+\.\d+\s*\\/m, 'requirements-fuzz.txt must hash-pin brotli for fontTools.ttLib.woff2');
+  const fuzzPy = fs.readFileSync('sources/fuzz_opentype_validator.py', 'utf8');
+  assert.ok(fuzzPy.includes('_BROTLI_ERRORS'), 'fuzz_opentype_validator.py must catch malformed WOFF2 brotli.error streams');
+  assert.ok(fuzzPy.includes('except ImportError as exc:'), 'fuzz_opentype_validator.py must guard optional local brotli ImportError');
+});
