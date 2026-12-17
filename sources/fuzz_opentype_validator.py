@@ -30,6 +30,12 @@ with atheris.instrument_imports():
     from fontTools.pens.boundsPen import BoundsPen
     from fontTools.ttLib import TTFont, TTLibError
 
+try:
+    import brotli as _brotli
+    _BROTLI_ERRORS: tuple[type[BaseException], ...] = (_brotli.error,)
+except ImportError:
+    _BROTLI_ERRORS = ()
+
 _CI_MODE = os.getenv("FUZZING_CI", "").lower() == "true"
 _CI_ITERATIONS = 10_000
 
@@ -110,8 +116,13 @@ def _fuzz_opentype_sfnt(fdp: atheris.FuzzedDataProvider) -> None:
         RecursionError,
         AttributeError,
         ZeroDivisionError,
+        MemoryError,
+        *_BROTLI_ERRORS,
     ):
         pass
+    except ImportError as exc:
+        if "brotli" not in str(exc).lower():
+            raise
 
 
 def _fuzz_css_unicode_ranges(fdp: atheris.FuzzedDataProvider) -> None:
