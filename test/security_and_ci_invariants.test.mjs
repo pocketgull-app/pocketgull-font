@@ -306,6 +306,20 @@ test('OpSec & Release Manifest Parity Invariant: zero hardcoded local user paths
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
   const zenodo = JSON.parse(fs.readFileSync('.zenodo.json', 'utf8'));
   assert.equal(zenodo.version, pkg.version, '.zenodo.json version must match package.json SSOT');
+  assert.ok(Array.isArray(zenodo.creators) && zenodo.creators.length > 0, '.zenodo.json creators must be non-empty');
+  for (const creator of zenodo.creators) {
+    if (creator.orcid !== undefined) {
+      const clean = String(creator.orcid).trim().replace(/^https?:\/\/orcid\.org\//, '');
+      assert.match(clean, /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/, '.zenodo.json creator ORCID must match ISO 7064 syntax');
+      const digits = clean.replace(/-/g, '');
+      let total = 0;
+      for (let i = 0; i < 15; i += 1) total = (total + Number(digits[i])) * 2;
+      const expected = ((12 - (total % 11)) % 11) === 10 ? 'X' : String((12 - (total % 11)) % 11);
+      assert.equal(digits[15], expected, '.zenodo.json creator ORCID must pass ISO 7064 Mod 11-2 check digit');
+    }
+  }
+  const cff = fs.readFileSync('CITATION.cff', 'utf8');
+  assert.match(cff, /^doi:\s*"10\.5281\/zenodo\.\d+"/m, 'CITATION.cff must declare a CERN Zenodo DOI');
 
   const pyInit = fs.readFileSync(path.join('distribution', 'python', 'pocketgull_math', '__init__.py'), 'utf8');
   const escapedPkgVer = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

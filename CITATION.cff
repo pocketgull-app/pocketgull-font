@@ -1,10 +1,19 @@
 cff-version: 1.2.0
-title: "PocketGull DirectCurves™ v4.0 Typeface Foundry & Neuro-Ergonomic Typography"
-message: "If you reference, subset, or cite PocketGull DirectCurves™ v4.0, Sloan 5:1 Optotype legibility engineering, Kinpaku 24k COLR/CPAL color fonts, or Kintsugi Eco-Ink (-45.8% LCA) typography, please cite The PocketGull Project Authors."
+title: "PocketGull DirectCurves™ v4.1 Typeface Foundry & Neuro-Ergonomic Typography"
+message: "If you reference, subset, or cite PocketGull DirectCurves™, Sloan 5:1 Optotype legibility engineering, Kinpaku 24k COLR/CPAL color fonts, or Kintsugi Eco-Ink (-45.8% LCA) typography, please cite The PocketGull Project Authors."
 type: software
 version: 4.1.0
+doi: "10.5281/zenodo.25254859"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25254859"
+    description: "CERN Zenodo Version DOI (v4.1.0)"
+  - type: doi
+    value: "10.5281/zenodo.22309378"
+    description: "CERN Zenodo Concept DOI (all versions)"
 authors:
   - name: "The PocketGull Project Authors"
+    affiliation: "PocketGull LLC"
     email: dpo@pocketgull.app
     website: https://font.pocketgull.app
 url: "https://font.pocketgull.app"
