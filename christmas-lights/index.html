@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="Christmas Lights Font - Tangled &amp; Untangled Specimen" />
   <meta name="twitter:description" content="Type any holiday message, pull tangled cords taut into crisp monoline bulb letterforms, and share a personalized link." />
   <meta name="twitter:image" content="https://font.pocketgull.app/christmas-lights/specimen.jpg" />
-  <link rel="stylesheet" href="./styles.css?v=20261220b" />
+  <link rel="stylesheet" href="./styles.css?v=20261220c" />
 </head>
 <body>
   <main class="shell">
@@ -45,6 +45,8 @@
 
         <button id="pullTautBtn" type="button" class="btn btn-outline">Pull Taut</button>
         <button id="paletteBtn" type="button" class="btn btn-outline">Bulbs: Vintage Multi</button>
+        <button id="soundBtn" type="button" class="btn btn-outline">Sound: ON</button>
+        <button id="fixBulbsBtn" type="button" class="btn btn-outline hidden">Fix Bulbs</button>
       </div>
 
       <div class="control-row control-row-share">
@@ -62,7 +64,7 @@
 
     <div class="meta-row">
       <span id="statusNote">01 · TANGLED (88% knot) vs. 02 · UNTANGLED (100%)</span>
-      <span class="meta-hint">Click any glyph below to type</span>
+      <span class="meta-hint">Click any bulb on stage to loosen its series circuit · Click glyphs below to type</span>
     </div>
 
     <section class="broadside-section" aria-labelledby="alphabetHeading">
@@ -87,18 +89,33 @@
 
     <section class="broadside-section" aria-labelledby="installFontHeading">
       <div class="section-head">
-        <h2 id="installFontHeading">05 · INSTALLABLE FONT (OFL 1.1)</h2>
-        <button id="fontStyleToggleBtn" type="button" class="btn btn-sm">Style: Untangled</button>
+        <h2 id="installFontHeading">05 · INSTALLABLE FONTS (OFL 1.1)</h2>
+        <div class="font-mode-group" role="group" aria-label="Font style">
+          <button id="fmColor" type="button" class="btn btn-sm active">COLRv1 Color</button>
+          <button id="fmVf" type="button" class="btn btn-sm">Variable TNGL</button>
+          <button id="fmUntangled" type="button" class="btn btn-sm">Untangled</button>
+          <button id="fmTangled" type="button" class="btn btn-sm">Tangled</button>
+        </div>
       </div>
       <div class="otf-tester-wrap">
-        <input id="fontTestInput" type="text" value="MERRY CHRISTMAS!" maxlength="36" aria-label="Live OpenType font preview input" spellcheck="false" autocomplete="off" class="otf-tester-input is-untangled" />
-        <p class="otf-tester-note">Live WebFont preview rendered straight from the compiled WOFF2 binaries below. Download TTF to install in Word, Docs, Figma, or Adobe.</p>
+        <div id="vfAxisRow" class="vf-axis-row hidden">
+          <label class="slider-wrap" for="vfTnglSlider">
+            <span>TNGL Axis</span>
+            <input id="vfTnglSlider" type="range" min="0" max="100" value="0" />
+            <span id="vfTnglReadout" class="readout">0</span>
+          </label>
+          <span class="vf-css-readout" id="vfCssReadout">font-variation-settings: 'TNGL' 0;</span>
+        </div>
+        <input id="fontTestInput" type="text" value="MERRY CHRISTMAS!" maxlength="36" aria-label="Live OpenType font preview input" spellcheck="false" autocomplete="off" class="otf-tester-input is-color" />
+        <p class="otf-tester-note">Live WebFont preview rendered straight from the compiled COLRv1 color, Variable TNGL, and static WOFF2 binaries below.</p>
       </div>
-      <div class="download-grid">
-        <a class="btn btn-accent download-btn" href="./fonts/ChristmasLights-Untangled.ttf" download="ChristmasLights-Untangled.ttf">Untangled .TTF</a>
+      <div class="download-grid download-grid-6">
+        <a class="btn btn-accent download-btn" href="./fonts/ChristmasLights-Color.ttf" download="ChristmasLights-Color.ttf">Color .TTF</a>
+        <a class="btn download-btn" href="./fonts/ChristmasLights-Color.woff2" download="ChristmasLights-Color.woff2">Color .WOFF2</a>
+        <a class="btn download-btn" href="./fonts/ChristmasLights-VF.ttf" download="ChristmasLights-VF.ttf">Variable .TTF</a>
+        <a class="btn download-btn" href="./fonts/ChristmasLights-VF.woff2" download="ChristmasLights-VF.woff2">Variable .WOFF2</a>
+        <a class="btn download-btn" href="./fonts/ChristmasLights-Untangled.ttf" download="ChristmasLights-Untangled.ttf">Untangled .TTF</a>
         <a class="btn download-btn" href="./fonts/ChristmasLights-Tangled.ttf" download="ChristmasLights-Tangled.ttf">Tangled .TTF</a>
-        <a class="btn download-btn" href="./fonts/ChristmasLights-Untangled.woff2" download="ChristmasLights-Untangled.woff2">Untangled .WOFF2</a>
-        <a class="btn download-btn" href="./fonts/ChristmasLights-Tangled.woff2" download="ChristmasLights-Tangled.woff2">Tangled .WOFF2</a>
       </div>
     </section>
 
@@ -108,6 +125,6 @@
     </footer>
   </main>
 
-  <script src="./app.js?v=20261220b" defer></script>
+  <script src="./app.js?v=20261220c" defer></script>
 </body>
 </html>

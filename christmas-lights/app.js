@@ -69,27 +69,26 @@
   const wordInput = document.getElementById("wordInput");
   const copyBtn = document.getElementById("copyLinkBtn");
   const saveBtn = document.getElementById("savePngBtn");
+  const soundBtn = document.getElementById("soundBtn");
+  const fixBulbsBtn = document.getElementById("fixBulbsBtn");
   const statusNote = document.getElementById("statusNote");
-  const fontStyleToggleBtn = document.getElementById("fontStyleToggleBtn");
   const fontTestInput = document.getElementById("fontTestInput");
-
-  if (fontTestInput && urlWord) {
-    fontTestInput.value = wordInput.value;
-  }
-  if (fontStyleToggleBtn && fontTestInput) {
-    let testerTangled = false;
-    fontStyleToggleBtn.addEventListener("click", () => {
-      testerTangled = !testerTangled;
-      fontTestInput.classList.toggle("is-tangled", testerTangled);
-      fontTestInput.classList.toggle("is-untangled", !testerTangled);
-      fontStyleToggleBtn.textContent = testerTangled ? "Style: Tangled" : "Style: Untangled";
-    });
-  }
+  const fmColor = document.getElementById("fmColor");
+  const fmVf = document.getElementById("fmVf");
+  const fmUntangled = document.getElementById("fmUntangled");
+  const fmTangled = document.getElementById("fmTangled");
+  const vfAxisRow = document.getElementById("vfAxisRow");
+  const vfTnglSlider = document.getElementById("vfTnglSlider");
+  const vfTnglReadout = document.getElementById("vfTnglReadout");
+  const vfCssReadout = document.getElementById("vfCssReadout");
 
   const params = new URLSearchParams(window.location.search);
   const urlWord = params.get("word");
   if (urlWord) {
     wordInput.value = urlWord.toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").slice(0, 14) || "MERRY";
+  }
+  if (fontTestInput && urlWord) {
+    fontTestInput.value = wordInput.value;
   }
 
   let paletteIdx = 0;
@@ -104,6 +103,85 @@
   let animTime = 0;
   let springAnim = null;
   let alphaHitCells = [];
+  let soundOn = true;
+  let audioCtx = null;
+  const looseBulbs = new Set();
+  const brokenChars = new Set();
+  let stageHitBulbs = [];
+
+  function playVintageClick(isTightening) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(isTightening ? 1680 : 1120, now);
+      osc.frequency.exponentialRampToValueAtTime(isTightening ? 620 : 280, now + 0.045);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } catch (e) {
+      // AudioContext unavailable
+    }
+  }
+
+  function rebuildBrokenChars() {
+    brokenChars.clear();
+    looseBulbs.forEach((key) => {
+      const parts = key.split(":");
+      brokenChars.add(parts[0] + ":" + parts[1]);
+    });
+    if (fixBulbsBtn) {
+      fixBulbsBtn.classList.toggle("hidden", looseBulbs.size === 0);
+      fixBulbsBtn.textContent = looseBulbs.size > 0 ? "Fix Bulbs (" + looseBulbs.size + ")" : "Fix Bulbs";
+    }
+  }
+
+  const fontModeBtns = {
+    color: fmColor,
+    vf: fmVf,
+    untangled: fmUntangled,
+    tangled: fmTangled
+  };
+
+  function setFontPreviewMode(nextMode) {
+    if (!fontTestInput) return;
+    fontTestInput.classList.remove("is-color", "is-vf", "is-untangled", "is-tangled");
+    fontTestInput.classList.add("is-" + nextMode);
+    Object.keys(fontModeBtns).forEach((k) => {
+      if (fontModeBtns[k]) fontModeBtns[k].classList.toggle("active", k === nextMode);
+    });
+    if (vfAxisRow) {
+      vfAxisRow.classList.toggle("hidden", nextMode !== "vf");
+    }
+    if (nextMode === "vf" && vfTnglSlider) {
+      const val = Number(vfTnglSlider.value);
+      fontTestInput.style.fontVariationSettings = "'TNGL' " + val;
+    } else {
+      fontTestInput.style.fontVariationSettings = "";
+    }
+  }
+
+  if (fmColor) fmColor.addEventListener("click", () => setFontPreviewMode("color"));
+  if (fmVf) fmVf.addEventListener("click", () => setFontPreviewMode("vf"));
+  if (fmUntangled) fmUntangled.addEventListener("click", () => setFontPreviewMode("untangled"));
+  if (fmTangled) fmTangled.addEventListener("click", () => setFontPreviewMode("tangled"));
+  if (vfTnglSlider && fontTestInput) {
+    vfTnglSlider.addEventListener("input", () => {
+      const v = Number(vfTnglSlider.value);
+      if (vfTnglReadout) vfTnglReadout.textContent = String(v);
+      if (vfCssReadout) vfCssReadout.textContent = "font-variation-settings: 'TNGL' " + v + ";";
+      fontTestInput.style.fontVariationSettings = "'TNGL' " + v;
+    });
+  }
 
   function activeColors() {
     return PALETTES[paletteIdx].colors;
@@ -205,7 +283,7 @@
     targetCtx.restore();
   }
 
-  function drawCordAndBulbs(word, boxX, boxY, boxW, boxH, tangleAmt) {
+  function drawCordAndBulbs(word, boxX, boxY, boxW, boxH, tangleAmt, bandKey) {
     const colors = activeColors();
     const clean = (word || "MERRY").toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").trim() || "MERRY";
     const chars = clean.split("");
@@ -248,10 +326,10 @@
               y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * sag
             });
           }
-          strokesWorld.push({ pts: jumper, isJumper: true, seed: seedIdx++ });
+          strokesWorld.push({ pts: jumper, isJumper: true, seed: seedIdx++, charIdx: ci });
         }
 
-        strokesWorld.push({ pts: dense, isJumper: false, seed: seedIdx++ });
+        strokesWorld.push({ pts: dense, isJumper: false, seed: seedIdx++, charIdx: ci });
         prevEnd = dense[dense.length - 1];
       });
     });
@@ -347,18 +425,60 @@
         const prev = warped[Math.max(0, i - 1)];
         const next = warped[Math.min(warped.length - 1, i + 1)];
         const ang = Math.atan2(next.y - prev.y, next.x - prev.x);
+        const bIdx = bulbs.length;
+        const bKey = bandKey + ":" + st.charIdx + ":" + bIdx;
+        const charBroken = brokenChars.has(bandKey + ":" + st.charIdx);
+        const isLoose = looseBulbs.has(bKey);
         bulbs.push({
           x: p.x,
           y: p.y,
           ang: ang + (tangleAmt > 0.01 ? (hash(st.seed * 19 + i) - 0.5) * 1.9 * tangleAmt : 0),
           color: colors[(bulbs.length + st.seed) % colors.length],
-          phase: hash(st.seed * 31 + i) * Math.PI * 2
+          phase: hash(st.seed * 31 + i) * Math.PI * 2,
+          bKey: bKey,
+          charBroken: charBroken,
+          isLoose: isLoose
         });
       }
     });
 
-    bulbs.forEach((b) => drawBulb(ctx, b, 1));
-    bulbs.forEach((b) => drawBulbGlass(ctx, b, 1));
+    bulbs.forEach((b) => {
+      if (!b.charBroken) {
+        drawBulb(ctx, b, 1);
+      }
+    });
+    bulbs.forEach((b) => {
+      if (b.charBroken) {
+        // Dark unlit glass bulb on broken 1950s series circuit
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.ang + Math.PI * 0.5);
+        ctx.fillStyle = "#5c4d35";
+        ctx.fillRect(-2, -1.3, 4, 2.6);
+        ctx.fillStyle = "#262b30";
+        ctx.beginPath();
+        ctx.ellipse(0, -4.8, 2.7, 3.9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#3f464e";
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+        ctx.restore();
+        if (b.isLoose) {
+          ctx.save();
+          const pulse = reducedMotion ? 1 : 0.65 + 0.35 * Math.sin(animTime * 4.2);
+          ctx.strokeStyle = "rgba(255, 179, 71, " + pulse.toFixed(2) + ")";
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([3, 2]);
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else {
+        drawBulbGlass(ctx, b, 1);
+      }
+      stageHitBulbs.push({ x: b.x, y: b.y, r: 12, key: b.bKey });
+    });
   }
 
   function drawBandLabel(label, sublabel, x, y, w) {
@@ -391,11 +511,12 @@
     const word = wordInput.value || "MERRY";
     const tangleAmt = (100 - untanglePct) / 100;
     const tangleShown = Math.round(100 - untanglePct);
+    stageHitBulbs = [];
 
     if (mode === "split") {
       const halfH = Math.floor(cssH / 2);
       drawBandLabel("01 · TANGLED", "ATTIC KNOT (" + tangleShown + "%)", 0, 0, cssW);
-      drawCordAndBulbs(word, 0, 0, cssW, halfH, tangleAmt);
+      drawCordAndBulbs(word, 0, 0, cssW, halfH, tangleAmt, "top");
 
       ctx.strokeStyle = "#3a352d";
       ctx.lineWidth = 1;
@@ -405,13 +526,13 @@
       ctx.stroke();
 
       drawBandLabel("02 · UNTANGLED", "MONOLINE GLYPHS (100%)", 0, halfH, cssW);
-      drawCordAndBulbs(word, 0, halfH, cssW, cssH - halfH, 0);
+      drawCordAndBulbs(word, 0, halfH, cssW, cssH - halfH, 0, "bot");
     } else if (mode === "tangled") {
       drawBandLabel("01 · MORPH", Math.round(untanglePct) + "% UNTANGLED", 0, 0, cssW);
-      drawCordAndBulbs(word, 0, 0, cssW, cssH, tangleAmt);
+      drawCordAndBulbs(word, 0, 0, cssW, cssH, tangleAmt, "single");
     } else {
       drawBandLabel("02 · UNTANGLED", PALETTES[paletteIdx].label.toUpperCase(), 0, 0, cssW);
-      drawCordAndBulbs(word, 0, 0, cssW, cssH, 0);
+      drawCordAndBulbs(word, 0, 0, cssW, cssH, 0, "single");
     }
   }
 
@@ -572,8 +693,52 @@
 
   pullBtn.addEventListener("click", () => {
     const nextTarget = untanglePct >= 98 ? 12 : 100;
+    playVintageClick(nextTarget === 100);
     if (mode === "untangled") mode = "tangled";
     startPullAnimation(nextTarget);
+  });
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+      if (soundOn) playVintageClick(true);
+    });
+  }
+
+  if (fixBulbsBtn) {
+    fixBulbsBtn.addEventListener("click", () => {
+      looseBulbs.clear();
+      rebuildBrokenChars();
+      playVintageClick(true);
+      renderMain();
+    });
+  }
+
+  canvas.addEventListener("click", (evt) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = evt.clientX - rect.left;
+    const my = evt.clientY - rect.top;
+    let best = null;
+    let bestD = Infinity;
+    for (let i = 0; i < stageHitBulbs.length; i++) {
+      const hb = stageHitBulbs[i];
+      const d = Math.hypot(mx - hb.x, my - hb.y);
+      if (d <= hb.r && d < bestD) {
+        best = hb;
+        bestD = d;
+      }
+    }
+    if (!best) return;
+    const nowLoose = !looseBulbs.has(best.key);
+    if (nowLoose) {
+      looseBulbs.add(best.key);
+    } else {
+      looseBulbs.delete(best.key);
+    }
+    rebuildBrokenChars();
+    playVintageClick(!nowLoose);
+    renderMain();
   });
 
   paletteBtn.addEventListener("click", () => {
