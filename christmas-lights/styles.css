@@ -34,16 +34,49 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "PocketGull Lumen COLR";
+  src: url("./fonts/PocketGull-Lumen-COLR.woff2") format("woff2"),
+       url("./fonts/PocketGull-Lumen-COLR.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-palette-values --cl-terracotta-print {
+  font-family: "Christmas Lights Color";
+  base-palette: 1;
+}
+
+@font-palette-values --cl-terracotta-hearth {
+  font-family: "Christmas Lights Color";
+  base-palette: 2;
+}
+
+@font-palette-values --lumen-edison {
+  font-family: "PocketGull Lumen COLR";
+  base-palette: 0;
+}
+
+@font-palette-values --lumen-letterpress {
+  font-family: "PocketGull Lumen COLR";
+  base-palette: 3;
+}
+
 :root {
-  --bg: #111315;
-  --surface: #171a1d;
-  --border: #3a352d;
-  --border-soft: #282520;
-  --fg: #eae3d2;
-  --muted: #9c9384;
-  --accent: #ffb347;
-  --accent-fg: #111315;
-  --sage: #3fb950;
+  --bg: #151412;
+  --surface: #1d1a18;
+  --surface-warm: #221d1a;
+  --border: #3e322c;
+  --border-soft: #2d2521;
+  --fg: #e7ded1;
+  --muted: #a89c8e;
+  --accent: #cf724e;
+  --accent-fg: #14110f;
+  --gold: #d6ad5c;
+  --sage: #6fa07a;
+  --baryta: #f6f2eb;
+  --baryta-ink: #1e3d2f;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -65,10 +98,11 @@ body {
 .shell {
   max-width: 1020px;
   margin: 0 auto;
-  padding: 28px 18px 48px;
+  padding: 28px 18px 52px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
+  line-height: 1.55;
 }
 
 .masthead {
@@ -172,6 +206,51 @@ input[type="range"]:focus-visible {
   color: var(--sage);
 }
 
+.btn-kintsugi {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-kintsugi:hover {
+  background: var(--gold);
+  color: var(--accent-fg);
+}
+
+.card-reveal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.card-from {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+body.is-card-mode .shell {
+  min-height: 100vh;
+  justify-content: center;
+}
+
+body.is-card-mode .toolbar,
+body.is-card-mode .meta-row,
+body.is-card-mode .broadside-section,
+body.is-card-mode .masthead .subtitle {
+  display: none !important;
+}
+
+body.is-card-mode .stage {
+  height: 440px;
+}
+
 .btn-accent:hover {
   filter: brightness(1.06);
 }
@@ -249,10 +328,12 @@ input[type="range"]:focus-visible {
 }
 
 .broadside-section {
-  margin-top: 12px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
 }
 
 .section-head {
@@ -271,7 +352,7 @@ input[type="range"]:focus-visible {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--fg);
+  color: var(--accent);
 }
 
 .section-sub {
@@ -349,6 +430,36 @@ input[type="range"]:focus-visible {
 
 .otf-tester-input.is-color {
   font-family: "Christmas Lights Color", var(--font-mono);
+  font-palette: --cl-terracotta-hearth;
+}
+
+.otf-tester-input.is-terracotta-print {
+  font-family: "Christmas Lights Color", var(--font-mono);
+  font-palette: --cl-terracotta-print;
+  background: var(--baryta);
+  color: var(--baryta-ink);
+  border-color: #c8b8a4;
+}
+
+.otf-tester-input.is-lumen {
+  font-family: "PocketGull Lumen COLR", var(--font-mono);
+  font-palette: --lumen-edison;
+}
+
+.otf-tester-input.is-lumen.is-baryta-paper {
+  font-palette: --lumen-letterpress;
+  background: var(--baryta);
+  color: var(--baryta-ink);
+  border-color: #c8b8a4;
+}
+
+.lumen-feature-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .otf-tester-input.is-vf {
@@ -411,7 +522,7 @@ input[type="range"]:focus-visible {
 }
 
 .download-grid-6 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .download-btn {
@@ -524,10 +635,15 @@ input[type="range"]:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--muted);
+}
+
+.site-footer .action-group {
+  gap: 18px;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 640px) {
@@ -581,5 +697,48 @@ input[type="range"]:focus-visible {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  html,
+  body {
+    background: #f6f2eb !important;
+    color: #1e3d2f !important;
+    min-height: auto;
+  }
+
+  .shell {
+    max-width: none;
+    padding: 0;
+  }
+
+  .masthead {
+    border-bottom-color: #c8b8a4;
+  }
+
+  .eyebrow {
+    color: #a94b38;
+  }
+
+  .subtitle {
+    color: #4f463d;
+  }
+
+  .toolbar,
+  .meta-row,
+  .broadside-section,
+  .site-footer,
+  .card-reveal-bar {
+    display: none !important;
+  }
+
+  .stage-wrap {
+    border-color: #c8b8a4;
+    background: #f6f2eb;
   }
 }
