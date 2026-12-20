@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; base-uri 'none'; form-action 'none';" />
+  <meta name="theme-color" content="#111315" />
+  <title>Christmas Lights Font - Tangled &amp; Untangled Specimen</title>
+  <meta name="description" content="Interactive Christmas Lights font specimen: compare tangled attic-knot cords against crisp untangled monoline letterforms, type any word, and save a PNG." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="eyebrow">POCKETGULL TYPEFOUNDRY · HOLIDAY SPECIMEN</div>
+      <h1>Christmas Lights Font</h1>
+      <p class="subtitle">Type any word, drag the <strong>Untangle</strong> slider right to straighten the cords, and save a PNG to share.</p>
+    </header>
+
+    <section class="toolbar" aria-label="Specimen controls">
+      <div class="mode-group" role="group" aria-label="View mode">
+        <button id="modeSplit" type="button" class="btn active">Split</button>
+        <button id="modeTangled" type="button" class="btn">Morph</button>
+        <button id="modeUntangled" type="button" class="btn">Untangled</button>
+      </div>
+
+      <label class="slider-wrap" for="untangleSlider">
+        <span>Untangle</span>
+        <input id="untangleSlider" type="range" min="0" max="100" value="12" />
+        <span id="untangleReadout" class="readout">12%</span>
+      </label>
+
+      <div class="input-group">
+        <input id="wordInput" type="text" value="MERRY" maxlength="12" aria-label="Sample word" spellcheck="false" autocomplete="off" />
+        <button id="savePngBtn" type="button" class="btn btn-accent">Save PNG</button>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="lightsCanvas" class="stage" aria-label="Interactive Christmas lights font canvas"></canvas>
+    </section>
+
+    <footer class="meta-row">
+      <span id="statusNote">01 · TANGLED (88% knot) vs. 02 · UNTANGLED (100%)</span>
+      <div class="meta-links">
+        <span>A-Z · 0-9 · ! ? &amp;</span>
+        <a href="https://drive.google.com/file/d/1KJavS8uDyRMlyyjWjDiXWWgVS-mbdSXY/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Studio Poster (Drive)</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
