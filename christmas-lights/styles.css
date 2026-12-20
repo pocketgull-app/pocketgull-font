@@ -355,10 +355,6 @@ input[type="range"]:focus-visible {
   font-family: "Christmas Lights VF", var(--font-mono);
 }
 
-.download-grid-6 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .btn-sm {
   min-height: 30px;
   padding: 4px 10px;
@@ -414,11 +410,110 @@ input[type="range"]:focus-visible {
   gap: 8px;
 }
 
+.download-grid-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .download-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
+}
+
+.bundle-bar {
+  display: flex;
+  flex-direction: column;
+}
+
+.bundle-btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+.license-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.license-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.license-card.is-featured {
+  border-color: var(--accent);
+}
+
+.license-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.license-card.is-featured .license-kicker {
+  color: var(--accent);
+}
+
+.license-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.license-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 10px;
+}
+
+.license-price span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.license-list {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.license-cta {
+  width: 100%;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.license-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
 }
 
 .site-footer {
@@ -473,6 +568,12 @@ input[type="range"]:focus-visible {
   .download-grid,
   .download-grid-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .license-grid {
+    grid-template-columns: 1fr;
   }
 }
 
