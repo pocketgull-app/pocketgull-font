@@ -1,3 +1,21 @@
+@font-face {
+  font-family: "Christmas Lights Untangled";
+  src: url("./fonts/ChristmasLights-Untangled.woff2") format("woff2"),
+       url("./fonts/ChristmasLights-Untangled.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Christmas Lights Tangled";
+  src: url("./fonts/ChristmasLights-Tangled.woff2") format("woff2"),
+       url("./fonts/ChristmasLights-Tangled.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #111315;
   --surface: #171a1d;
@@ -285,6 +303,68 @@ input[type="range"]:focus-visible {
   border-bottom-color: var(--accent);
 }
 
+.btn-sm {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.otf-tester-wrap {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.otf-tester-input {
+  width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border-soft);
+  border-radius: 3px;
+  padding: 16px 14px;
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.otf-tester-input.is-untangled {
+  font-family: "Christmas Lights Untangled", var(--font-mono);
+}
+
+.otf-tester-input.is-tangled {
+  font-family: "Christmas Lights Tangled", var(--font-mono);
+}
+
+.otf-tester-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.otf-tester-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 .site-footer {
   margin-top: 14px;
   padding-top: 14px;
@@ -332,6 +412,10 @@ input[type="range"]:focus-visible {
 
   .action-group .btn {
     flex: 1 1 50%;
+  }
+
+  .download-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
