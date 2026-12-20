@@ -74,14 +74,30 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261220e" />
+  <link rel="stylesheet" href="./styles.css?v=20261220f" />
 </head>
 <body>
   <main class="shell">
-    <header class="masthead">
-      <div class="eyebrow">POCKETGULL TYPEFOUNDRY · HOLIDAY EDITION 2026</div>
+    <header class="masthead gingerbread-masthead">
+      <svg class="gingerbread-eaves" viewBox="0 0 984 54" preserveAspectRatio="none" aria-hidden="true">
+        <path class="gb-roofline" d="M0 10 L164 4 L328 10 L492 3 L656 10 L820 4 L984 10" />
+        <path class="gb-icing" d="M0 16 Q41 34 82 16 T164 16 T246 16 T328 16 T410 16 T492 16 T574 16 T656 16 T738 16 T820 16 T902 16 T984 16" />
+        <path class="gb-cord" d="M0 32 Q82 46 164 32 T328 32 T492 32 T656 32 T820 32 T984 32" />
+        <circle class="gb-halo gb-b1" cx="82" cy="39" r="10" /><circle class="gb-bulb gb-b1" cx="82" cy="39" r="3.8" />
+        <circle class="gb-halo gb-b2" cx="164" cy="32" r="10" /><circle class="gb-bulb gb-b2" cx="164" cy="32" r="3.8" />
+        <circle class="gb-halo gb-b3" cx="246" cy="25" r="10" /><circle class="gb-bulb gb-b3" cx="246" cy="25" r="3.8" />
+        <circle class="gb-halo gb-b4" cx="328" cy="32" r="10" /><circle class="gb-bulb gb-b4" cx="328" cy="32" r="3.8" />
+        <circle class="gb-halo gb-b1" cx="410" cy="39" r="10" /><circle class="gb-bulb gb-b1" cx="410" cy="39" r="3.8" />
+        <circle class="gb-halo gb-b2" cx="492" cy="32" r="10" /><circle class="gb-bulb gb-b2" cx="492" cy="32" r="3.8" />
+        <circle class="gb-halo gb-b3" cx="574" cy="25" r="10" /><circle class="gb-bulb gb-b3" cx="574" cy="25" r="3.8" />
+        <circle class="gb-halo gb-b4" cx="656" cy="32" r="10" /><circle class="gb-bulb gb-b4" cx="656" cy="32" r="3.8" />
+        <circle class="gb-halo gb-b1" cx="738" cy="39" r="10" /><circle class="gb-bulb gb-b1" cx="738" cy="39" r="3.8" />
+        <circle class="gb-halo gb-b2" cx="820" cy="32" r="10" /><circle class="gb-bulb gb-b2" cx="820" cy="32" r="3.8" />
+        <circle class="gb-halo gb-b3" cx="902" cy="25" r="10" /><circle class="gb-bulb gb-b3" cx="902" cy="25" r="3.8" />
+      </svg>
+      <div class="eyebrow">POCKETGULL TYPEFOUNDRY · GINGERBREAD &amp; LIGHTS EDITION 2026</div>
       <h1>Christmas Lights Font</h1>
-      <p class="subtitle">Type any message, pull the tangled cords taut into crisp monoline bulb letterforms, and send your own personalized link.</p>
+      <p class="subtitle">Type any message, pull the tangled cords taut into crisp monoline bulb letterforms, or wrap it in a 3-act attic keepsake box.</p>
     </header>
 
     <section class="toolbar" aria-label="Specimen controls">
@@ -100,6 +116,7 @@
 
         <button id="pullTautBtn" type="button" class="btn btn-outline">Pull Taut</button>
         <button id="paletteBtn" type="button" class="btn btn-outline">Bulbs: Terracotta Hearth</button>
+        <button id="hearthBtn" type="button" class="btn btn-outline btn-hearth">Hearth 0.1Hz</button>
         <button id="soundBtn" type="button" class="btn btn-outline">Sound: ON</button>
         <button id="crimpShuntBtn" type="button" class="btn btn-kintsugi hidden">Crimp Shunt</button>
         <button id="fixBulbsBtn" type="button" class="btn btn-outline hidden">Reset Bulbs</button>
@@ -108,7 +125,7 @@
       <div class="control-row control-row-share">
         <input id="wordInput" type="text" value="MERRY" maxlength="14" aria-label="Holiday message" placeholder="TYPE A WORD" spellcheck="false" autocomplete="off" />
         <div class="action-group">
-          <button id="copyCardBtn" type="button" class="btn btn-outline">Card Link</button>
+          <button id="copyCardBtn" type="button" class="btn btn-outline">Gift Link</button>
           <button id="copyLinkBtn" type="button" class="btn">Copy Link</button>
           <button id="printCardBtn" type="button" class="btn btn-outline">Print Card</button>
           <button id="savePngBtn" type="button" class="btn btn-accent">Save PNG</button>
@@ -116,7 +133,14 @@
       </div>
     </section>
 
-    <section class="stage-wrap" aria-label="Interactive comparison stage">
+    <section id="giftBoxStage" class="gift-box-stage hidden" aria-label="Sealed holiday keepsake box">
+      <div id="giftTag" class="gift-tag">FOR YOU · ATTIC KEEPSAKE BOX</div>
+      <h2 id="giftBoxTitle" class="gift-title">A String of Lights From the Attic</h2>
+      <p class="gift-copy">Tangled since last December, with one loose 1950s bulb waiting for your hand.</p>
+      <button id="openGiftBoxBtn" type="button" class="btn btn-accent">Open Keepsake Box</button>
+    </section>
+
+    <section id="stageWrap" class="stage-wrap" aria-label="Interactive comparison stage">
       <canvas id="lightsCanvas" class="stage" aria-label="Interactive Christmas lights font canvas"></canvas>
     </section>
 
@@ -128,9 +152,22 @@
       </div>
     </div>
 
+    <div id="giftActBar" class="card-reveal-bar gift-act-bar hidden">
+      <div class="gift-act-meta">
+        <span id="giftActKicker" class="card-from">ACT II · UNTANGLE THE KNOT</span>
+        <span id="giftStepNote" class="otf-tester-note">Drag right on the cord or click Pull Taut.</span>
+      </div>
+      <div class="action-group">
+        <button id="giftPrimaryBtn" type="button" class="btn btn-accent">Pull Taut</button>
+        <button id="giftHearthBtn" type="button" class="btn btn-outline btn-hearth hidden">Hearth 0.1Hz</button>
+        <button id="giftPrintBtn" type="button" class="btn btn-outline hidden">Print Card</button>
+        <a class="text-link" href="./">Open Full Studio &amp; Fonts</a>
+      </div>
+    </div>
+
     <div class="meta-row">
       <span id="statusNote">01 · TANGLED (88% knot) vs. 02 · UNTANGLED (100%)</span>
-      <span class="meta-hint">Click any bulb to loosen · Crimp Shunt for 24k kintsugi repair · Click glyphs below to type</span>
+      <span class="meta-hint">Click the Bakelite plug · Drag stage to untangle · Click any bulb to loosen &amp; Crimp Shunt</span>
     </div>
 
     <section class="broadside-section" aria-labelledby="alphabetHeading">
@@ -262,6 +299,6 @@
     </footer>
   </main>
 
-  <script src="./app.js?v=20261220e" defer></script>
+  <script src="./app.js?v=20261220f" defer></script>
 </body>
 </html>
