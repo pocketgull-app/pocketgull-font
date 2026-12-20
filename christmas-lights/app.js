@@ -70,6 +70,21 @@
   const copyBtn = document.getElementById("copyLinkBtn");
   const saveBtn = document.getElementById("savePngBtn");
   const statusNote = document.getElementById("statusNote");
+  const fontStyleToggleBtn = document.getElementById("fontStyleToggleBtn");
+  const fontTestInput = document.getElementById("fontTestInput");
+
+  if (fontTestInput && urlWord) {
+    fontTestInput.value = wordInput.value;
+  }
+  if (fontStyleToggleBtn && fontTestInput) {
+    let testerTangled = false;
+    fontStyleToggleBtn.addEventListener("click", () => {
+      testerTangled = !testerTangled;
+      fontTestInput.classList.toggle("is-tangled", testerTangled);
+      fontTestInput.classList.toggle("is-untangled", !testerTangled);
+      fontStyleToggleBtn.textContent = testerTangled ? "Style: Tangled" : "Style: Untangled";
+    });
+  }
 
   const params = new URLSearchParams(window.location.search);
   const urlWord = params.get("word");
