@@ -74,7 +74,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261220g" />
+  <link rel="stylesheet" href="./styles.css?v=20261220h" />
 </head>
 <body>
   <main class="shell">
@@ -117,13 +117,17 @@
         <button id="pullTautBtn" type="button" class="btn btn-outline">Pull Taut</button>
         <button id="paletteBtn" type="button" class="btn btn-outline">Bulbs: Terracotta Hearth</button>
         <button id="hearthBtn" type="button" class="btn btn-outline btn-hearth">Hearth 0.1Hz</button>
+        <button id="playStrandBtn" type="button" class="btn btn-outline btn-play">Play Strand</button>
         <button id="soundBtn" type="button" class="btn btn-outline">Sound: ON</button>
         <button id="crimpShuntBtn" type="button" class="btn btn-kintsugi hidden">Crimp Shunt</button>
         <button id="fixBulbsBtn" type="button" class="btn btn-outline hidden">Reset Bulbs</button>
       </div>
 
       <div class="control-row control-row-share">
-        <input id="wordInput" type="text" value="MERRY" maxlength="14" aria-label="Holiday message" placeholder="TYPE A WORD" spellcheck="false" autocomplete="off" />
+        <div class="word-group">
+          <input id="wordInput" type="text" value="MERRY" maxlength="14" aria-label="Holiday message" placeholder="TYPE A WORD" spellcheck="false" autocomplete="off" />
+          <button id="inspireBtn" type="button" class="btn btn-outline">Inspire</button>
+        </div>
         <div class="action-group">
           <button id="copyCardBtn" type="button" class="btn btn-outline">Gift Link</button>
           <button id="copyLinkBtn" type="button" class="btn">Copy Link</button>
@@ -160,6 +164,7 @@
       <div class="action-group">
         <button id="giftPrimaryBtn" type="button" class="btn btn-accent">Pull Taut</button>
         <button id="giftHearthBtn" type="button" class="btn btn-outline btn-hearth hidden">Hearth 0.1Hz</button>
+        <button id="giftPlayBtn" type="button" class="btn btn-outline btn-play hidden">Play Strand</button>
         <button id="giftPrintBtn" type="button" class="btn btn-outline hidden">Print Card</button>
         <a class="text-link" href="./">Open Full Studio &amp; Fonts</a>
       </div>
@@ -167,7 +172,7 @@
 
     <div class="meta-row">
       <span id="statusNote">01 · TANGLED (88% knot) vs. 02 · UNTANGLED (100%)</span>
-      <span class="meta-hint">Click the Bakelite plug · Drag stage to untangle · Click any bulb to loosen &amp; Crimp Shunt</span>
+      <span class="meta-hint">Click the Bakelite plug · Play Strand for music-box spark · Drag to untangle · Click any bulb to loosen</span>
     </div>
 
     <section class="broadside-section" aria-labelledby="alphabetHeading">
@@ -299,6 +304,6 @@
     </footer>
   </main>
 
-  <script src="./app.js?v=20261220g" defer></script>
+  <script src="./app.js?v=20261220h" defer></script>
 </body>
 </html>

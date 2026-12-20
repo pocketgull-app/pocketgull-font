@@ -70,7 +70,9 @@
   const pullBtn = document.getElementById("pullTautBtn");
   const paletteBtn = document.getElementById("paletteBtn");
   const hearthBtn = document.getElementById("hearthBtn");
+  const playStrandBtn = document.getElementById("playStrandBtn");
   const wordInput = document.getElementById("wordInput");
+  const inspireBtn = document.getElementById("inspireBtn");
   const copyCardBtn = document.getElementById("copyCardBtn");
   const copyBtn = document.getElementById("copyLinkBtn");
   const printCardBtn = document.getElementById("printCardBtn");
@@ -91,6 +93,7 @@
   const giftStepNote = document.getElementById("giftStepNote");
   const giftPrimaryBtn = document.getElementById("giftPrimaryBtn");
   const giftHearthBtn = document.getElementById("giftHearthBtn");
+  const giftPlayBtn = document.getElementById("giftPlayBtn");
   const giftPrintBtn = document.getElementById("giftPrintBtn");
   const statusNote = document.getElementById("statusNote");
   const fontTestInput = document.getElementById("fontTestInput");
@@ -152,6 +155,13 @@
   let stageHitBulbs = [];
   let activeLumenSs = "";
   let lumenBaryta = false;
+  let playTimer = null;
+  let playCharIdx = -1;
+  let inspireIdx = 0;
+  let prevWordLen = (wordInput.value || "").length;
+
+  const PENTATONIC = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25, 739.99, 880.0, 987.77, 1174.66];
+  const INSPIRE_WORDS = ["MERRY", "NOEL", "HEARTH", "GINGERBREAD", "SOLSTICE", "STARLIGHT", "KINTSUGI", "UNCLE JIM"];
 
   const BOKEH_ORBS = Array.from({ length: 18 }, (_, i) => ({
     xFrac: (Math.sin(i * 19.3 + 4.1) * 0.5 + 0.5),
@@ -265,6 +275,86 @@
     });
   }
 
+  function playLetterChime(ch) {
+    const ac = ensureAudio();
+    if (!ac || !ch || ch === " ") return;
+    const freq = PENTATONIC[ch.toUpperCase().charCodeAt(0) % PENTATONIC.length];
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const harm = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "sine";
+    harm.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    harm.frequency.setValueAtTime(freq * 2, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.036, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0007, now + 0.36);
+    osc.connect(gain);
+    harm.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    harm.start(now);
+    osc.stop(now + 0.38);
+    harm.stop(now + 0.38);
+  }
+
+  function syncPlayButtons(playing) {
+    if (playStrandBtn) {
+      playStrandBtn.classList.toggle("active", playing);
+      playStrandBtn.textContent = playing ? "Stop Strand" : "Play Strand";
+    }
+    if (giftPlayBtn) {
+      giftPlayBtn.classList.toggle("active", playing);
+      giftPlayBtn.textContent = playing ? "Stop Strand" : "Play Strand";
+    }
+  }
+
+  function stopStrandPlayback() {
+    if (playTimer !== null) {
+      window.clearTimeout(playTimer);
+      playTimer = null;
+    }
+    playCharIdx = -1;
+    syncPlayButtons(false);
+    renderMain();
+  }
+
+  function startStrandPlayback() {
+    if (playTimer !== null) {
+      stopStrandPlayback();
+      return;
+    }
+    if (!pluggedIn) {
+      pluggedIn = true;
+      powerLevel = 1;
+    }
+    const clean = (wordInput.value || "MERRY").toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").trim() || "MERRY";
+    const chars = clean.split("");
+    const activeIndices = [];
+    chars.forEach((ch, i) => {
+      if (ch !== " ") activeIndices.push(i);
+    });
+    if (!activeIndices.length) return;
+    syncPlayButtons(true);
+    let step = 0;
+    function runStep() {
+      if (step >= activeIndices.length) {
+        playCharIdx = -1;
+        renderMain();
+        playRevealChord();
+        playTimer = window.setTimeout(stopStrandPlayback, 320);
+        return;
+      }
+      const ci = activeIndices[step++];
+      playCharIdx = ci;
+      playLetterChime(chars[ci]);
+      renderMain();
+      playTimer = window.setTimeout(runStep, 240);
+    }
+    runStep();
+  }
+
   function syncGiftUi() {
     if (!isGiftMode) return;
     const word = (wordInput.value || "MERRY").trim().toUpperCase();
@@ -287,6 +377,7 @@
       giftStepNote.textContent = "Drag right across the cord or tap Pull Taut.";
       giftPrimaryBtn.textContent = "Pull Taut";
       if (giftHearthBtn) giftHearthBtn.classList.add("hidden");
+      if (giftPlayBtn) giftPlayBtn.classList.add("hidden");
       if (giftPrintBtn) giftPrintBtn.classList.add("hidden");
     } else if (giftAct === 2.5) {
       giftActKicker.textContent = "ACT II · ONE LOOSE 1950S BULB";
@@ -294,14 +385,16 @@
       giftPrimaryBtn.textContent = "Crimp 24k Gold Shunt";
       giftPrimaryBtn.classList.add("btn-kintsugi");
       if (giftHearthBtn) giftHearthBtn.classList.add("hidden");
+      if (giftPlayBtn) giftPlayBtn.classList.add("hidden");
       if (giftPrintBtn) giftPrintBtn.classList.add("hidden");
     } else if (giftAct === 3) {
       giftActKicker.textContent = fromParam
         ? "ACT III · LIT FOR " + word + " · FROM " + fromParam
         : "ACT III · FULL ILLUMINATION";
-      giftStepNote.textContent = "Warm terracotta & 24k gold shunt lit. Try the Bakelite plug or print your card.";
+      giftStepNote.textContent = "Warm terracotta & 24k gold shunt lit. Try Play Strand, the Bakelite plug, or Print Card.";
       giftPrimaryBtn.textContent = "Re-Wrap Box";
       if (giftHearthBtn) giftHearthBtn.classList.remove("hidden");
+      if (giftPlayBtn) giftPlayBtn.classList.remove("hidden");
       if (giftPrintBtn) giftPrintBtn.classList.remove("hidden");
     }
   }
@@ -813,18 +906,20 @@
         const charBroken = brokenChars.has(bandKey + ":" + st.charIdx);
         const isLoose = looseBulbs.has(bKey);
         const isShunted = kintsugiShunts.has(bKey);
+        const isSpark = st.charIdx === playCharIdx;
         const charPower = Math.max(0, Math.min(1, powerLevel * 1.45 - (st.charIdx / Math.max(1, n)) * 0.45));
         bulbs.push({
           x: p.x,
           y: p.y,
           ang: ang + (tangleAmt > 0.01 ? (hash(st.seed * 19 + i) - 0.5) * 1.9 * tangleAmt : 0),
-          color: isShunted ? "#e2b574" : colors[(bulbs.length + st.seed) % colors.length],
+          color: (isShunted || isSpark) ? "#f0c97a" : colors[(bulbs.length + st.seed) % colors.length],
           phase: hash(st.seed * 31 + i) * Math.PI * 2,
           bKey: bKey,
           charBroken: charBroken,
           isLoose: isLoose,
           isShunted: isShunted,
-          power: charPower
+          isSpark: isSpark,
+          power: isSpark ? 1 : charPower
         });
       }
     });
@@ -835,7 +930,7 @@
 
     bulbs.forEach((b) => {
       if (!b.charBroken) {
-        drawBulb(ctx, b, 1);
+        drawBulb(ctx, b, b.isSpark ? 1.55 : 1);
       }
     });
     bulbs.forEach((b) => {
@@ -874,6 +969,15 @@
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(b.x, b.y, 7.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (b.isSpark) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(240, 201, 122, 0.65)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
@@ -1155,6 +1259,27 @@
     });
   }
 
+  if (playStrandBtn) {
+    playStrandBtn.addEventListener("click", startStrandPlayback);
+  }
+
+  if (giftPlayBtn) {
+    giftPlayBtn.addEventListener("click", startStrandPlayback);
+  }
+
+  if (inspireBtn) {
+    inspireBtn.addEventListener("click", () => {
+      inspireIdx = (inspireIdx + 1) % INSPIRE_WORDS.length;
+      const nextWord = INSPIRE_WORDS[inspireIdx];
+      wordInput.value = nextWord;
+      prevWordLen = nextWord.length;
+      if (fontTestInput) fontTestInput.value = nextWord;
+      syncUrl();
+      playLetterChime(nextWord[0]);
+      renderMain();
+    });
+  }
+
   function runPrintCard() {
     const prevIdx = paletteIdx;
     const barytaIdx = PALETTES.findIndex((p) => p.id === "baryta");
@@ -1339,6 +1464,11 @@
   });
 
   wordInput.addEventListener("input", () => {
+    const val = wordInput.value || "";
+    if (val.length > prevWordLen) {
+      playLetterChime(val[val.length - 1]);
+    }
+    prevWordLen = val.length;
     syncUrl();
     renderMain();
   });
@@ -1406,6 +1536,8 @@
     } else {
       wordInput.value = hit.ch;
     }
+    prevWordLen = wordInput.value.length;
+    playLetterChime(hit.ch);
     syncUrl();
     renderMain();
   });

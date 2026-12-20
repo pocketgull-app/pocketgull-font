@@ -289,6 +289,19 @@ input[type="range"]:focus-visible {
   color: var(--accent);
 }
 
+.btn-play.active {
+  background: #2b2218;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.word-group {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 8px;
+}
+
 .card-reveal-bar {
   display: flex;
   flex-wrap: wrap;
