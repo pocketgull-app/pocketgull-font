@@ -45,6 +45,7 @@
 
   const PALETTES = [
     { id: "terracotta", label: "Terracotta Hearth", bg: "#151412", cord: "#244c36", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#3e322c", grid: "#29231f", light: false, colors: ["#d9825b", "#c96844", "#e2b574", "#72a37d", "#efe3ce"] },
+    { id: "gingerbread", label: "Gingerbread & Icing", bg: "#211712", cord: "#dfd3c1", labelFg: "#efe4d2", labelMuted: "#b69f89", divider: "#4a3528", grid: "#31231b", light: false, colors: ["#cf724e", "#d6ad5c", "#6fa07a", "#efe4d2", "#c85a48"] },
     { id: "multi", label: "Vintage Multi", bg: "#151412", cord: "#225a35", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#3a352d", grid: "#24211e", light: false, colors: ["#ffb347", "#ff5c66", "#3fb950", "#58a6ff", "#fff1cf"] },
     { id: "tungsten", label: "Warm Tungsten", bg: "#151412", cord: "#225a35", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#3a352d", grid: "#24211e", light: false, colors: ["#efe3ce", "#e2b574", "#d9a05b", "#e8cf9a", "#c98b3e"] },
     { id: "nordic", label: "Nordic Pine", bg: "#151412", cord: "#214b34", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#323833", grid: "#202622", light: false, colors: ["#6fa07a", "#e2b574", "#efe3ce", "#4a875a", "#d6ad5c"] },
@@ -68,6 +69,7 @@
   const readout = document.getElementById("untangleReadout");
   const pullBtn = document.getElementById("pullTautBtn");
   const paletteBtn = document.getElementById("paletteBtn");
+  const hearthBtn = document.getElementById("hearthBtn");
   const wordInput = document.getElementById("wordInput");
   const copyCardBtn = document.getElementById("copyCardBtn");
   const copyBtn = document.getElementById("copyLinkBtn");
@@ -76,9 +78,20 @@
   const soundBtn = document.getElementById("soundBtn");
   const crimpShuntBtn = document.getElementById("crimpShuntBtn");
   const fixBulbsBtn = document.getElementById("fixBulbsBtn");
+  const stageWrap = document.getElementById("stageWrap");
+  const giftBoxStage = document.getElementById("giftBoxStage");
+  const giftTag = document.getElementById("giftTag");
+  const giftBoxTitle = document.getElementById("giftBoxTitle");
+  const openGiftBoxBtn = document.getElementById("openGiftBoxBtn");
   const cardRevealBar = document.getElementById("cardRevealBar");
   const cardFromNote = document.getElementById("cardFromNote");
   const cardUntangleBtn = document.getElementById("cardUntangleBtn");
+  const giftActBar = document.getElementById("giftActBar");
+  const giftActKicker = document.getElementById("giftActKicker");
+  const giftStepNote = document.getElementById("giftStepNote");
+  const giftPrimaryBtn = document.getElementById("giftPrimaryBtn");
+  const giftHearthBtn = document.getElementById("giftHearthBtn");
+  const giftPrintBtn = document.getElementById("giftPrintBtn");
   const statusNote = document.getElementById("statusNote");
   const fontTestInput = document.getElementById("fontTestInput");
   const otfTesterNote = document.getElementById("otfTesterNote");
@@ -112,10 +125,22 @@
     if (found >= 0) paletteIdx = found;
   }
 
-  const isCardMode = params.get("card") === "1";
+  const isGiftMode = params.get("gift") === "1";
+  const isCardMode = !isGiftMode && params.get("card") === "1";
   const fromParam = (params.get("from") || "").toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 24);
-  let mode = isCardMode ? "tangled" : "split";
-  let untanglePct = isCardMode ? 6 : 12;
+  let mode = (isGiftMode || isCardMode) ? "tangled" : "split";
+  let untanglePct = (isGiftMode || isCardMode) ? 6 : 12;
+  let giftAct = isGiftMode ? 1 : 0; // 0=off, 1=sealed box, 2=untangle, 2.5=loose bulb, 3=lit keepsake
+  let hearthMode = params.get("hearth") === "1";
+  let pluggedIn = true;
+  let powerLevel = 1;
+  let plugHitBox = null;
+  let dragActive = false;
+  let dragStartX = 0;
+  let dragStartPct = 0;
+  let didDrag = false;
+  let lastRatchet = 0;
+  let suppressClickUntil = 0;
   let animTime = 0;
   let springAnim = null;
   let alphaHitCells = [];
@@ -128,7 +153,195 @@
   let activeLumenSs = "";
   let lumenBaryta = false;
 
-  if (isCardMode) {
+  const BOKEH_ORBS = Array.from({ length: 18 }, (_, i) => ({
+    xFrac: (Math.sin(i * 19.3 + 4.1) * 0.5 + 0.5),
+    yFrac: (Math.cos(i * 11.7 + 2.3) * 0.5 + 0.5),
+    r: 18 + (i % 5) * 14,
+    speed: 0.015 + (i % 4) * 0.006,
+    phase: i * 1.15,
+    warmIdx: i % 3
+  }));
+
+  function currentHearthBreath() {
+    if (!hearthMode) return 1;
+    if (reducedMotion) return 0.85;
+    return 0.48 + 0.52 * (0.5 - 0.5 * Math.cos((animTime * Math.PI * 2) / 10.0));
+  }
+
+  function syncHearthButtons() {
+    document.body.classList.toggle("is-hearth-on", hearthMode);
+    if (hearthBtn) {
+      hearthBtn.classList.toggle("active", hearthMode);
+      hearthBtn.textContent = hearthMode ? "Hearth 0.1Hz: ON" : "Hearth 0.1Hz";
+    }
+    if (giftHearthBtn) {
+      giftHearthBtn.classList.toggle("active", hearthMode);
+      giftHearthBtn.textContent = hearthMode ? "Hearth 0.1Hz: ON" : "Hearth 0.1Hz";
+    }
+  }
+
+  function ensureAudio() {
+    if (!soundOn) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playBakeliteThunk(pluggingIn) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(pluggingIn ? 260 : 190, now);
+    osc.frequency.exponentialRampToValueAtTime(pluggingIn ? 140 : 95, now + 0.07);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.08);
+  }
+
+  function playBoxOpen() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(180, now + 0.09);
+    gain.gain.setValueAtTime(0.04, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.1);
+  }
+
+  function playBrassChime() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(2080, now);
+    osc.frequency.exponentialRampToValueAtTime(1460, now + 0.095);
+    gain.gain.setValueAtTime(0.045, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.12);
+  }
+
+  function playRevealChord() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const notes = [587.33, 739.99, 880.0, 1174.66];
+    const now = ac.currentTime;
+    notes.forEach((freq, i) => {
+      const start = now + i * 0.075;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = i % 2 === 0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(0.032, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.44);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(start);
+      osc.stop(start + 0.46);
+    });
+  }
+
+  function syncGiftUi() {
+    if (!isGiftMode) return;
+    const word = (wordInput.value || "MERRY").trim().toUpperCase();
+    document.body.classList.add("is-gift-mode");
+    if (giftAct === 1) {
+      if (giftBoxStage) giftBoxStage.classList.remove("hidden");
+      if (stageWrap) stageWrap.classList.add("hidden");
+      if (giftActBar) giftActBar.classList.add("hidden");
+      if (giftTag) giftTag.textContent = "FOR " + word + (fromParam ? " · FROM " + fromParam : "");
+      if (giftBoxTitle) giftBoxTitle.textContent = "A Keepsake String of Lights";
+      return;
+    }
+    if (giftBoxStage) giftBoxStage.classList.add("hidden");
+    if (stageWrap) stageWrap.classList.remove("hidden");
+    if (giftActBar) giftActBar.classList.remove("hidden");
+    if (!giftPrimaryBtn || !giftActKicker || !giftStepNote) return;
+    giftPrimaryBtn.classList.remove("btn-kintsugi");
+    if (giftAct === 2) {
+      giftActKicker.textContent = "ACT II · UNTANGLE THE KNOT";
+      giftStepNote.textContent = "Drag right across the cord or tap Pull Taut.";
+      giftPrimaryBtn.textContent = "Pull Taut";
+      if (giftHearthBtn) giftHearthBtn.classList.add("hidden");
+      if (giftPrintBtn) giftPrintBtn.classList.add("hidden");
+    } else if (giftAct === 2.5) {
+      giftActKicker.textContent = "ACT II · ONE LOOSE 1950S BULB";
+      giftStepNote.textContent = "A blown bulb dimmed the middle letter. Snap a 24k gold collar on it.";
+      giftPrimaryBtn.textContent = "Crimp 24k Gold Shunt";
+      giftPrimaryBtn.classList.add("btn-kintsugi");
+      if (giftHearthBtn) giftHearthBtn.classList.add("hidden");
+      if (giftPrintBtn) giftPrintBtn.classList.add("hidden");
+    } else if (giftAct === 3) {
+      giftActKicker.textContent = fromParam
+        ? "ACT III · LIT FOR " + word + " · FROM " + fromParam
+        : "ACT III · FULL ILLUMINATION";
+      giftStepNote.textContent = "Warm terracotta & 24k gold shunt lit. Try the Bakelite plug or print your card.";
+      giftPrimaryBtn.textContent = "Re-Wrap Box";
+      if (giftHearthBtn) giftHearthBtn.classList.remove("hidden");
+      if (giftPrintBtn) giftPrintBtn.classList.remove("hidden");
+    }
+  }
+
+  function advanceGiftActAfterUntangle() {
+    if (!isGiftMode || giftAct !== 2 || untanglePct < 98) return;
+    if (looseBulbs.size > 0) {
+      giftAct = 2.5;
+    } else {
+      giftAct = 3;
+      hearthMode = true;
+      syncHearthButtons();
+    }
+    syncGiftUi();
+  }
+
+  function completeGiftShunt() {
+    looseBulbs.forEach((key) => kintsugiShunts.add(key));
+    looseBulbs.clear();
+    rebuildBrokenChars();
+    playBrassChime();
+    if (isGiftMode && giftAct === 2.5) {
+      giftAct = 3;
+      hearthMode = true;
+      syncHearthButtons();
+      syncGiftUi();
+      playRevealChord();
+    }
+    renderMain();
+  }
+
+  function pickMiddleBulbKey() {
+    if (!stageHitBulbs.length) return null;
+    const midIdx = Math.floor(stageHitBulbs.length * 0.5);
+    return stageHitBulbs[midIdx].key;
+  }
+
+  if (isGiftMode) {
+    syncGiftUi();
+  } else if (isCardMode) {
     document.body.classList.add("is-card-mode");
     if (cardRevealBar) cardRevealBar.classList.remove("hidden");
     if (cardFromNote) {
@@ -324,16 +537,104 @@
 
   function drawBulb(targetCtx, b, radiusScale) {
     if (PALETTES[paletteIdx].light) return;
+    const pwr = typeof b.power === "number" ? b.power : 1;
+    if (pwr <= 0.08) return;
+    const breath = currentHearthBreath();
     const shimmer = reducedMotion ? 1 : 0.89 + 0.11 * Math.sin(animTime * 1.6 + b.phase);
-    const r = (13.5 * radiusScale) * shimmer;
+    const r = (13.5 * radiusScale) * shimmer * (0.76 + 0.34 * breath) * (0.45 + 0.55 * pwr);
     const grad = targetCtx.createRadialGradient(b.x, b.y, 0.4, b.x, b.y, r);
-    grad.addColorStop(0, b.color + "aa");
-    grad.addColorStop(0.45, b.color + "33");
+    const alphaMain = Math.round(170 * pwr * (0.55 + 0.45 * breath)).toString(16).padStart(2, "0");
+    const alphaMid = Math.round(52 * pwr * (0.5 + 0.5 * breath)).toString(16).padStart(2, "0");
+    grad.addColorStop(0, b.color + alphaMain);
+    grad.addColorStop(0.45, b.color + alphaMid);
     grad.addColorStop(1, b.color + "00");
     targetCtx.fillStyle = grad;
     targetCtx.beginPath();
     targetCtx.arc(b.x, b.y, r, 0, Math.PI * 2);
     targetCtx.fill();
+  }
+
+  function drawWindowBokeh(cssW, cssH, pal, breath) {
+    if (!hearthMode || pal.light) return;
+    const orbColors = ["#cf724e", "#e2b574", "#72a37d"];
+    BOKEH_ORBS.forEach((orb) => {
+      const driftX = reducedMotion ? 0 : Math.sin(animTime * orb.speed * 6 + orb.phase) * 18;
+      const driftY = reducedMotion ? 0 : Math.cos(animTime * orb.speed * 4.5 + orb.phase) * 14;
+      const x = orb.xFrac * cssW + driftX;
+      const y = orb.yFrac * cssH + driftY;
+      const rad = orb.r * (0.9 + 0.18 * breath);
+      const col = orbColors[orb.warmIdx];
+      const alphaHex = Math.round((0.045 + 0.055 * breath) * 255).toString(16).padStart(2, "0");
+      const grad = ctx.createRadialGradient(x, y, 0.5, x, y, rad);
+      grad.addColorStop(0, col + alphaHex);
+      grad.addColorStop(1, col + "00");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function drawBakelitePlug(boxX, boxY, boxH, cordStart, pal) {
+    const px = boxX + 16;
+    const py = boxY + boxH * 0.5 + 8;
+    const plugOffset = pluggedIn ? 10 : 26;
+    const plugX = px + plugOffset;
+    const tailX = plugX + 20;
+    const tailY = py;
+
+    // Lead spruce wire sweeping from Bakelite plug tail into first letter
+    if (cordStart) {
+      ctx.save();
+      ctx.strokeStyle = pal.cord;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      const ctrlX = tailX + (cordStart.x - tailX) * 0.42;
+      const ctrlY = Math.max(tailY, cordStart.y) + 22;
+      ctx.quadraticCurveTo(ctrlX, ctrlY, cordStart.x, cordStart.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Recessed brass wall outlet plate
+    ctx.save();
+    ctx.fillStyle = pal.light ? "#c8b8a4" : "#2f2620";
+    ctx.strokeStyle = pal.light ? "#8f7040" : "#6c5638";
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(px - 6, py - 18, 16, 36);
+    ctx.strokeRect(px - 6, py - 18, 16, 36);
+    // Twin dark outlet slots
+    ctx.fillStyle = "#110f0d";
+    ctx.fillRect(px + 2, py - 8, 5, 3);
+    ctx.fillRect(px + 2, py + 5, 5, 3);
+
+    // Exposed twin brass prongs when unplugged
+    if (!pluggedIn) {
+      ctx.fillStyle = "#d6ad5c";
+      ctx.fillRect(plugX - 10, py - 7, 10, 3);
+      ctx.fillRect(plugX - 10, py + 4, 10, 3);
+    }
+
+    // 1950s dark Bakelite plug body
+    ctx.fillStyle = pal.light ? "#2d2521" : "#181412";
+    ctx.strokeStyle = pluggedIn ? "#d6ad5c" : "#6c5f52";
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(plugX, py - 11, 20, 22);
+    ctx.strokeRect(plugX, py - 11, 20, 22);
+    // Subtle grip ridges
+    ctx.fillStyle = pluggedIn ? "#a89c8e" : "#5c5248";
+    ctx.fillRect(plugX + 6, py - 7, 2, 14);
+    ctx.fillRect(plugX + 11, py - 7, 2, 14);
+
+    // Quiet status label underneath
+    ctx.font = "500 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = pluggedIn ? (pal.light ? "#1e4432" : "#d6ad5c") : pal.labelMuted;
+    ctx.fillText(pluggedIn ? "PLUGGED" : "UNPLUGGED", px - 6, py + 31);
+    ctx.restore();
+
+    plugHitBox = { x: boxX + 4, y: py - 24, w: 62, h: 62 };
   }
 
   function drawBulbGlass(targetCtx, b, s) {
@@ -359,19 +660,20 @@
     targetCtx.restore();
   }
 
-  function drawCordAndBulbs(word, boxX, boxY, boxW, boxH, tangleAmt, bandKey) {
+  function drawCordAndBulbs(word, boxX, boxY, boxW, boxH, tangleAmt, bandKey, showPlug) {
     const pal = PALETTES[paletteIdx];
     const colors = activeColors();
     const clean = (word || "MERRY").toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").trim() || "MERRY";
     const chars = clean.split("");
     const n = chars.length;
 
+    const leftReserve = showPlug ? 58 : 28;
     const maxCharH = Math.min(boxH * 0.56, 118);
-    const charW = Math.min(maxCharH * 0.68, ((boxW - 56) / Math.max(n, 1)) * 0.78);
+    const charW = Math.min(maxCharH * 0.68, ((boxW - leftReserve - 36) / Math.max(n, 1)) * 0.78);
     const charH = Math.min(maxCharH, charW / 0.66);
     const gap = Math.min(charW * 0.32, 26);
     const totalW = n * charW + (n - 1) * gap;
-    const startX = boxX + (boxW - totalW) * 0.5;
+    const startX = boxX + leftReserve + ((boxW - leftReserve - 16) - totalW) * 0.5;
     const startY = boxY + (boxH - charH) * 0.5 + 10;
 
     const strokesWorld = [];
@@ -464,8 +766,12 @@
     }
 
     const bulbs = [];
+    let firstCordPt = null;
     strokesWorld.forEach((st) => {
       const warped = st.pts.map((p, idx) => warpPoint(p, st.seed, idx));
+      if (!firstCordPt && warped.length > 0 && !st.isJumper) {
+        firstCordPt = warped[0];
+      }
       if (st.isJumper && tangleAmt < 0.08) {
         ctx.save();
         ctx.strokeStyle = "rgba(42, 98, 60, 0.34)";
@@ -507,6 +813,7 @@
         const charBroken = brokenChars.has(bandKey + ":" + st.charIdx);
         const isLoose = looseBulbs.has(bKey);
         const isShunted = kintsugiShunts.has(bKey);
+        const charPower = Math.max(0, Math.min(1, powerLevel * 1.45 - (st.charIdx / Math.max(1, n)) * 0.45));
         bulbs.push({
           x: p.x,
           y: p.y,
@@ -516,10 +823,15 @@
           bKey: bKey,
           charBroken: charBroken,
           isLoose: isLoose,
-          isShunted: isShunted
+          isShunted: isShunted,
+          power: charPower
         });
       }
     });
+
+    if (showPlug) {
+      drawBakelitePlug(boxX, boxY, boxH, firstCordPt, pal);
+    }
 
     bulbs.forEach((b) => {
       if (!b.charBroken) {
@@ -527,8 +839,8 @@
       }
     });
     bulbs.forEach((b) => {
-      if (b.charBroken) {
-        // Dark unlit glass bulb on broken 1950s series circuit
+      if (b.charBroken || b.power <= 0.08) {
+        // Dark unlit glass bulb on broken 1950s series circuit or unplugged strand
         ctx.save();
         ctx.translate(b.x, b.y);
         ctx.rotate(b.ang + Math.PI * 0.5);
@@ -598,16 +910,18 @@
 
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, cssW, cssH);
+    drawWindowBokeh(cssW, cssH, pal, currentHearthBreath());
 
     const word = wordInput.value || "MERRY";
     const tangleAmt = (100 - untanglePct) / 100;
     const tangleShown = Math.round(100 - untanglePct);
     stageHitBulbs = [];
+    plugHitBox = null;
 
     if (mode === "split") {
       const halfH = Math.floor(cssH / 2);
       drawBandLabel("01 · TANGLED", "ATTIC KNOT (" + tangleShown + "%)", 0, 0, cssW);
-      drawCordAndBulbs(word, 0, 0, cssW, halfH, tangleAmt, "top");
+      drawCordAndBulbs(word, 0, 0, cssW, halfH, tangleAmt, "top", false);
 
       ctx.strokeStyle = pal.divider;
       ctx.lineWidth = 1;
@@ -617,13 +931,13 @@
       ctx.stroke();
 
       drawBandLabel("02 · UNTANGLED", "MONOLINE GLYPHS (100%)", 0, halfH, cssW);
-      drawCordAndBulbs(word, 0, halfH, cssW, cssH - halfH, 0, "bot");
+      drawCordAndBulbs(word, 0, halfH, cssW, cssH - halfH, 0, "bot", true);
     } else if (mode === "tangled") {
       drawBandLabel("01 · MORPH", Math.round(untanglePct) + "% UNTANGLED", 0, 0, cssW);
-      drawCordAndBulbs(word, 0, 0, cssW, cssH, tangleAmt, "single");
+      drawCordAndBulbs(word, 0, 0, cssW, cssH, tangleAmt, "single", true);
     } else {
       drawBandLabel("02 · UNTANGLED", pal.label.toUpperCase(), 0, 0, cssW);
-      drawCordAndBulbs(word, 0, 0, cssW, cssH, 0, "single");
+      drawCordAndBulbs(word, 0, 0, cssW, cssH, 0, "single", true);
     }
   }
 
@@ -725,14 +1039,28 @@
   function tick(ts) {
     animTime = ts * 0.001;
 
+    const targetPower = pluggedIn ? 1 : 0;
+    if (reducedMotion) {
+      powerLevel = targetPower;
+    } else if (powerLevel < targetPower) {
+      powerLevel = Math.min(1, powerLevel + 0.035);
+    } else if (powerLevel > targetPower) {
+      powerLevel = Math.max(0, powerLevel - 0.045);
+    }
+
     if (springAnim) {
       const elapsed = (ts - springAnim.startTs) / springAnim.duration;
       if (elapsed >= 1) {
-        untanglePct = springAnim.to;
+        const endTo = springAnim.to;
+        untanglePct = endTo;
         springAnim = null;
         syncControls();
+        if (endTo >= 100) {
+          playRevealChord();
+          advanceGiftActAfterUntangle();
+        }
       } else {
-        // Gentle ease-out cubic with slight elastic settle
+        // Gentle ease-out cubic
         const t = elapsed;
         const ease = 1 - Math.pow(1 - t, 3);
         untanglePct = springAnim.from + (springAnim.to - springAnim.from) * ease;
@@ -741,7 +1069,7 @@
     }
 
     renderAll();
-    if (!reducedMotion || springAnim) {
+    if (!reducedMotion || springAnim || Math.abs(powerLevel - targetPower) > 0.005) {
       requestAnimationFrame(tick);
     }
   }
@@ -807,14 +1135,82 @@
     });
   }
 
-  if (crimpShuntBtn) {
-    crimpShuntBtn.addEventListener("click", () => {
-      looseBulbs.forEach((key) => kintsugiShunts.add(key));
-      looseBulbs.clear();
-      rebuildBrokenChars();
-      playVintageClick(true);
+  if (hearthBtn) {
+    hearthBtn.addEventListener("click", () => {
+      hearthMode = !hearthMode;
+      syncHearthButtons();
       renderMain();
     });
+  }
+
+  if (giftHearthBtn) {
+    giftHearthBtn.addEventListener("click", () => {
+      hearthMode = !hearthMode;
+      syncHearthButtons();
+      renderMain();
+    });
+  }
+
+  function runPrintCard() {
+    const prevIdx = paletteIdx;
+    const barytaIdx = PALETTES.findIndex((p) => p.id === "baryta");
+    if (barytaIdx >= 0) {
+      paletteIdx = barytaIdx;
+      renderMain();
+    }
+    window.print();
+    window.setTimeout(() => {
+      paletteIdx = prevIdx;
+      renderAll();
+    }, 250);
+  }
+
+  if (giftPrintBtn) {
+    giftPrintBtn.addEventListener("click", runPrintCard);
+  }
+
+  if (openGiftBoxBtn) {
+    openGiftBoxBtn.addEventListener("click", () => {
+      playBoxOpen();
+      giftAct = 2;
+      mode = "tangled";
+      untanglePct = 6;
+      looseBulbs.clear();
+      kintsugiShunts.clear();
+      rebuildBrokenChars();
+      syncControls();
+      syncGiftUi();
+      renderMain();
+      const midKey = pickMiddleBulbKey();
+      if (midKey) {
+        looseBulbs.add(midKey);
+        rebuildBrokenChars();
+        renderMain();
+      }
+    });
+  }
+
+  if (giftPrimaryBtn) {
+    giftPrimaryBtn.addEventListener("click", () => {
+      if (giftAct === 2) {
+        playVintageClick(true);
+        startPullAnimation(100);
+      } else if (giftAct === 2.5) {
+        completeGiftShunt();
+      } else if (giftAct === 3) {
+        giftAct = 1;
+        hearthMode = false;
+        syncHearthButtons();
+        looseBulbs.clear();
+        kintsugiShunts.clear();
+        rebuildBrokenChars();
+        syncGiftUi();
+      }
+    });
+  }
+
+  if (crimpShuntBtn) {
+    crimpShuntBtn.addEventListener("click", completeGiftShunt);
   }
 
   if (fixBulbsBtn) {
@@ -827,10 +1223,76 @@
     });
   }
 
-  canvas.addEventListener("click", (evt) => {
+  function hitTestPlug(mx, my) {
+    if (!plugHitBox) return false;
+    return mx >= plugHitBox.x && mx <= plugHitBox.x + plugHitBox.w
+      && my >= plugHitBox.y && my <= plugHitBox.y + plugHitBox.h;
+  }
+
+  canvas.addEventListener("pointerdown", (evt) => {
     const rect = canvas.getBoundingClientRect();
     const mx = evt.clientX - rect.left;
     const my = evt.clientY - rect.top;
+    if (hitTestPlug(mx, my)) return;
+    dragActive = true;
+    didDrag = false;
+    dragStartX = evt.clientX;
+    dragStartPct = untanglePct;
+    lastRatchet = Math.floor(untanglePct / 18);
+  });
+
+  window.addEventListener("pointermove", (evt) => {
+    if (!dragActive) return;
+    const dx = evt.clientX - dragStartX;
+    if (!didDrag && Math.abs(dx) <= 8) return;
+    didDrag = true;
+    canvas.classList.add("is-dragging");
+    springAnim = null;
+    if (mode === "untangled") mode = "tangled";
+    const span = Math.max(240, canvas.clientWidth * 0.46);
+    untanglePct = Math.max(0, Math.min(100, dragStartPct + (dx / span) * 100));
+    const ratchet = Math.floor(untanglePct / 18);
+    if (ratchet !== lastRatchet) {
+      lastRatchet = ratchet;
+      playVintageClick(dx > 0);
+    }
+    syncControls();
+    renderMain();
+  });
+
+  function endDrag() {
+    if (!dragActive) return;
+    dragActive = false;
+    canvas.classList.remove("is-dragging");
+    if (didDrag) {
+      suppressClickUntil = performance.now() + 250;
+      if (untanglePct >= 78 && untanglePct < 100) {
+        startPullAnimation(100);
+      } else if (untanglePct >= 98) {
+        advanceGiftActAfterUntangle();
+      }
+    }
+  }
+
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  canvas.addEventListener("click", (evt) => {
+    if (performance.now() < suppressClickUntil) return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = evt.clientX - rect.left;
+    const my = evt.clientY - rect.top;
+    if (hitTestPlug(mx, my)) {
+      pluggedIn = !pluggedIn;
+      playBakeliteThunk(pluggedIn);
+      if (reducedMotion) {
+        powerLevel = pluggedIn ? 1 : 0;
+      } else {
+        requestAnimationFrame(tick);
+      }
+      renderMain();
+      return;
+    }
     let best = null;
     let bestD = Infinity;
     for (let i = 0; i < stageHitBulbs.length; i++) {
@@ -842,6 +1304,10 @@
       }
     }
     if (!best) return;
+    if (isGiftMode && giftAct === 2.5 && looseBulbs.has(best.key)) {
+      completeGiftShunt();
+      return;
+    }
     if (kintsugiShunts.has(best.key)) {
       kintsugiShunts.delete(best.key);
       looseBulbs.add(best.key);
@@ -877,7 +1343,8 @@
     copyCardBtn.addEventListener("click", () => {
       const cardUrl = new URL(window.location.href);
       const cleanWord = (wordInput.value || "MERRY").trim().toUpperCase();
-      cardUrl.searchParams.set("card", "1");
+      cardUrl.searchParams.delete("card");
+      cardUrl.searchParams.set("gift", "1");
       cardUrl.searchParams.set("word", cleanWord);
       if (paletteIdx > 0) {
         cardUrl.searchParams.set("palette", PALETTES[paletteIdx].id);
@@ -887,30 +1354,18 @@
       const out = cardUrl.toString();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(out).then(() => {
-          flashButton(copyCardBtn, "Card Copied", "Card Link");
+          flashButton(copyCardBtn, "Gift Copied", "Gift Link");
         }).catch(() => {
-          flashButton(copyCardBtn, "Copy Failed", "Card Link");
+          flashButton(copyCardBtn, "Copy Failed", "Gift Link");
         });
       } else {
-        window.prompt("Copy your unwrap card link:", out);
+        window.prompt("Copy your 3-act gift box link:", out);
       }
     });
   }
 
   if (printCardBtn) {
-    printCardBtn.addEventListener("click", () => {
-      const prevIdx = paletteIdx;
-      const barytaIdx = PALETTES.findIndex((p) => p.id === "baryta");
-      if (barytaIdx >= 0) {
-        paletteIdx = barytaIdx;
-        renderMain();
-      }
-      window.print();
-      window.setTimeout(() => {
-        paletteIdx = prevIdx;
-        renderAll();
-      }, 250);
-    });
+    printCardBtn.addEventListener("click", runPrintCard);
   }
 
   copyBtn.addEventListener("click", () => {
@@ -954,6 +1409,7 @@
   window.addEventListener("resize", renderAll);
 
   syncControls();
+  syncHearthButtons();
   renderAll();
   if (!reducedMotion) {
     requestAnimationFrame(tick);

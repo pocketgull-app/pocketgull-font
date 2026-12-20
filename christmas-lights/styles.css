@@ -110,6 +110,73 @@ body {
   padding-bottom: 14px;
 }
 
+.gingerbread-masthead {
+  background: linear-gradient(180deg, #241913 0%, #1b1512 100%);
+  border: 1px solid #4a3528;
+  border-radius: 3px;
+  padding: 0 20px 18px;
+  overflow: hidden;
+}
+
+.gingerbread-eaves {
+  display: block;
+  width: calc(100% + 40px);
+  margin: 0 -20px 12px;
+  height: 50px;
+  background: #1c1410;
+  border-bottom: 1px solid #3c2b21;
+}
+
+.gb-roofline {
+  fill: none;
+  stroke: #6a4a35;
+  stroke-width: 1.5;
+}
+
+.gb-icing {
+  fill: none;
+  stroke: #dfd3c1;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.gb-cord {
+  fill: none;
+  stroke: #29523b;
+  stroke-width: 1.8;
+}
+
+.gb-halo {
+  opacity: 0.22;
+}
+
+.gb-b1 {
+  fill: #cf724e;
+}
+
+.gb-b2 {
+  fill: #d6ad5c;
+}
+
+.gb-b3 {
+  fill: #6fa07a;
+}
+
+.gb-b4 {
+  fill: #e7ded1;
+}
+
+@keyframes hearth-eaves-breath {
+  0%, 100% { opacity: 0.14; }
+  50% { opacity: 0.42; }
+}
+
+body.is-hearth-on .gb-halo {
+  animation: hearth-eaves-breath 10s ease-in-out infinite;
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -216,6 +283,12 @@ input[type="range"]:focus-visible {
   color: var(--accent-fg);
 }
 
+.btn-hearth.active {
+  background: #2e2019;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .card-reveal-bar {
   display: flex;
   flex-wrap: wrap;
@@ -235,7 +308,60 @@ input[type="range"]:focus-visible {
   color: var(--accent);
 }
 
-body.is-card-mode .shell {
+.gift-box-stage {
+  background-color: #1f1a16;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 14px), rgba(36, 76, 54, 0.55) calc(50% - 14px), rgba(36, 76, 54, 0.55) calc(50% + 14px), transparent calc(50% + 14px)),
+    linear-gradient(to bottom, transparent calc(50% - 10px), rgba(207, 114, 78, 0.22) calc(50% - 10px), rgba(207, 114, 78, 0.22) calc(50% + 10px), transparent calc(50% + 10px));
+  border: 1px solid #4a3b30;
+  border-radius: 3px;
+  padding: 52px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.gift-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  background: #1a1512;
+  border: 1px solid #594735;
+  border-radius: 3px;
+  padding: 5px 12px;
+}
+
+.gift-title {
+  margin: 0;
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 600;
+  color: var(--fg);
+  background: #1f1a16;
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+
+.gift-copy {
+  margin: 0;
+  max-width: 460px;
+  font-size: 14px;
+  color: var(--muted);
+  background: #1f1a16;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+.gift-act-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body.is-card-mode .shell,
+body.is-gift-mode .shell {
   min-height: 100vh;
   justify-content: center;
 }
@@ -243,11 +369,16 @@ body.is-card-mode .shell {
 body.is-card-mode .toolbar,
 body.is-card-mode .meta-row,
 body.is-card-mode .broadside-section,
-body.is-card-mode .masthead .subtitle {
+body.is-card-mode .masthead .subtitle,
+body.is-gift-mode .toolbar,
+body.is-gift-mode .meta-row,
+body.is-gift-mode .broadside-section,
+body.is-gift-mode .masthead .subtitle {
   display: none !important;
 }
 
-body.is-card-mode .stage {
+body.is-card-mode .stage,
+body.is-gift-mode .stage {
   height: 440px;
 }
 
@@ -310,6 +441,12 @@ body.is-card-mode .stage {
   display: block;
   width: 100%;
   height: 460px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.stage.is-dragging {
+  cursor: grabbing;
 }
 
 .meta-row {
@@ -717,7 +854,15 @@ body.is-card-mode .stage {
     padding: 0;
   }
 
-  .masthead {
+  .masthead,
+  .gingerbread-masthead {
+    background: #f6f2eb !important;
+    border-color: #c8b8a4;
+    color: #4a3528;
+  }
+
+  .gingerbread-eaves {
+    background: #efe8dc;
     border-bottom-color: #c8b8a4;
   }
 
@@ -733,7 +878,9 @@ body.is-card-mode .stage {
   .meta-row,
   .broadside-section,
   .site-footer,
-  .card-reveal-bar {
+  .card-reveal-bar,
+  .gift-box-stage,
+  .gift-act-bar {
     display: none !important;
   }
 
