@@ -1,4 +1,22 @@
 @font-face {
+  font-family: "Christmas Lights Color";
+  src: url("./fonts/ChristmasLights-Color.woff2") format("woff2"),
+       url("./fonts/ChristmasLights-Color.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Christmas Lights VF";
+  src: url("./fonts/ChristmasLights-VF.woff2") format("woff2"),
+       url("./fonts/ChristmasLights-VF.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Christmas Lights Untangled";
   src: url("./fonts/ChristmasLights-Untangled.woff2") format("woff2"),
        url("./fonts/ChristmasLights-Untangled.ttf") format("truetype");
@@ -303,6 +321,44 @@ input[type="range"]:focus-visible {
   border-bottom-color: var(--accent);
 }
 
+.hidden {
+  display: none !important;
+}
+
+.font-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vf-axis-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.vf-css-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.otf-tester-input.is-color {
+  font-family: "Christmas Lights Color", var(--font-mono);
+}
+
+.otf-tester-input.is-vf {
+  font-family: "Christmas Lights VF", var(--font-mono);
+}
+
+.download-grid-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .btn-sm {
   min-height: 30px;
   padding: 4px 10px;
@@ -414,7 +470,8 @@ input[type="range"]:focus-visible {
     flex: 1 1 50%;
   }
 
-  .download-grid {
+  .download-grid,
+  .download-grid-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
