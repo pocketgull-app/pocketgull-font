@@ -44,9 +44,11 @@
   };
 
   const PALETTES = [
-    { id: "multi", label: "Vintage Multi", colors: ["#ffb347", "#ff4d5a", "#3fb950", "#4da6ff", "#fff1cf"] },
-    { id: "tungsten", label: "Warm Tungsten", colors: ["#fff1cf", "#ffd27d", "#ffb347", "#ffe4a8", "#f7a83b"] },
-    { id: "nordic", label: "Nordic Pine", colors: ["#46c26b", "#ffd27d", "#fff5db", "#2ea043", "#e6b85c"] }
+    { id: "terracotta", label: "Terracotta Hearth", bg: "#151412", cord: "#244c36", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#3e322c", grid: "#29231f", light: false, colors: ["#d9825b", "#c96844", "#e2b574", "#72a37d", "#efe3ce"] },
+    { id: "multi", label: "Vintage Multi", bg: "#151412", cord: "#225a35", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#3a352d", grid: "#24211e", light: false, colors: ["#ffb347", "#ff5c66", "#3fb950", "#58a6ff", "#fff1cf"] },
+    { id: "tungsten", label: "Warm Tungsten", bg: "#151412", cord: "#225a35", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#3a352d", grid: "#24211e", light: false, colors: ["#efe3ce", "#e2b574", "#d9a05b", "#e8cf9a", "#c98b3e"] },
+    { id: "nordic", label: "Nordic Pine", bg: "#151412", cord: "#214b34", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#323833", grid: "#202622", light: false, colors: ["#6fa07a", "#e2b574", "#efe3ce", "#4a875a", "#d6ad5c"] },
+    { id: "baryta", label: "Baryta & Terracotta", bg: "#f6f2eb", cord: "#1e4432", labelFg: "#1e3d2f", labelMuted: "#6c5f52", divider: "#c8b8a4", grid: "#e2d8ca", light: true, colors: ["#c96844", "#a94b38", "#3d7a56", "#4b7596", "#c99646"] }
   ];
 
   const ALPHABET_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
@@ -67,13 +69,22 @@
   const pullBtn = document.getElementById("pullTautBtn");
   const paletteBtn = document.getElementById("paletteBtn");
   const wordInput = document.getElementById("wordInput");
+  const copyCardBtn = document.getElementById("copyCardBtn");
   const copyBtn = document.getElementById("copyLinkBtn");
+  const printCardBtn = document.getElementById("printCardBtn");
   const saveBtn = document.getElementById("savePngBtn");
   const soundBtn = document.getElementById("soundBtn");
+  const crimpShuntBtn = document.getElementById("crimpShuntBtn");
   const fixBulbsBtn = document.getElementById("fixBulbsBtn");
+  const cardRevealBar = document.getElementById("cardRevealBar");
+  const cardFromNote = document.getElementById("cardFromNote");
+  const cardUntangleBtn = document.getElementById("cardUntangleBtn");
   const statusNote = document.getElementById("statusNote");
   const fontTestInput = document.getElementById("fontTestInput");
+  const otfTesterNote = document.getElementById("otfTesterNote");
   const fmColor = document.getElementById("fmColor");
+  const fmTerracotta = document.getElementById("fmTerracotta");
+  const fmLumen = document.getElementById("fmLumen");
   const fmVf = document.getElementById("fmVf");
   const fmUntangled = document.getElementById("fmUntangled");
   const fmTangled = document.getElementById("fmTangled");
@@ -81,6 +92,9 @@
   const vfTnglSlider = document.getElementById("vfTnglSlider");
   const vfTnglReadout = document.getElementById("vfTnglReadout");
   const vfCssReadout = document.getElementById("vfCssReadout");
+  const lumenFeatureRow = document.getElementById("lumenFeatureRow");
+  const lumenPaperBtn = document.getElementById("lumenPaperBtn");
+  const lumenSsBtns = Array.prototype.slice.call(document.querySelectorAll("[data-lumen-ss]"));
 
   const params = new URLSearchParams(window.location.search);
   const urlWord = params.get("word");
@@ -98,16 +112,31 @@
     if (found >= 0) paletteIdx = found;
   }
 
-  let mode = "split";
-  let untanglePct = 12;
+  const isCardMode = params.get("card") === "1";
+  const fromParam = (params.get("from") || "").toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 24);
+  let mode = isCardMode ? "tangled" : "split";
+  let untanglePct = isCardMode ? 6 : 12;
   let animTime = 0;
   let springAnim = null;
   let alphaHitCells = [];
   let soundOn = true;
   let audioCtx = null;
   const looseBulbs = new Set();
+  const kintsugiShunts = new Set();
   const brokenChars = new Set();
   let stageHitBulbs = [];
+  let activeLumenSs = "";
+  let lumenBaryta = false;
+
+  if (isCardMode) {
+    document.body.classList.add("is-card-mode");
+    if (cardRevealBar) cardRevealBar.classList.remove("hidden");
+    if (cardFromNote) {
+      cardFromNote.textContent = fromParam
+        ? "A HOLIDAY LIGHT CARD FROM " + fromParam
+        : "DRAG OR TAP TO UNTANGLE YOUR CARD";
+    }
+  }
 
   function playVintageClick(isTightening) {
     if (!soundOn) return;
@@ -139,14 +168,21 @@
       const parts = key.split(":");
       brokenChars.add(parts[0] + ":" + parts[1]);
     });
+    if (crimpShuntBtn) {
+      crimpShuntBtn.classList.toggle("hidden", looseBulbs.size === 0);
+      crimpShuntBtn.textContent = looseBulbs.size > 0 ? "Crimp Shunt (" + looseBulbs.size + ")" : "Crimp Shunt";
+    }
     if (fixBulbsBtn) {
-      fixBulbsBtn.classList.toggle("hidden", looseBulbs.size === 0);
-      fixBulbsBtn.textContent = looseBulbs.size > 0 ? "Fix Bulbs (" + looseBulbs.size + ")" : "Fix Bulbs";
+      const total = looseBulbs.size + kintsugiShunts.size;
+      fixBulbsBtn.classList.toggle("hidden", total === 0);
+      fixBulbsBtn.textContent = total > 0 ? "Reset Bulbs (" + total + ")" : "Reset Bulbs";
     }
   }
 
   const fontModeBtns = {
     color: fmColor,
+    terracotta: fmTerracotta,
+    lumen: fmLumen,
     vf: fmVf,
     untangled: fmUntangled,
     tangled: fmTangled
@@ -154,26 +190,62 @@
 
   function setFontPreviewMode(nextMode) {
     if (!fontTestInput) return;
-    fontTestInput.classList.remove("is-color", "is-vf", "is-untangled", "is-tangled");
-    fontTestInput.classList.add("is-" + nextMode);
+    fontTestInput.classList.remove("is-color", "is-terracotta-print", "is-lumen", "is-baryta-paper", "is-vf", "is-untangled", "is-tangled");
+    if (nextMode === "terracotta") {
+      fontTestInput.classList.add("is-terracotta-print");
+    } else if (nextMode === "lumen") {
+      fontTestInput.classList.add("is-lumen");
+      if (lumenBaryta) fontTestInput.classList.add("is-baryta-paper");
+    } else {
+      fontTestInput.classList.add("is-" + nextMode);
+    }
     Object.keys(fontModeBtns).forEach((k) => {
       if (fontModeBtns[k]) fontModeBtns[k].classList.toggle("active", k === nextMode);
     });
-    if (vfAxisRow) {
-      vfAxisRow.classList.toggle("hidden", nextMode !== "vf");
-    }
+    if (vfAxisRow) vfAxisRow.classList.toggle("hidden", nextMode !== "vf");
+    if (lumenFeatureRow) lumenFeatureRow.classList.toggle("hidden", nextMode !== "lumen");
     if (nextMode === "vf" && vfTnglSlider) {
       const val = Number(vfTnglSlider.value);
       fontTestInput.style.fontVariationSettings = "'TNGL' " + val;
+      fontTestInput.style.fontFeatureSettings = "";
+    } else if (nextMode === "lumen") {
+      fontTestInput.style.fontVariationSettings = "";
+      fontTestInput.style.fontFeatureSettings = activeLumenSs ? '"' + activeLumenSs + '" 1' : "";
     } else {
       fontTestInput.style.fontVariationSettings = "";
+      fontTestInput.style.fontFeatureSettings = "";
+    }
+    if (otfTesterNote) {
+      if (nextMode === "terracotta") {
+        otfTesterNote.textContent = "CPAL Palette #1 (Terracotta & Baryta Letterpress): 0% screen-glow halo for clean home cardstock printing.";
+      } else if (nextMode === "lumen") {
+        otfTesterNote.textContent = "PocketGull Lumen COLR v0: type [NOEL] or [2026] to reveal the 2-prong plug, end finial bulb & ss01-ss06 wiring styles.";
+      } else {
+        otfTesterNote.textContent = "Live WebFont preview: 3-palette COLRv1 (Terracotta Hearth + Baryta Print), PocketGull Lumen COLR (ss01-ss06), and Variable TNGL.";
+      }
     }
   }
 
   if (fmColor) fmColor.addEventListener("click", () => setFontPreviewMode("color"));
+  if (fmTerracotta) fmTerracotta.addEventListener("click", () => setFontPreviewMode("terracotta"));
+  if (fmLumen) fmLumen.addEventListener("click", () => setFontPreviewMode("lumen"));
   if (fmVf) fmVf.addEventListener("click", () => setFontPreviewMode("vf"));
   if (fmUntangled) fmUntangled.addEventListener("click", () => setFontPreviewMode("untangled"));
   if (fmTangled) fmTangled.addEventListener("click", () => setFontPreviewMode("tangled"));
+  lumenSsBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeLumenSs = btn.getAttribute("data-lumen-ss") || "";
+      lumenSsBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      setFontPreviewMode("lumen");
+    });
+  });
+  if (lumenPaperBtn) {
+    lumenPaperBtn.addEventListener("click", () => {
+      lumenBaryta = !lumenBaryta;
+      lumenPaperBtn.classList.toggle("active", lumenBaryta);
+      setFontPreviewMode("lumen");
+    });
+  }
   if (vfTnglSlider && fontTestInput) {
     vfTnglSlider.addEventListener("input", () => {
       const v = Number(vfTnglSlider.value);
@@ -220,6 +292,9 @@
     readout.textContent = Math.round(untanglePct) + "%";
     paletteBtn.textContent = "Bulbs: " + PALETTES[paletteIdx].label;
     pullBtn.textContent = untanglePct >= 98 ? "Re-Tangle" : "Pull Taut";
+    if (cardUntangleBtn) {
+      cardUntangleBtn.textContent = untanglePct >= 98 ? "Re-Tangle Card" : "Pull Taut to Read";
+    }
 
     const tangleShown = Math.round(100 - untanglePct);
     if (mode === "split") {
@@ -248,11 +323,12 @@
   }
 
   function drawBulb(targetCtx, b, radiusScale) {
-    const shimmer = reducedMotion ? 1 : 0.87 + 0.13 * Math.sin(animTime * 1.8 + b.phase);
-    const r = (15 * radiusScale) * shimmer;
+    if (PALETTES[paletteIdx].light) return;
+    const shimmer = reducedMotion ? 1 : 0.89 + 0.11 * Math.sin(animTime * 1.6 + b.phase);
+    const r = (13.5 * radiusScale) * shimmer;
     const grad = targetCtx.createRadialGradient(b.x, b.y, 0.4, b.x, b.y, r);
-    grad.addColorStop(0, b.color + "cc");
-    grad.addColorStop(0.42, b.color + "44");
+    grad.addColorStop(0, b.color + "aa");
+    grad.addColorStop(0.45, b.color + "33");
     grad.addColorStop(1, b.color + "00");
     targetCtx.fillStyle = grad;
     targetCtx.beginPath();
@@ -284,6 +360,7 @@
   }
 
   function drawCordAndBulbs(word, boxX, boxY, boxW, boxH, tangleAmt, bandKey) {
+    const pal = PALETTES[paletteIdx];
     const colors = activeColors();
     const clean = (word || "MERRY").toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").trim() || "MERRY";
     const chars = clean.split("");
@@ -404,17 +481,17 @@
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.strokeStyle = "rgba(0,0,0,0.58)";
-      ctx.lineWidth = 4.4;
+        ctx.strokeStyle = "rgba(0,0,0,0.42)";
+      ctx.lineWidth = pal.light ? 3.2 : 4.2;
       ctx.beginPath();
-      warped.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x + 1, pt.y + 1.8) : ctx.lineTo(pt.x + 1, pt.y + 1.8)));
-      ctx.stroke();
+      warped.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x + 1, pt.y + 1.6) : ctx.lineTo(pt.x + 1, pt.y + 1.6)));
+      if (!pal.light) ctx.stroke();
 
-      ctx.strokeStyle = "#225a35";
+      ctx.strokeStyle = pal.cord;
       ctx.lineWidth = 2.8;
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(112, 188, 130, 0.42)";
+      ctx.strokeStyle = pal.light ? "rgba(30, 68, 50, 0.18)" : "rgba(140, 178, 148, 0.34)";
       ctx.lineWidth = 0.9;
       ctx.setLineDash([4, 5]);
       ctx.stroke();
@@ -429,15 +506,17 @@
         const bKey = bandKey + ":" + st.charIdx + ":" + bIdx;
         const charBroken = brokenChars.has(bandKey + ":" + st.charIdx);
         const isLoose = looseBulbs.has(bKey);
+        const isShunted = kintsugiShunts.has(bKey);
         bulbs.push({
           x: p.x,
           y: p.y,
           ang: ang + (tangleAmt > 0.01 ? (hash(st.seed * 19 + i) - 0.5) * 1.9 * tangleAmt : 0),
-          color: colors[(bulbs.length + st.seed) % colors.length],
+          color: isShunted ? "#e2b574" : colors[(bulbs.length + st.seed) % colors.length],
           phase: hash(st.seed * 31 + i) * Math.PI * 2,
           bKey: bKey,
           charBroken: charBroken,
-          isLoose: isLoose
+          isLoose: isLoose,
+          isShunted: isShunted
         });
       }
     });
@@ -455,18 +534,18 @@
         ctx.rotate(b.ang + Math.PI * 0.5);
         ctx.fillStyle = "#5c4d35";
         ctx.fillRect(-2, -1.3, 4, 2.6);
-        ctx.fillStyle = "#262b30";
+        ctx.fillStyle = pal.light ? "#cfc5b6" : "#262b30";
         ctx.beginPath();
         ctx.ellipse(0, -4.8, 2.7, 3.9, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = "#3f464e";
+        ctx.strokeStyle = "#5f554a";
         ctx.lineWidth = 0.7;
         ctx.stroke();
         ctx.restore();
         if (b.isLoose) {
           ctx.save();
           const pulse = reducedMotion ? 1 : 0.65 + 0.35 * Math.sin(animTime * 4.2);
-          ctx.strokeStyle = "rgba(255, 179, 71, " + pulse.toFixed(2) + ")";
+          ctx.strokeStyle = "rgba(214, 173, 92, " + pulse.toFixed(2) + ")";
           ctx.lineWidth = 1.4;
           ctx.setLineDash([3, 2]);
           ctx.beginPath();
@@ -476,18 +555,29 @@
         }
       } else {
         drawBulbGlass(ctx, b, 1);
+        if (b.isShunted) {
+          // Kintsugi 24k gold brass crimp collar bridging the repaired filament
+          ctx.save();
+          ctx.strokeStyle = "#d6ad5c";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 7.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
       stageHitBulbs.push({ x: b.x, y: b.y, r: 12, key: b.bKey });
     });
   }
 
   function drawBandLabel(label, sublabel, x, y, w) {
+    const pal = PALETTES[paletteIdx];
     ctx.save();
     ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillStyle = "#eae3d2";
+    ctx.fillStyle = pal.labelFg;
     ctx.fillText(label, x + 14, y + 22);
     ctx.font = "400 12px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillStyle = "#9c9384";
+    ctx.fillStyle = pal.labelMuted;
     const tw = ctx.measureText(sublabel).width;
     if (w > 280) {
       ctx.fillText(sublabel, x + w - tw - 14, y + 22);
@@ -496,6 +586,7 @@
   }
 
   function renderMain() {
+    const pal = PALETTES[paletteIdx];
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cssW = canvas.clientWidth || 960;
     const cssH = canvas.clientHeight || 460;
@@ -505,7 +596,7 @@
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.fillStyle = "#111315";
+    ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, cssW, cssH);
 
     const word = wordInput.value || "MERRY";
@@ -518,7 +609,7 @@
       drawBandLabel("01 · TANGLED", "ATTIC KNOT (" + tangleShown + "%)", 0, 0, cssW);
       drawCordAndBulbs(word, 0, 0, cssW, halfH, tangleAmt, "top");
 
-      ctx.strokeStyle = "#3a352d";
+      ctx.strokeStyle = pal.divider;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, halfH + 0.5);
@@ -531,12 +622,13 @@
       drawBandLabel("01 · MORPH", Math.round(untanglePct) + "% UNTANGLED", 0, 0, cssW);
       drawCordAndBulbs(word, 0, 0, cssW, cssH, tangleAmt, "single");
     } else {
-      drawBandLabel("02 · UNTANGLED", PALETTES[paletteIdx].label.toUpperCase(), 0, 0, cssW);
+      drawBandLabel("02 · UNTANGLED", pal.label.toUpperCase(), 0, 0, cssW);
       drawCordAndBulbs(word, 0, 0, cssW, cssH, 0, "single");
     }
   }
 
   function renderAlphabet() {
+    const pal = PALETTES[paletteIdx];
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cssW = alphaCanvas.clientWidth || 960;
     const cssH = alphaCanvas.clientHeight || 290;
@@ -546,7 +638,7 @@
     }
     alphaCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    alphaCtx.fillStyle = "#111315";
+    alphaCtx.fillStyle = pal.bg;
     alphaCtx.fillRect(0, 0, cssW, cssH);
 
     const cols = cssW < 560 ? 6 : 9;
@@ -557,7 +649,7 @@
     alphaHitCells = [];
 
     // Crisp hairline grid
-    alphaCtx.strokeStyle = "#22201c";
+    alphaCtx.strokeStyle = pal.grid;
     alphaCtx.lineWidth = 1;
     for (let c = 1; c < cols; c++) {
       const gx = Math.round(c * cellW) + 0.5;
@@ -595,7 +687,7 @@
         alphaCtx.save();
         alphaCtx.lineCap = "round";
         alphaCtx.lineJoin = "round";
-        alphaCtx.strokeStyle = "#225a35";
+        alphaCtx.strokeStyle = pal.cord;
         alphaCtx.lineWidth = 1.9;
         alphaCtx.beginPath();
         dense.forEach((pt, pi) => (pi === 0 ? alphaCtx.moveTo(pt.x, pt.y) : alphaCtx.lineTo(pt.x, pt.y)));
@@ -620,7 +712,7 @@
       bulbs.forEach((b) => drawBulbGlass(alphaCtx, b, 0.52));
 
       alphaCtx.font = "500 11px ui-monospace, SFMono-Regular, Menlo, monospace";
-      alphaCtx.fillStyle = "#7a7266";
+      alphaCtx.fillStyle = pal.labelMuted;
       alphaCtx.fillText(ch, x + 7, y + cellH - 6);
     });
   }
@@ -706,9 +798,29 @@
     });
   }
 
+  if (cardUntangleBtn) {
+    cardUntangleBtn.addEventListener("click", () => {
+      const nextTarget = untanglePct >= 98 ? 6 : 100;
+      playVintageClick(nextTarget === 100);
+      mode = "tangled";
+      startPullAnimation(nextTarget);
+    });
+  }
+
+  if (crimpShuntBtn) {
+    crimpShuntBtn.addEventListener("click", () => {
+      looseBulbs.forEach((key) => kintsugiShunts.add(key));
+      looseBulbs.clear();
+      rebuildBrokenChars();
+      playVintageClick(true);
+      renderMain();
+    });
+  }
+
   if (fixBulbsBtn) {
     fixBulbsBtn.addEventListener("click", () => {
       looseBulbs.clear();
+      kintsugiShunts.clear();
       rebuildBrokenChars();
       playVintageClick(true);
       renderMain();
@@ -730,6 +842,14 @@
       }
     }
     if (!best) return;
+    if (kintsugiShunts.has(best.key)) {
+      kintsugiShunts.delete(best.key);
+      looseBulbs.add(best.key);
+      rebuildBrokenChars();
+      playVintageClick(false);
+      renderMain();
+      return;
+    }
     const nowLoose = !looseBulbs.has(best.key);
     if (nowLoose) {
       looseBulbs.add(best.key);
@@ -752,6 +872,46 @@
     syncUrl();
     renderMain();
   });
+
+  if (copyCardBtn) {
+    copyCardBtn.addEventListener("click", () => {
+      const cardUrl = new URL(window.location.href);
+      const cleanWord = (wordInput.value || "MERRY").trim().toUpperCase();
+      cardUrl.searchParams.set("card", "1");
+      cardUrl.searchParams.set("word", cleanWord);
+      if (paletteIdx > 0) {
+        cardUrl.searchParams.set("palette", PALETTES[paletteIdx].id);
+      } else {
+        cardUrl.searchParams.delete("palette");
+      }
+      const out = cardUrl.toString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out).then(() => {
+          flashButton(copyCardBtn, "Card Copied", "Card Link");
+        }).catch(() => {
+          flashButton(copyCardBtn, "Copy Failed", "Card Link");
+        });
+      } else {
+        window.prompt("Copy your unwrap card link:", out);
+      }
+    });
+  }
+
+  if (printCardBtn) {
+    printCardBtn.addEventListener("click", () => {
+      const prevIdx = paletteIdx;
+      const barytaIdx = PALETTES.findIndex((p) => p.id === "baryta");
+      if (barytaIdx >= 0) {
+        paletteIdx = barytaIdx;
+        renderMain();
+      }
+      window.print();
+      window.setTimeout(() => {
+        paletteIdx = prevIdx;
+        renderAll();
+      }, 250);
+    });
+  }
 
   copyBtn.addEventListener("click", () => {
     syncUrl();
