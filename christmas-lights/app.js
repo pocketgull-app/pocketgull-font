@@ -1049,7 +1049,7 @@
     }
 
     if (springAnim) {
-      const elapsed = (ts - springAnim.startTs) / springAnim.duration;
+      const elapsed = Math.max(0, (ts - springAnim.startTs) / springAnim.duration);
       if (elapsed >= 1) {
         const endTo = springAnim.to;
         untanglePct = endTo;
@@ -1078,6 +1078,10 @@
     if (reducedMotion) {
       untanglePct = targetPct;
       syncControls();
+      if (targetPct >= 100) {
+        playRevealChord();
+        advanceGiftActAfterUntangle();
+      }
       renderAll();
       return;
     }
