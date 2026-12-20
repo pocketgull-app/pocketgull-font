@@ -5,47 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; base-uri 'none'; form-action 'none';" />
   <meta name="theme-color" content="#111315" />
-  <title>Christmas Lights Font - Tangled &amp; Untangled Specimen</title>
-  <meta name="description" content="Interactive Christmas Lights font specimen: compare tangled attic-knot cords against crisp untangled monoline letterforms, type any word, and save a PNG." />
+  <title>Christmas Lights Font - Holiday Specimen | PocketGull Typefoundry</title>
+  <meta name="description" content="Type any holiday message, pull tangled vintage cords taut into crisp monoline bulb letterforms, explore the A-Z alphabet, and save a PNG card." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PocketGull Typefoundry" />
+  <meta property="og:title" content="Christmas Lights Font - Tangled &amp; Untangled Specimen" />
+  <meta property="og:description" content="Type any holiday message, pull the tangled cords taut into crisp monoline bulb letterforms, and save a PNG card." />
+  <meta property="og:url" content="https://font.pocketgull.app/christmas-lights/" />
+  <meta property="og:image" content="https://font.pocketgull.app/christmas-lights/specimen.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Studio specimen poster showing tangled vintage Christmas light cords above crisp untangled monoline letters spelling MERRY and A B C D E F G H." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Christmas Lights Font - Tangled &amp; Untangled Specimen" />
+  <meta name="twitter:description" content="Type any holiday message, pull tangled cords taut into crisp monoline bulb letterforms, and share a personalized link." />
+  <meta name="twitter:image" content="https://font.pocketgull.app/christmas-lights/specimen.jpg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="shell">
     <header class="masthead">
-      <div class="eyebrow">POCKETGULL TYPEFOUNDRY · HOLIDAY SPECIMEN</div>
+      <div class="eyebrow">POCKETGULL TYPEFOUNDRY · HOLIDAY EDITION 2026</div>
       <h1>Christmas Lights Font</h1>
-      <p class="subtitle">Type any word, drag the <strong>Untangle</strong> slider right to straighten the cords, and save a PNG to share.</p>
+      <p class="subtitle">Type any message, pull the tangled cords taut into crisp monoline bulb letterforms, and send your own personalized link.</p>
     </header>
 
     <section class="toolbar" aria-label="Specimen controls">
-      <div class="mode-group" role="group" aria-label="View mode">
-        <button id="modeSplit" type="button" class="btn active">Split</button>
-        <button id="modeTangled" type="button" class="btn">Morph</button>
-        <button id="modeUntangled" type="button" class="btn">Untangled</button>
+      <div class="control-row">
+        <div class="mode-group" role="group" aria-label="View mode">
+          <button id="modeSplit" type="button" class="btn active">Split</button>
+          <button id="modeTangled" type="button" class="btn">Morph</button>
+          <button id="modeUntangled" type="button" class="btn">Untangled</button>
+        </div>
+
+        <label class="slider-wrap" for="untangleSlider">
+          <span>Untangle</span>
+          <input id="untangleSlider" type="range" min="0" max="100" value="12" />
+          <span id="untangleReadout" class="readout">12%</span>
+        </label>
+
+        <button id="pullTautBtn" type="button" class="btn btn-outline">Pull Taut</button>
+        <button id="paletteBtn" type="button" class="btn btn-outline">Bulbs: Vintage Multi</button>
       </div>
 
-      <label class="slider-wrap" for="untangleSlider">
-        <span>Untangle</span>
-        <input id="untangleSlider" type="range" min="0" max="100" value="12" />
-        <span id="untangleReadout" class="readout">12%</span>
-      </label>
-
-      <div class="input-group">
-        <input id="wordInput" type="text" value="MERRY" maxlength="12" aria-label="Sample word" spellcheck="false" autocomplete="off" />
-        <button id="savePngBtn" type="button" class="btn btn-accent">Save PNG</button>
+      <div class="control-row control-row-share">
+        <input id="wordInput" type="text" value="MERRY" maxlength="14" aria-label="Holiday message" placeholder="TYPE A WORD" spellcheck="false" autocomplete="off" />
+        <div class="action-group">
+          <button id="copyLinkBtn" type="button" class="btn">Copy Link</button>
+          <button id="savePngBtn" type="button" class="btn btn-accent">Save PNG</button>
+        </div>
       </div>
     </section>
 
-    <section class="stage-wrap">
+    <section class="stage-wrap" aria-label="Interactive comparison stage">
       <canvas id="lightsCanvas" class="stage" aria-label="Interactive Christmas lights font canvas"></canvas>
     </section>
 
-    <footer class="meta-row">
+    <div class="meta-row">
       <span id="statusNote">01 · TANGLED (88% knot) vs. 02 · UNTANGLED (100%)</span>
-      <div class="meta-links">
-        <span>A-Z · 0-9 · ! ? &amp;</span>
-        <a href="https://drive.google.com/file/d/1KJavS8uDyRMlyyjWjDiXWWgVS-mbdSXY/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Studio Poster (Drive)</a>
+      <span class="meta-hint">Click any glyph below to type</span>
+    </div>
+
+    <section class="broadside-section" aria-labelledby="alphabetHeading">
+      <div class="section-head">
+        <h2 id="alphabetHeading">03 · FULL ALPHABET (A-Z · 0-9)</h2>
+        <span class="section-sub">MONOLINE BULB SPECIMEN</span>
       </div>
+      <div class="alphabet-wrap">
+        <canvas id="alphabetCanvas" class="alphabet-canvas" aria-label="Full A to Z and 0 to 9 glowing bulb specimen grid"></canvas>
+      </div>
+    </section>
+
+    <section class="broadside-section" aria-labelledby="posterHeading">
+      <div class="section-head">
+        <h2 id="posterHeading">04 · STUDIO BROADSIDE POSTER</h2>
+        <a class="text-link" href="./specimen.jpg" download="ChristmasLightsFont-Specimen.jpg">Download Poster (JPG)</a>
+      </div>
+      <figure class="poster-frame">
+        <img src="./specimen.jpg" alt="Studio specimen poster comparing tangled coiled vintage Christmas lights with crisp untangled monoline letters spelling MERRY above A B C D E F G H." width="1376" height="768" loading="lazy" />
+      </figure>
+    </section>
+
+    <footer class="site-footer">
+      <span>PocketGull LLC · Holiday Specimen Edition 2026</span>
+      <a class="text-link" href="/">Back to PocketGull Typefoundry</a>
     </footer>
   </main>
 
