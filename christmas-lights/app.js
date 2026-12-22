@@ -428,8 +428,10 @@
 
   function pickMiddleBulbKey() {
     if (!stageHitBulbs.length) return null;
-    const midIdx = Math.floor(stageHitBulbs.length * 0.5);
-    return stageHitBulbs[midIdx].key;
+    const letterBulbs = stageHitBulbs.filter((b) => !b.isJumper);
+    const pool = letterBulbs.length ? letterBulbs : stageHitBulbs;
+    const midIdx = Math.floor(pool.length * 0.5);
+    return pool[midIdx].key;
   }
 
   if (isGiftMode) {
@@ -798,10 +800,10 @@
               y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * sag
             });
           }
-          strokesWorld.push({ pts: jumper, isJumper: true, seed: seedIdx++, charIdx: ci });
+          strokesWorld.push({ pts: jumper, isJumper: true, seed: seedIdx++, charIdx: ci, strokeIdx: -1 });
         }
 
-        strokesWorld.push({ pts: dense, isJumper: false, seed: seedIdx++, charIdx: ci });
+        strokesWorld.push({ pts: dense, isJumper: false, seed: seedIdx++, charIdx: ci, strokeIdx: si });
         prevEnd = dense[dense.length - 1];
       });
     });
@@ -901,9 +903,9 @@
         const prev = warped[Math.max(0, i - 1)];
         const next = warped[Math.min(warped.length - 1, i + 1)];
         const ang = Math.atan2(next.y - prev.y, next.x - prev.x);
-        const bIdx = bulbs.length;
-        const bKey = bandKey + ":" + st.charIdx + ":" + bIdx;
-        const charBroken = brokenChars.has(bandKey + ":" + st.charIdx);
+        const charKey = bandKey + ":" + st.charIdx;
+        const bKey = charKey + ":" + st.strokeIdx + ":" + i;
+        const charBroken = brokenChars.has(charKey);
         const isLoose = looseBulbs.has(bKey);
         const isShunted = kintsugiShunts.has(bKey);
         const isSpark = st.charIdx === playCharIdx;
@@ -915,6 +917,8 @@
           color: (isShunted || isSpark) ? "#f0c97a" : colors[(bulbs.length + st.seed) % colors.length],
           phase: hash(st.seed * 31 + i) * Math.PI * 2,
           bKey: bKey,
+          charKey: charKey,
+          isJumper: st.isJumper,
           charBroken: charBroken,
           isLoose: isLoose,
           isShunted: isShunted,
@@ -958,6 +962,11 @@
           ctx.beginPath();
           ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
           ctx.stroke();
+          if (isGiftMode && giftAct === 2.5) {
+            ctx.fillStyle = "#d6ad5c";
+            ctx.font = "600 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+            ctx.fillText("TAP TO REPAIR", b.x - 34, b.y + 20);
+          }
           ctx.restore();
         }
       } else {
@@ -982,7 +991,7 @@
           ctx.restore();
         }
       }
-      stageHitBulbs.push({ x: b.x, y: b.y, r: 12, key: b.bKey });
+      stageHitBulbs.push({ x: b.x, y: b.y, r: 12, key: b.bKey, charKey: b.charKey, isJumper: b.isJumper });
     });
   }
 
@@ -1433,8 +1442,21 @@
       }
     }
     if (!best) return;
-    if (isGiftMode && giftAct === 2.5 && looseBulbs.has(best.key)) {
+    if (isGiftMode && giftAct === 2.5 && brokenChars.has(best.charKey)) {
       completeGiftShunt();
+      return;
+    }
+    if (brokenChars.has(best.charKey)) {
+      const prefix = best.charKey + ":";
+      Array.from(looseBulbs).forEach((k) => {
+        if (k.startsWith(prefix)) {
+          looseBulbs.delete(k);
+          kintsugiShunts.add(k);
+        }
+      });
+      rebuildBrokenChars();
+      playBrassChime();
+      renderMain();
       return;
     }
     if (kintsugiShunts.has(best.key)) {
