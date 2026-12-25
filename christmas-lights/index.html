@@ -74,7 +74,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261225b" />
+  <link rel="stylesheet" href="./styles.css?v=20261225c" />
 </head>
 <body>
   <main class="shell">
@@ -304,6 +304,65 @@
     </footer>
   </main>
 
-  <script src="./app.js?v=20261225b" defer></script>
+  <section id="printCardSheet" class="print-card-sheet" aria-label="Printable half-fold letterpress holiday card">
+    <div class="print-panel print-panel-back">
+      <div class="print-back-frame">
+        <div class="print-note-kicker">&#10022; &nbsp; A HOLIDAY KEEPSAKE NOTE &nbsp; &#10022;</div>
+        <div class="print-salutation-lines">
+          <div class="print-field-row">
+            <span class="print-field-label">TO</span>
+            <span class="print-field-rule"></span>
+          </div>
+          <div class="print-writing-rule"></div>
+          <div class="print-writing-rule"></div>
+          <div class="print-writing-rule"></div>
+          <div class="print-field-row">
+            <span class="print-field-label">FROM</span>
+            <span id="printFromValue" class="print-field-rule"></span>
+          </div>
+        </div>
+        <div class="print-colophon">HAND-STRUNG IN CHRISTMAS LIGHTS &middot; POCKETGULL TYPEFOUNDRY &middot; FONT.POCKETGULL.APP</div>
+      </div>
+    </div>
+
+    <div class="print-fold-guide" aria-hidden="true">
+      <span class="print-fold-line"></span>
+      <span class="print-fold-label">MOUNTAIN-FOLD BACK FOR 8.5&Prime; &times; 5.5&Prime; STANDING MANTEL CARD &middot; OR TRIM FOR POSTCARD</span>
+      <span class="print-fold-line"></span>
+    </div>
+
+    <div class="print-panel print-panel-front">
+      <div class="print-front-outer">
+        <div class="print-front-inner">
+          <div class="print-front-header">
+            <div id="printFrontKicker" class="print-front-kicker">SEASON&rsquo;S GREETINGS &middot; WINTER 2026</div>
+            <svg class="print-garland" viewBox="0 0 680 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <path class="pg-icing" d="M24 3 Q63 11 102 3 Q141 11 180 3 Q220 11 260 3 Q300 11 340 3 Q380 11 420 3 Q460 11 500 3 Q539 11 578 3 Q617 11 656 3" />
+              <path class="pg-cord" d="M24 5 Q102 19 180 5 Q260 19 340 5 Q420 19 500 5 Q578 19 656 5" />
+              <circle class="pg-dot pg-c1" cx="102" cy="12" r="3" />
+              <circle class="pg-dot pg-c2" cx="180" cy="5" r="3" />
+              <circle class="pg-dot pg-c3" cx="260" cy="12" r="3" />
+              <circle class="pg-dot pg-c4" cx="340" cy="5" r="3" />
+              <circle class="pg-dot pg-c5" cx="420" cy="12" r="3" />
+              <circle class="pg-dot pg-c1" cx="500" cy="5" r="3" />
+              <circle class="pg-dot pg-c3" cx="578" cy="12" r="3" />
+            </svg>
+          </div>
+
+          <div class="print-canvas-wrap">
+            <canvas id="printLightsCanvas" class="print-lights-canvas" width="2752" height="928" aria-label="Letterpress holiday lights message"></canvas>
+          </div>
+
+          <div class="print-front-footer">
+            <span class="print-ornament-rule"></span>
+            <span id="printFrontMotto" class="print-front-motto">WARMTH, LIGHT &amp; GOOD COMPANY</span>
+            <span class="print-ornament-rule"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./app.js?v=20261225c" defer></script>
 </body>
 </html>

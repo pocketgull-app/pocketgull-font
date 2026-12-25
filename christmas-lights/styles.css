@@ -868,55 +868,285 @@ body.is-gift-mode .stage {
   }
 }
 
+/* Dedicated 8.5x11 Half-Fold Letterpress Holiday Card (Hidden on Screen) */
+.print-card-sheet {
+  display: none;
+}
+
+.print-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.print-panel-back {
+  transform: rotate(180deg);
+}
+
+.print-back-frame {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #c9b9a3;
+  padding: 26px 44px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
+}
+
+.print-note-kicker {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #8c4332;
+}
+
+.print-salutation-lines {
+  max-width: 470px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.print-field-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.print-field-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #1e3d2f;
+  min-width: 42px;
+}
+
+.print-field-rule {
+  flex: 1 1 auto;
+  border-bottom: 1px solid #cbbba6;
+  min-height: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #1e3d2f;
+  padding-bottom: 2px;
+}
+
+.print-writing-rule {
+  width: 100%;
+  border-bottom: 1px solid #dfd3c3;
+  height: 8px;
+}
+
+.print-colophon {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: #7c6f60;
+}
+
+.print-fold-guide {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.print-fold-line {
+  flex: 1 1 auto;
+  border-top: 1px dashed #bfa990;
+}
+
+.print-fold-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: #8a7966;
+  white-space: nowrap;
+}
+
+.print-front-outer {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #1b4332;
+  padding: 5px;
+  display: flex;
+}
+
+.print-front-inner {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #c96844;
+  padding: 20px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.print-front-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.print-front-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #9e4231;
+  text-align: center;
+}
+
+.print-garland {
+  width: min(100%, 560px);
+  height: 22px;
+  display: block;
+}
+
+.pg-cord {
+  fill: none;
+  stroke: #1b4332;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.pg-icing {
+  fill: none;
+  stroke: #c96844;
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+  stroke-linecap: round;
+}
+
+.pg-dot {
+  stroke: #1b4332;
+  stroke-width: 0.7;
+}
+
+.pg-c1 { fill: #b63e2e; }
+.pg-c2 { fill: #c48a2c; }
+.pg-c3 { fill: #286646; }
+.pg-c4 { fill: #356282; }
+.pg-c5 { fill: #c96844; }
+
+.print-canvas-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.print-lights-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 688 / 232;
+}
+
+.print-front-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.print-ornament-rule {
+  width: 44px;
+  border-top: 1px solid #c96844;
+}
+
+.print-front-motto {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #1b4332;
+  text-align: center;
+}
+
+/* On-screen Letterpress Sheet Preview (?printpreview=1) */
+body.is-print-preview {
+  background: #e5ded3;
+  color: #1e3d2f;
+  padding: 24px 12px;
+}
+
+body.is-print-preview .shell {
+  display: none !important;
+}
+
+body.is-print-preview .print-card-sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 780px);
+  aspect-ratio: 8.5 / 11;
+  margin: 0 auto;
+  padding: 34px;
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgba(20, 17, 15, 0.22);
+  gap: 10px;
+}
+
+body.is-print-preview .print-panel {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
 @media print {
   @page {
-    margin: 0.5in;
+    size: letter portrait;
+    margin: 0.35in;
   }
 
   html,
   body {
-    background: #f6f2eb !important;
+    background: #ffffff !important;
     color: #1e3d2f !important;
-    min-height: auto;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .shell {
-    max-width: none;
-    padding: 0;
-  }
-
-  .masthead,
-  .gingerbread-masthead {
-    background: #f6f2eb !important;
-    border-color: #c8b8a4;
-    color: #4a3528;
-  }
-
-  .gingerbread-eaves {
-    background: #efe8dc;
-    border-bottom-color: #c8b8a4;
-  }
-
-  .eyebrow {
-    color: #a94b38;
-  }
-
-  .subtitle {
-    color: #4f463d;
-  }
-
-  .toolbar,
-  .meta-row,
-  .broadside-section,
-  .site-footer,
-  .card-reveal-bar,
-  .gift-box-stage,
-  .gift-act-bar {
     display: none !important;
   }
 
-  .stage-wrap {
-    border-color: #c8b8a4;
-    background: #f6f2eb;
+  .print-card-sheet {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 10.2in;
+    max-height: 10.2in;
+    padding: 0;
+    margin: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 0.12in;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
 }
