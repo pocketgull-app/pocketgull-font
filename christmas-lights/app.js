@@ -160,11 +160,11 @@
   let lumenBaryta = false;
   let playTimer = null;
   let playCharIdx = -1;
-  let inspireIdx = 0;
   let prevWordLen = (wordInput.value || "").length;
 
   const PENTATONIC = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25, 739.99, 880.0, 987.77, 1174.66];
-  const INSPIRE_WORDS = ["MERRY", "NOEL", "HEARTH", "GINGERBREAD", "SOLSTICE", "STARLIGHT", "KINTSUGI", "UNCLE JIM"];
+  const INSPIRE_WORDS = ["MERRY", "NOEL", "GINGERBREAD", "HOLLY & IVY", "MISTLETOE", "CANDY CANE", "JINGLE BELLS", "SILENT NIGHT"];
+  let inspireIdx = Math.max(0, INSPIRE_WORDS.indexOf(wordInput.value));
 
   const BOKEH_ORBS = Array.from({ length: 18 }, (_, i) => ({
     xFrac: (Math.sin(i * 19.3 + 4.1) * 0.5 + 0.5),
