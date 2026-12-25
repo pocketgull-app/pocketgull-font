@@ -59,6 +59,11 @@
   const ctx = canvas.getContext("2d");
   const alphaCanvas = document.getElementById("alphabetCanvas");
   const alphaCtx = alphaCanvas.getContext("2d");
+  const printCanvas = document.getElementById("printLightsCanvas");
+  const printCtx = printCanvas ? printCanvas.getContext("2d") : null;
+  const printFromValue = document.getElementById("printFromValue");
+  const printFrontKicker = document.getElementById("printFrontKicker");
+  const printFrontMotto = document.getElementById("printFrontMotto");
 
   const modeBtns = {
     split: document.getElementById("modeSplit"),
@@ -1324,19 +1329,277 @@
     });
   }
 
-  function runPrintCard() {
-    const prevIdx = paletteIdx;
-    const barytaIdx = PALETTES.findIndex((p) => p.id === "baryta");
-    if (barytaIdx >= 0) {
-      paletteIdx = barytaIdx;
-      renderMain();
-    }
-    window.print();
-    window.setTimeout(() => {
-      paletteIdx = prevIdx;
-      renderAll();
-    }, 250);
+  const LETTERPRESS_INKS = ["#b63e2e", "#c96844", "#286646", "#356282", "#c48a2c"];
+
+  function drawLetterpressRosette(pCtx, rx, ry) {
+    pCtx.save();
+    pCtx.fillStyle = "#f7f1e6";
+    pCtx.strokeStyle = "#7d5f32";
+    pCtx.lineWidth = 1.2;
+    pCtx.beginPath();
+    pCtx.arc(rx, ry, 6.2, 0, Math.PI * 2);
+    pCtx.fill();
+    pCtx.stroke();
+    pCtx.fillStyle = "#1b4332";
+    pCtx.beginPath();
+    pCtx.arc(rx, ry, 2.3, 0, Math.PI * 2);
+    pCtx.fill();
+    pCtx.restore();
   }
+
+  function drawLetterpressBulb(pCtx, b, s, showRays) {
+    pCtx.save();
+    pCtx.translate(b.x, b.y);
+    pCtx.rotate(b.ang + Math.PI * 0.5);
+
+    // Subtle letterpress ink aura ring + cardinal starburst filament ticks on white paper
+    pCtx.save();
+    pCtx.strokeStyle = b.color;
+    pCtx.globalAlpha = 0.22;
+    pCtx.lineWidth = 0.7;
+    pCtx.beginPath();
+    pCtx.arc(0, -5.0 * s, 6.4 * s, 0, Math.PI * 2);
+    pCtx.stroke();
+    if (showRays) {
+      pCtx.globalAlpha = 0.42;
+      pCtx.lineWidth = 0.65;
+      const cy = -5.0 * s;
+      const rIn = 7.3 * s;
+      const rOut = 9.6 * s;
+      for (let a = 0; a < 4; a++) {
+        const th = (a * Math.PI) * 0.5 + Math.PI * 0.25;
+        pCtx.beginPath();
+        pCtx.moveTo(Math.cos(th) * rIn, cy + Math.sin(th) * rIn);
+        pCtx.lineTo(Math.cos(th) * rOut, cy + Math.sin(th) * rOut);
+        pCtx.stroke();
+      }
+    }
+    pCtx.restore();
+
+    // Brass screw socket with crisp keyline
+    pCtx.fillStyle = "#856535";
+    pCtx.strokeStyle = "#3a2a14";
+    pCtx.lineWidth = 0.65;
+    pCtx.beginPath();
+    pCtx.rect(-2.1 * s, -1.4 * s, 4.2 * s, 2.8 * s);
+    pCtx.fill();
+    pCtx.stroke();
+
+    // Glass bulb envelope with dark spruce-ink keyline so light inks hold razor edges on white cardstock
+    pCtx.fillStyle = b.color;
+    pCtx.strokeStyle = "#1b2e25";
+    pCtx.lineWidth = 0.85;
+    pCtx.beginPath();
+    pCtx.ellipse(0, -5.1 * s, 3.0 * s, 4.3 * s, 0, 0, Math.PI * 2);
+    pCtx.fill();
+    pCtx.stroke();
+
+    // Paper-white specular reserve catchlight & warm filament core
+    pCtx.fillStyle = "#ffffff";
+    pCtx.beginPath();
+    pCtx.ellipse(-1.0 * s, -6.0 * s, 0.62 * s, 1.3 * s, -0.25, 0, Math.PI * 2);
+    pCtx.fill();
+
+    pCtx.fillStyle = "rgba(255, 251, 240, 0.82)";
+    pCtx.beginPath();
+    pCtx.ellipse(0.2 * s, -4.6 * s, 0.78 * s, 1.25 * s, 0, 0, Math.PI * 2);
+    pCtx.fill();
+
+    pCtx.restore();
+  }
+
+  function preparePrintCard() {
+    if (!printCanvas || !printCtx) return;
+    const clean = (wordInput.value || "MERRY").toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").trim() || "MERRY";
+    if (printFromValue) {
+      printFromValue.textContent = fromParam || "";
+    }
+    if (printFrontKicker) {
+      printFrontKicker.textContent = fromParam
+        ? ("WARM WISHES FROM " + fromParam + " \u00B7 WINTER 2026")
+        : "SEASON\u2019S GREETINGS \u00B7 WINTER 2026";
+    }
+    if (printFrontMotto) {
+      if (clean === "GINGERBREAD") {
+        printFrontMotto.textContent = "BAKED WARM, STRUNG BRIGHT & SHARED";
+      } else if (clean === "SILENT NIGHT" || clean === "NOEL" || clean === "STARLIGHT") {
+        printFrontMotto.textContent = "PEACE, STARLIGHT & A QUIET HEARTH";
+      } else if (clean === "MERRY") {
+        printFrontMotto.textContent = "WARMTH, LIGHT & GOOD COMPANY";
+      } else {
+        printFrontMotto.textContent = "MAY YOUR DAYS BE MERRY & BRIGHT";
+      }
+    }
+
+    const cssW = 688;
+    const cssH = 232;
+    const dpr = 4;
+    if (printCanvas.width !== cssW * dpr || printCanvas.height !== cssH * dpr) {
+      printCanvas.width = cssW * dpr;
+      printCanvas.height = cssH * dpr;
+    }
+    printCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Pure paper-white fill prevents beige box mismatch when browser "Background graphics" is OFF
+    printCtx.fillStyle = "#ffffff";
+    printCtx.fillRect(0, 0, cssW, cssH);
+
+    const chars = clean.split("");
+    const n = chars.length;
+    const sidePad = 48;
+    const availW = cssW - sidePad * 2;
+    const gapRatio = n >= 10 ? 0.24 : 0.30;
+    const maxCharH = 128;
+    const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
+    const charW = Math.min(maxCharH * 0.68, fitCharW);
+    const charH = Math.min(maxCharH, charW / 0.66);
+    const gap = Math.min(charW * gapRatio, 26);
+    const totalW = n * charW + Math.max(0, n - 1) * gap;
+    const startX = sidePad + (availW - totalW) * 0.5;
+    const startY = (cssH - charH) * 0.5 + 4;
+    const bulbScale = Math.max(0.68, Math.min(1.08, charW / 40));
+    const bulbStep = charW < 28 ? 4 : 3;
+
+    const strokes = [];
+    let seedIdx = 1;
+    let prevEnd = null;
+    let firstPt = null;
+    let lastPt = null;
+
+    let firstCharIdx = -1;
+    let lastCharIdx = -1;
+    chars.forEach((ch, ci) => {
+      if (ch !== " ") {
+        if (firstCharIdx < 0) firstCharIdx = ci;
+        lastCharIdx = ci;
+      }
+    });
+
+    chars.forEach((ch, ci) => {
+      const cx = startX + ci * (charW + gap);
+      const cy = startY;
+      if (ch === " ") {
+        prevEnd = null;
+        return;
+      }
+      const glyph = GLYPHS[ch] || GLYPHS["O"];
+      glyph.forEach((rawStroke) => {
+        const pts = rawStroke.map(([px, py]) => ({ x: cx + px * charW, y: cy + py * charH }));
+        const dense = resamplePolyline(pts, 4.5);
+        if (ci === firstCharIdx) {
+          dense.forEach((pt) => {
+            if (!firstPt || pt.x < firstPt.x) firstPt = pt;
+          });
+        }
+        if (ci === lastCharIdx) {
+          dense.forEach((pt) => {
+            if (!lastPt || pt.x > lastPt.x) lastPt = pt;
+          });
+        }
+
+        if (prevEnd) {
+          const first = dense[0];
+          const jumper = [];
+          for (let k = 0; k <= 10; k++) {
+            const t = k / 10;
+            jumper.push({
+              x: prevEnd.x + (first.x - prevEnd.x) * t,
+              y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * 9
+            });
+          }
+          strokes.push({ pts: jumper, isJumper: true, seed: seedIdx++ });
+        }
+        strokes.push({ pts: dense, isJumper: false, seed: seedIdx++ });
+        prevEnd = dense[dense.length - 1];
+      });
+    });
+
+    // Lead-in and lead-out draped spruce garlands anchored to brass wall rosettes
+    const leftRosette = { x: 20, y: cssH * 0.48 };
+    const rightRosette = { x: cssW - 20, y: cssH * 0.48 };
+    printCtx.save();
+    printCtx.strokeStyle = "#1b4332";
+    printCtx.lineWidth = 2.1;
+    printCtx.lineCap = "round";
+    if (firstPt) {
+      printCtx.beginPath();
+      printCtx.moveTo(leftRosette.x, leftRosette.y);
+      printCtx.quadraticCurveTo(
+        (leftRosette.x + firstPt.x) * 0.5,
+        Math.max(leftRosette.y, firstPt.y) + 22,
+        firstPt.x,
+        firstPt.y
+      );
+      printCtx.stroke();
+    }
+    if (lastPt) {
+      printCtx.beginPath();
+      printCtx.moveTo(lastPt.x, lastPt.y);
+      printCtx.quadraticCurveTo(
+        (lastPt.x + rightRosette.x) * 0.5,
+        Math.max(rightRosette.y, lastPt.y) + 22,
+        rightRosette.x,
+        rightRosette.y
+      );
+      printCtx.stroke();
+    }
+    printCtx.restore();
+    drawLetterpressRosette(printCtx, leftRosette.x, leftRosette.y);
+    drawLetterpressRosette(printCtx, rightRosette.x, rightRosette.y);
+
+    const bulbs = [];
+    strokes.forEach((st) => {
+      if (st.isJumper) {
+        printCtx.save();
+        printCtx.strokeStyle = "rgba(27, 67, 50, 0.28)";
+        printCtx.lineWidth = 1.15;
+        printCtx.setLineDash([3, 3.5]);
+        printCtx.beginPath();
+        st.pts.forEach((pt, idx) => (idx === 0 ? printCtx.moveTo(pt.x, pt.y) : printCtx.lineTo(pt.x, pt.y)));
+        printCtx.stroke();
+        printCtx.restore();
+        return;
+      }
+
+      printCtx.save();
+      printCtx.lineCap = "round";
+      printCtx.lineJoin = "round";
+      printCtx.strokeStyle = "#1b4332";
+      printCtx.lineWidth = 2.7;
+      printCtx.beginPath();
+      st.pts.forEach((pt, idx) => (idx === 0 ? printCtx.moveTo(pt.x, pt.y) : printCtx.lineTo(pt.x, pt.y)));
+      printCtx.stroke();
+
+      printCtx.strokeStyle = "rgba(246, 242, 235, 0.36)";
+      printCtx.lineWidth = 0.75;
+      printCtx.setLineDash([4, 5]);
+      printCtx.stroke();
+      printCtx.restore();
+
+      for (let i = 0; i < st.pts.length; i += bulbStep) {
+        const p = st.pts[i];
+        const prev = st.pts[Math.max(0, i - 1)];
+        const next = st.pts[Math.min(st.pts.length - 1, i + 1)];
+        bulbs.push({
+          x: p.x,
+          y: p.y,
+          ang: Math.atan2(next.y - prev.y, next.x - prev.x),
+          color: LETTERPRESS_INKS[(bulbs.length + st.seed) % LETTERPRESS_INKS.length]
+        });
+      }
+    });
+
+    bulbs.forEach((b, idx) => {
+      drawLetterpressBulb(printCtx, b, bulbScale, idx % 2 === 0);
+    });
+  }
+
+  function runPrintCard() {
+    preparePrintCard();
+    window.print();
+  }
+
+  window.addEventListener("beforeprint", preparePrintCard);
 
   if (giftPrintBtn) {
     giftPrintBtn.addEventListener("click", runPrintCard);
@@ -1601,9 +1864,14 @@
 
   window.addEventListener("resize", renderAll);
 
+  if (params.get("printpreview") === "1") {
+    document.body.classList.add("is-print-preview");
+  }
+
   syncControls();
   syncHearthButtons();
   renderAll();
+  preparePrintCard();
   if (!reducedMotion) {
     requestAnimationFrame(tick);
   }
