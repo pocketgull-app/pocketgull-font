@@ -43,6 +43,38 @@
     "&": [[[0.86, 0.98], [0.2, 0.34], [0.2, 0.14], [0.46, 0.04], [0.68, 0.18], [0.62, 0.38], [0.14, 0.72], [0.2, 0.92], [0.48, 0.98], [0.86, 0.62]]]
   };
 
+  // Single-cord continuous cursive wire alphabet (a-z + &):
+  // main stroke runs continuously [0, entryY] -> [1, exitY] (0.46 for high-bridge b/o/v/w, 0.74 baseline exit).
+  const CURSIVE_GLYPHS = {
+    a: { hi: false, main: [[0.0, 0.74], [0.15, 0.48], [0.42, 0.35], [0.64, 0.46], [0.54, 0.80], [0.24, 0.82], [0.20, 0.56], [0.48, 0.36], [0.70, 0.44], [0.74, 0.82], [1.0, 0.74]] },
+    b: { hi: true, main: [[0.0, 0.74], [0.26, 0.38], [0.42, -0.12], [0.22, -0.10], [0.18, 0.46], [0.26, 0.84], [0.62, 0.82], [0.74, 0.56], [0.52, 0.44], [0.76, 0.48], [1.0, 0.46]] },
+    c: { hi: false, main: [[0.0, 0.74], [0.20, 0.46], [0.52, 0.35], [0.72, 0.44], [0.52, 0.36], [0.22, 0.54], [0.30, 0.82], [0.66, 0.84], [1.0, 0.74]] },
+    d: { hi: false, main: [[0.0, 0.74], [0.16, 0.50], [0.42, 0.36], [0.62, 0.52], [0.48, 0.82], [0.22, 0.78], [0.22, 0.50], [0.52, 0.36], [0.70, 0.16], [0.74, -0.12], [0.72, 0.48], [0.78, 0.83], [1.0, 0.74]] },
+    e: { hi: false, main: [[0.0, 0.74], [0.34, 0.62], [0.66, 0.46], [0.50, 0.34], [0.22, 0.48], [0.26, 0.80], [0.62, 0.84], [1.0, 0.74]] },
+    f: { hi: false, main: [[0.0, 0.74], [0.32, 0.36], [0.52, -0.12], [0.32, -0.10], [0.30, 0.50], [0.32, 1.22], [0.54, 1.20], [0.52, 0.82], [0.34, 0.68], [0.68, 0.68], [1.0, 0.74]] },
+    g: { hi: false, main: [[0.0, 0.74], [0.16, 0.50], [0.44, 0.35], [0.68, 0.48], [0.50, 0.80], [0.22, 0.76], [0.24, 0.48], [0.66, 0.42], [0.70, 0.86], [0.62, 1.24], [0.34, 1.24], [0.34, 0.96], [0.70, 0.80], [1.0, 0.74]] },
+    h: { hi: false, main: [[0.0, 0.74], [0.26, 0.36], [0.42, -0.12], [0.22, -0.10], [0.20, 0.46], [0.22, 0.84], [0.30, 0.50], [0.56, 0.38], [0.72, 0.54], [0.76, 0.83], [1.0, 0.74]] },
+    i: { hi: false, main: [[0.0, 0.74], [0.34, 0.56], [0.48, 0.36], [0.50, 0.82], [0.74, 0.84], [1.0, 0.74]], dot: [0.50, 0.16] },
+    j: { hi: false, main: [[0.0, 0.74], [0.34, 0.56], [0.54, 0.36], [0.56, 0.88], [0.48, 1.24], [0.24, 1.22], [0.26, 0.96], [0.64, 0.80], [1.0, 0.74]], dot: [0.55, 0.16] },
+    k: { hi: false, main: [[0.0, 0.74], [0.24, 0.36], [0.40, -0.12], [0.20, -0.10], [0.18, 0.46], [0.20, 0.84], [0.28, 0.58], [0.64, 0.38], [0.58, 0.54], [0.32, 0.60], [0.68, 0.83], [1.0, 0.74]] },
+    l: { hi: false, main: [[0.0, 0.74], [0.34, 0.38], [0.54, -0.12], [0.32, -0.10], [0.28, 0.48], [0.42, 0.83], [0.72, 0.84], [1.0, 0.74]] },
+    m: { hi: false, main: [[0.0, 0.74], [0.12, 0.40], [0.16, 0.84], [0.22, 0.44], [0.38, 0.38], [0.46, 0.84], [0.52, 0.44], [0.68, 0.38], [0.78, 0.82], [1.0, 0.74]] },
+    n: { hi: false, main: [[0.0, 0.74], [0.18, 0.40], [0.22, 0.84], [0.32, 0.46], [0.56, 0.38], [0.72, 0.54], [0.76, 0.83], [1.0, 0.74]] },
+    o: { hi: true, main: [[0.0, 0.74], [0.18, 0.66], [0.46, 0.84], [0.74, 0.62], [0.54, 0.35], [0.22, 0.46], [0.36, 0.54], [0.72, 0.48], [1.0, 0.46]] },
+    p: { hi: false, main: [[0.0, 0.74], [0.20, 0.48], [0.24, 1.24], [0.24, 0.50], [0.52, 0.36], [0.74, 0.56], [0.52, 0.82], [0.28, 0.76], [0.68, 0.82], [1.0, 0.74]] },
+    q: { hi: false, main: [[0.0, 0.74], [0.16, 0.50], [0.44, 0.35], [0.66, 0.50], [0.46, 0.80], [0.22, 0.74], [0.26, 0.46], [0.66, 0.42], [0.68, 1.24], [0.84, 1.12], [0.74, 0.82], [1.0, 0.74]] },
+    r: { hi: false, main: [[0.0, 0.74], [0.22, 0.50], [0.29, 0.32], [0.25, 0.42], [0.60, 0.38], [0.66, 0.82], [1.0, 0.74]] },
+    s: { hi: false, main: [[0.0, 0.74], [0.30, 0.50], [0.44, 0.32], [0.68, 0.58], [0.54, 0.84], [0.26, 0.78], [0.66, 0.82], [1.0, 0.74]] },
+    t: { hi: false, main: [[0.0, 0.74], [0.34, 0.42], [0.46, -0.04], [0.44, 0.48], [0.52, 0.83], [0.76, 0.84], [1.0, 0.74]], bar: [[0.24, 0.25], [0.68, 0.23]] },
+    u: { hi: false, main: [[0.0, 0.74], [0.20, 0.38], [0.24, 0.78], [0.46, 0.84], [0.68, 0.58], [0.70, 0.38], [0.74, 0.82], [1.0, 0.74]] },
+    v: { hi: true, main: [[0.0, 0.74], [0.20, 0.38], [0.46, 0.84], [0.72, 0.42], [0.84, 0.48], [1.0, 0.46]] },
+    w: { hi: true, main: [[0.0, 0.74], [0.14, 0.38], [0.28, 0.84], [0.46, 0.46], [0.64, 0.84], [0.80, 0.42], [0.90, 0.48], [1.0, 0.46]] },
+    x: { hi: false, main: [[0.0, 0.74], [0.22, 0.38], [0.68, 0.84], [1.0, 0.74]], bar: [[0.66, 0.38], [0.22, 0.84]] },
+    y: { hi: false, main: [[0.0, 0.74], [0.18, 0.38], [0.24, 0.78], [0.48, 0.82], [0.68, 0.40], [0.68, 0.90], [0.58, 1.24], [0.32, 1.22], [0.34, 0.96], [0.70, 0.80], [1.0, 0.74]] },
+    z: { hi: false, main: [[0.0, 0.74], [0.26, 0.40], [0.66, 0.40], [0.32, 0.76], [0.64, 0.86], [0.58, 1.24], [0.30, 1.22], [0.34, 0.96], [0.70, 0.80], [1.0, 0.74]] },
+    "&": { hi: false, main: [[0.0, 0.74], [0.74, 0.84], [0.24, 0.32], [0.42, 0.08], [0.64, 0.20], [0.52, 0.44], [0.18, 0.70], [0.38, 0.86], [0.76, 0.62], [1.0, 0.74]] }
+  };
+
   const PALETTES = [
     { id: "terracotta", label: "Terracotta Hearth", bg: "#151412", cord: "#244c36", labelFg: "#e7ded1", labelMuted: "#a89c8e", divider: "#3e322c", grid: "#29231f", light: false, colors: ["#d9825b", "#c96844", "#e2b574", "#72a37d", "#efe3ce"] },
     { id: "gingerbread", label: "Gingerbread & Icing", bg: "#211712", cord: "#dfd3c1", labelFg: "#efe4d2", labelMuted: "#b69f89", divider: "#4a3528", grid: "#31231b", light: false, colors: ["#cf724e", "#d6ad5c", "#6fa07a", "#efe4d2", "#c85a48"] },
@@ -73,6 +105,7 @@
   const slider = document.getElementById("untangleSlider");
   const readout = document.getElementById("untangleReadout");
   const pullBtn = document.getElementById("pullTautBtn");
+  const styleBtn = document.getElementById("styleBtn");
   const paletteBtn = document.getElementById("paletteBtn");
   const hearthBtn = document.getElementById("hearthBtn");
   const playStrandBtn = document.getElementById("playStrandBtn");
@@ -139,6 +172,10 @@
 
   const isGiftMode = params.get("gift") === "1";
   const isCardMode = !isGiftMode && params.get("card") === "1";
+  let isCursive = (params.get("style") || "").toLowerCase() === "cursive";
+  let lastTopCrossings = 0;
+  let lastBotCrossings = 0;
+  let lastSingleCrossings = 0;
   let fromParam = (params.get("from") || "").toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 20);
   if (fromInput && fromParam) {
     fromInput.value = fromParam;
@@ -598,6 +635,11 @@
       } else {
         next.searchParams.delete("from");
       }
+      if (isCursive) {
+        next.searchParams.set("style", "cursive");
+      } else {
+        next.searchParams.delete("style");
+      }
       if (paletteIdx > 0) {
         next.searchParams.set("palette", PALETTES[paletteIdx].id);
       } else {
@@ -615,6 +657,10 @@
     });
     slider.value = String(Math.round(untanglePct));
     readout.textContent = Math.round(untanglePct) + "%";
+    if (styleBtn) {
+      styleBtn.textContent = isCursive ? "Style: Cursive" : "Style: Block";
+      styleBtn.classList.toggle("active", isCursive);
+    }
     paletteBtn.textContent = "Bulbs: " + PALETTES[paletteIdx].label;
     pullBtn.textContent = untanglePct >= 98 ? "Re-Tangle" : "Pull Taut";
     if (cardUntangleBtn) {
@@ -622,13 +668,228 @@
     }
 
     const tangleShown = Math.round(100 - untanglePct);
-    if (mode === "split") {
+    if (isCursive) {
+      if (mode === "split") {
+        statusNote.textContent = "YEOMAN SINGLE CORD · " + lastTopCrossings + " KNOT CROSSINGS vs. " + lastBotCrossings + " CALLIGRAPHIC LOOPS";
+      } else if (mode === "tangled") {
+        statusNote.textContent = "Yeoman Working Bight · " + Math.round(untanglePct) + "% cleared · " + lastSingleCrossings + " wire crossings";
+      } else {
+        statusNote.textContent = "02 · CURSIVE SINGLE CORD (100%) · " + lastSingleCrossings + " calligraphic loops";
+      }
+    } else if (mode === "split") {
       statusNote.textContent = "01 · TANGLED (" + tangleShown + "% knot) vs. 02 · UNTANGLED (100%)";
     } else if (mode === "tangled") {
       statusNote.textContent = "Drag right to Untangle · " + Math.round(untanglePct) + "% untangled";
     } else {
       statusNote.textContent = "02 · UNTANGLED (100%) - " + PALETTES[paletteIdx].label;
     }
+  }
+
+  function catmullRomSpline(ctrlPts, stepsPerSeg) {
+    if (ctrlPts.length < 2) return ctrlPts.slice();
+    const steps = stepsPerSeg || 7;
+    const ext = [ctrlPts[0]].concat(ctrlPts, [ctrlPts[ctrlPts.length - 1]]);
+    const out = [];
+    for (let i = 1; i < ext.length - 2; i++) {
+      const p0 = ext[i - 1];
+      const p1 = ext[i];
+      const p2 = ext[i + 1];
+      const p3 = ext[i + 2];
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        const t2 = t * t;
+        const t3 = t2 * t;
+        const x = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3);
+        const y = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3);
+        out.push({ x: x, y: y, charIdx: p1.charIdx });
+      }
+    }
+    const last = ctrlPts[ctrlPts.length - 1];
+    out.push({ x: last.x, y: last.y, charIdx: last.charIdx });
+    return out;
+  }
+
+  function resampleTaggedPolyline(pts, step) {
+    if (pts.length < 2) return pts.slice();
+    const out = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      const count = Math.max(1, Math.round(len / step));
+      for (let j = 0; j < count; j++) {
+        const t = j / count;
+        out.push({
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t,
+          charIdx: t < 0.5 ? a.charIdx : b.charIdx
+        });
+      }
+    }
+    const last = pts[pts.length - 1];
+    out.push({ x: last.x, y: last.y, charIdx: last.charIdx });
+    const total = Math.max(1, out.length - 1);
+    for (let k = 0; k < out.length; k++) {
+      out[k].sFrac = k / total;
+    }
+    return out;
+  }
+
+  function buildCursiveCordGeometry(clean, startX, startY, charW, charH, sampleStep) {
+    const chars = clean.split("");
+    const ctrl = [];
+    const accents = [];
+    let prevHi = false;
+    let cx = startX;
+
+    chars.forEach((upCh, ci) => {
+      const ch = upCh.toLowerCase();
+      if (ch === " ") {
+        if (ctrl.length > 0) {
+          const prev = ctrl[ctrl.length - 1];
+          const midX = cx + charW * 0.28;
+          ctrl.push({ x: midX, y: startY + charH * 0.96, charIdx: prev.charIdx });
+          ctrl.push({ x: cx + charW * 0.56, y: startY + charH * 0.76, charIdx: Math.min(chars.length - 1, ci + 1) });
+        }
+        cx += charW * 0.56;
+        prevHi = false;
+        return;
+      }
+      const cg = CURSIVE_GLYPHS[ch];
+      if (cg) {
+        const raw = cg.main.map((p) => [p[0], p[1]]);
+        if (prevHi) raw[0][1] = 0.46;
+        raw.forEach((pair, idx) => {
+          if (idx === 0 && ctrl.length > 0) return;
+          ctrl.push({ x: cx + pair[0] * charW, y: startY + pair[1] * charH, charIdx: ci });
+        });
+        const approxS = ci / Math.max(1, chars.length - 1);
+        if (cg.dot) {
+          accents.push({
+            type: "dot",
+            pt: { x: cx + cg.dot[0] * charW, y: startY + cg.dot[1] * charH },
+            charIdx: ci,
+            sFrac: approxS
+          });
+        }
+        if (cg.bar) {
+          accents.push({
+            type: "bar",
+            pts: resamplePolyline(cg.bar.map((bp) => ({ x: cx + bp[0] * charW, y: startY + bp[1] * charH })), sampleStep),
+            charIdx: ci,
+            sFrac: approxS
+          });
+        }
+        prevHi = cg.hi;
+        cx += charW;
+      } else {
+        const bg = GLYPHS[upCh] || GLYPHS["O"];
+        const flat = bg[0];
+        flat.forEach((pair, idx) => {
+          if (idx === 0 && ctrl.length > 0) {
+            ctrl.push({ x: cx + pair[0] * charW, y: startY + pair[1] * charH, charIdx: ci });
+          } else {
+            ctrl.push({ x: cx + pair[0] * charW, y: startY + pair[1] * charH, charIdx: ci });
+          }
+        });
+        ctrl.push({ x: cx + charW, y: startY + 0.74 * charH, charIdx: ci });
+        prevHi = false;
+        cx += charW;
+      }
+    });
+
+    const smooth = catmullRomSpline(ctrl, 8);
+    const dense = resampleTaggedPolyline(smooth, sampleStep || 4.2);
+    return { mainPts: dense, accents: accents };
+  }
+
+  function segIntersection(a1, a2, b1, b2) {
+    const minAx = Math.min(a1.x, a2.x), maxAx = Math.max(a1.x, a2.x);
+    const minBx = Math.min(b1.x, b2.x), maxBx = Math.max(b1.x, b2.x);
+    if (maxAx < minBx || maxBx < minAx) return null;
+    const minAy = Math.min(a1.y, a2.y), maxAy = Math.max(a1.y, a2.y);
+    const minBy = Math.min(b1.y, b2.y), maxBy = Math.max(b1.y, b2.y);
+    if (maxAy < minBy || maxBy < minAy) return null;
+
+    const dax = a2.x - a1.x, day = a2.y - a1.y;
+    const dbx = b2.x - b1.x, dby = b2.y - b1.y;
+    const denom = dax * dby - day * dbx;
+    if (Math.abs(denom) < 1e-5) return null;
+    const dx = b1.x - a1.x, dy = b1.y - a1.y;
+    const t = (dx * dby - dy * dbx) / denom;
+    const u = (dx * day - dy * dax) / denom;
+    if (t > 0.04 && t < 0.96 && u > 0.04 && u < 0.96) {
+      const len = Math.hypot(dbx, dby) || 1;
+      return {
+        x: a1.x + t * dax,
+        y: a1.y + t * day,
+        ux: dbx / len,
+        uy: dby / len
+      };
+    }
+    return null;
+  }
+
+  function drawOverCrossings(targetCtx, pts, bgCol, cordCol, lightMode) {
+    if (!pts || pts.length < 10) return 0;
+    const stride = 2;
+    const segs = [];
+    for (let i = 0; i < pts.length - stride; i += stride) {
+      segs.push({ p1: pts[i], p2: pts[Math.min(pts.length - 1, i + stride)] });
+    }
+    const hits = [];
+    for (let i = 0; i < segs.length; i++) {
+      for (let j = i + 3; j < segs.length; j++) {
+        const hit = segIntersection(segs[i].p1, segs[i].p2, segs[j].p1, segs[j].p2);
+        if (hit) hits.push(hit);
+      }
+    }
+    if (!hits.length) return 0;
+
+    // Paint 3D marlinspike over-crossings: later wire j passes cleanly OVER earlier wire i
+    const halfSpan = 5.2;
+    hits.forEach((h) => {
+      const x1 = h.x - h.ux * halfSpan;
+      const y1 = h.y - h.uy * halfSpan;
+      const x2 = h.x + h.ux * halfSpan;
+      const y2 = h.y + h.uy * halfSpan;
+      targetCtx.save();
+      targetCtx.lineCap = "butt";
+      targetCtx.strokeStyle = bgCol;
+      targetCtx.lineWidth = 6.2;
+      targetCtx.beginPath();
+      targetCtx.moveTo(x1, y1);
+      targetCtx.lineTo(x2, y2);
+      targetCtx.stroke();
+
+      targetCtx.lineCap = "round";
+      if (!lightMode) {
+        targetCtx.strokeStyle = "rgba(0,0,0,0.48)";
+        targetCtx.lineWidth = 4.2;
+        targetCtx.beginPath();
+        targetCtx.moveTo(x1 + 0.8, y1 + 1.2);
+        targetCtx.lineTo(x2 + 0.8, y2 + 1.2);
+        targetCtx.stroke();
+      }
+      targetCtx.strokeStyle = cordCol;
+      targetCtx.lineWidth = 2.85;
+      targetCtx.beginPath();
+      targetCtx.moveTo(x1, y1);
+      targetCtx.lineTo(x2, y2);
+      targetCtx.stroke();
+      targetCtx.restore();
+    });
+    return hits.length;
+  }
+
+  function yeomanLocalTangle(sFrac, globalTangleAmt) {
+    if (globalTangleAmt <= 0.001) return 0;
+    if (globalTangleAmt >= 0.999) return 1;
+    const u = 1 - globalTangleAmt;
+    const waveW = 0.28;
+    const front = u * (1 + waveW) - waveW * 0.5;
+    const raw = Math.max(0, Math.min(1, (sFrac - (front - waveW * 0.5)) / waveW));
+    return raw * raw * (3 - 2 * raw);
   }
 
   function resamplePolyline(pts, step) {
@@ -783,6 +1044,237 @@
     const leftReserve = showPlug ? (compactStage ? 46 : 58) : 20;
     const rightReserve = compactStage ? 14 : 24;
     const availW = Math.max(80, boxW - leftReserve - rightReserve);
+
+    function softBound(val, minV, maxV, knee) {
+      const span = maxV - minV;
+      if (span <= knee * 2.2) return Math.max(minV, Math.min(maxV, val));
+      if (val < minV + knee) {
+        const d = (minV + knee - val) / knee;
+        return (minV + knee) - knee * Math.tanh(d);
+      }
+      if (val > maxV - knee) {
+        const d = (val - (maxV - knee)) / knee;
+        return (maxV - knee) + knee * Math.tanh(d);
+      }
+      return val;
+    }
+
+    const vScale = Math.min(1, boxH / 250);
+    const hScale = Math.min(1, boxW / 620);
+
+    if (isCursive) {
+      // Connected single-cord cursive layout (0 inter-letter gap; spaces advance 0.56 * charW)
+      let unitSpan = 0;
+      chars.forEach((ch) => { unitSpan += (ch === " " ? 0.56 : 1.0); });
+      const maxCharH = Math.min(boxH * 0.48, 108);
+      const fitCharW = availW / Math.max(1, unitSpan);
+      const charW = Math.min(maxCharH * 0.78, fitCharW);
+      const charH = Math.min(maxCharH, charW / 0.68);
+      const totalW = unitSpan * charW;
+      const startX = boxX + leftReserve + (availW - totalW) * 0.5;
+      const startY = boxY + (boxH - charH * 1.06) * 0.5 + 8;
+      const bulbScale = Math.max(0.50, Math.min(0.95, charW / 50));
+      const bulbStep = charW < 24 ? 5 : (charW < 38 ? 4 : 3);
+
+      const cordGeo = buildCursiveCordGeometry(clean, startX, startY, charW, charH, 4.2);
+
+      function warpCursivePt(p, idx) {
+        const locT = yeomanLocalTangle(p.sFrac, tangleAmt);
+        if (locT <= 0.001) return { x: p.x, y: p.y, charIdx: p.charIdx, sFrac: p.sFrac, locT: 0 };
+        const centerX = boxX + boxW * 0.52;
+        const centerY = boxY + boxH * 0.5 + 10;
+        const phase = p.sFrac * 34.0 + idx * 0.21;
+        const coil = Math.sin(phase) * 32 * locT * (0.65 + 0.35 * hScale);
+        const loopY = Math.cos(phase * 0.82 + 1.4) * 26 * locT * vScale;
+        const braidX = Math.sin(p.sFrac * 88.0) * 11 * locT * (0.7 + 0.3 * hScale);
+        const braidY = Math.cos(p.sFrac * 74.0) * 11 * locT * vScale;
+        const pull = Math.pow(locT, 1.3) * 0.34;
+        const tx = p.x + (centerX - p.x) * pull + coil + braidX;
+        const ty = p.y + (centerY - p.y) * pull * 0.58 + loopY + braidY;
+        return {
+          x: softBound(tx, boxX + 16, boxX + boxW - 16, 22),
+          y: softBound(ty, boxY + 28, boxY + boxH - 14, 18),
+          charIdx: p.charIdx,
+          sFrac: p.sFrac,
+          locT: locT
+        };
+      }
+
+      const warpedMain = cordGeo.mainPts.map((p, idx) => warpCursivePt(p, idx));
+      const firstCordPt = warpedMain.length > 0 ? warpedMain[0] : null;
+
+      // Draw continuous single-cord casing shadow + wire + ply highlight
+      if (warpedMain.length > 1) {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (!pal.light) {
+          ctx.strokeStyle = "rgba(0,0,0,0.44)";
+          ctx.lineWidth = 4.2;
+          ctx.beginPath();
+          warpedMain.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x + 1, pt.y + 1.6) : ctx.lineTo(pt.x + 1, pt.y + 1.6)));
+          ctx.stroke();
+        }
+        ctx.strokeStyle = pal.cord;
+        ctx.lineWidth = 2.85;
+        ctx.beginPath();
+        warpedMain.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.stroke();
+
+        ctx.strokeStyle = pal.light ? "rgba(30, 68, 50, 0.18)" : "rgba(140, 178, 148, 0.34)";
+        ctx.lineWidth = 0.9;
+        ctx.setLineDash([4, 5]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const crossingsCount = drawOverCrossings(ctx, warpedMain, pal.bg, pal.cord, pal.light);
+      if (bandKey === "top") lastTopCrossings = crossingsCount;
+      else if (bandKey === "bot") lastBotCrossings = crossingsCount;
+      else lastSingleCrossings = crossingsCount;
+
+      const bulbs = [];
+      for (let i = 0; i < warpedMain.length; i += bulbStep) {
+        const p = warpedMain[i];
+        const prev = warpedMain[Math.max(0, i - 1)];
+        const next = warpedMain[Math.min(warpedMain.length - 1, i + 1)];
+        const ang = Math.atan2(next.y - prev.y, next.x - prev.x);
+        const charKey = bandKey + ":" + p.charIdx;
+        const bKey = charKey + ":0:" + i;
+        const charBroken = brokenChars.has(charKey);
+        const isLoose = looseBulbs.has(bKey);
+        const isShunted = kintsugiShunts.has(bKey);
+        const isSpark = p.charIdx === playCharIdx;
+        const charPower = Math.max(0, Math.min(1, powerLevel * 1.45 - (p.charIdx / Math.max(1, n)) * 0.45));
+        bulbs.push({
+          x: p.x,
+          y: p.y,
+          ang: ang + (p.locT > 0.01 ? (hash(i * 19 + 7) - 0.5) * 1.7 * p.locT : 0),
+          color: (isShunted || isSpark) ? "#f0c97a" : colors[(bulbs.length + p.charIdx) % colors.length],
+          phase: hash(i * 31 + 3) * Math.PI * 2,
+          bKey: bKey,
+          charKey: charKey,
+          isJumper: false,
+          charBroken: charBroken,
+          isLoose: isLoose,
+          isShunted: isShunted,
+          isSpark: isSpark,
+          power: isSpark ? 1 : charPower
+        });
+      }
+
+      // Draw cursive accents (t/x crossbars and i/j spark bulbs) warped by their local Yeoman front
+      cordGeo.accents.forEach((acc, ai) => {
+        if (acc.type === "dot") {
+          const wp = warpCursivePt({ x: acc.pt.x, y: acc.pt.y, charIdx: acc.charIdx, sFrac: acc.sFrac }, 500 + ai * 7);
+          const charKey = bandKey + ":" + acc.charIdx;
+          const bKey = charKey + ":dot:" + ai;
+          bulbs.push({
+            x: wp.x,
+            y: wp.y,
+            ang: -Math.PI * 0.5,
+            color: "#f0c97a",
+            phase: ai * 1.7,
+            bKey: bKey,
+            charKey: charKey,
+            isJumper: false,
+            charBroken: brokenChars.has(charKey),
+            isLoose: looseBulbs.has(bKey),
+            isShunted: kintsugiShunts.has(bKey),
+            isSpark: acc.charIdx === playCharIdx,
+            power: acc.charIdx === playCharIdx ? 1 : Math.max(0, Math.min(1, powerLevel * 1.45 - (acc.charIdx / Math.max(1, n)) * 0.45))
+          });
+        } else if (acc.type === "bar") {
+          const wBar = acc.pts.map((bp, bi) => warpCursivePt({ x: bp.x, y: bp.y, charIdx: acc.charIdx, sFrac: acc.sFrac }, 600 + ai * 11 + bi));
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.strokeStyle = pal.cord;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          wBar.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          ctx.stroke();
+          ctx.restore();
+          const midB = wBar[Math.floor(wBar.length * 0.5)];
+          if (midB) {
+            const charKey = bandKey + ":" + acc.charIdx;
+            const bKey = charKey + ":bar:" + ai;
+            bulbs.push({
+              x: midB.x,
+              y: midB.y,
+              ang: 0,
+              color: colors[(bulbs.length + ai) % colors.length],
+              phase: ai * 2.3,
+              bKey: bKey,
+              charKey: charKey,
+              isJumper: false,
+              charBroken: brokenChars.has(charKey),
+              isLoose: looseBulbs.has(bKey),
+              isShunted: kintsugiShunts.has(bKey),
+              isSpark: acc.charIdx === playCharIdx,
+              power: acc.charIdx === playCharIdx ? 1 : Math.max(0, Math.min(1, powerLevel * 1.45 - (acc.charIdx / Math.max(1, n)) * 0.45))
+            });
+          }
+        }
+      });
+
+      if (showPlug) {
+        drawBakelitePlug(boxX, boxY, boxH, firstCordPt, pal);
+      }
+
+      // Spun-brass Yeoman Working-Bight Shuttle collar riding the live untangling frontier
+      if (tangleAmt > 0.025 && tangleAmt < 0.975 && warpedMain.length > 2) {
+        const u = 1 - tangleAmt;
+        const bightIdx = Math.max(0, Math.min(warpedMain.length - 1, Math.round(u * (warpedMain.length - 1))));
+        const bp = warpedMain[bightIdx];
+        ctx.save();
+        ctx.strokeStyle = "#d6ad5c";
+        ctx.fillStyle = "rgba(214, 173, 92, 0.18)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(bp.x, bp.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      bulbs.forEach((b) => {
+        if (!b.charBroken) {
+          drawBulb(ctx, b, (b.isSpark ? 1.55 : 1) * bulbScale);
+        }
+      });
+      bulbs.forEach((b) => {
+        if (b.charBroken || b.power <= 0.08) {
+          const s = bulbScale;
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.ang + Math.PI * 0.5);
+          ctx.fillStyle = "#5c4d35";
+          ctx.fillRect(-2 * s, -1.3 * s, 4 * s, 2.6 * s);
+          ctx.fillStyle = pal.light ? "#cfc5b6" : "#262b30";
+          ctx.beginPath();
+          ctx.ellipse(0, -4.8 * s, 2.7 * s, 3.9 * s, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#5f554a";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          drawBulbGlass(ctx, b, bulbScale);
+          if (b.isShunted) {
+            ctx.save();
+            ctx.strokeStyle = "#d6ad5c";
+            ctx.lineWidth = 2 * bulbScale;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, 7.5 * bulbScale, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        stageHitBulbs.push({ x: b.x, y: b.y, r: Math.max(9, 12 * bulbScale), key: b.bKey, charKey: b.charKey, isJumper: false });
+      });
+      return;
+    }
+
     const gapRatio = n >= 10 ? 0.24 : 0.30;
     const maxCharH = Math.min(boxH * 0.56, 118);
     const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
@@ -831,23 +1323,6 @@
         prevEnd = dense[dense.length - 1];
       });
     });
-
-    function softBound(val, minV, maxV, knee) {
-      const span = maxV - minV;
-      if (span <= knee * 2.2) return Math.max(minV, Math.min(maxV, val));
-      if (val < minV + knee) {
-        const d = (minV + knee - val) / knee;
-        return (minV + knee) - knee * Math.tanh(d);
-      }
-      if (val > maxV - knee) {
-        const d = (val - (maxV - knee)) / knee;
-        return (maxV - knee) + knee * Math.tanh(d);
-      }
-      return val;
-    }
-
-    const vScale = Math.min(1, boxH / 250);
-    const hScale = Math.min(1, boxW / 620);
 
     function warpPoint(p, seed, idx) {
       if (tangleAmt <= 0.001) return p;
@@ -1077,8 +1552,12 @@
 
     if (mode === "split") {
       const halfH = Math.floor(cssH / 2);
-      drawBandLabel("01 · TANGLED", "ATTIC KNOT (" + tangleShown + "%)", 0, 0, cssW);
       drawCordAndBulbs(word, 0, 0, cssW, halfH, tangleAmt, "top", false);
+      drawBandLabel(
+        "01 · TANGLED",
+        isCursive ? ("YEOMAN BIGHT (" + lastTopCrossings + " CROSSINGS)") : ("ATTIC KNOT (" + tangleShown + "%)"),
+        0, 0, cssW
+      );
 
       ctx.strokeStyle = pal.divider;
       ctx.lineWidth = 1;
@@ -1087,15 +1566,28 @@
       ctx.lineTo(cssW, halfH + 0.5);
       ctx.stroke();
 
-      drawBandLabel("02 · UNTANGLED", "MONOLINE GLYPHS (100%)", 0, halfH, cssW);
       drawCordAndBulbs(word, 0, halfH, cssW, cssH - halfH, 0, "bot", true);
+      drawBandLabel(
+        "02 · UNTANGLED",
+        isCursive ? ("SINGLE CURSIVE CORD (" + lastBotCrossings + " LOOPS)") : "MONOLINE GLYPHS (100%)",
+        0, halfH, cssW
+      );
     } else if (mode === "tangled") {
-      drawBandLabel("01 · MORPH", Math.round(untanglePct) + "% UNTANGLED", 0, 0, cssW);
       drawCordAndBulbs(word, 0, 0, cssW, cssH, tangleAmt, "single", true);
+      drawBandLabel(
+        isCursive ? "01 · YEOMAN ZIPPER" : "01 · MORPH",
+        isCursive ? (Math.round(untanglePct) + "% CLEARED · " + lastSingleCrossings + " CROSSINGS") : (Math.round(untanglePct) + "% UNTANGLED"),
+        0, 0, cssW
+      );
     } else {
-      drawBandLabel("02 · UNTANGLED", pal.label.toUpperCase(), 0, 0, cssW);
       drawCordAndBulbs(word, 0, 0, cssW, cssH, 0, "single", true);
+      drawBandLabel(
+        isCursive ? "02 · CURSIVE WIRE" : "02 · UNTANGLED",
+        pal.label.toUpperCase(),
+        0, 0, cssW
+      );
     }
+    if (isCursive) syncControls();
   }
 
   function renderAlphabet() {
@@ -1148,13 +1640,12 @@
       const gw = Math.min(gh * 0.68, cellW * 0.48);
       const ox = x + (cellW - gw) * 0.5;
       const oy = y + (cellH - gh) * 0.5 - 4;
-      const glyph = GLYPHS[ch];
+      const cg = isCursive ? CURSIVE_GLYPHS[ch.toLowerCase()] : null;
       const bulbs = [];
 
-      glyph.forEach((rawStroke, si) => {
-        const pts = rawStroke.map(([px, py]) => ({ x: ox + px * gw, y: oy + py * gh }));
-        const dense = resamplePolyline(pts, 5.2);
-
+      if (cg) {
+        const ctrl = cg.main.map(([px, py]) => ({ x: ox - 3 + px * (gw + 6), y: oy + py * gh, charIdx: 0 }));
+        const dense = resampleTaggedPolyline(catmullRomSpline(ctrl, 6), 4.6);
         alphaCtx.save();
         alphaCtx.lineCap = "round";
         alphaCtx.lineJoin = "round";
@@ -1163,8 +1654,13 @@
         alphaCtx.beginPath();
         dense.forEach((pt, pi) => (pi === 0 ? alphaCtx.moveTo(pt.x, pt.y) : alphaCtx.lineTo(pt.x, pt.y)));
         alphaCtx.stroke();
+        if (cg.bar) {
+          alphaCtx.beginPath();
+          alphaCtx.moveTo(ox + cg.bar[0][0] * gw, oy + cg.bar[0][1] * gh);
+          alphaCtx.lineTo(ox + cg.bar[1][0] * gw, oy + cg.bar[1][1] * gh);
+          alphaCtx.stroke();
+        }
         alphaCtx.restore();
-
         for (let i = 0; i < dense.length; i += 2) {
           const p = dense[i];
           const prev = dense[Math.max(0, i - 1)];
@@ -1173,18 +1669,50 @@
             x: p.x,
             y: p.y,
             ang: Math.atan2(next.y - prev.y, next.x - prev.x),
-            color: colors[(idx + si + bulbs.length) % colors.length],
+            color: colors[(idx + bulbs.length) % colors.length],
             phase: hash(idx * 7 + i) * Math.PI * 2
           });
         }
-      });
+        if (cg.dot) {
+          bulbs.push({ x: ox + cg.dot[0] * gw, y: oy + cg.dot[1] * gh, ang: -Math.PI * 0.5, color: "#f0c97a", phase: idx });
+        }
+      } else {
+        const glyph = GLYPHS[ch];
+        glyph.forEach((rawStroke, si) => {
+          const pts = rawStroke.map(([px, py]) => ({ x: ox + px * gw, y: oy + py * gh }));
+          const dense = resamplePolyline(pts, 5.2);
+
+          alphaCtx.save();
+          alphaCtx.lineCap = "round";
+          alphaCtx.lineJoin = "round";
+          alphaCtx.strokeStyle = pal.cord;
+          alphaCtx.lineWidth = 1.9;
+          alphaCtx.beginPath();
+          dense.forEach((pt, pi) => (pi === 0 ? alphaCtx.moveTo(pt.x, pt.y) : alphaCtx.lineTo(pt.x, pt.y)));
+          alphaCtx.stroke();
+          alphaCtx.restore();
+
+          for (let i = 0; i < dense.length; i += 2) {
+            const p = dense[i];
+            const prev = dense[Math.max(0, i - 1)];
+            const next = dense[Math.min(dense.length - 1, i + 1)];
+            bulbs.push({
+              x: p.x,
+              y: p.y,
+              ang: Math.atan2(next.y - prev.y, next.x - prev.x),
+              color: colors[(idx + si + bulbs.length) % colors.length],
+              phase: hash(idx * 7 + i) * Math.PI * 2
+            });
+          }
+        });
+      }
 
       bulbs.forEach((b) => drawBulb(alphaCtx, b, 0.5));
       bulbs.forEach((b) => drawBulbGlass(alphaCtx, b, 0.52));
 
       alphaCtx.font = "500 11px ui-monospace, SFMono-Regular, Menlo, monospace";
       alphaCtx.fillStyle = pal.labelMuted;
-      alphaCtx.fillText(ch, x + 7, y + cellH - 6);
+      alphaCtx.fillText(cg ? ch.toLowerCase() : ch, x + 7, y + cellH - 6);
     });
   }
 
@@ -1518,69 +2046,102 @@
     const n = chars.length;
     const sidePad = 94;
     const availW = cssW - sidePad * 2;
-    const gapRatio = n >= 10 ? 0.24 : 0.30;
-    const maxCharH = 148;
-    const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
-    const charW = Math.min(maxCharH * 0.68, fitCharW);
-    const charH = Math.min(maxCharH, charW / 0.66);
-    const gap = Math.min(charW * gapRatio, 28);
-    const totalW = n * charW + Math.max(0, n - 1) * gap;
-    const startX = sidePad + (availW - totalW) * 0.5;
-    const startY = (cssH - charH) * 0.5 - 2;
-    const bulbScale = Math.max(0.72, Math.min(1.12, charW / 42));
-    const bulbStep = charW < 28 ? 4 : 3;
-
+    let bulbScale = 0.85;
+    let bulbStep = 3;
     const strokes = [];
-    let seedIdx = 1;
-    let prevEnd = null;
+    const extraDotBulbs = [];
     let firstPt = null;
     let lastPt = null;
-    let firstCharIdx = -1;
-    let lastCharIdx = -1;
-    chars.forEach((ch, ci) => {
-      if (ch !== " ") {
-        if (firstCharIdx < 0) firstCharIdx = ci;
-        lastCharIdx = ci;
-      }
-    });
+    let mainCursivePts = null;
 
-    chars.forEach((ch, ci) => {
-      const cx = startX + ci * (charW + gap);
-      const cy = startY;
-      if (ch === " ") {
-        prevEnd = null;
-        return;
+    if (isCursive) {
+      let unitSpan = 0;
+      chars.forEach((ch) => { unitSpan += (ch === " " ? 0.56 : 1.0); });
+      const maxCharH = 126;
+      const fitCharW = availW / Math.max(1, unitSpan);
+      const charW = Math.min(maxCharH * 0.78, fitCharW);
+      const charH = Math.min(maxCharH, charW / 0.68);
+      const totalW = unitSpan * charW;
+      const startX = sidePad + (availW - totalW) * 0.5;
+      const startY = (cssH - charH * 1.06) * 0.5 - 2;
+      bulbScale = Math.max(0.68, Math.min(1.05, charW / 46));
+      bulbStep = charW < 30 ? 4 : 3;
+      const cGeo = buildCursiveCordGeometry(clean, startX, startY, charW, charH, 4.2);
+      mainCursivePts = cGeo.mainPts;
+      if (mainCursivePts.length > 0) {
+        firstPt = mainCursivePts[0];
+        lastPt = mainCursivePts[mainCursivePts.length - 1];
+        strokes.push({ pts: mainCursivePts, isJumper: false, seed: 1 });
       }
-      const glyph = GLYPHS[ch] || GLYPHS["O"];
-      glyph.forEach((rawStroke) => {
-        const pts = rawStroke.map(([px, py]) => ({ x: cx + px * charW, y: cy + py * charH }));
-        const dense = resamplePolyline(pts, 4.5);
-        if (ci === firstCharIdx) {
-          dense.forEach((pt) => {
-            if (!firstPt || pt.x < firstPt.x) firstPt = pt;
-          });
+      cGeo.accents.forEach((acc, ai) => {
+        if (acc.type === "dot") {
+          extraDotBulbs.push({ x: acc.pt.x, y: acc.pt.y, ang: -Math.PI * 0.5, color: "#f0c97a", phase: ai * 1.7, power: 1 });
+        } else if (acc.type === "bar") {
+          strokes.push({ pts: acc.pts, isJumper: false, seed: 20 + ai });
         }
-        if (ci === lastCharIdx) {
-          dense.forEach((pt) => {
-            if (!lastPt || pt.x > lastPt.x) lastPt = pt;
-          });
+      });
+    } else {
+      const gapRatio = n >= 10 ? 0.24 : 0.30;
+      const maxCharH = 148;
+      const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
+      const charW = Math.min(maxCharH * 0.68, fitCharW);
+      const charH = Math.min(maxCharH, charW / 0.66);
+      const gap = Math.min(charW * gapRatio, 28);
+      const totalW = n * charW + Math.max(0, n - 1) * gap;
+      const startX = sidePad + (availW - totalW) * 0.5;
+      const startY = (cssH - charH) * 0.5 - 2;
+      bulbScale = Math.max(0.72, Math.min(1.12, charW / 42));
+      bulbStep = charW < 28 ? 4 : 3;
+
+      let seedIdx = 1;
+      let prevEnd = null;
+      let firstCharIdx = -1;
+      let lastCharIdx = -1;
+      chars.forEach((ch, ci) => {
+        if (ch !== " ") {
+          if (firstCharIdx < 0) firstCharIdx = ci;
+          lastCharIdx = ci;
         }
-        if (prevEnd) {
-          const first = dense[0];
-          const jumper = [];
-          for (let k = 0; k <= 10; k++) {
-            const t = k / 10;
-            jumper.push({
-              x: prevEnd.x + (first.x - prevEnd.x) * t,
-              y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * 9
+      });
+
+      chars.forEach((ch, ci) => {
+        const cx = startX + ci * (charW + gap);
+        const cy = startY;
+        if (ch === " ") {
+          prevEnd = null;
+          return;
+        }
+        const glyph = GLYPHS[ch] || GLYPHS["O"];
+        glyph.forEach((rawStroke) => {
+          const pts = rawStroke.map(([px, py]) => ({ x: cx + px * charW, y: cy + py * charH }));
+          const dense = resamplePolyline(pts, 4.5);
+          if (ci === firstCharIdx) {
+            dense.forEach((pt) => {
+              if (!firstPt || pt.x < firstPt.x) firstPt = pt;
             });
           }
-          strokes.push({ pts: jumper, isJumper: true, seed: seedIdx++ });
-        }
-        strokes.push({ pts: dense, isJumper: false, seed: seedIdx++ });
-        prevEnd = dense[dense.length - 1];
+          if (ci === lastCharIdx) {
+            dense.forEach((pt) => {
+              if (!lastPt || pt.x > lastPt.x) lastPt = pt;
+            });
+          }
+          if (prevEnd) {
+            const first = dense[0];
+            const jumper = [];
+            for (let k = 0; k <= 10; k++) {
+              const t = k / 10;
+              jumper.push({
+                x: prevEnd.x + (first.x - prevEnd.x) * t,
+                y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * 9
+              });
+            }
+            strokes.push({ pts: jumper, isJumper: true, seed: seedIdx++ });
+          }
+          strokes.push({ pts: dense, isJumper: false, seed: seedIdx++ });
+          prevEnd = dense[dense.length - 1];
+        });
       });
-    });
+    }
 
     const leftRosette = { x: 56, y: cssH * 0.49 };
     const rightRosette = { x: cssW - 56, y: cssH * 0.49 };
@@ -1649,6 +2210,11 @@
         });
       }
     });
+
+    if (mainCursivePts) {
+      drawOverCrossings(eCtx, mainCursivePts, pal.bg, pal.cord, pal.light);
+    }
+    extraDotBulbs.forEach((db) => bulbs.push(db));
 
     if (pal.light) {
       bulbs.forEach((b, idx) => drawLetterpressBulb(eCtx, b, bulbScale, idx % 2 === 0));
@@ -1720,71 +2286,103 @@
     const n = chars.length;
     const sidePad = 48;
     const availW = cssW - sidePad * 2;
-    const gapRatio = n >= 10 ? 0.24 : 0.30;
-    const maxCharH = 128;
-    const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
-    const charW = Math.min(maxCharH * 0.68, fitCharW);
-    const charH = Math.min(maxCharH, charW / 0.66);
-    const gap = Math.min(charW * gapRatio, 26);
-    const totalW = n * charW + Math.max(0, n - 1) * gap;
-    const startX = sidePad + (availW - totalW) * 0.5;
-    const startY = (cssH - charH) * 0.5 + 4;
-    const bulbScale = Math.max(0.68, Math.min(1.08, charW / 40));
-    const bulbStep = charW < 28 ? 4 : 3;
-
+    let bulbScale = 0.85;
+    let bulbStep = 3;
     const strokes = [];
-    let seedIdx = 1;
-    let prevEnd = null;
+    const printExtraDots = [];
     let firstPt = null;
     let lastPt = null;
+    let printCursivePts = null;
 
-    let firstCharIdx = -1;
-    let lastCharIdx = -1;
-    chars.forEach((ch, ci) => {
-      if (ch !== " ") {
-        if (firstCharIdx < 0) firstCharIdx = ci;
-        lastCharIdx = ci;
+    if (isCursive) {
+      let unitSpan = 0;
+      chars.forEach((ch) => { unitSpan += (ch === " " ? 0.56 : 1.0); });
+      const maxCharH = 112;
+      const fitCharW = availW / Math.max(1, unitSpan);
+      const charW = Math.min(maxCharH * 0.78, fitCharW);
+      const charH = Math.min(maxCharH, charW / 0.68);
+      const totalW = unitSpan * charW;
+      const startX = sidePad + (availW - totalW) * 0.5;
+      const startY = (cssH - charH * 1.06) * 0.5 + 4;
+      bulbScale = Math.max(0.66, Math.min(1.02, charW / 44));
+      bulbStep = charW < 30 ? 4 : 3;
+      const cGeo = buildCursiveCordGeometry(clean, startX, startY, charW, charH, 4.2);
+      printCursivePts = cGeo.mainPts;
+      if (printCursivePts.length > 0) {
+        firstPt = printCursivePts[0];
+        lastPt = printCursivePts[printCursivePts.length - 1];
+        strokes.push({ pts: printCursivePts, isJumper: false, seed: 1 });
       }
-    });
-
-    chars.forEach((ch, ci) => {
-      const cx = startX + ci * (charW + gap);
-      const cy = startY;
-      if (ch === " ") {
-        prevEnd = null;
-        return;
-      }
-      const glyph = GLYPHS[ch] || GLYPHS["O"];
-      glyph.forEach((rawStroke) => {
-        const pts = rawStroke.map(([px, py]) => ({ x: cx + px * charW, y: cy + py * charH }));
-        const dense = resamplePolyline(pts, 4.5);
-        if (ci === firstCharIdx) {
-          dense.forEach((pt) => {
-            if (!firstPt || pt.x < firstPt.x) firstPt = pt;
-          });
+      cGeo.accents.forEach((acc, ai) => {
+        if (acc.type === "dot") {
+          printExtraDots.push({ x: acc.pt.x, y: acc.pt.y, ang: -Math.PI * 0.5, color: "#c48a2c" });
+        } else if (acc.type === "bar") {
+          strokes.push({ pts: acc.pts, isJumper: false, seed: 20 + ai });
         }
-        if (ci === lastCharIdx) {
-          dense.forEach((pt) => {
-            if (!lastPt || pt.x > lastPt.x) lastPt = pt;
-          });
-        }
+      });
+    } else {
+      const gapRatio = n >= 10 ? 0.24 : 0.30;
+      const maxCharH = 128;
+      const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
+      const charW = Math.min(maxCharH * 0.68, fitCharW);
+      const charH = Math.min(maxCharH, charW / 0.66);
+      const gap = Math.min(charW * gapRatio, 26);
+      const totalW = n * charW + Math.max(0, n - 1) * gap;
+      const startX = sidePad + (availW - totalW) * 0.5;
+      const startY = (cssH - charH) * 0.5 + 4;
+      bulbScale = Math.max(0.68, Math.min(1.08, charW / 40));
+      bulbStep = charW < 28 ? 4 : 3;
 
-        if (prevEnd) {
-          const first = dense[0];
-          const jumper = [];
-          for (let k = 0; k <= 10; k++) {
-            const t = k / 10;
-            jumper.push({
-              x: prevEnd.x + (first.x - prevEnd.x) * t,
-              y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * 9
+      let seedIdx = 1;
+      let prevEnd = null;
+      let firstCharIdx = -1;
+      let lastCharIdx = -1;
+      chars.forEach((ch, ci) => {
+        if (ch !== " ") {
+          if (firstCharIdx < 0) firstCharIdx = ci;
+          lastCharIdx = ci;
+        }
+      });
+
+      chars.forEach((ch, ci) => {
+        const cx = startX + ci * (charW + gap);
+        const cy = startY;
+        if (ch === " ") {
+          prevEnd = null;
+          return;
+        }
+        const glyph = GLYPHS[ch] || GLYPHS["O"];
+        glyph.forEach((rawStroke) => {
+          const pts = rawStroke.map(([px, py]) => ({ x: cx + px * charW, y: cy + py * charH }));
+          const dense = resamplePolyline(pts, 4.5);
+          if (ci === firstCharIdx) {
+            dense.forEach((pt) => {
+              if (!firstPt || pt.x < firstPt.x) firstPt = pt;
             });
           }
-          strokes.push({ pts: jumper, isJumper: true, seed: seedIdx++ });
-        }
-        strokes.push({ pts: dense, isJumper: false, seed: seedIdx++ });
-        prevEnd = dense[dense.length - 1];
+          if (ci === lastCharIdx) {
+            dense.forEach((pt) => {
+              if (!lastPt || pt.x > lastPt.x) lastPt = pt;
+            });
+          }
+
+          if (prevEnd) {
+            const first = dense[0];
+            const jumper = [];
+            for (let k = 0; k <= 10; k++) {
+              const t = k / 10;
+              jumper.push({
+                x: prevEnd.x + (first.x - prevEnd.x) * t,
+                y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * 9
+              });
+            }
+            strokes.push({ pts: jumper, isJumper: true, seed: seedIdx++ });
+          }
+          strokes.push({ pts: dense, isJumper: false, seed: seedIdx++ });
+          prevEnd = dense[dense.length - 1];
+        });
       });
-    });
+    }
 
     // Lead-in and lead-out draped spruce garlands anchored to brass wall rosettes
     const leftRosette = { x: 20, y: cssH * 0.48 };
@@ -1860,6 +2458,11 @@
         });
       }
     });
+
+    if (printCursivePts) {
+      drawOverCrossings(printCtx, printCursivePts, "#ffffff", "#1b4332", true);
+    }
+    printExtraDots.forEach((db) => bulbs.push(db));
 
     bulbs.forEach((b, idx) => {
       drawLetterpressBulb(printCtx, b, bulbScale, idx % 2 === 0);
@@ -2048,6 +2651,22 @@
     renderMain();
   });
 
+  if (styleBtn) {
+    styleBtn.addEventListener("click", () => {
+      isCursive = !isCursive;
+      looseBulbs.clear();
+      kintsugiShunts.clear();
+      rebuildBrokenChars();
+      playVintageClick(isCursive);
+      syncUrl();
+      syncControls();
+      renderAll();
+      if (document.body.classList.contains("is-print-preview")) {
+        preparePrintCard();
+      }
+    });
+  }
+
   paletteBtn.addEventListener("click", () => {
     paletteIdx = (paletteIdx + 1) % PALETTES.length;
     syncUrl();
@@ -2094,6 +2713,11 @@
         cardUrl.searchParams.set("from", fromParam);
       } else {
         cardUrl.searchParams.delete("from");
+      }
+      if (isCursive) {
+        cardUrl.searchParams.set("style", "cursive");
+      } else {
+        cardUrl.searchParams.delete("style");
       }
       if (paletteIdx > 0) {
         cardUrl.searchParams.set("palette", PALETTES[paletteIdx].id);
