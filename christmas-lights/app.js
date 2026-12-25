@@ -126,6 +126,9 @@
   if (urlPalette) {
     const found = PALETTES.findIndex((p) => p.id === urlPalette.toLowerCase());
     if (found >= 0) paletteIdx = found;
+  } else if (wordInput.value === "GINGERBREAD") {
+    const gbIdx = PALETTES.findIndex((p) => p.id === "gingerbread");
+    if (gbIdx >= 0) paletteIdx = gbIdx;
   }
 
   const isGiftMode = params.get("gift") === "1";
@@ -157,11 +160,11 @@
   let lumenBaryta = false;
   let playTimer = null;
   let playCharIdx = -1;
-  let inspireIdx = 0;
   let prevWordLen = (wordInput.value || "").length;
 
   const PENTATONIC = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25, 739.99, 880.0, 987.77, 1174.66];
-  const INSPIRE_WORDS = ["MERRY", "NOEL", "HEARTH", "GINGERBREAD", "SOLSTICE", "STARLIGHT", "KINTSUGI", "UNCLE JIM"];
+  const INSPIRE_WORDS = ["MERRY", "NOEL", "GINGERBREAD", "HOLLY & IVY", "MISTLETOE", "CANDY CANE", "JINGLE BELLS", "SILENT NIGHT"];
+  let inspireIdx = Math.max(0, INSPIRE_WORDS.indexOf(wordInput.value));
 
   const BOKEH_ORBS = Array.from({ length: 18 }, (_, i) => ({
     xFrac: (Math.sin(i * 19.3 + 4.1) * 0.5 + 0.5),
@@ -762,14 +765,21 @@
     const chars = clean.split("");
     const n = chars.length;
 
-    const leftReserve = showPlug ? 58 : 28;
+    const compactStage = boxW < 440;
+    const leftReserve = showPlug ? (compactStage ? 46 : 58) : 20;
+    const rightReserve = compactStage ? 14 : 24;
+    const availW = Math.max(80, boxW - leftReserve - rightReserve);
+    const gapRatio = n >= 10 ? 0.24 : 0.30;
     const maxCharH = Math.min(boxH * 0.56, 118);
-    const charW = Math.min(maxCharH * 0.68, ((boxW - leftReserve - 36) / Math.max(n, 1)) * 0.78);
+    const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
+    const charW = Math.min(maxCharH * 0.68, fitCharW);
     const charH = Math.min(maxCharH, charW / 0.66);
-    const gap = Math.min(charW * 0.32, 26);
-    const totalW = n * charW + (n - 1) * gap;
-    const startX = boxX + leftReserve + ((boxW - leftReserve - 16) - totalW) * 0.5;
+    const gap = Math.min(charW * gapRatio, 26);
+    const totalW = n * charW + Math.max(0, n - 1) * gap;
+    const startX = boxX + leftReserve + (availW - totalW) * 0.5;
     const startY = boxY + (boxH - charH) * 0.5 + 10;
+    const bulbScale = Math.max(0.52, Math.min(1.0, charW / 44));
+    const bulbStep = charW < 22 ? 5 : (charW < 34 ? 4 : 3);
 
     const strokesWorld = [];
     let seedIdx = 1;
@@ -808,21 +818,38 @@
       });
     });
 
+    function softBound(val, minV, maxV, knee) {
+      const span = maxV - minV;
+      if (span <= knee * 2.2) return Math.max(minV, Math.min(maxV, val));
+      if (val < minV + knee) {
+        const d = (minV + knee - val) / knee;
+        return (minV + knee) - knee * Math.tanh(d);
+      }
+      if (val > maxV - knee) {
+        const d = (val - (maxV - knee)) / knee;
+        return (maxV - knee) + knee * Math.tanh(d);
+      }
+      return val;
+    }
+
+    const vScale = Math.min(1, boxH / 250);
+    const hScale = Math.min(1, boxW / 620);
+
     function warpPoint(p, seed, idx) {
       if (tangleAmt <= 0.001) return p;
       const centerX = boxX + boxW * 0.5;
       const centerY = boxY + boxH * 0.5 + 10;
       const phase = seed * 1.9 + idx * 0.42;
-      const coil = Math.sin(phase) * (22 + hash(seed) * 20) * tangleAmt;
-      const loopY = Math.cos(phase * 0.85 + seed * 0.7) * (18 + hash(seed + 11) * 18) * tangleAmt;
-      const snagX = Math.sin(idx * 0.9 + seed * 3.1) * 11 * tangleAmt;
-      const snagY = Math.cos(idx * 1.1 + seed * 2.3) * 11 * tangleAmt;
-      const pull = Math.pow(tangleAmt, 1.35) * 0.34;
+      const coil = Math.sin(phase) * (20 + hash(seed) * 18) * tangleAmt * (0.65 + 0.35 * hScale);
+      const loopY = Math.cos(phase * 0.85 + seed * 0.7) * (16 + hash(seed + 11) * 16) * tangleAmt * vScale;
+      const snagX = Math.sin(idx * 0.9 + seed * 3.1) * 9 * tangleAmt * (0.7 + 0.3 * hScale);
+      const snagY = Math.cos(idx * 1.1 + seed * 2.3) * 9 * tangleAmt * vScale;
+      const pull = Math.pow(tangleAmt, 1.35) * 0.36;
       const tx = p.x + (centerX - p.x) * pull + coil + snagX;
-      const ty = p.y + (centerY - p.y) * pull * 0.55 + loopY + snagY;
+      const ty = p.y + (centerY - p.y) * pull * 0.62 + loopY + snagY;
       return {
-        x: Math.max(boxX + 18, Math.min(boxX + boxW - 18, tx)),
-        y: Math.max(boxY + 28, Math.min(boxY + boxH - 16, ty))
+        x: softBound(tx, boxX + 16, boxX + boxW - 16, 22),
+        y: softBound(ty, boxY + 28, boxY + boxH - 14, 18)
       };
     }
 
@@ -830,10 +857,10 @@
       const extraLoops = Math.round(3 + tangleAmt * 5);
       for (let l = 0; l < extraLoops; l++) {
         const loopPts = [];
-        const lx = boxX + boxW * (0.2 + 0.6 * hash(l * 7.3 + 3));
-        const ly = boxY + boxH * (0.34 + 0.36 * hash(l * 5.1 + 9));
-        const rx = (34 + hash(l * 3.7) * 68) * tangleAmt;
-        const ry = (16 + hash(l * 2.9) * 32) * tangleAmt;
+        const lx = boxX + boxW * (0.22 + 0.56 * hash(l * 7.3 + 3));
+        const ly = boxY + boxH * (0.36 + 0.32 * hash(l * 5.1 + 9));
+        const rx = (30 + hash(l * 3.7) * 58) * tangleAmt * (0.6 + 0.4 * hScale);
+        const ry = (14 + hash(l * 2.9) * 26) * tangleAmt * vScale;
         const rot = (hash(l * 11.3) - 0.5) * Math.PI;
         const segs = 28;
         for (let k = 0; k <= segs; k++) {
@@ -841,19 +868,21 @@
           const u = Math.cos(a) * rx;
           const v = Math.sin(a * (l % 2 === 0 ? 1 : 2)) * ry;
           loopPts.push({
-            x: Math.max(boxX + 18, Math.min(boxX + boxW - 18, lx + u * Math.cos(rot) - v * Math.sin(rot))),
-            y: Math.max(boxY + 28, Math.min(boxY + boxH - 16, ly + u * Math.sin(rot) + v * Math.cos(rot)))
+            x: softBound(lx + u * Math.cos(rot) - v * Math.sin(rot), boxX + 16, boxX + boxW - 16, 22),
+            y: softBound(ly + u * Math.sin(rot) + v * Math.cos(rot), boxY + 28, boxY + boxH - 14, 18)
           });
         }
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = "rgba(33, 86, 51, 0.85)";
-        ctx.lineWidth = 2.8;
+        ctx.globalAlpha = 0.78;
+        ctx.strokeStyle = pal.cord;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
         loopPts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
         ctx.stroke();
-        ctx.strokeStyle = "rgba(95, 165, 112, 0.28)";
+        ctx.globalAlpha = 0.26;
+        ctx.strokeStyle = pal.labelFg;
         ctx.lineWidth = 0.9;
         ctx.stroke();
         ctx.restore();
@@ -898,7 +927,7 @@
       ctx.stroke();
       ctx.restore();
 
-      for (let i = 0; i < warped.length; i += 3) {
+      for (let i = 0; i < warped.length; i += bulbStep) {
         const p = warped[i];
         const prev = warped[Math.max(0, i - 1)];
         const next = warped[Math.min(warped.length - 1, i + 1)];
@@ -934,20 +963,21 @@
 
     bulbs.forEach((b) => {
       if (!b.charBroken) {
-        drawBulb(ctx, b, b.isSpark ? 1.55 : 1);
+        drawBulb(ctx, b, (b.isSpark ? 1.55 : 1) * bulbScale);
       }
     });
     bulbs.forEach((b) => {
       if (b.charBroken || b.power <= 0.08) {
         // Dark unlit glass bulb on broken 1950s series circuit or unplugged strand
+        const s = bulbScale;
         ctx.save();
         ctx.translate(b.x, b.y);
         ctx.rotate(b.ang + Math.PI * 0.5);
         ctx.fillStyle = "#5c4d35";
-        ctx.fillRect(-2, -1.3, 4, 2.6);
+        ctx.fillRect(-2 * s, -1.3 * s, 4 * s, 2.6 * s);
         ctx.fillStyle = pal.light ? "#cfc5b6" : "#262b30";
         ctx.beginPath();
-        ctx.ellipse(0, -4.8, 2.7, 3.9, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, -4.8 * s, 2.7 * s, 3.9 * s, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#5f554a";
         ctx.lineWidth = 0.7;
@@ -960,7 +990,7 @@
           ctx.lineWidth = 1.4;
           ctx.setLineDash([3, 2]);
           ctx.beginPath();
-          ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, 9 * bulbScale, 0, Math.PI * 2);
           ctx.stroke();
           if (isGiftMode && giftAct === 2.5) {
             ctx.fillStyle = "#d6ad5c";
@@ -970,14 +1000,14 @@
           ctx.restore();
         }
       } else {
-        drawBulbGlass(ctx, b, 1);
+        drawBulbGlass(ctx, b, bulbScale);
         if (b.isShunted) {
           // Kintsugi 24k gold brass crimp collar bridging the repaired filament
           ctx.save();
           ctx.strokeStyle = "#d6ad5c";
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 2 * bulbScale;
           ctx.beginPath();
-          ctx.arc(b.x, b.y, 7.5, 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, 7.5 * bulbScale, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
@@ -986,12 +1016,12 @@
           ctx.strokeStyle = "rgba(240, 201, 122, 0.65)";
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, 9 * bulbScale, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
       }
-      stageHitBulbs.push({ x: b.x, y: b.y, r: 12, key: b.bKey, charKey: b.charKey, isJumper: b.isJumper });
+      stageHitBulbs.push({ x: b.x, y: b.y, r: Math.max(9, 12 * bulbScale), key: b.bKey, charKey: b.charKey, isJumper: b.isJumper });
     });
   }
 
@@ -1239,7 +1269,12 @@
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn;
       soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
-      if (soundOn) playVintageClick(true);
+      if (soundOn) {
+        playVintageClick(true);
+      } else {
+        if (playTimer !== null) stopStrandPlayback();
+        if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {});
+      }
     });
   }
 
