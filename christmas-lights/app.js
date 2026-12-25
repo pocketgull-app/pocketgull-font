@@ -77,6 +77,7 @@
   const hearthBtn = document.getElementById("hearthBtn");
   const playStrandBtn = document.getElementById("playStrandBtn");
   const wordInput = document.getElementById("wordInput");
+  const fromInput = document.getElementById("fromInput");
   const inspireBtn = document.getElementById("inspireBtn");
   const copyCardBtn = document.getElementById("copyCardBtn");
   const copyBtn = document.getElementById("copyLinkBtn");
@@ -138,7 +139,10 @@
 
   const isGiftMode = params.get("gift") === "1";
   const isCardMode = !isGiftMode && params.get("card") === "1";
-  const fromParam = (params.get("from") || "").toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 24);
+  let fromParam = (params.get("from") || "").toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 20);
+  if (fromInput && fromParam) {
+    fromInput.value = fromParam;
+  }
   let mode = (isGiftMode || isCardMode) ? "tangled" : "split";
   let untanglePct = (isGiftMode || isCardMode) ? 6 : 12;
   let giftAct = isGiftMode ? 1 : 0; // 0=off, 1=sealed box, 2=untangle, 2.5=loose bulb, 3=lit keepsake
@@ -588,6 +592,11 @@
         next.searchParams.set("word", cleanWord);
       } else {
         next.searchParams.delete("word");
+      }
+      if (fromParam) {
+        next.searchParams.set("from", fromParam);
+      } else {
+        next.searchParams.delete("from");
       }
       if (paletteIdx > 0) {
         next.searchParams.set("palette", PALETTES[paletteIdx].id);
@@ -1331,16 +1340,17 @@
 
   const LETTERPRESS_INKS = ["#b63e2e", "#c96844", "#286646", "#356282", "#c48a2c"];
 
-  function drawLetterpressRosette(pCtx, rx, ry) {
+  function drawLetterpressRosette(pCtx, rx, ry, isLight) {
+    const light = isLight !== false;
     pCtx.save();
-    pCtx.fillStyle = "#f7f1e6";
-    pCtx.strokeStyle = "#7d5f32";
+    pCtx.fillStyle = light ? "#f7f1e6" : "#2b211b";
+    pCtx.strokeStyle = light ? "#7d5f32" : "#d6ad5c";
     pCtx.lineWidth = 1.2;
     pCtx.beginPath();
     pCtx.arc(rx, ry, 6.2, 0, Math.PI * 2);
     pCtx.fill();
     pCtx.stroke();
-    pCtx.fillStyle = "#1b4332";
+    pCtx.fillStyle = light ? "#1b4332" : "#d6ad5c";
     pCtx.beginPath();
     pCtx.arc(rx, ry, 2.3, 0, Math.PI * 2);
     pCtx.fill();
@@ -1408,6 +1418,276 @@
     pCtx.restore();
   }
 
+  function holidayMottoFor(clean) {
+    if (clean === "GINGERBREAD") return "BAKED WARM, STRUNG BRIGHT & SHARED";
+    if (clean === "SILENT NIGHT" || clean === "NOEL" || clean === "STARLIGHT") return "PEACE, STARLIGHT & A QUIET HEARTH";
+    if (clean === "MERRY") return "WARMTH, LIGHT & GOOD COMPANY";
+    return "MAY YOUR DAYS BE MERRY & BRIGHT";
+  }
+
+  function exportKeepsakePng() {
+    const pal = PALETTES[paletteIdx];
+    const clean = (wordInput.value || "MERRY").toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").trim() || "MERRY";
+    const cssW = 800;
+    const cssH = 500;
+    const dpr = 2;
+    const off = document.createElement("canvas");
+    off.width = cssW * dpr;
+    off.height = cssH * dpr;
+    const eCtx = off.getContext("2d");
+    eCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Card ground + subtle warm hearth bokeh on dark editions
+    eCtx.fillStyle = pal.bg;
+    eCtx.fillRect(0, 0, cssW, cssH);
+    if (!pal.light) {
+      const orbColors = ["#cf724e", "#e2b574", "#72a37d"];
+      BOKEH_ORBS.forEach((orb) => {
+        const x = orb.xFrac * cssW;
+        const y = orb.yFrac * cssH;
+        const rad = orb.r * 1.15;
+        const col = orbColors[orb.warmIdx];
+        const grad = eCtx.createRadialGradient(x, y, 0.5, x, y, rad);
+        grad.addColorStop(0, col + "18");
+        grad.addColorStop(1, col + "00");
+        eCtx.fillStyle = grad;
+        eCtx.beginPath();
+        eCtx.arc(x, y, rad, 0, Math.PI * 2);
+        eCtx.fill();
+      });
+    }
+
+    // Double-hairline archival frame
+    eCtx.strokeStyle = pal.light ? "#1b4332" : pal.divider;
+    eCtx.lineWidth = 2;
+    eCtx.strokeRect(22, 22, cssW - 44, cssH - 44);
+    eCtx.strokeStyle = pal.light ? "#c96844" : "rgba(214, 173, 92, 0.55)";
+    eCtx.lineWidth = 1;
+    eCtx.strokeRect(29, 29, cssW - 58, cssH - 58);
+
+    // Centered top kicker + 7-bulb downward-catenary garland
+    const kicker = fromParam
+      ? ("WARM WISHES FROM " + fromParam + " \u00B7 WINTER 2026")
+      : "SEASON\u2019S GREETINGS \u00B7 WINTER 2026";
+    eCtx.save();
+    eCtx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+    eCtx.fillStyle = pal.light ? "#9e4231" : "#d6ad5c";
+    eCtx.textAlign = "center";
+    eCtx.fillText(kicker, cssW * 0.5, 66);
+
+    const gAnchors = [152, 276, 400, 524, 648];
+    eCtx.strokeStyle = pal.cord;
+    eCtx.lineWidth = 1.7;
+    eCtx.lineCap = "round";
+    eCtx.beginPath();
+    eCtx.moveTo(gAnchors[0], 86);
+    for (let i = 0; i < gAnchors.length - 1; i++) {
+      const mx = (gAnchors[i] + gAnchors[i + 1]) * 0.5;
+      eCtx.quadraticCurveTo(mx, 100, gAnchors[i + 1], 86);
+    }
+    eCtx.stroke();
+
+    const gBulbs = [
+      { x: 214, y: 93 }, { x: 276, y: 86 }, { x: 338, y: 93 },
+      { x: 400, y: 86 }, { x: 462, y: 93 }, { x: 524, y: 86 }, { x: 586, y: 93 }
+    ];
+    const pCols = pal.light ? LETTERPRESS_INKS : pal.colors;
+    gBulbs.forEach((gb, gi) => {
+      const col = pCols[gi % pCols.length];
+      if (!pal.light) {
+        const gGrad = eCtx.createRadialGradient(gb.x, gb.y, 0.3, gb.x, gb.y, 9);
+        gGrad.addColorStop(0, col + "88");
+        gGrad.addColorStop(1, col + "00");
+        eCtx.fillStyle = gGrad;
+        eCtx.beginPath();
+        eCtx.arc(gb.x, gb.y, 9, 0, Math.PI * 2);
+        eCtx.fill();
+      }
+      eCtx.fillStyle = col;
+      eCtx.strokeStyle = pal.light ? "#1b4332" : "rgba(0,0,0,0.45)";
+      eCtx.lineWidth = 0.8;
+      eCtx.beginPath();
+      eCtx.arc(gb.x, gb.y, 3.1, 0, Math.PI * 2);
+      eCtx.fill();
+      eCtx.stroke();
+    });
+    eCtx.restore();
+
+    // Hero HUD-free 100% Untangled holiday message strung between brass wall rosettes
+    const chars = clean.split("");
+    const n = chars.length;
+    const sidePad = 94;
+    const availW = cssW - sidePad * 2;
+    const gapRatio = n >= 10 ? 0.24 : 0.30;
+    const maxCharH = 148;
+    const fitCharW = availW / Math.max(1, n + Math.max(0, n - 1) * gapRatio);
+    const charW = Math.min(maxCharH * 0.68, fitCharW);
+    const charH = Math.min(maxCharH, charW / 0.66);
+    const gap = Math.min(charW * gapRatio, 28);
+    const totalW = n * charW + Math.max(0, n - 1) * gap;
+    const startX = sidePad + (availW - totalW) * 0.5;
+    const startY = (cssH - charH) * 0.5 - 2;
+    const bulbScale = Math.max(0.72, Math.min(1.12, charW / 42));
+    const bulbStep = charW < 28 ? 4 : 3;
+
+    const strokes = [];
+    let seedIdx = 1;
+    let prevEnd = null;
+    let firstPt = null;
+    let lastPt = null;
+    let firstCharIdx = -1;
+    let lastCharIdx = -1;
+    chars.forEach((ch, ci) => {
+      if (ch !== " ") {
+        if (firstCharIdx < 0) firstCharIdx = ci;
+        lastCharIdx = ci;
+      }
+    });
+
+    chars.forEach((ch, ci) => {
+      const cx = startX + ci * (charW + gap);
+      const cy = startY;
+      if (ch === " ") {
+        prevEnd = null;
+        return;
+      }
+      const glyph = GLYPHS[ch] || GLYPHS["O"];
+      glyph.forEach((rawStroke) => {
+        const pts = rawStroke.map(([px, py]) => ({ x: cx + px * charW, y: cy + py * charH }));
+        const dense = resamplePolyline(pts, 4.5);
+        if (ci === firstCharIdx) {
+          dense.forEach((pt) => {
+            if (!firstPt || pt.x < firstPt.x) firstPt = pt;
+          });
+        }
+        if (ci === lastCharIdx) {
+          dense.forEach((pt) => {
+            if (!lastPt || pt.x > lastPt.x) lastPt = pt;
+          });
+        }
+        if (prevEnd) {
+          const first = dense[0];
+          const jumper = [];
+          for (let k = 0; k <= 10; k++) {
+            const t = k / 10;
+            jumper.push({
+              x: prevEnd.x + (first.x - prevEnd.x) * t,
+              y: prevEnd.y + (first.y - prevEnd.y) * t + Math.sin(t * Math.PI) * 9
+            });
+          }
+          strokes.push({ pts: jumper, isJumper: true, seed: seedIdx++ });
+        }
+        strokes.push({ pts: dense, isJumper: false, seed: seedIdx++ });
+        prevEnd = dense[dense.length - 1];
+      });
+    });
+
+    const leftRosette = { x: 56, y: cssH * 0.49 };
+    const rightRosette = { x: cssW - 56, y: cssH * 0.49 };
+    eCtx.save();
+    eCtx.strokeStyle = pal.cord;
+    eCtx.lineWidth = 2.4;
+    eCtx.lineCap = "round";
+    if (firstPt) {
+      eCtx.beginPath();
+      eCtx.moveTo(leftRosette.x, leftRosette.y);
+      eCtx.quadraticCurveTo((leftRosette.x + firstPt.x) * 0.5, Math.max(leftRosette.y, firstPt.y) + 24, firstPt.x, firstPt.y);
+      eCtx.stroke();
+    }
+    if (lastPt) {
+      eCtx.beginPath();
+      eCtx.moveTo(lastPt.x, lastPt.y);
+      eCtx.quadraticCurveTo((lastPt.x + rightRosette.x) * 0.5, Math.max(rightRosette.y, lastPt.y) + 24, rightRosette.x, rightRosette.y);
+      eCtx.stroke();
+    }
+    eCtx.restore();
+    drawLetterpressRosette(eCtx, leftRosette.x, leftRosette.y, pal.light);
+    drawLetterpressRosette(eCtx, rightRosette.x, rightRosette.y, pal.light);
+
+    const bulbs = [];
+    strokes.forEach((st) => {
+      if (st.isJumper) {
+        eCtx.save();
+        eCtx.strokeStyle = pal.light ? "rgba(27, 67, 50, 0.28)" : "rgba(70, 128, 88, 0.34)";
+        eCtx.lineWidth = 1.25;
+        eCtx.setLineDash([3, 3.5]);
+        eCtx.beginPath();
+        st.pts.forEach((pt, idx) => (idx === 0 ? eCtx.moveTo(pt.x, pt.y) : eCtx.lineTo(pt.x, pt.y)));
+        eCtx.stroke();
+        eCtx.restore();
+        return;
+      }
+
+      eCtx.save();
+      eCtx.lineCap = "round";
+      eCtx.lineJoin = "round";
+      if (!pal.light) {
+        eCtx.strokeStyle = "rgba(0,0,0,0.45)";
+        eCtx.lineWidth = 4.2;
+        eCtx.beginPath();
+        st.pts.forEach((pt, idx) => (idx === 0 ? eCtx.moveTo(pt.x + 1, pt.y + 1.6) : eCtx.lineTo(pt.x + 1, pt.y + 1.6)));
+        eCtx.stroke();
+      }
+      eCtx.strokeStyle = pal.cord;
+      eCtx.lineWidth = 2.8;
+      eCtx.beginPath();
+      st.pts.forEach((pt, idx) => (idx === 0 ? eCtx.moveTo(pt.x, pt.y) : eCtx.lineTo(pt.x, pt.y)));
+      eCtx.stroke();
+      eCtx.restore();
+
+      for (let i = 0; i < st.pts.length; i += bulbStep) {
+        const p = st.pts[i];
+        const prev = st.pts[Math.max(0, i - 1)];
+        const next = st.pts[Math.min(st.pts.length - 1, i + 1)];
+        bulbs.push({
+          x: p.x,
+          y: p.y,
+          ang: Math.atan2(next.y - prev.y, next.x - prev.x),
+          color: pCols[(bulbs.length + st.seed) % pCols.length],
+          phase: hash(st.seed * 31 + i) * Math.PI * 2,
+          power: 1
+        });
+      }
+    });
+
+    if (pal.light) {
+      bulbs.forEach((b, idx) => drawLetterpressBulb(eCtx, b, bulbScale, idx % 2 === 0));
+    } else {
+      bulbs.forEach((b) => drawBulb(eCtx, b, bulbScale * 1.08));
+      bulbs.forEach((b) => drawBulbGlass(eCtx, b, bulbScale));
+    }
+
+    // Centered motto + quiet studio colophon
+    const motto = holidayMottoFor(clean);
+    eCtx.save();
+    eCtx.font = "600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    eCtx.fillStyle = pal.light ? "#1b4332" : pal.labelFg;
+    eCtx.textAlign = "center";
+    eCtx.fillText(motto, cssW * 0.5, cssH - 76);
+    const mw = eCtx.measureText(motto).width;
+    eCtx.strokeStyle = pal.light ? "#c96844" : "rgba(214, 173, 92, 0.55)";
+    eCtx.lineWidth = 1;
+    eCtx.beginPath();
+    eCtx.moveTo(cssW * 0.5 - mw * 0.5 - 52, cssH - 80);
+    eCtx.lineTo(cssW * 0.5 - mw * 0.5 - 14, cssH - 80);
+    eCtx.moveTo(cssW * 0.5 + mw * 0.5 + 14, cssH - 80);
+    eCtx.lineTo(cssW * 0.5 + mw * 0.5 + 52, cssH - 80);
+    eCtx.stroke();
+
+    eCtx.font = "500 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    eCtx.fillStyle = pal.labelMuted;
+    eCtx.fillText("HAND-STRUNG IN CHRISTMAS LIGHTS \u00B7 FONT.POCKETGULL.APP", cssW * 0.5, cssH - 46);
+    eCtx.restore();
+
+    const a = document.createElement("a");
+    const cleanName = clean.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "merry";
+    const fromSlug = fromParam.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    a.download = "christmas-lights-card-" + cleanName + (fromSlug ? "-from-" + fromSlug : "") + "-" + pal.id + ".png";
+    a.href = off.toDataURL("image/png");
+    a.click();
+    flashButton(saveBtn, "Card Saved", "Save PNG");
+  }
+
   function preparePrintCard() {
     if (!printCanvas || !printCtx) return;
     const clean = (wordInput.value || "MERRY").toUpperCase().replace(/[^A-Z0-9!?& ]/g, "").trim() || "MERRY";
@@ -1420,15 +1700,7 @@
         : "SEASON\u2019S GREETINGS \u00B7 WINTER 2026";
     }
     if (printFrontMotto) {
-      if (clean === "GINGERBREAD") {
-        printFrontMotto.textContent = "BAKED WARM, STRUNG BRIGHT & SHARED";
-      } else if (clean === "SILENT NIGHT" || clean === "NOEL" || clean === "STARLIGHT") {
-        printFrontMotto.textContent = "PEACE, STARLIGHT & A QUIET HEARTH";
-      } else if (clean === "MERRY") {
-        printFrontMotto.textContent = "WARMTH, LIGHT & GOOD COMPANY";
-      } else {
-        printFrontMotto.textContent = "MAY YOUR DAYS BE MERRY & BRIGHT";
-      }
+      printFrontMotto.textContent = holidayMottoFor(clean);
     }
 
     const cssW = 688;
@@ -1791,15 +2063,38 @@
     prevWordLen = val.length;
     syncUrl();
     renderMain();
+    if (document.body.classList.contains("is-print-preview")) {
+      preparePrintCard();
+    }
   });
+
+  if (fromInput) {
+    fromInput.addEventListener("input", () => {
+      fromParam = (fromInput.value || "").toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 20);
+      if (fromInput.value !== fromParam) {
+        fromInput.value = fromParam;
+      }
+      syncUrl();
+      if (isGiftMode) syncGiftUi();
+      if (document.body.classList.contains("is-print-preview")) {
+        preparePrintCard();
+      }
+    });
+  }
 
   if (copyCardBtn) {
     copyCardBtn.addEventListener("click", () => {
       const cardUrl = new URL(window.location.href);
       const cleanWord = (wordInput.value || "MERRY").trim().toUpperCase();
       cardUrl.searchParams.delete("card");
+      cardUrl.searchParams.delete("printpreview");
       cardUrl.searchParams.set("gift", "1");
       cardUrl.searchParams.set("word", cleanWord);
+      if (fromParam) {
+        cardUrl.searchParams.set("from", fromParam);
+      } else {
+        cardUrl.searchParams.delete("from");
+      }
       if (paletteIdx > 0) {
         cardUrl.searchParams.set("palette", PALETTES[paletteIdx].id);
       } else {
@@ -1836,14 +2131,7 @@
     }
   });
 
-  saveBtn.addEventListener("click", () => {
-    renderMain();
-    const a = document.createElement("a");
-    const cleanName = (wordInput.value || "merry").toLowerCase().replace(/[^a-z0-9]/g, "") || "merry";
-    a.download = "christmas-lights-" + cleanName + "-" + PALETTES[paletteIdx].id + ".png";
-    a.href = canvas.toDataURL("image/png");
-    a.click();
-  });
+  saveBtn.addEventListener("click", exportKeepsakePng);
 
   alphaCanvas.addEventListener("click", (evt) => {
     const rect = alphaCanvas.getBoundingClientRect();
