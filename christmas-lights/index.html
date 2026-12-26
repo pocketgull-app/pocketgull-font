@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Christmas Lights Font x PocketGull Lumen - Holiday Double-Feature",
-    "description": "Holiday double-feature typeface suite: COLRv1 multi-palette glowing bulbs (incl. Terracotta & Baryta Letterpress print palette), Variable TNGL (0-100), Untangled, Tangled, and PocketGull Lumen COLR (ss01-ss06).",
+    "description": "Holiday double-feature typeface suite: Single-Cord Cursive COLRv1 (4 CPAL palettes + calt high-bridge joins), Block COLRv1, Variable TNGL (0-100), Untangled, Tangled, and PocketGull Lumen COLR (ss01-ss06).",
     "url": "https://font.pocketgull.app/christmas-lights/",
     "image": "https://font.pocketgull.app/christmas-lights/specimen.jpg",
     "brand": {
@@ -74,7 +74,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261225e" />
+  <link rel="stylesheet" href="./styles.css?v=20261225f" />
 </head>
 <body>
   <main class="shell">
@@ -202,6 +202,7 @@
         <h2 id="installFontHeading">05 · HOLIDAY DOUBLE-FEATURE FONTS (OFL 1.1)</h2>
         <div class="font-mode-group" role="group" aria-label="Font style">
           <button id="fmColor" type="button" class="btn btn-sm active">COLRv1 Hearth</button>
+          <button id="fmCursive" type="button" class="btn btn-sm">Cursive COLR</button>
           <button id="fmTerracotta" type="button" class="btn btn-sm">Terracotta Print</button>
           <button id="fmLumen" type="button" class="btn btn-sm">Lumen COLR</button>
           <button id="fmVf" type="button" class="btn btn-sm">Variable TNGL</button>
@@ -210,6 +211,14 @@
         </div>
       </div>
       <div class="otf-tester-wrap">
+        <div id="cursiveFeatureRow" class="lumen-feature-row hidden" role="group" aria-label="Christmas Lights Cursive CPAL palettes and OpenType features">
+          <button type="button" class="btn btn-sm active" data-cursive-pal="hearth">CPAL 0 · Hearth</button>
+          <button type="button" class="btn btn-sm" data-cursive-pal="gingerbread">CPAL 2 · Gingerbread</button>
+          <button type="button" class="btn btn-sm" data-cursive-pal="print">CPAL 1 · Baryta Print</button>
+          <button type="button" class="btn btn-sm" data-cursive-pal="multi">CPAL 3 · Vintage Multi</button>
+          <button type="button" class="btn btn-sm btn-outline" id="cursivePlugBtn">[plug] Frame</button>
+          <button type="button" class="btn btn-sm btn-outline" id="cursiveSs01Btn">ss01 Lowercase</button>
+        </div>
         <div id="vfAxisRow" class="vf-axis-row hidden">
           <label class="slider-wrap" for="vfTnglSlider">
             <span>TNGL Axis</span>
@@ -231,8 +240,10 @@
         <input id="fontTestInput" type="text" value="MERRY CHRISTMAS!" maxlength="36" aria-label="Live OpenType font preview input" spellcheck="false" autocomplete="off" class="otf-tester-input is-color" />
         <p class="otf-tester-note" id="otfTesterNote">Live WebFont preview: 3-palette COLRv1 (Terracotta Hearth + Baryta Print), PocketGull Lumen COLR (ss01-ss06), and Variable TNGL.</p>
       </div>
-      <div class="download-grid download-grid-6">
-        <a class="btn btn-accent download-btn" href="./fonts/ChristmasLights-Color.ttf" download="ChristmasLights-Color.ttf">Color .TTF</a>
+      <div class="download-grid download-grid-10">
+        <a class="btn btn-accent download-btn" href="./fonts/ChristmasLights-Cursive.ttf" download="ChristmasLights-Cursive.ttf">Cursive .TTF</a>
+        <a class="btn btn-accent download-btn" href="./fonts/ChristmasLights-Cursive.woff2" download="ChristmasLights-Cursive.woff2">Cursive .WOFF2</a>
+        <a class="btn download-btn" href="./fonts/ChristmasLights-Color.ttf" download="ChristmasLights-Color.ttf">Color .TTF</a>
         <a class="btn download-btn" href="./fonts/ChristmasLights-Color.woff2" download="ChristmasLights-Color.woff2">Color .WOFF2</a>
         <a class="btn download-btn" href="./fonts/PocketGull-Lumen-COLR.ttf" download="PocketGull-Lumen-COLR.ttf">Lumen .TTF</a>
         <a class="btn download-btn" href="./fonts/PocketGull-Lumen-COLR.woff2" download="PocketGull-Lumen-COLR.woff2">Lumen .WOFF2</a>
@@ -242,7 +253,7 @@
         <a class="btn download-btn" href="./fonts/ChristmasLights-Tangled.ttf" download="ChristmasLights-Tangled.ttf">Tangled .TTF</a>
       </div>
       <div class="bundle-bar">
-        <a class="btn btn-accent download-btn bundle-btn" href="./fonts/ChristmasLights-Font-Complete.zip" download="ChristmasLights-Font-Complete.zip">Download Complete Double-Feature Bundle (.ZIP · 10 Fonts + Studio Poster)</a>
+        <a class="btn btn-accent download-btn bundle-btn" href="./fonts/ChristmasLights-Font-Complete.zip" download="ChristmasLights-Font-Complete.zip">Download Complete Double-Feature Bundle (.ZIP · 12 Fonts + Studio Poster)</a>
       </div>
     </section>
 
@@ -258,8 +269,8 @@
             <h3 class="license-title">SIL OFL 1.1 Edition</h3>
             <div class="license-price">$0 <span>free forever</span></div>
             <ul class="license-list">
-              <li>Christmas Lights (COLRv1 3-Palette, Variable TNGL, Static) + PocketGull Lumen COLR (ss01-ss06)</li>
-              <li>All 10 Desktop (.TTF) and Web (.WOFF2) binaries in one ZIP</li>
+              <li>Christmas Lights (Single-Cord Cursive COLRv1, Block COLRv1, Variable TNGL, Static) + PocketGull Lumen</li>
+              <li>All 12 Desktop (.TTF) and Web (.WOFF2) binaries in one ZIP</li>
               <li>1376&times;768 Studio Broadside Poster JPG + CSS print palette snippet</li>
             </ul>
           </div>
@@ -366,6 +377,6 @@
     </div>
   </section>
 
-  <script src="./app.js?v=20261225e" defer></script>
+  <script src="./app.js?v=20261225f" defer></script>
 </body>
 </html>

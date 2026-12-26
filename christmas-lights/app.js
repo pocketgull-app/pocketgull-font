@@ -138,11 +138,16 @@
   const fontTestInput = document.getElementById("fontTestInput");
   const otfTesterNote = document.getElementById("otfTesterNote");
   const fmColor = document.getElementById("fmColor");
+  const fmCursive = document.getElementById("fmCursive");
   const fmTerracotta = document.getElementById("fmTerracotta");
   const fmLumen = document.getElementById("fmLumen");
   const fmVf = document.getElementById("fmVf");
   const fmUntangled = document.getElementById("fmUntangled");
   const fmTangled = document.getElementById("fmTangled");
+  const cursiveFeatureRow = document.getElementById("cursiveFeatureRow");
+  const cursivePalBtns = Array.prototype.slice.call(document.querySelectorAll("[data-cursive-pal]"));
+  const cursivePlugBtn = document.getElementById("cursivePlugBtn");
+  const cursiveSs01Btn = document.getElementById("cursiveSs01Btn");
   const vfAxisRow = document.getElementById("vfAxisRow");
   const vfTnglSlider = document.getElementById("vfTnglSlider");
   const vfTnglReadout = document.getElementById("vfTnglReadout");
@@ -538,18 +543,44 @@
 
   const fontModeBtns = {
     color: fmColor,
+    cursive: fmCursive,
     terracotta: fmTerracotta,
     lumen: fmLumen,
     vf: fmVf,
     untangled: fmUntangled,
     tangled: fmTangled
   };
+  let activeCursivePal = wordInput.value === "GINGERBREAD" ? "gingerbread" : "hearth";
+  let cursiveSs01 = false;
+  let cursivePlugFrame = true;
+
+  function syncCursiveTesterText() {
+    if (!fontTestInput) return;
+    let raw = (fontTestInput.value || "").replace(/^\[|\]$/g, "").trim() || "Merry Christmas";
+    if (raw === raw.toUpperCase() && !cursiveSs01) {
+      raw = raw.toLowerCase();
+    }
+    fontTestInput.value = cursivePlugFrame ? ("[" + raw + "]") : raw;
+  }
 
   function setFontPreviewMode(nextMode) {
     if (!fontTestInput) return;
-    fontTestInput.classList.remove("is-color", "is-terracotta-print", "is-lumen", "is-baryta-paper", "is-vf", "is-untangled", "is-tangled");
+    fontTestInput.classList.remove(
+      "is-color", "is-cursive", "is-cursive-gingerbread", "is-cursive-print", "is-cursive-multi",
+      "is-terracotta-print", "is-lumen", "is-baryta-paper", "is-vf", "is-untangled", "is-tangled"
+    );
     if (nextMode === "terracotta") {
       fontTestInput.classList.add("is-terracotta-print");
+    } else if (nextMode === "cursive") {
+      fontTestInput.classList.add("is-cursive");
+      if (activeCursivePal !== "hearth") {
+        fontTestInput.classList.add("is-cursive-" + activeCursivePal);
+      }
+      cursivePalBtns.forEach((b) => {
+        b.classList.toggle("active", (b.getAttribute("data-cursive-pal") || "hearth") === activeCursivePal);
+      });
+      if (cursivePlugBtn) cursivePlugBtn.classList.toggle("active", cursivePlugFrame);
+      if (cursiveSs01Btn) cursiveSs01Btn.classList.toggle("active", cursiveSs01);
     } else if (nextMode === "lumen") {
       fontTestInput.classList.add("is-lumen");
       if (lumenBaryta) fontTestInput.classList.add("is-baryta-paper");
@@ -559,12 +590,16 @@
     Object.keys(fontModeBtns).forEach((k) => {
       if (fontModeBtns[k]) fontModeBtns[k].classList.toggle("active", k === nextMode);
     });
+    if (cursiveFeatureRow) cursiveFeatureRow.classList.toggle("hidden", nextMode !== "cursive");
     if (vfAxisRow) vfAxisRow.classList.toggle("hidden", nextMode !== "vf");
     if (lumenFeatureRow) lumenFeatureRow.classList.toggle("hidden", nextMode !== "lumen");
     if (nextMode === "vf" && vfTnglSlider) {
       const val = Number(vfTnglSlider.value);
       fontTestInput.style.fontVariationSettings = "'TNGL' " + val;
       fontTestInput.style.fontFeatureSettings = "";
+    } else if (nextMode === "cursive") {
+      fontTestInput.style.fontVariationSettings = "";
+      fontTestInput.style.fontFeatureSettings = cursiveSs01 ? '"ss01" 1, "calt" 1' : '"calt" 1';
     } else if (nextMode === "lumen") {
       fontTestInput.style.fontVariationSettings = "";
       fontTestInput.style.fontFeatureSettings = activeLumenSs ? '"' + activeLumenSs + '" 1' : "";
@@ -573,17 +608,49 @@
       fontTestInput.style.fontFeatureSettings = "";
     }
     if (otfTesterNote) {
-      if (nextMode === "terracotta") {
+      if (nextMode === "cursive") {
+        otfTesterNote.textContent = "ChristmasLights-Cursive COLRv1: OpenType calt high-bridge joins after b/o/v/w, 4 CPAL palettes, and [word] Bakelite plug + brass finial.";
+      } else if (nextMode === "terracotta") {
         otfTesterNote.textContent = "CPAL Palette #1 (Terracotta & Baryta Letterpress): 0% screen-glow halo for clean home cardstock printing.";
       } else if (nextMode === "lumen") {
         otfTesterNote.textContent = "PocketGull Lumen COLR v0: type [NOEL] or [2026] to reveal the 2-prong plug, end finial bulb & ss01-ss06 wiring styles.";
       } else {
-        otfTesterNote.textContent = "Live WebFont preview: 3-palette COLRv1 (Terracotta Hearth + Baryta Print), PocketGull Lumen COLR (ss01-ss06), and Variable TNGL.";
+        otfTesterNote.textContent = "Live WebFont preview: Single-Cord Cursive COLRv1, Block COLRv1, PocketGull Lumen COLR (ss01-ss06), and Variable TNGL.";
       }
     }
   }
 
   if (fmColor) fmColor.addEventListener("click", () => setFontPreviewMode("color"));
+  if (fmCursive) {
+    fmCursive.addEventListener("click", () => {
+      syncCursiveTesterText();
+      setFontPreviewMode("cursive");
+    });
+  }
+  cursivePalBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCursivePal = btn.getAttribute("data-cursive-pal") || "hearth";
+      setFontPreviewMode("cursive");
+    });
+  });
+  if (cursivePlugBtn) {
+    cursivePlugBtn.addEventListener("click", () => {
+      cursivePlugFrame = !cursivePlugFrame;
+      syncCursiveTesterText();
+      setFontPreviewMode("cursive");
+    });
+  }
+  if (cursiveSs01Btn) {
+    cursiveSs01Btn.addEventListener("click", () => {
+      cursiveSs01 = !cursiveSs01;
+      if (cursiveSs01 && fontTestInput) {
+        fontTestInput.value = fontTestInput.value.toUpperCase();
+      } else {
+        syncCursiveTesterText();
+      }
+      setFontPreviewMode("cursive");
+    });
+  }
   if (fmTerracotta) fmTerracotta.addEventListener("click", () => setFontPreviewMode("terracotta"));
   if (fmLumen) fmLumen.addEventListener("click", () => setFontPreviewMode("lumen"));
   if (fmVf) fmVf.addEventListener("click", () => setFontPreviewMode("vf"));
@@ -2658,6 +2725,11 @@
       kintsugiShunts.clear();
       rebuildBrokenChars();
       playVintageClick(isCursive);
+      if (isCursive && fontTestInput) {
+        fontTestInput.value = wordInput.value || "gingerbread";
+        syncCursiveTesterText();
+        setFontPreviewMode("cursive");
+      }
       syncUrl();
       syncControls();
       renderAll();
@@ -2778,6 +2850,11 @@
 
   if (params.get("printpreview") === "1") {
     document.body.classList.add("is-print-preview");
+  }
+  if (isCursive && fontTestInput) {
+    fontTestInput.value = wordInput.value || "gingerbread";
+    syncCursiveTesterText();
+    setFontPreviewMode("cursive");
   }
 
   syncControls();
