@@ -8,6 +8,15 @@
 }
 
 @font-face {
+  font-family: "Christmas Lights Cursive";
+  src: url("./fonts/ChristmasLights-Cursive.woff2") format("woff2"),
+       url("./fonts/ChristmasLights-Cursive.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Christmas Lights VF";
   src: url("./fonts/ChristmasLights-VF.woff2") format("woff2"),
        url("./fonts/ChristmasLights-VF.ttf") format("truetype");
@@ -51,6 +60,26 @@
 @font-palette-values --cl-terracotta-hearth {
   font-family: "Christmas Lights Color";
   base-palette: 2;
+}
+
+@font-palette-values --cl-cursive-hearth {
+  font-family: "Christmas Lights Cursive";
+  base-palette: 0;
+}
+
+@font-palette-values --cl-cursive-print {
+  font-family: "Christmas Lights Cursive";
+  base-palette: 1;
+}
+
+@font-palette-values --cl-cursive-gingerbread {
+  font-family: "Christmas Lights Cursive";
+  base-palette: 2;
+}
+
+@font-palette-values --cl-cursive-multi {
+  font-family: "Christmas Lights Cursive";
+  base-palette: 3;
 }
 
 @font-palette-values --lumen-edison {
@@ -602,6 +631,29 @@ body.is-gift-mode .stage {
   font-palette: --cl-terracotta-hearth;
 }
 
+.otf-tester-input.is-cursive {
+  font-family: "Christmas Lights Cursive", cursive;
+  font-palette: --cl-cursive-hearth;
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+.otf-tester-input.is-cursive.is-cursive-gingerbread {
+  font-palette: --cl-cursive-gingerbread;
+  background: #211712;
+}
+
+.otf-tester-input.is-cursive.is-cursive-print {
+  font-palette: --cl-cursive-print;
+  background: var(--baryta);
+  color: var(--baryta-ink);
+  border-color: #c8b8a4;
+}
+
+.otf-tester-input.is-cursive.is-cursive-multi {
+  font-palette: --cl-cursive-multi;
+}
+
 .otf-tester-input.is-terracotta-print {
   font-family: "Christmas Lights Color", var(--font-mono);
   font-palette: --cl-terracotta-print;
@@ -692,6 +744,10 @@ body.is-gift-mode .stage {
 
 .download-grid-6 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.download-grid-10 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .download-btn {
@@ -876,7 +932,8 @@ body.is-gift-mode .stage {
   }
 
   .download-grid,
-  .download-grid-6 {
+  .download-grid-6,
+  .download-grid-10 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
