@@ -161,13 +161,13 @@
   },
   "fonts/ttf/PocketGull-Serif-VF.ttf": {
     "size": 3636500,
-    "sha256": "5f66a83073f7544daa1d065c66d051cb50b56cf8227888e4a1d2d44d644042ee",
-    "sri": "sha384-QWCFlgxa9yRVws5IQ46dXcXL55k0P3RbAT0Yyi1VePSGS7f0ss9Fvd31pzKWh5ut"
+    "sha256": "33c39558fc34e9ebab175f001966074a52c455c2d89ae174cbe701478ebacb2e",
+    "sri": "sha384-WOd1zWtvKFR0bwwCAZC2k5+61YdNcMfR60UqCmZ3BawQGkUPHrwK5NQXNHo70tJ3"
   },
   "fonts/ttf/PocketGull-Sign-VF.ttf": {
     "size": 3378744,
-    "sha256": "1a2ce22abd91d4ea50baeb654758cde1a9efc990144d00c902fd15ce385efb70",
-    "sri": "sha384-o9gl//LrpUJzgo6zxUi98zejtmrHhPYuyR1RZMPUNjvpeBND1qxio6k97Rtqe8/E"
+    "sha256": "7753fafb44a4bf69fdfd61a0c9fc5c68d0e3932a0c2b080cb869fd20114d5dc3",
+    "sri": "sha384-Aff+Jy81Li0fTUah+U3/U2ZEWguD0+7tAU+9uipGZCfBUlFLeud2o4FWrTgxMady"
   },
   "fonts/ttf/PocketGull-Sign.ttf": {
     "size": 1159944,
@@ -200,9 +200,9 @@
     "sri": "sha384-BXCcAKclsz4F/IyvwxmmGH11w4L5Nd9jr4zmC8ZQrOpPwXKlWbAh5SFSj3TjsE5N"
   },
   "fonts/ttf/PocketGull-VF.ttf": {
-    "size": 19371708,
-    "sha256": "1400b5491345348aad7e3ea04c2b1533080a6f904d0c2e9ef67588dcd698120e",
-    "sri": "sha384-94KQFnK/6WA3F4fe7qm2zeF2iXshvBQg8TUjzkx6ULVccdKvd2hO/y4jpsd7PZor"
+    "size": 19462724,
+    "sha256": "335b00c3b7e25dd065db7f50e41ec45a1c4be3a7d31837e564bd2d6c262b29fa",
+    "sri": "sha384-ilri+H9bi6oXhDHCVLVMMBeodQ/hJ3/fb0z1lt5jN75ZX5Y9Al8lJaSZ+HMoJKm9"
   },
   "fonts/ttf/PocketGullMono-Bold.ttf": {
     "size": 1757344,
@@ -221,8 +221,8 @@
   },
   "fonts/ttf/PocketGullSerif[wght].ttf": {
     "size": 3636528,
-    "sha256": "ddc277be8d39522b80224da139b76d0da604553bc961a5f5658afeb9b286c1a4",
-    "sri": "sha384-AjqYr5Qor6g/+VNhNqhqBXA/2Fyv9t4+i1w3mrYk2ICM2te4PbIFVPiuzGHnVqLq"
+    "sha256": "185f9b13e1e6fefa8f723a7d5a70155519a18ca4c0b427f193f78c01425ecb37",
+    "sri": "sha384-OEaHqKt6f/bgzy9a56t/jSnBEaAk3e9p+QC+HXTSXeffJ0F1BwS9Eh1UJ2rYJbMP"
   },
   "fonts/woff2/PocketGull-ASL.woff2": {
     "size": 408988,
@@ -410,14 +410,14 @@
     "sri": "sha384-mov93x1T8XYzTmUiw99x9+rnAmBTuW+wGj54mpTUSKnZRMM/jhSiW0yAkJEEOkAI"
   },
   "fonts/woff2/PocketGull-Serif-VF.woff2": {
-    "size": 1059412,
-    "sha256": "0a21b12385c23b69581d5803d497d21eca7b0eca520b7b9816b97358f72fbdfb",
-    "sri": "sha384-FmrrKO6rlvs6A5abNgr35AGARinrAF0BccADIm8Zmd/CF7rTUjd1kTEkkNDtAfK6"
+    "size": 1059644,
+    "sha256": "f0edebbcb38e1f848bf69c88a91788961e05ea179b902102c2263646553a503b",
+    "sri": "sha384-lEyKzdV+omR7Pu+bz4pr6JgfLL8lv+RZ41G3KfszHU6V4iB5oUvUV0fm42N5wXx7"
   },
   "fonts/woff2/PocketGull-Sign-VF.woff2": {
-    "size": 951888,
-    "sha256": "e0a0457323edb9ff9c39245c706e215fbd5c0999323e63e2c5e99487c7caaee4",
-    "sri": "sha384-1hkhrza3CNvoPeg4lnhw3rsk5e0sQB+HW3i3/PIIBhJ/UUp4CEc7TrL1MlsH90qB"
+    "size": 951748,
+    "sha256": "c01987a14f85a02324a3f783dd0acbe45678b574b634d8a2175ff9669534a122",
+    "sri": "sha384-D7vEgYX7GVTtOhKfsqBqSdjRPk3bcgDHFzhTxJHKERU0Dlk4PFLkFOYWPg7uLOkz"
   },
   "fonts/woff2/PocketGull-Sign.woff2": {
     "size": 409048,
@@ -450,9 +450,9 @@
     "sri": "sha384-5KXKmHFCvcn9NdmVETuX0g+tkPCrOlSFJccM3uCJhiNWjvGNFUE3uPtbgeiH88rl"
   },
   "fonts/woff2/PocketGull-VF.woff2": {
-    "size": 7598048,
-    "sha256": "569d4785050f0813e5a4e409ff81f67ff005db4460bf1120cd71207f5763c021",
-    "sri": "sha384-TFfBP0lsoaVoQum7iXcJ8SgI/ntMMfH4Tq/xQVPC2SWBtT9vJ8pe6a/ChEZwBcnR"
+    "size": 7333728,
+    "sha256": "b461c1e0ca7631de10251c0efdaa13a9de4c37b305d549da1dedcca89a96c286",
+    "sri": "sha384-5rfmTEsILd5BB0AZAHw19D1EXC7MOoZlihGuyMGLvXVIBqMDEa4f9ZLjcf26tzhN"
   },
   "fonts/woff2/PocketGullMono-Bold.woff2": {
     "size": 490348,
@@ -470,8 +470,8 @@
     "sri": "sha384-LVjgmF6xA8RSktFeQ0xf5BvlWr96HmKxod8GlmZehqQHncTpIH/bvU/1Bz39z1Vr"
   },
   "fonts/woff2/PocketGullSerif[wght].woff2": {
-    "size": 1060152,
-    "sha256": "ce2800fe5722cbdf44bb56e62cb45c346c7dd333a042278a886910962c7003af",
-    "sri": "sha384-+q3TQ1MbJqeAQozb8R7Tyg2Y6PbXGNEL/J2smTbYysb07js2ML6Y+p3gsJVCoM1g"
+    "size": 1060400,
+    "sha256": "2f0f43d998a0826c75d2ce859de097fc265787f905495560cd197b176f05ea26",
+    "sri": "sha384-ZIC5dEwOnTsoH+K23KMiuAkJFREiVad+oV7X6ZIn/A5Kc0EOvLKYbQpf31Z93egz"
   }
 }

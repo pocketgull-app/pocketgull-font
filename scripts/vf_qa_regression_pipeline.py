@@ -330,6 +330,69 @@ def run_qa_pipeline(vf_path: Path, sheet_out: Optional[Path] = None, json_out: O
         {"glyph_ink_areas": area_diffs, "H_adv_cond": adv_H_cond, "H_adv_reg": adv_H_400},
     )
 
+    # --- 2b. Multi-Axis Stacking Bounds Audit ---
+    stack_chars = ["A", "B", "H", "O", "0", "8", "e"]
+    stack_combos = {
+        "all_max_positive": (
+            {"wght": 900.0, "APTR": 1.0, "SMRN": 1.0, "HLNG": 1.0, "BION": 1.0, "GRAV": 1.0, "CHIS": 45.0, "BOUM": 1.0, "SOFT": 1.0},
+            "max",
+            2.25,
+        ),
+        "neuro_flow": (
+            {"wght": 600.0, "BION": 1.0, "GRAV": 1.0, "BOUM": 1.0, "HLNG": 1.0},
+            "max",
+            1.75,
+        ),
+        "all_min_thin": (
+            {"wght": 100.0, "wdth": 75.0, "THRM": 1.0, "SOFT": 1.0, "slnt": -10.5},
+            "min",
+            0.25,
+        ),
+    }
+    stack_inversions: List[str] = []
+    stack_metrics: Dict[str, Dict[str, float]] = {}
+    stack_ok = True
+
+    for cname, (coords, mode, bound) in stack_combos.items():
+        max_r = 0.0
+        min_r = 999.0
+        for ch in stack_chars:
+            cp = ord(ch)
+            if cp not in cmap:
+                continue
+            gn = cmap[cp]
+            base_a = signed_contour_areas(tt_base, gn, {})
+            cur_a = signed_contour_areas(tt_base, gn, coords)
+            for ci, (ba, ca) in enumerate(zip(base_a, cur_a)):
+                if (ba < 0 and ca >= 0) or (ba > 0 and ca <= 0):
+                    stack_inversions.append(f"{cname}:{gn}[{ci}]")
+            base_ink = -sum(base_a)
+            cur_ink = -sum(cur_a)
+            if base_ink > 0:
+                ratio = cur_ink / base_ink
+                max_r = max(max_r, ratio)
+                min_r = min(min_r, ratio)
+        stack_metrics[cname] = {
+            "min_ratio": round(min_r, 2),
+            "max_ratio": round(max_r, 2),
+            "bound": bound,
+        }
+        if mode == "max" and max_r > bound:
+            stack_ok = False
+        if mode == "min" and min_r < bound:
+            stack_ok = False
+
+    record(
+        "multiaxis_stacking_bounds",
+        len(stack_inversions) == 0 and stack_ok,
+        (
+            f"0 contour inversions; all_max_positive<={stack_metrics['all_max_positive']['max_ratio']}x (cap 2.25x), "
+            f"neuro_flow<={stack_metrics['neuro_flow']['max_ratio']}x (cap 1.75x), "
+            f"all_min_thin>={stack_metrics['all_min_thin']['min_ratio']}x (floor 0.25x)."
+        ),
+        stack_metrics,
+    )
+
     # --- 3. OpenType Feature Graph (`calt`, `tnum`, `zero`, `ss01`) ---
     # Test "500mg" with calt alone vs calt + tnum
     seq_in = [cmap[ord(c)] for c in "500m"]

@@ -55,8 +55,8 @@
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
       "glyphCount": 8750,
-      "sizeBytes": 19371708,
-      "sha256": "1400b5491345348aad7e3ea04c2b1533080a6f904d0c2e9ef67588dcd698120e",
+      "sizeBytes": 19462724,
+      "sha256": "335b00c3b7e25dd065db7f50e41ec45a1c4be3a7d31837e564bd2d6c262b29fa",
       "isVariable": true,
       "axisCount": 16
     }
@@ -65,7 +65,7 @@
     {
       "path": "distribution/apple/PocketGull.mobileconfig",
       "payloadIdentifier": "app.pocketgull.font.profile.clinical.v4.1.0",
-      "payloadUUID": "CEFF215D-7271-57EF-A720-07A6DE0EE0D0",
+      "payloadUUID": "73528186-6302-50B4-88DA-2925019D5E26",
       "embeddedFonts": [
         "PocketGull-Regular.ttf",
         "PocketGull-Bold.ttf",
@@ -73,7 +73,7 @@
         "PocketGullMono-Regular.ttf"
       ],
       "sizeBytes": 18806798,
-      "sha256": "507ce5061b4fe910c250316173eaf228d824be17885562b382bdcdaa2d10529d"
+      "sha256": "a78a8d82ed879929c50db2e282f233561892f9d43bd658c226a48965dcc34605"
     }
   ]
 }

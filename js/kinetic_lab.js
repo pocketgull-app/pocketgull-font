@@ -11,7 +11,7 @@
     mode: 'animusic', // 'animusic' | 'tim'
     simState: 'edit', // 'edit' | 'run' (TIM mode uses Blueprint 'edit' vs 'run'; Animusic runs continuously)
     text: 'POCKETGULL',
-    audioEnabled: true,
+    audioEnabled: false,
     continuous: false,
     theme: 'dark',
     fps: 60,
@@ -2447,6 +2447,7 @@
   const muteBtn = document.getElementById('btnAudioMute');
   muteBtn.addEventListener('click', () => {
     state.audioEnabled = !state.audioEnabled;
+    muteBtn.setAttribute('aria-pressed', String(state.audioEnabled));
     if (state.audioEnabled) {
       initAudio();
       setButtonIconLabel(muteBtn, '🔊', 'Audio: ON');
