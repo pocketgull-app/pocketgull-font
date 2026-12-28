@@ -64,3 +64,35 @@ test('Core production binaries contain zero bytecode VM and zero Wasm shaper tab
     assert.equal(report.hasWasmShaper, false, `${fname} must not contain a HarfBuzz Wasm shaper table`);
   }
 });
+
+test('CI validate.yml and PR template wire SCOPE triage, Unicode security scan, VF QA, and $GITHUB_STEP_SUMMARY', () => {
+  const yml = fs.readFileSync(path.join('.github', 'workflows', 'validate.yml'), 'utf8');
+  assert.match(yml, /fetch-depth:\s*2/, 'validate.yml checkout must fetch-depth: 2 for scope:triage HEAD~1 diff');
+  assert.match(yml, /npm run scope:triage -- --base HEAD~1/, 'validate.yml must run scope:triage');
+  assert.match(yml, /node scripts\/scan-font-security\.mjs/, 'validate.yml must run scan-font-security.mjs');
+  assert.match(
+    yml,
+    /python scripts\/vf_qa_regression_pipeline\.py --skip-raster --json vf-qa-report\.json --markdown vf-qa-summary\.md/,
+    'validate.yml must run vf_qa_regression_pipeline.py --skip-raster'
+  );
+  assert.match(yml, /\$GITHUB_STEP_SUMMARY/, 'validate.yml must publish summaries to $GITHUB_STEP_SUMMARY');
+
+  const newStepNames = [
+    '2c. Foundry SCOPE Oversight & Domain Misfire Guard (Node)',
+    '2d. Offline Font Binary & Unicode Security Scanner (Node)',
+    '5b. Variable Font Multi-Axis & OpenType QA Pipeline (Python)',
+  ];
+  for (const stepName of newStepNames) {
+    const idx = yml.indexOf(stepName);
+    assert.ok(idx !== -1, `validate.yml must contain step "${stepName}"`);
+    const nextStep = yml.indexOf('\n      - name:', idx + stepName.length);
+    const block = yml.slice(idx, nextStep === -1 ? yml.length : nextStep);
+    assert.ok(!block.includes('${{'), `Step "${stepName}" must not interpolate raw \${{ expressions`);
+  }
+
+  const prTpl = fs.readFileSync(path.join('.github', 'PULL_REQUEST_TEMPLATE.md'), 'utf8');
+  assert.match(prTpl, /## Foundry SCOPE Oversight Record/, 'PR template must include SCOPE Oversight Record heading');
+  assert.match(prTpl, /1\. \*\*SCOPE Tier & Loop Cap\*\*:/, 'PR template must include line 1 of Oversight Record');
+  assert.match(prTpl, /4\. \*\*Seam to Challenge\*\*:/, 'PR template must include line 4 of Oversight Record');
+  assert.match(prTpl, /## Visual Specimen Proof/, 'PR template must include Visual Specimen Proof section');
+});
