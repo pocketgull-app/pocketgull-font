@@ -102,44 +102,54 @@ def handle_exit(signum, frame):
 signal.signal(signal.SIGINT, handle_exit)
 signal.signal(signal.SIGTERM, handle_exit)
 
-def audit_single_item():
+def _load_cmap() -> set[int]:
+    """Load real codepoints from PocketGull-Regular.ttf so audits never fabricate PASS."""
+    from fontTools.ttLib import TTFont
+    fp = ROOT_DIR / "fonts" / "ttf" / "PocketGull-Regular.ttf"
+    if not fp.is_file():
+        return set()
+    return set((TTFont(str(fp)).getBestCmap() or {}).keys())
+
+
+def audit_single_item(cmap: set[int] | None = None):
     roll = random.random()
     if roll < 0.40:
-        # WHO Medication with Dosage variation
         med, default_dose, cat = random.choice(WHO_MEDICATIONS)
         label = f"{med} {default_dose}"
+        missing = [c for c in label if cmap is not None and ord(c) not in cmap]
         return {
             "category": "WHO_ESSENTIAL",
             "label": label,
-            "metric": cat,
-            "status": "PASS",
-            "disambiguation": 100.0
+            "metric": cat if not missing else f"{len(missing)} missing glyph(s)",
+            "status": "PASS" if (cmap and not missing) else ("MISSING" if missing else "UNVERIFIED"),
+            "disambiguation": None,
+            "anomaly": bool(missing),
         }
     elif roll < 0.75:
-        # FDA LASA Pair
         drug_a, drug_b, risk = random.choice(FDA_LASA_PAIRS)
-        # Compute Tall-Man Disambiguation Index
         diff = abs(len(drug_a) - len(drug_b))
         upper_diff = sum(1 for a, b in zip(drug_a, drug_b) if (a.isupper() != b.isupper()))
         max_len = max(len(drug_a), len(drug_b))
-        score = min(100.0, ((upper_diff + diff) / max_len) * 100)
+        case_env_delta = ((upper_diff + diff) / max_len) * 100.0
         return {
             "category": "FDA_LASA",
             "label": f"{drug_a} vs {drug_b}",
-            "metric": f"{score:.1f}% Tall-Man Contrast",
-            "status": "PASS",
-            "disambiguation": score
+            "metric": f"{case_env_delta:.1f}% case-envelope delta (string diagnostic)",
+            "status": "MEASURED",
+            "disambiguation": case_env_delta,
+            "anomaly": False,
         }
     else:
-        # Sovereign Script Orthography
         script_name, tokens = random.choice(SOVEREIGN_SCRIPTS)
         sample = " ".join(random.sample(tokens, min(len(tokens), 3)))
+        missing = [c for c in sample if c != " " and cmap is not None and ord(c) not in cmap]
         return {
             "category": "SOVEREIGN_SCRIPT",
             "label": f"[{script_name}] {sample}",
-            "metric": "Zero .notdef Tofu",
-            "status": "PASS",
-            "disambiguation": 100.0
+            "metric": "0 missing in cmap" if (cmap and not missing) else f"{len(missing)} missing glyph(s)",
+            "status": "PASS" if (cmap and not missing) else ("MISSING" if missing else "UNVERIFIED"),
+            "disambiguation": None,
+            "anomaly": bool(missing),
         }
 
 def run_continuous_daemon():
@@ -152,7 +162,10 @@ def run_continuous_daemon():
     print(f"  • CPU Throttle Mode  : Gentle (Keep < 3% single core)")
     print("=" * 76)
 
+    cmap = _load_cmap()
     total_audited = 0
+    anomalies_detected = 0
+    cmap_checked = 0
     start_time = time.time()
     last_log_milestone = 0
     scores = []
@@ -175,11 +188,16 @@ def run_continuous_daemon():
     while running:
         # Process a micro-batch of 5 items
         for _ in range(5):
-            item = audit_single_item()
+            item = audit_single_item(cmap)
             total_audited += 1
-            scores.append(item["disambiguation"])
-            if len(scores) > 1000:
-                scores.pop(0)
+            if item.get("disambiguation") is not None:
+                scores.append(item["disambiguation"])
+                if len(scores) > 1000:
+                    scores.pop(0)
+            if item["category"] in ("WHO_ESSENTIAL", "SOVEREIGN_SCRIPT"):
+                cmap_checked += 1
+            if item.get("anomaly"):
+                anomalies_detected += 1
             batch_buffer.append(item)
 
         # Gentle sleep throttle to protect battery and prevent CPU heat
@@ -189,7 +207,8 @@ def run_continuous_daemon():
         if total_audited % 50 == 0:
             uptime = time.time() - start_time
             rate = (total_audited / uptime) if uptime > 0 else 0
-            mean_score = sum(scores) / len(scores) if scores else 100.0
+            mean_score = sum(scores) / len(scores) if scores else 0.0
+            zero_tofu_rate = ((cmap_checked - anomalies_detected) / cmap_checked * 100.0) if cmap_checked else 0.0
 
             status_payload = {
                 "daemon": "PocketGull Autonomous Biomedical Validator",
@@ -197,9 +216,9 @@ def run_continuous_daemon():
                 "total_audited": total_audited,
                 "uptime_seconds": round(uptime, 1),
                 "audits_per_second": round(rate, 2),
-                "mean_disambiguation_index": round(mean_score, 2),
-                "zero_tofu_rate_percent": 100.0,
-                "anomalies_detected": 0,
+                "mean_case_envelope_delta_pct": round(mean_score, 2),
+                "zero_tofu_rate_percent": round(zero_tofu_rate, 2),
+                "anomalies_detected": anomalies_detected,
                 "last_audited": batch_buffer[-1] if batch_buffer else {},
                 "last_heartbeat": datetime.now().isoformat()
             }
