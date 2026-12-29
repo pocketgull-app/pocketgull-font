@@ -44,9 +44,9 @@ LASA_PAIRS = [
     ("predniSONE", "prednisoLONE", "SONE", "soLONE", "Corticosteroid", "Formulation / hepatic conversion difference", True),
     ("ceFAZolin", "cefTRIAXone", "FAZ", "fTRIAX", "Cephalosporin", "Spectrum / CNS penetration mismatch", True),
     ("EPINEPHrine", "ePHEDrine", "EPINEPH", "ePHED", "Vasopressor / Resuscitation", "Substantial potency / hemodynamic difference", True),
-    ("cloNIDine", "clonazePAM", "NIDine", "nazePAM", "Alpha-2 Agonist vs Benzodiazepine", "Hypotension vs CNS/respiratory depression", False),
+    ("cloNIDine", "clonazePAM", "NIDine", "nazePAM", "Alpha-2 Agonist vs Benzodiazepine (non-FDA pair)", "Hypotension vs CNS/respiratory depression", False),
     ("buPROPion", "busPIRone", "PROP", "sPIR", "Antidepressant vs Anxiolytic", "Seizure threshold vs ineffective anxiolysis", False),
-    ("dopAMINE", "dobutAMINE", "p", "but", "Inotrope / Vasopressor", "Receptor-profile hemodynamic mismatch", False),
+    ("DOPamine", "DOBUTamine", "DOP", "DOBUT", "Inotrope / Vasopressor", "Receptor-profile hemodynamic mismatch", False),
     ("HYDROmorphone", "morphine", "HYDROmorph", "morph", "High-Alert Opioid", "Approx. 5x-7x parenteral potency difference", True),
     ("chlorproMAZINE", "chlorproPAMIDE", "MAZINE", "PAMIDE", "Antipsychotic vs Antidiabetic", "Extrapyramidal effects vs severe hypoglycemia", True),
 ]

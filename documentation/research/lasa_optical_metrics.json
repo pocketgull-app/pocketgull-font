@@ -70,26 +70,26 @@
       "PocketGull-Regular": {
         "mean_lowercase_div_pct": 59.7,
         "mean_tallman_div_pct": 66.9,
-        "mean_tallman_delta_pp": 7.3,
-        "mean_segment_tm_div_pct": 79.8,
+        "mean_tallman_delta_pp": 7.2,
+        "mean_segment_tm_div_pct": 77.5,
         "mean_blur3_lc_div_pct": 46.4,
         "mean_blur3_tm_div_pct": 54.1
       },
       "PocketGullMono-Regular": {
         "mean_lowercase_div_pct": 47.5,
-        "mean_tallman_div_pct": 56.7,
-        "mean_tallman_delta_pp": 9.1,
-        "mean_segment_tm_div_pct": 73.5,
+        "mean_tallman_div_pct": 56.4,
+        "mean_tallman_delta_pp": 8.9,
+        "mean_segment_tm_div_pct": 71.1,
         "mean_blur3_lc_div_pct": 38.7,
-        "mean_blur3_tm_div_pct": 46.5
+        "mean_blur3_tm_div_pct": 46.2
       },
       "Arial": {
         "mean_lowercase_div_pct": 54.9,
-        "mean_tallman_div_pct": 68.6,
-        "mean_tallman_delta_pp": 13.7,
-        "mean_segment_tm_div_pct": 80.8,
+        "mean_tallman_div_pct": 67.8,
+        "mean_tallman_delta_pp": 12.9,
+        "mean_segment_tm_div_pct": 78.7,
         "mean_blur3_lc_div_pct": 40.7,
-        "mean_blur3_tm_div_pct": 54.8
+        "mean_blur3_tm_div_pct": 54.3
       }
     }
   },
@@ -405,7 +405,7 @@
       "drug_b": "clonazePAM",
       "seg_a": "NIDine",
       "seg_b": "nazePAM",
-      "category": "Alpha-2 Agonist vs Benzodiazepine",
+      "category": "Alpha-2 Agonist vs Benzodiazepine (non-FDA pair)",
       "clinical_hazard": "Hypotension vs CNS/respiratory depression",
       "in_executive_synthesis": false,
       "lowercase_lev_dist": 6,
@@ -511,10 +511,10 @@
       }
     },
     {
-      "drug_a": "dopAMINE",
-      "drug_b": "dobutAMINE",
-      "seg_a": "p",
-      "seg_b": "but",
+      "drug_a": "DOPamine",
+      "drug_b": "DOBUTamine",
+      "seg_a": "DOP",
+      "seg_b": "DOBUT",
       "category": "Inotrope / Vasopressor",
       "clinical_hazard": "Receptor-profile hemodynamic mismatch",
       "in_executive_synthesis": false,
@@ -532,36 +532,36 @@
       "raster_64px": {
         "PocketGull-Regular": {
           "width_delta_lc_px": -63.0,
-          "width_delta_tm_px": -63.0,
+          "width_delta_tm_px": -88.0,
           "lowercase_ink_divergence_pct": 61.2,
-          "tallman_ink_divergence_pct": 67.4,
-          "tallman_delta_pp": 6.2,
-          "segment_lc_div_pct": 65.4,
-          "segment_tm_div_pct": 65.4,
+          "tallman_ink_divergence_pct": 67.2,
+          "tallman_delta_pp": 6.0,
+          "segment_lc_div_pct": 37.8,
+          "segment_tm_div_pct": 42.1,
           "blur3_lc_div_pct": 47.3,
-          "blur3_tm_div_pct": 53.4
+          "blur3_tm_div_pct": 54.2
         },
         "PocketGullMono-Regular": {
           "width_delta_lc_px": -76.0,
           "width_delta_tm_px": -76.0,
           "lowercase_ink_divergence_pct": 58.0,
-          "tallman_ink_divergence_pct": 62.7,
-          "tallman_delta_pp": 4.7,
-          "segment_lc_div_pct": 67.0,
-          "segment_tm_div_pct": 67.0,
+          "tallman_ink_divergence_pct": 60.0,
+          "tallman_delta_pp": 2.0,
+          "segment_lc_div_pct": 39.5,
+          "segment_tm_div_pct": 43.0,
           "blur3_lc_div_pct": 47.4,
-          "blur3_tm_div_pct": 52.9
+          "blur3_tm_div_pct": 50.1
         },
         "Arial": {
           "width_delta_lc_px": -54.0,
-          "width_delta_tm_px": -54.0,
+          "width_delta_tm_px": -84.9,
           "lowercase_ink_divergence_pct": 51.4,
-          "tallman_ink_divergence_pct": 69.1,
-          "tallman_delta_pp": 17.7,
-          "segment_lc_div_pct": 64.7,
-          "segment_tm_div_pct": 64.7,
+          "tallman_ink_divergence_pct": 60.7,
+          "tallman_delta_pp": 9.3,
+          "segment_lc_div_pct": 37.1,
+          "segment_tm_div_pct": 43.5,
           "blur3_lc_div_pct": 38.9,
-          "blur3_tm_div_pct": 54.2
+          "blur3_tm_div_pct": 49.0
         }
       }
     },
