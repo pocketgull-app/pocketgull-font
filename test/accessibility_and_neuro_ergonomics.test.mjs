@@ -269,11 +269,13 @@ test('Regulatory Standard: FDA_ISMP_CLINICAL_DIGITAL_TYPOGRAPHY_SPECIFICATION.md
 
   const spec = fs.readFileSync(specPath, 'utf8');
 
-  // Verify Core Consensus Designations & Regulatory Frameworks
-  assert.ok(spec.includes('POCKETGULL-STD-2026-01'), 'Must declare standard designation POCKETGULL-STD-2026-01');
-  assert.ok(spec.includes('AAMI/ISMP CDTS-1'), 'Must declare AAMI/ISMP CDTS-1');
-  assert.ok(spec.includes('FDA CDRH'), 'Must reference FDA CDRH MDDT');
-  assert.ok(spec.includes('FDA CDER DMEPA'), 'Must reference FDA CDER DMEPA');
+  // Verify Core Draft Designations & Public Guidance References
+  assert.ok(spec.includes('POCKETGULL-STD-2026-01'), 'Must declare draft designation POCKETGULL-STD-2026-01');
+  assert.ok(spec.includes('FDA CDER'), 'Must reference FDA CDER Name Differentiation Project');
+  assert.ok(spec.includes('`ss13`'), 'Must document opt-in OpenType feature ss13');
+  assert.ok(spec.includes('hydrOXYzine'), 'Must use verbatim FDA casing hydrOXYzine');
+  assert.ok(!spec.includes('hydroXYZINE'), 'Must not contain non-FDA casing hydroXYZINE');
+  assert.ok(spec.includes('fda_tall_man_source.json'), 'Must reference canonical standards/fda_tall_man_source.json');
   assert.ok(spec.includes('ANSI/AAMI HE75'), 'Must reference ANSI/AAMI HE75');
 
   // Verify Central Clinical Case Study: Neurodiversity & Circadian Exhaustion (The Curb-Cut Effect)
