@@ -25,10 +25,10 @@ Look-alike / sound-alike (LASA) medication pairs pose known dispensing risks in 
 | `EPINEPHrine` vs `ePHEDrine` | 4 (63.6%) | 45.5% | 66.7% -> 74.6% | 73.0% / 59.2% | 66.9% -> 77.1% | 62.0% -> 78.9% | 80.6% / 61.3% |
 | `cloNIDine` vs `clonazePAM` | 6 (40.0%) | 60.0% | 64.5% -> 72.4% | 85.6% / 58.9% | 47.5% -> 63.8% | 59.1% -> 72.0% | 84.9% / 58.3% |
 | `buPROPion` vs `busPIRone` | 5 (44.4%) | 11.1% | 70.7% -> 73.1% | 87.4% / 56.0% | 58.4% -> 53.3% | 61.7% -> 68.3% | 81.1% / 51.9% |
-| `dopAMINE` vs `dobutAMINE` | 3 (70.0%) | 40.0% | 61.2% -> 67.4% | 65.4% / 53.4% | 58.0% -> 62.7% | 51.4% -> 69.1% | 64.7% / 54.2% |
+| `DOPamine` vs `DOBUTamine` | 3 (70.0%) | 40.0% | 61.2% -> 67.2% | 42.1% / 54.2% | 58.0% -> 60.0% | 51.4% -> 60.7% | 43.5% / 49.0% |
 | `HYDROmorphone` vs `morphine` | 6 (53.8%) | 76.9% | 81.3% -> 87.0% | 91.7% / 76.9% | 79.6% -> 80.8% | 79.6% -> 85.8% | 89.8% / 76.5% |
 | `chlorproMAZINE` vs `chlorproPAMIDE` | 3 (78.6%) | 0.0% | 46.3% -> 38.4% | 62.1% / 29.1% | 21.1% -> 24.4% | 37.5% -> 48.8% | 73.4% / 35.9% |
-| **Mean (10 pairs)** | **61.5% sim** | **35.8%** | **59.7% -> 66.9%** | **79.8% / 54.1%** | **47.5% -> 56.7%** | **54.9% -> 68.6%** | **80.8% / 54.8%** |
+| **Mean (10 pairs)** | **61.5% sim** | **35.8%** | **59.7% -> 66.9%** | **77.5% / 54.1%** | **47.5% -> 56.4%** | **54.9% -> 67.8%** | **78.7% / 54.3%** |
 
 ## 3. Confusable Character & Bigram Matrix (64 px / 16 px / 3 px Blur)
 
@@ -42,7 +42,7 @@ Look-alike / sound-alike (LASA) medication pairs pose known dispensing risks in 
 
 ## 4. Key Engineering Findings & Design Levers
 - **Lowercase under 3 px blur (10 pairs):** `PocketGull-Regular` leads `Arial` (**46.4%** vs **40.7%**).
-- **Tall-Man under 3 px blur & segment-only (10 pairs):** `PocketGull-Regular` and `Arial` are nearly tied (**54.1%** vs **54.8%** blur; **79.8%** vs **80.8%** seg-only).
+- **Tall-Man under 3 px blur & segment-only (10 pairs):** `PocketGull-Regular` and `Arial` are nearly tied (**54.1%** vs **54.3%** blur; **77.5%** vs **78.7%** seg-only).
 - **Why `chlorproMAZINE`/`chlorproPAMIDE` drops `-7.9 pp` in `PocketGull-Regular`:** lowercase width delta is `-10.0 px`, whereas Tall-Man `MAZINE` and `PAMIDE` sum to the exact same advance width (`+0.0 px`), snapping the trailing `E` back into alignment. Additionally, `PocketGull-Regular` has a higher x-height (`0.536`, `cap/x=1.33`) than `Arial` (`0.519`, `cap/x=1.38`), reducing the vertical step of capitals.
 - **Why `PocketGullMono` scores lower on `0/O` and `l/1`:** fixed 38.0 px advance width causes shared cell/oval overlap in raw IoU; topological cues like the diagonal slash inside `0` occupy few pixels despite high visual salience.
 - **Why `vinBLAStine`/`vinCRIStine` and `chlorproMAZINE`/`chlorproPAMIDE` show `0.0%` case-envelope delta:** both words capitalize identical character positions.
