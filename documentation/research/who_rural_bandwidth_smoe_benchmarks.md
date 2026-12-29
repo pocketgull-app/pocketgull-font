@@ -1,22 +1,19 @@
-# 📡 WHO Rural & Satellite Bandwidth SMoE Webfont Optimization Benchmarks
-**Issuing Authority:** PocketGull Typefoundry Autonomous Biomedical Research Daemon  
-**Standard:** WHO Digital Health Technical Specifications & ITU-T Satellite Connectivity Standards  
+# WHO Rural & Satellite Bandwidth Webfont Benchmarks
+**Source Script:** `scripts/audit_lasa_optical_metrics.py` (`documentation/research/lasa_optical_metrics.json`)  
+**Measured Binaries:** On-disk `v4.000` TTF & WOFF2 files (theoretical raw payload transfer time at 64 kbps / 384 kbps, excluding TLS/TCP handshake and HTTP overhead).
 
 ---
 
-## 1. The Global Satellite Health Challenge
-Field hospitals deployed in humanitarian crises, refugee camps, and Arctic health posts connect to electronic medical record servers via geostationary satellite (VSAT) or 2G/3G cellular uplinks. Under these conditions, an un-subsetted monolithic variable font (25 MB) will choke the connection or timeout, causing the EHR to fail entirely.
+## 1. The Low-Bandwidth Constraint
+Field clinics over geostationary satellite (VSAT) or 2G/3G cellular uplinks are sensitive to font transfer size. Serving an un-subsetted multi-script variable font directly to low-bandwidth clients delays first text paint; subsetting to regional `unicode-range` experts reduces payload dramatically.
 
-## 2. PocketGull SMoE Dynamic Subsetting Performance
+## 2. Measured `v4.000` Full-Binary Asset Sizes & Transfer Estimates
 
-| Asset Cut | Raw TrueType Size | Brotli WOFF2 Size | 2G Satellite (64 kbps) | 3G Mobile (384 kbps) | Clinical Telemetry Feasibility |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **PocketGull Mono Regular** | 687,784 B | **223,364 B** | **27.92 s** | **4.65 s** | **100% Instant Bedside HUD** |
-| **PocketGull Proportional Regular** | 3,329,352 B | **1,249,388 B** | **156.17 s** | **26.03 s** | **High-Density Charting** |
-| **PocketGull-VF (16 Axes)** | 25,353,136 B | 10,257,496 B | N/A (Edge Cached) | 213.7 s | Regional Center Workstation |
+| Asset Cut | Raw TrueType Size | Brotli WOFF2 Size | 2G (64 kbps) | 3G (384 kbps) | Deployment Note |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **PocketGullMono-Regular** | 1,145,792 B | **401,108 B (391.7 KB)** | **50.14 s** | **8.36 s** | Preferred full-binary telemetry cut |
+| **PocketGull-Regular** | 4,676,736 B | **1,313,384 B (1282.6 KB)** | **164.17 s** | **27.36 s** | Full multi-script static regular |
+| **PocketGull-VF** | 19,371,708 B | **7,598,048 B (7420.0 KB)** | 949.76 s | 158.29 s | Desktop / edge-cached workstation |
 
-### Clinical Recommendation:
-Remote rural clinics must deploy **`PocketGullMono-Regular.woff2` (223 KB)** as their primary telemetry asset, utilizing W3C `unicode-range` gating to dispatch local script experts on demand.
-
----
-*Verified by PocketGull Biomedical Daemon. Conforms to WHO Digital Health Strategy 2020–2025.*
+### Recommendation
+Use regional `unicode-range` WOFF2 subsets (not the full multi-script binaries above) for 2G/3G first load. Where a single un-subsetted binary is required, `PocketGullMono-Regular.woff2` (**391.7 KB**) is the smallest full `v4.000` asset.

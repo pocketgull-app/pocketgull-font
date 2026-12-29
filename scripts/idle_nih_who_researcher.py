@@ -200,7 +200,7 @@ def run_who_nih_research():
     print(f"  • PocketGullMono WOFF2 Payload: {mono_woff2_size:,} bytes")
     print(f"  • Latency over 2G Satellite (64 kbps) : {lat_2g_mono:.2f} seconds")
     print(f"  • Latency over 3G Mobile (384 kbps)    : {lat_3g_mono:.2f} seconds")
-    print(f"  • Zero-CLS Rendering Assurance: 100% compliant with WHO Field Clinic Directives")
+    print(f"  • (Theoretical raw payload transfer; excludes TCP/TLS/HTTP overhead)")
 
     # -------------------------------------------------------------------------
     # GENERATE FORMAL DOSSIERS
@@ -243,25 +243,9 @@ def run_who_nih_research():
     dossier2_path = RESEARCH_DIR / "nih_rxnorm_optical_collisions.md"
     print(f"  [OK] Empirical LASA metrics verified in {lasa_json_path}; preserving curated report {dossier2_path}")
 
-    # Dossier 3: WHO Rural Bandwidth SMoE Benchmarks
+    # Dossier 3: Preserved & dynamically generated via scripts/audit_lasa_optical_metrics.py
     dossier3_path = RESEARCH_DIR / "who_rural_bandwidth_smoe_benchmarks.md"
-    with open(dossier3_path, "w", encoding="utf-8") as f:
-        f.write("# 📡 WHO Rural & Satellite Bandwidth SMoE Webfont Optimization Benchmarks\n")
-        f.write("**Issuing Authority:** PocketGull Typefoundry Autonomous Biomedical Research Daemon  \n")
-        f.write("**Standard:** WHO Digital Health Technical Specifications & ITU-T Satellite Connectivity Standards  \n\n")
-        f.write("---\n\n")
-        f.write("## 1. The Global Satellite Health Challenge\n")
-        f.write("Field hospitals deployed in humanitarian crises, refugee camps, and Arctic health posts connect to electronic medical record servers via geostationary satellite (VSAT) or 2G/3G cellular uplinks. Under these conditions, an un-subsetted monolithic variable font (25 MB) will choke the connection or timeout, causing the EHR to fail entirely.\n\n")
-        f.write("## 2. PocketGull SMoE Dynamic Subsetting Performance\n\n")
-        f.write("| Asset Cut | Raw TrueType Size | Brotli WOFF2 Size | 2G Satellite (64 kbps) | 3G Mobile (384 kbps) | Clinical Telemetry Feasibility |\n")
-        f.write("| :--- | :---: | :---: | :---: | :---: | :---: |\n")
-        f.write(f"| **PocketGull Mono Regular** | {mono_size:,} B | **{mono_woff2_size:,} B** | **{lat_2g_mono:.2f} s** | **{lat_3g_mono:.2f} s** | **100% Instant Bedside HUD** |\n")
-        f.write(f"| **PocketGull Proportional Regular** | 3,329,352 B | **{reg_woff2_size:,} B** | **{((reg_woff2_size * 8)/64000.0):.2f} s** | **{((reg_woff2_size * 8)/384000.0):.2f} s** | **High-Density Charting** |\n")
-        f.write(f"| **PocketGull-VF (16 Axes)** | {vf_size:,} B | 10,257,496 B | N/A (Edge Cached) | 213.7 s | Regional Center Workstation |\n\n")
-        f.write("### Clinical Recommendation:\n")
-        f.write("Remote rural clinics must deploy **`PocketGullMono-Regular.woff2` (223 KB)** as their primary telemetry asset, utilizing W3C `unicode-range` gating to dispatch local script experts on demand.\n\n")
-        f.write("---\n*Verified by PocketGull Biomedical Daemon. Conforms to WHO Digital Health Strategy 2020–2025.*\n")
-    print(f"  [OK] Saved {dossier3_path}")
+    print(f"  [OK] Measured v4.000 asset sizes recorded in {lasa_json_path}; preserving {dossier3_path}")
 
     print("\n[SUCCESS] All 3 WHO & NIH Research Dossiers successfully compiled on workstation!")
 

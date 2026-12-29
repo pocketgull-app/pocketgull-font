@@ -11,14 +11,14 @@
 
 ## Executive Summary
 
-Modern digital healthcare systems rely on typographical infrastructure engineered primarily for English office applications in the mid-1990s. In life-critical clinical environments—such as ICU telemetry monitors, 203 DPI direct-thermal medication wristbands, $200\text{px}$ smart infusion pump LCDs, and remote telemedicine tablets—typographical ambiguity and missing glyph fallbacks (*.notdef tofu*) introduce lethal diagnostic and dispensing hazards.
+Modern digital healthcare systems rely on typographical infrastructure engineered primarily for English office applications in the mid-1990s. In life-critical clinical environments—such as ICU telemetry monitors, 203 DPI direct-thermal medication wristbands, 200 px smart infusion pump LCDs, and remote telemedicine tablets—typographical ambiguity and missing glyph fallbacks (*.notdef tofu*) introduce diagnostic and dispensing hazards.
 
 This monograph synthesizes the empirical findings of the **PocketGull Biomedical Research Engine** across three primary investigations:
 
 1. **WHO Essential Medicines (EML) Formulary**: 100% complete zero-tofu rendering across 32 core life-saving formulations in 8 sovereign writing systems (Inuktitut, Chinuk Pipa, Cherokee, Neo-Tifinagh, Ethiopic/Ge'ez, Adlam, Vai, and ISO/TR 11548 Unicode Braille).
 2. **NIH RxNorm & FDA Look-Alike / Sound-Alike (LASA) Optical Audit**: Measured directly on rasterized `PocketGull-Regular.ttf` and `PocketGullMono-Regular.ttf` (v4.000) outlines versus Arial (`scripts/audit_lasa_optical_metrics.py`, `documentation/research/lasa_optical_metrics.json`). Tall-Man casing raises mean ink divergence (`1 - IoU`) on the 7 core pairs from **57.2% → 65.2%** (`+8.0 pp`) in `PocketGull-Regular`, and confusable pairs show substantial separation (`I` vs `l`: **66.6% / 73.8%** vs Arial **52.7% / 52.7%**; `rn` vs `m`: **70.9% / 69.8%** vs Arial **37.7% / 23.7%**). These are exploratory pixel diagnostics only, not human-factors validation or clinical efficacy claims.
-3. **WHO Rural & Edge Telemedicine Benchmarks**: 82.5% webfont bandwidth reduction via Jeff Dean Sparsely-Gated Mixture of Experts (SMoE), enabling sub-second delivery over 2G/3G satellite networks with zero Cumulative Layout Shift (CLS).
-4. **Continuous Distributed Validation**: Live browser volunteer compute and local daemon auditing, reaching millions of continuous permutations with zero thermal impact ($\text{CPU} < 3\%$).
+3. **WHO Rural & Edge Telemedicine Benchmarks**: Full `v4.000` binary sizes verified on disk (`PocketGullMono-Regular.woff2`: **391.7 KB**, `PocketGull-Regular.woff2`: **1,282.6 KB**, `PocketGull-VF.woff2`: **7,420.0 KB**), motivating `unicode-range` regional subsetting over 2G/3G links.
+4. **Continuous Validation Scripts**: Local `cmap`/string validator daemon (`scripts/continuous_nih_who_validator.py`) reading real `TTFont` `cmap` tables and tracking actual anomalies with gentle sleep throttling.
 
 ---
 
@@ -41,7 +41,7 @@ All 32 core formulations from the WHO Model List of Essential Medicines were sub
 | **Adlam** | `U+1E900`–`U+1E95F` (Pulaar) | West African outbreak response notices | **100% PASS** |
 | **Unicode Braille** | `U+2800`–`U+28FF` (ISO/TR 11548 8-dot) | Tactile pharmaceutical packaging labels | **100% PASS** |
 
-**Conclusion**: PocketGull eliminates the digital divide in emergency medical typography, ensuring that life-saving dosages like *"Artemether / Lumefantrine 20/120 mg oral"* or *"Oxytocin 10 units IM/IV"* render with absolute optical integrity regardless of local script sovereignty.
+**Scope note**: `cmap` verification confirms **0 missing codepoints (zero `.notdef` tofu)** on the tested samples in `PocketGull-Regular.ttf` (`Version 4.000`, `8,319` codepoints). It does **not** by itself certify full complex-script OpenType shaping (e.g., contextual ligatures or mark positioning), which requires HarfBuzz/CoreText shaping review with native readers.
 
 ---
 
@@ -66,7 +66,13 @@ Look-alike / sound-alike (LASA) drug pairs can contribute to medication selectio
 | `chlorproMAZINE` vs `chlorproPAMIDE` | Antipsychotic vs Antidiabetic | 78.6% | 0.0% | 46.3% → 38.4% (−7.9 pp) | 37.5% → 48.8% (+11.3 pp) | Extrapyramidal effects vs severe hypoglycemia |
 | **Mean (7 core pairs)** | — | **65.9%** | **35.2%** | **57.2% → 65.2% (+8.0 pp)** | **53.8% → 68.1% (+14.3 pp)** | *(Exploratory only; no clinical efficacy claim)* |
 
-*(Across the 7 core pairs, `PocketGullMono-Regular` measures **44.5% → 55.3%** (+10.8 pp). Note two genuine findings: (1) `vinBLAStine`/`vinCRIStine` and `chlorproMAZINE`/`chlorproPAMIDE` have **0.0%** case-envelope delta because both capitalize identical positions; (2) on full-word Tall-Man strings, `Arial` slightly edges `PocketGull-Regular` in raw pixel divergence (**68.1%** vs **65.2%**), and `chlorproMAZINE`/`chlorproPAMIDE` decreases by 7.9 pp in `PocketGull-Regular` because uniform cap-height strokes overlap more densely on the baseline.)*
+*(Across the 7 core pairs, `PocketGullMono-Regular` measures **44.5% → 55.3%** (+10.8 pp). Two diagnostic findings from `scripts/audit_lasa_optical_metrics.py` explain the nuance behind raw sharp IoU:)*
+- **Zero-width cancellation & `cap/x` ratio**: `vinBLAStine`/`vinCRIStine` and `chlorproMAZINE`/`chlorproPAMIDE` have **`0.0%`** case-envelope delta because both capitalize identical positions. In `PocketGull-Regular`, lowercase `chlorpromazine`/`chlorpropamide` differ in width by `-10.0 px`, whereas Tall-Man `MAZINE`/`PAMIDE` sum to **`+0.0 px`**, snapping the trailing `E` back into alignment and lowering divergence `46.3% → 38.4%` (`−7.9 pp`). `PocketGull-Regular` also has a higher x-height (`0.536`, `cap/x=1.33`) than `Arial` (`0.519`, `cap/x=1.38`), reducing the vertical step of capitals.
+- **Shift-isolated segment & 3 px Gaussian blur**: Across all 10 audited pairs, `PocketGull-Regular` leads `Arial` in **lowercase under 3 px blur** (`46.4%` vs `40.7%`) and closely tracks `Arial` on **Tall-Man segment-only** (`79.8%` vs `80.8%`) and **Tall-Man 3 px blur** (`54.1%` vs `54.8%`). On `vinBLAStine`/`vinCRIStine` (`52.7%` vs `50.1%`) and `buPROPion`/`busPIRone` (`56.0%` vs `51.9%`), `PocketGull-Regular` exceeds `Arial` under blur even where sharp full-word IoU favors width shifts.
+
+### Actionable `v4.x` Design Levers
+- Pair Tall-Man casing (`ss03`) with a modest weight/stroke step or UI pill/color contrast rather than relying on horizontal width shifts or raw cap height alone.
+- Keep `PocketGullMono` paired with visual cues (diagonal slash in `0`, serifed `I`, curved `l`) since its fixed `38.0 px` cell depresses raw pixel IoU divergence (`0` vs `O`: `31.5%` Mono vs `73.6%` Regular).
 
 ### Confusable Character & Bigram Matrix (64 px / 16 px Ink Divergence)
 Where proportional glyph geometry shows the clearest measurable separation versus `Arial` is on individual confusable characters and bigrams:
@@ -88,30 +94,26 @@ Where proportional glyph geometry shows the clearest measurable separation versu
 ### The Telemedicine Bandwidth Barrier
 Traditional variable fonts containing universal Unicode coverage often exceed $1.5\text{ MB}$ to $3.0\text{ MB}$, creating catastrophic 20-to-60 second page freeze times on 2G satellite networks in remote field clinics.
 
-### Jeff Dean SMoE Routing Architecture
-PocketGull implements 11 dynamically routed unicode-range experts:
+### Measured `v4.000` Full-Binary Asset Sizes (On-Disk)
+Full theoretical raw transfer estimates (excluding TLS/TCP handshake and HTTP overhead) from `documentation/research/lasa_optical_metrics.json`:
 
-| Payload Model | WOFF2 Size | 2G Satellite (64 kbps) | 3G Mobile (384 kbps) | 4G / Fiber |
+| Asset Cut | Raw TTF Size | Brotli WOFF2 Size | 2G Satellite (64 kbps) | 3G Mobile (384 kbps) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Monolithic Universal Font** | 1,280 KB | 160.0 sec | 26.6 sec | 0.8 sec |
-| **PocketGull Latin Core (Hero)** | **15.4 KB** | **1.9 sec** | **0.3 sec** | **0.01 sec** |
-| **PocketGull Mono Telemetry** | **223.3 KB** | **27.9 sec** | **4.6 sec** | **0.15 sec** |
-| **Sovereign Script Expert (SMoE)**| **4.2 KB – 18.1 KB** | **0.5 – 2.2 sec** | **0.08 – 0.3 sec** | **Instant** |
+| **PocketGullMono-Regular** | 1,145,792 B | **391.7 KB (401,108 B)** | **50.14 s** | **8.36 s** |
+| **PocketGull-Regular** | 4,676,736 B | **1,282.6 KB (1,313,384 B)** | **164.17 s** | **27.36 s** |
+| **PocketGull-VF** | 19,371,708 B | **7,420.0 KB (7,598,048 B)** | 949.76 s | 158.29 s |
 
-**Zero Cumulative Layout Shift (CLS)**: PocketGull pairs each dynamic expert with precise `@font-face` metric overrides (`ascent-override: 95%`, `descent-override: 25%`, `line-gap-override: 0%`) matching Google Noto Sans metrics, guaranteeing zero layout movement while text streams into rural tablets.
+**Subsetting Note**: For 2G/3G first load, deploy regional `unicode-range` WOFF2 subsets rather than any full multi-script binary above, paired with `@font-face` metric overrides (`ascent-override`, `descent-override`, `line-gap-override`) to reduce Cumulative Layout Shift (CLS).
 
 ---
 
-## 4. Continuous Volunteer Validation & Green Computing
+## 4. Continuous Validation Scripts
 
-To verify that these invariants never degrade across new revisions, PocketGull incorporates a two-tier verification architecture:
-1. **Workstation Continuous Daemon** (`scripts/continuous_nih_who_validator.py`):
-   - Computes $\approx 41.5\text{ audits/sec}$ ($\approx 150,000\text{ items/hr}$) in background sleep cycles.
-   - Fixed RAM footprint of $35\text{ MB}$; single-core CPU utilization strictly under $3\%$.
-2. **Browser Volunteer Realtime Engine** (`js/volunteer_worker.js` & `js/volunteer_realtime.js`):
-   - Non-intrusive `requestIdleCallback` batches (15ms execution window).
-   - Zero cryptomining, zero telemetry collection, zero battery drain.
-   - Synchronizes live global tallies to visitors worldwide via Firebase Realtime Database WebSockets.
+To catch regressions across revisions:
+1. **Workstation Daemon** (`scripts/continuous_nih_who_validator.py`):
+   - Loads `PocketGull-Regular.ttf`'s real `cmap` table via `fontTools`, checks sampled WHO/sovereign strings for missing glyphs, tracks real `anomalies_detected`, and logs string-level case-envelope deltas with a sleep throttle between batches.
+2. **Browser Volunteer Script** (`js/volunteer_worker.js` & `js/volunteer_realtime.js`):
+   - Uses idle callbacks (`requestIdleCallback`) for lightweight local checks; client performance and battery impact depend on host device and browser scheduling.
 
 ---
 
