@@ -3,7 +3,7 @@
 
 **Published**: September 2026  
 **Foundry**: PocketGull Typefoundry & Biomedical Research Group  
-**Author**: The PocketGull Project Authors, Founder & Lead Type Designer (`https://font.pocketgull.app`, `NPI: 1487569752`)  
+**Author**: The PocketGull Project Authors, Founder & Lead Type Designer (`https://font.pocketgull.app`)  
 **Target Bodies**: World Health Organization (WHO), U.S. FDA (CDRH / CDER), Institute for Safe Medication Practices (ISMP), National Library of Medicine (NIH / NLM)  
 **License**: Open Document / SIL Open Font License 1.1
 
