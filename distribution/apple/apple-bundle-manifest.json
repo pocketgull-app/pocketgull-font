@@ -44,8 +44,8 @@
       "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
       "fontRevision": 4.0,
       "glyphCount": 6870,
-      "sizeBytes": 1145792,
-      "sha256": "1475b0d91a83e4c4e01e6dcabffc0107a640de56b726191cf5ec2e350ba7821c",
+      "sizeBytes": 1145788,
+      "sha256": "d8e75f415c3049c5028a6a4a7b2b772a6bbcb25de4abbedb353eeee4aabbbdc1",
       "isVariable": false,
       "axisCount": 0
     },
@@ -72,8 +72,8 @@
         "PocketGull-Micro.ttf",
         "PocketGullMono-Regular.ttf"
       ],
-      "sizeBytes": 18806798,
-      "sha256": "a78a8d82ed879929c50db2e282f233561892f9d43bd658c226a48965dcc34605"
+      "sizeBytes": 18806794,
+      "sha256": "00d726338218a1bf4f27f9597555c2e9611f353ca74610250193d8b0f6cff73f"
     }
   ]
 }
