@@ -82,7 +82,15 @@ AGENTS.md
 CLAUDE.md
 !.agents/AGENTS.md
 !.agents/skills/
-!.agents/skills/**
+.agents/skills/*
+!.agents/skills/codebook/
+!.agents/skills/codebook/**
+!.agents/skills/foundry-release-ssot/
+!.agents/skills/foundry-release-ssot/**
+!.agents/skills/ismp-sloan-undrip/
+!.agents/skills/ismp-sloan-undrip/**
+!.agents/skills/opentype-binary-safety/
+!.agents/skills/opentype-binary-safety/**
 .sandbox.json
 gull_lens_audit_receipt.json
 
