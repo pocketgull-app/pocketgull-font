@@ -81,8 +81,8 @@
   },
   "fonts/ttf/PocketGull-Icons.ttf": {
     "size": 114252,
-    "sha256": "a6dcd3cbce8798df3257e1e73145570d6830198a92ac9a9fd70fe010f738d118",
-    "sri": "sha384-GBnGjRS5P8739J69mpJ5NjY4qNCOLAW7t18BgZpBrCAsMDW9qLwpQWfFCzk2c0pt"
+    "sha256": "02d4672d9329313e9d50003bd49d8fa6c829d57a48aea747f523b153aaac8ced",
+    "sri": "sha384-UzDwm/IYDdNcUflPegOgXy3s7Pu1sJcmR76d1gO557nkJvaFdg1NYz6/2yoZoGkH"
   },
   "fonts/ttf/PocketGull-Inline.ttf": {
     "size": 6653212,
@@ -320,9 +320,9 @@
     "sri": "sha384-/h5vor5JOsYRRnd3ao3vKu1cpIF+xiwFQkffA1slSYPdxM14qvIExfjjQXWe7tDN"
   },
   "fonts/woff2/PocketGull-Icons.woff2": {
-    "size": 33552,
-    "sha256": "847fec8eeb83f515b03e0ceb3885d945b4aa5eed9f3505c8fe9ec9e9de2b8695",
-    "sri": "sha384-OiduOXdDuqp2i4N9o5Y3LezY74H0T/2K7IHcs0CEebxwI59TUIgaXTEa8NULCnom"
+    "size": 33524,
+    "sha256": "2079d6657229c7a7fd3b991cc03e38c0c154e6e3b346c41aa6ac662f68636922",
+    "sri": "sha384-5CjOVCFhrB8stCRp/NsI8Xkh/yJUdnAMy4p5JbwjYBfE0zreO/6/fhPUbexS+dDB"
   },
   "fonts/woff2/PocketGull-Inline.woff2": {
     "size": 2343184,
