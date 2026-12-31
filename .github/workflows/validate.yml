@@ -24,6 +24,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
 
       - name: Set up Dart SDK (3.11)
@@ -71,6 +72,28 @@ jobs:
       - name: 2b. Zero-Plaintext Outbound Register Guard (Node)
         run: npm run register:guard
 
+      - name: 2c. Foundry SCOPE Oversight & Domain Misfire Guard (Node)
+        run: |
+          set -euo pipefail
+          npm run scope:triage -- --base HEAD~1 | tee /tmp/scope-osr.txt
+          {
+            echo "### Foundry SCOPE Oversight Record"
+            echo '```text'
+            cat /tmp/scope-osr.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 2d. Offline Font Binary & Unicode Security Scanner (Node)
+        run: |
+          set -euo pipefail
+          node scripts/scan-font-security.mjs | tee /tmp/font-security-scan.txt
+          {
+            echo "### Offline Font & Unicode Security Scan"
+            echo '```text'
+            cat /tmp/font-security-scan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: 3. Seven Pillars Compliance & Dieter Rams Invariants Audit (Dart 3.11)
         run: dart run tool/pocketgull_foundry.dart compliance
 
@@ -79,6 +102,12 @@ jobs:
 
       - name: 5. Run PocketGull Pre-Flight Validator
         run: python sources/validate_fonts.py
+
+      - name: 5b. Variable Font Multi-Axis & OpenType QA Pipeline (Python)
+        run: |
+          set -euo pipefail
+          python scripts/vf_qa_regression_pipeline.py --skip-raster --json vf-qa-report.json --markdown vf-qa-summary.md
+          cat vf-qa-summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: 6. Run Fontspector v1.9.0 Per-Subfamily Blocking Gate
         run: |
@@ -173,9 +202,16 @@ jobs:
           name: fontspector-qa-report
           path: fontspector-report.md
 
+      - name: Upload VF QA Report Artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vf-qa-regression-report
+          path: vf-qa-report.json
+
   apple-coretext:
-    name: Apple CoreText & Swift Package Gate (macOS arm64)
-    runs-on: macos-latest
+    name: Apple CoreText & Swift Package Gate (macOS)
+    runs-on: macos-15-intel
     permissions:
       contents: read
     steps:

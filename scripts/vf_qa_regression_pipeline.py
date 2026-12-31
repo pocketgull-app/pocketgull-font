@@ -34,7 +34,12 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+    HAS_PIL = True
+except ImportError:
+    Image = ImageDraw = ImageFont = None  # type: ignore[assignment]
+    HAS_PIL = False
 from fontTools.ttLib import TTFont
 from fontTools.varLib.models import normalizeValue, supportScalar
 
@@ -256,7 +261,13 @@ def render_glyph_bitmap(font_path: Path, text: str, px_size: int, variation_coor
     return img
 
 
-def run_qa_pipeline(vf_path: Path, sheet_out: Optional[Path] = None, json_out: Optional[Path] = None) -> Dict[str, object]:
+def run_qa_pipeline(
+    vf_path: Path,
+    sheet_out: Optional[Path] = None,
+    json_out: Optional[Path] = None,
+    skip_raster: bool = False,
+    markdown_out: Optional[Path] = None,
+) -> Dict[str, object]:
     tt_base = TTFont(str(vf_path))
     cmap = tt_base.getBestCmap()
     checks: List[Dict[str, object]] = []
@@ -330,6 +341,69 @@ def run_qa_pipeline(vf_path: Path, sheet_out: Optional[Path] = None, json_out: O
         {"glyph_ink_areas": area_diffs, "H_adv_cond": adv_H_cond, "H_adv_reg": adv_H_400},
     )
 
+    # --- 2b. Multi-Axis Stacking Bounds Audit ---
+    stack_chars = ["A", "B", "H", "O", "0", "8", "e"]
+    stack_combos = {
+        "all_max_positive": (
+            {"wght": 900.0, "APTR": 1.0, "SMRN": 1.0, "HLNG": 1.0, "BION": 1.0, "GRAV": 1.0, "CHIS": 45.0, "BOUM": 1.0, "SOFT": 1.0},
+            "max",
+            2.25,
+        ),
+        "neuro_flow": (
+            {"wght": 600.0, "BION": 1.0, "GRAV": 1.0, "BOUM": 1.0, "HLNG": 1.0},
+            "max",
+            1.75,
+        ),
+        "all_min_thin": (
+            {"wght": 100.0, "wdth": 75.0, "THRM": 1.0, "SOFT": 1.0, "slnt": -10.5},
+            "min",
+            0.25,
+        ),
+    }
+    stack_inversions: List[str] = []
+    stack_metrics: Dict[str, Dict[str, float]] = {}
+    stack_ok = True
+
+    for cname, (coords, mode, bound) in stack_combos.items():
+        max_r = 0.0
+        min_r = 999.0
+        for ch in stack_chars:
+            cp = ord(ch)
+            if cp not in cmap:
+                continue
+            gn = cmap[cp]
+            base_a = signed_contour_areas(tt_base, gn, {})
+            cur_a = signed_contour_areas(tt_base, gn, coords)
+            for ci, (ba, ca) in enumerate(zip(base_a, cur_a)):
+                if (ba < 0 and ca >= 0) or (ba > 0 and ca <= 0):
+                    stack_inversions.append(f"{cname}:{gn}[{ci}]")
+            base_ink = -sum(base_a)
+            cur_ink = -sum(cur_a)
+            if base_ink > 0:
+                ratio = cur_ink / base_ink
+                max_r = max(max_r, ratio)
+                min_r = min(min_r, ratio)
+        stack_metrics[cname] = {
+            "min_ratio": round(min_r, 2),
+            "max_ratio": round(max_r, 2),
+            "bound": bound,
+        }
+        if mode == "max" and max_r > bound:
+            stack_ok = False
+        if mode == "min" and min_r < bound:
+            stack_ok = False
+
+    record(
+        "multiaxis_stacking_bounds",
+        len(stack_inversions) == 0 and stack_ok,
+        (
+            f"0 contour inversions; all_max_positive<={stack_metrics['all_max_positive']['max_ratio']}x (cap 2.25x), "
+            f"neuro_flow<={stack_metrics['neuro_flow']['max_ratio']}x (cap 1.75x), "
+            f"all_min_thin>={stack_metrics['all_min_thin']['min_ratio']}x (floor 0.25x)."
+        ),
+        stack_metrics,
+    )
+
     # --- 3. OpenType Feature Graph (`calt`, `tnum`, `zero`, `ss01`) ---
     # Test "500mg" with calt alone vs calt + tnum
     seq_in = [cmap[ord(c)] for c in "500m"]
@@ -375,45 +449,50 @@ def run_qa_pipeline(vf_path: Path, sheet_out: Optional[Path] = None, json_out: O
     )
 
     # --- 4. Multi-DPI Rasterization & Counter Anti-Clotting (96 / 203 / 384 DPI) ---
-    # 12 pt physical reading size -> px = round(12 * DPI / 72)
-    dpi_tiers = [
-        ("Low-DPI Desktop (96 DPI)", 96, round(12 * 96 / 72)),      # 16 px
-        ("Bedside Thermal Rx (203 DPI)", 203, round(12 * 203 / 72)), # 34 px
-        ("Retina / OLED HiDPI (384 DPI)", 384, round(12 * 384 / 72)), # 64 px
-    ]
-    raster_metrics: Dict[str, Dict[str, int]] = {}
-    raster_ok = True
+    if not skip_raster:
+        if not HAS_PIL:
+            raise RuntimeError(
+                "Pillow (PIL) is required for multi-DPI raster checks. Install Pillow or pass --skip-raster."
+            )
+        # 12 pt physical reading size -> px = round(12 * DPI / 72)
+        dpi_tiers = [
+            ("Low-DPI Desktop (96 DPI)", 96, round(12 * 96 / 72)),      # 16 px
+            ("Bedside Thermal Rx (203 DPI)", 203, round(12 * 203 / 72)), # 34 px
+            ("Retina / OLED HiDPI (384 DPI)", 384, round(12 * 384 / 72)), # 64 px
+        ]
+        raster_metrics: Dict[str, Dict[str, int]] = {}
+        raster_ok = True
 
-    for label, dpi, px_sz in dpi_tiers:
-        img_O = render_glyph_bitmap(vf_path, "O", px_sz)
-        img_8 = render_glyph_bitmap(vf_path, "8", px_sz)
-        img_e = render_glyph_bitmap(vf_path, "e", px_sz)
-        holes_O = count_enclosed_background_holes(img_O)
-        holes_8 = count_enclosed_background_holes(img_8)
-        holes_e = count_enclosed_background_holes(img_e)
+        for label, dpi, px_sz in dpi_tiers:
+            img_O = render_glyph_bitmap(vf_path, "O", px_sz)
+            img_8 = render_glyph_bitmap(vf_path, "8", px_sz)
+            img_e = render_glyph_bitmap(vf_path, "e", px_sz)
+            holes_O = count_enclosed_background_holes(img_O)
+            holes_8 = count_enclosed_background_holes(img_8)
+            holes_e = count_enclosed_background_holes(img_e)
 
-        # Verify 1 vs l vs I silhouette disambiguation at this DPI
-        b_1 = render_glyph_bitmap(vf_path, "1", px_sz).tobytes()
-        b_l = render_glyph_bitmap(vf_path, "l", px_sz).tobytes()
-        b_I = render_glyph_bitmap(vf_path, "I", px_sz).tobytes()
-        distinct_1lI = (b_1 != b_l) and (b_l != b_I) and (b_1 != b_I)
+            # Verify 1 vs l vs I silhouette disambiguation at this DPI
+            b_1 = render_glyph_bitmap(vf_path, "1", px_sz).tobytes()
+            b_l = render_glyph_bitmap(vf_path, "l", px_sz).tobytes()
+            b_I = render_glyph_bitmap(vf_path, "I", px_sz).tobytes()
+            distinct_1lI = (b_1 != b_l) and (b_l != b_I) and (b_1 != b_I)
 
-        tier_pass = holes_O >= 1 and holes_8 >= 2 and holes_e >= 1 and distinct_1lI
-        if not tier_pass:
-            raster_ok = False
-        raster_metrics[f"{dpi}dpi_{px_sz}px"] = {
-            "holes_O": holes_O,
-            "holes_8": holes_8,
-            "holes_e": holes_e,
-            "distinct_1lI": int(distinct_1lI),
-        }
+            tier_pass = holes_O >= 1 and holes_8 >= 2 and holes_e >= 1 and distinct_1lI
+            if not tier_pass:
+                raster_ok = False
+            raster_metrics[f"{dpi}dpi_{px_sz}px"] = {
+                "holes_O": holes_O,
+                "holes_8": holes_8,
+                "holes_e": holes_e,
+                "distinct_1lI": int(distinct_1lI),
+            }
 
-    record(
-        "multidpi_raster_counter_survival",
-        raster_ok,
-        "Counters (O>=1, 8>=2, e>=1) remain open with zero ink clotting and distinct 1/l/I silhouettes across 96, 203, and 384 DPI.",
-        raster_metrics,
-    )
+        record(
+            "multidpi_raster_counter_survival",
+            raster_ok,
+            "Counters (O>=1, 8>=2, e>=1) remain open with zero ink clotting and distinct 1/l/I silhouettes across 96, 203, and 384 DPI.",
+            raster_metrics,
+        )
 
     # --- 5. W3C SRI SHA-384 & Zero-Wasm Binary Integrity ---
     sri_ok = False
@@ -433,6 +512,8 @@ def run_qa_pipeline(vf_path: Path, sheet_out: Optional[Path] = None, json_out: O
     record("w3c_sri_and_zero_wasm_gate", sri_ok, sri_detail)
 
     if sheet_out is not None:
+        if not HAS_PIL:
+            raise RuntimeError("Pillow (PIL) is required to render the visual proof sheet (--sheet).")
         _export_visual_proof_sheet(vf_path, sheet_out, checks)
 
     tt_base.close()
@@ -442,6 +523,7 @@ def run_qa_pipeline(vf_path: Path, sheet_out: Optional[Path] = None, json_out: O
         "passed": passed_all,
         "pass_count": sum(1 for c in checks if c["status"] == "PASS"),
         "total_checks": len(checks),
+        "skip_raster": skip_raster,
         "checks": checks,
     }
 
@@ -449,17 +531,43 @@ def run_qa_pipeline(vf_path: Path, sheet_out: Optional[Path] = None, json_out: O
         json_out.parent.mkdir(parents=True, exist_ok=True)
         json_out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
+    if markdown_out is not None:
+        _export_markdown_summary(report, markdown_out)
+
     return report
+
+
+def _export_markdown_summary(report: Dict[str, object], out_md: Path) -> None:
+    """Writes a GitHub-flavored Markdown summary table for PRs and $GITHUB_STEP_SUMMARY."""
+    lines = [
+        f"### PocketGull VF QA & Multi-Axis Regression Pipeline ({report['pass_count']}/{report['total_checks']} PASS)",
+        "",
+    ]
+    if report.get("skip_raster"):
+        lines.append(
+            f"*(Multi-DPI Pillow raster check skipped in hash-pinned CI; {report['pass_count']}/{report['total_checks']} deterministic OpenType/gvar checks enforced)*"
+        )
+        lines.append("")
+    lines.extend([
+        "| Check | Status | Summary |",
+        "| :--- | :---: | :--- |",
+    ])
+    for c in report["checks"]:  # type: ignore[union-attr]
+        summary = str(c["summary"]).replace("|", "\\|")
+        lines.append(f"| `{c['id']}` | **{c['status']}** | {summary} |")
+    lines.append("")
+    out_md.parent.mkdir(parents=True, exist_ok=True)
+    out_md.write_text("\n".join(lines), encoding="utf-8")
 
 
 def _export_visual_proof_sheet(vf_path: Path, out_png: Path, checks: List[Dict[str, object]]) -> None:
     """Renders a clean high-contrast Multi-DPI & Variable Axis Proof Sheet."""
-    w, h = 1160, 560
+    w, h = 1160, 600
     canvas = Image.new("RGB", (w, h), (15, 21, 28))
     draw = ImageDraw.Draw(canvas)
 
     f_title = ImageFont.truetype(str(vf_path), 24)
-    f_sub = ImageFont.truetype(str(vf_path), 15)
+    f_sub = ImageFont.truetype(str(vf_path), 14)
     f_96 = ImageFont.truetype(str(vf_path), 16)
     f_203 = ImageFont.truetype(str(vf_path), 34)
     f_384 = ImageFont.truetype(str(vf_path), 56)
@@ -496,11 +604,16 @@ def _export_visual_proof_sheet(vf_path: Path, out_png: Path, checks: List[Dict[s
         draw.text((x_cursor, 424), f"wght {lbl}: H0lI", font=fw, fill=(238, 244, 248))
         x_cursor += 224
 
-    y_chk = 482
-    summary_line = "  •  ".join(f"[{c['status']}] {c['id']}" for c in checks)
-    draw.text((32, y_chk), summary_line[:135], font=f_sub, fill=(162, 232, 189))
-    if len(summary_line) > 135:
-        draw.text((32, y_chk + 24), summary_line[135:], font=f_sub, fill=(162, 232, 189))
+    chk_rows = [checks[i : i + 3] for i in range(0, len(checks), 3)]
+    y_chk = 476
+    for chunk in chk_rows:
+        row_text = "  •  ".join(f"[{c['status']}] {c['id']}" for c in chunk)
+        draw.text((32, y_chk), row_text, font=f_sub, fill=(162, 232, 189))
+        y_chk += 25
+
+    stack_chk = next((c for c in checks if c["id"] == "multiaxis_stacking_bounds"), None)
+    if stack_chk:
+        draw.text((32, y_chk + 6), f"Stacking Bounds: {stack_chk['summary']}", font=f_sub, fill=(155, 174, 192))
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(str(out_png), format="PNG")
@@ -511,9 +624,17 @@ def main() -> None:
     ap.add_argument("--font", type=Path, default=DEFAULT_VF, help="Variable font TTF path")
     ap.add_argument("--sheet", type=Path, default=None, help="Optional output PNG visual proof path")
     ap.add_argument("--json", type=Path, default=None, help="Optional output JSON report path")
+    ap.add_argument("--markdown", type=Path, default=None, help="Optional output GitHub-flavored Markdown summary path")
+    ap.add_argument("--skip-raster", action="store_true", help="Skip Pillow multi-DPI raster check for hash-pinned headless CI")
     args = ap.parse_args()
 
-    report = run_qa_pipeline(args.font, sheet_out=args.sheet, json_out=args.json)
+    report = run_qa_pipeline(
+        args.font,
+        sheet_out=args.sheet,
+        json_out=args.json,
+        skip_raster=args.skip_raster,
+        markdown_out=args.markdown,
+    )
     print("=" * 76)
     print(f"  POCKETGULL v4.0 AUTOMATED VF QA & REGRESSION PIPELINE ({report['pass_count']}/{report['total_checks']} PASS)")
     print("=" * 76)
