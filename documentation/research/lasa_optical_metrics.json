@@ -1,0 +1,816 @@
+{
+  "methodology": {
+    "metric": "Baseline-aligned grayscale weighted ink divergence: (1 - IoU) * 100%",
+    "render_size_px": 64,
+    "blur_sigma_px": 3.0,
+    "confusable_sizes_px": [
+      64,
+      16
+    ],
+    "pillow_version": "12.3.0",
+    "caveat": "Exploratory typographic diagnostic only; not human-factors validation or SaMD efficacy evidence."
+  },
+  "fonts": {
+    "PocketGull-Regular": {
+      "file": "PocketGull-Regular.ttf",
+      "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
+      "cmap_count": 8319,
+      "upem": 1000,
+      "x_height_ratio": 0.536,
+      "cap_height_ratio": 0.714,
+      "cap_to_x_ratio": 1.33
+    },
+    "PocketGullMono-Regular": {
+      "file": "PocketGullMono-Regular.ttf",
+      "version": "Version 4.000; The PocketGull Project Authors; OFL 1.1",
+      "cmap_count": 6617,
+      "upem": 1000,
+      "x_height_ratio": 0.536,
+      "cap_height_ratio": 0.714,
+      "cap_to_x_ratio": 1.33
+    },
+    "Arial": {
+      "file": "arial.ttf",
+      "version": "Version 7.07",
+      "cmap_count": 3508,
+      "upem": 2048,
+      "x_height_ratio": 0.519,
+      "cap_height_ratio": 0.716,
+      "cap_to_x_ratio": 1.38
+    }
+  },
+  "assets": {
+    "PocketGull-Regular": {
+      "ttf_bytes": 4676736,
+      "woff2_bytes": 1313384,
+      "woff2_kb": 1282.6,
+      "latency_2g_64kbps_s": 164.17,
+      "latency_3g_384kbps_s": 27.36
+    },
+    "PocketGullMono-Regular": {
+      "ttf_bytes": 1145792,
+      "woff2_bytes": 401108,
+      "woff2_kb": 391.7,
+      "latency_2g_64kbps_s": 50.14,
+      "latency_3g_384kbps_s": 8.36
+    },
+    "PocketGull-VF": {
+      "ttf_bytes": 19371708,
+      "woff2_bytes": 7598048,
+      "woff2_kb": 7420.0,
+      "latency_2g_64kbps_s": 949.76,
+      "latency_3g_384kbps_s": 158.29
+    }
+  },
+  "summary_10_pairs": {
+    "count": 10,
+    "mean_lowercase_lev_sim_pct": 61.5,
+    "mean_case_envelope_delta_pct": 35.8,
+    "raster_64px": {
+      "PocketGull-Regular": {
+        "mean_lowercase_div_pct": 59.7,
+        "mean_tallman_div_pct": 66.9,
+        "mean_tallman_delta_pp": 7.2,
+        "mean_segment_tm_div_pct": 77.5,
+        "mean_blur3_lc_div_pct": 46.4,
+        "mean_blur3_tm_div_pct": 54.1
+      },
+      "PocketGullMono-Regular": {
+        "mean_lowercase_div_pct": 47.5,
+        "mean_tallman_div_pct": 56.4,
+        "mean_tallman_delta_pp": 8.9,
+        "mean_segment_tm_div_pct": 71.1,
+        "mean_blur3_lc_div_pct": 38.7,
+        "mean_blur3_tm_div_pct": 46.2
+      },
+      "Arial": {
+        "mean_lowercase_div_pct": 54.9,
+        "mean_tallman_div_pct": 67.8,
+        "mean_tallman_delta_pp": 12.9,
+        "mean_segment_tm_div_pct": 78.7,
+        "mean_blur3_lc_div_pct": 40.7,
+        "mean_blur3_tm_div_pct": 54.3
+      }
+    }
+  },
+  "summary_7_exec_pairs": {
+    "count": 7,
+    "mean_lowercase_lev_sim_pct": 65.9,
+    "mean_case_envelope_delta_pct": 35.2,
+    "raster_64px": {
+      "PocketGull-Regular": {
+        "mean_lowercase_div_pct": 57.2,
+        "mean_tallman_div_pct": 65.2,
+        "mean_tallman_delta_pp": 8.0,
+        "mean_segment_tm_div_pct": 80.0,
+        "mean_blur3_lc_div_pct": 44.9,
+        "mean_blur3_tm_div_pct": 53.2
+      },
+      "PocketGullMono-Regular": {
+        "mean_lowercase_div_pct": 44.5,
+        "mean_tallman_div_pct": 55.3,
+        "mean_tallman_delta_pp": 10.8,
+        "mean_segment_tm_div_pct": 74.7,
+        "mean_blur3_lc_div_pct": 36.6,
+        "mean_blur3_tm_div_pct": 45.4
+      },
+      "Arial": {
+        "mean_lowercase_div_pct": 53.8,
+        "mean_tallman_div_pct": 68.1,
+        "mean_tallman_delta_pp": 14.3,
+        "mean_segment_tm_div_pct": 82.5,
+        "mean_blur3_lc_div_pct": 40.0,
+        "mean_blur3_tm_div_pct": 54.8
+      }
+    }
+  },
+  "pairs": [
+    {
+      "drug_a": "vinBLAStine",
+      "drug_b": "vinCRIStine",
+      "seg_a": "BLAS",
+      "seg_b": "CRIS",
+      "category": "Oncology / Cytotoxic",
+      "clinical_hazard": "Extravasation vs fatal intrathecal neurotoxicity",
+      "in_executive_synthesis": true,
+      "lowercase_lev_dist": 3,
+      "lowercase_lev_sim_pct": 72.7,
+      "tallman_lev_dist": 3,
+      "tallman_lev_sim_pct": 72.7,
+      "case_envelope": {
+        "len_a": 11,
+        "len_b": 11,
+        "len_diff": 0,
+        "case_diff_overlap": 0,
+        "case_envelope_delta_pct": 0.0
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": 14.0,
+          "width_delta_tm_px": 13.0,
+          "lowercase_ink_divergence_pct": 64.5,
+          "tallman_ink_divergence_pct": 66.8,
+          "tallman_delta_pp": 2.3,
+          "segment_lc_div_pct": 77.7,
+          "segment_tm_div_pct": 75.7,
+          "blur3_lc_div_pct": 48.9,
+          "blur3_tm_div_pct": 52.7
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": 0.0,
+          "width_delta_tm_px": 0.0,
+          "lowercase_ink_divergence_pct": 25.3,
+          "tallman_ink_divergence_pct": 32.2,
+          "tallman_delta_pp": 6.9,
+          "segment_lc_div_pct": 56.3,
+          "segment_tm_div_pct": 64.0,
+          "blur3_lc_div_pct": 19.7,
+          "blur3_tm_div_pct": 23.9
+        },
+        "Arial": {
+          "width_delta_lc_px": 19.0,
+          "width_delta_tm_px": 12.0,
+          "lowercase_ink_divergence_pct": 58.5,
+          "tallman_ink_divergence_pct": 67.3,
+          "tallman_delta_pp": 8.8,
+          "segment_lc_div_pct": 70.2,
+          "segment_tm_div_pct": 78.1,
+          "blur3_lc_div_pct": 38.7,
+          "blur3_tm_div_pct": 50.1
+        }
+      }
+    },
+    {
+      "drug_a": "hydrOXYzine",
+      "drug_b": "hydrALAZINE",
+      "seg_a": "OXY",
+      "seg_b": "ALAZI",
+      "category": "Antihistamine vs Antihypertensive",
+      "clinical_hazard": "Sedation vs severe hypotension",
+      "in_executive_synthesis": true,
+      "lowercase_lev_dist": 3,
+      "lowercase_lev_sim_pct": 72.7,
+      "tallman_lev_dist": 7,
+      "tallman_lev_sim_pct": 36.4,
+      "case_envelope": {
+        "len_a": 11,
+        "len_b": 11,
+        "len_diff": 0,
+        "case_diff_overlap": 4,
+        "case_envelope_delta_pct": 36.4
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": 21.0,
+          "width_delta_tm_px": -12.0,
+          "lowercase_ink_divergence_pct": 53.8,
+          "tallman_ink_divergence_pct": 61.5,
+          "tallman_delta_pp": 7.7,
+          "segment_lc_div_pct": 78.0,
+          "segment_tm_div_pct": 89.7,
+          "blur3_lc_div_pct": 38.7,
+          "blur3_tm_div_pct": 48.1
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": 0.0,
+          "width_delta_tm_px": 0.0,
+          "lowercase_ink_divergence_pct": 27.0,
+          "tallman_ink_divergence_pct": 53.2,
+          "tallman_delta_pp": 26.2,
+          "segment_lc_div_pct": 79.9,
+          "segment_tm_div_pct": 89.4,
+          "blur3_lc_div_pct": 19.1,
+          "blur3_tm_div_pct": 40.6
+        },
+        "Arial": {
+          "width_delta_lc_px": 14.0,
+          "width_delta_tm_px": -14.0,
+          "lowercase_ink_divergence_pct": 48.0,
+          "tallman_ink_divergence_pct": 65.7,
+          "tallman_delta_pp": 17.7,
+          "segment_lc_div_pct": 70.8,
+          "segment_tm_div_pct": 87.4,
+          "blur3_lc_div_pct": 34.7,
+          "blur3_tm_div_pct": 51.3
+        }
+      }
+    },
+    {
+      "drug_a": "predniSONE",
+      "drug_b": "prednisoLONE",
+      "seg_a": "SONE",
+      "seg_b": "soLONE",
+      "category": "Corticosteroid",
+      "clinical_hazard": "Formulation / hepatic conversion difference",
+      "in_executive_synthesis": true,
+      "lowercase_lev_dist": 2,
+      "lowercase_lev_sim_pct": 83.3,
+      "tallman_lev_dist": 3,
+      "tallman_lev_sim_pct": 75.0,
+      "case_envelope": {
+        "len_a": 10,
+        "len_b": 12,
+        "len_diff": 2,
+        "case_diff_overlap": 2,
+        "case_envelope_delta_pct": 33.3
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": -55.0,
+          "width_delta_tm_px": -69.0,
+          "lowercase_ink_divergence_pct": 30.2,
+          "tallman_ink_divergence_pct": 54.3,
+          "tallman_delta_pp": 24.1,
+          "segment_lc_div_pct": 56.7,
+          "segment_tm_div_pct": 84.4,
+          "blur3_lc_div_pct": 24.4,
+          "blur3_tm_div_pct": 44.7
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": -76.0,
+          "width_delta_tm_px": -76.0,
+          "lowercase_ink_divergence_pct": 30.8,
+          "tallman_ink_divergence_pct": 46.4,
+          "tallman_delta_pp": 15.6,
+          "segment_lc_div_pct": 59.1,
+          "segment_tm_div_pct": 77.2,
+          "blur3_lc_div_pct": 28.1,
+          "blur3_tm_div_pct": 39.8
+        },
+        "Arial": {
+          "width_delta_lc_px": -50.0,
+          "width_delta_tm_px": -61.0,
+          "lowercase_ink_divergence_pct": 30.7,
+          "tallman_ink_divergence_pct": 59.8,
+          "tallman_delta_pp": 29.1,
+          "segment_lc_div_pct": 56.0,
+          "segment_tm_div_pct": 86.8,
+          "blur3_lc_div_pct": 24.4,
+          "blur3_tm_div_pct": 49.3
+        }
+      }
+    },
+    {
+      "drug_a": "ceFAZolin",
+      "drug_b": "cefTRIAXone",
+      "seg_a": "FAZ",
+      "seg_b": "fTRIAX",
+      "category": "Cephalosporin",
+      "clinical_hazard": "Spectrum / CNS penetration mismatch",
+      "in_executive_synthesis": true,
+      "lowercase_lev_dist": 7,
+      "lowercase_lev_sim_pct": 36.4,
+      "tallman_lev_dist": 8,
+      "tallman_lev_sim_pct": 27.3,
+      "case_envelope": {
+        "len_a": 9,
+        "len_b": 11,
+        "len_diff": 2,
+        "case_diff_overlap": 4,
+        "case_envelope_delta_pct": 54.5
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": -77.0,
+          "width_delta_tm_px": -96.0,
+          "lowercase_ink_divergence_pct": 57.4,
+          "tallman_ink_divergence_pct": 73.8,
+          "tallman_delta_pp": 16.4,
+          "segment_lc_div_pct": 72.2,
+          "segment_tm_div_pct": 83.3,
+          "blur3_lc_div_pct": 47.8,
+          "blur3_tm_div_pct": 61.6
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": -76.0,
+          "width_delta_tm_px": -76.0,
+          "lowercase_ink_divergence_pct": 60.9,
+          "tallman_ink_divergence_pct": 73.0,
+          "tallman_delta_pp": 12.1,
+          "segment_lc_div_pct": 71.7,
+          "segment_tm_div_pct": 89.6,
+          "blur3_lc_div_pct": 50.0,
+          "blur3_tm_div_pct": 59.8
+        },
+        "Arial": {
+          "width_delta_lc_px": -61.0,
+          "width_delta_tm_px": -94.1,
+          "lowercase_ink_divergence_pct": 60.6,
+          "tallman_ink_divergence_pct": 70.7,
+          "tallman_delta_pp": 10.1,
+          "segment_lc_div_pct": 67.4,
+          "segment_tm_div_pct": 81.7,
+          "blur3_lc_div_pct": 45.4,
+          "blur3_tm_div_pct": 59.0
+        }
+      }
+    },
+    {
+      "drug_a": "EPINEPHrine",
+      "drug_b": "ePHEDrine",
+      "seg_a": "EPINEPH",
+      "seg_b": "ePHED",
+      "category": "Vasopressor / Resuscitation",
+      "clinical_hazard": "Substantial potency / hemodynamic difference",
+      "in_executive_synthesis": true,
+      "lowercase_lev_dist": 4,
+      "lowercase_lev_sim_pct": 63.6,
+      "tallman_lev_dist": 5,
+      "tallman_lev_sim_pct": 54.5,
+      "case_envelope": {
+        "len_a": 11,
+        "len_b": 9,
+        "len_diff": 2,
+        "case_diff_overlap": 3,
+        "case_envelope_delta_pct": 45.5
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": 55.0,
+          "width_delta_tm_px": 61.0,
+          "lowercase_ink_divergence_pct": 66.7,
+          "tallman_ink_divergence_pct": 74.6,
+          "tallman_delta_pp": 7.9,
+          "segment_lc_div_pct": 58.7,
+          "segment_tm_div_pct": 73.0,
+          "blur3_lc_div_pct": 52.0,
+          "blur3_tm_div_pct": 59.2
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": 76.0,
+          "width_delta_tm_px": 76.0,
+          "lowercase_ink_divergence_pct": 66.9,
+          "tallman_ink_divergence_pct": 77.1,
+          "tallman_delta_pp": 10.2,
+          "segment_lc_div_pct": 57.5,
+          "segment_tm_div_pct": 72.8,
+          "blur3_lc_div_pct": 56.5,
+          "blur3_tm_div_pct": 64.4
+        },
+        "Arial": {
+          "width_delta_lc_px": 50.0,
+          "width_delta_tm_px": 68.0,
+          "lowercase_ink_divergence_pct": 62.0,
+          "tallman_ink_divergence_pct": 78.9,
+          "tallman_delta_pp": 16.9,
+          "segment_lc_div_pct": 56.2,
+          "segment_tm_div_pct": 80.6,
+          "blur3_lc_div_pct": 46.3,
+          "blur3_tm_div_pct": 61.3
+        }
+      }
+    },
+    {
+      "drug_a": "cloNIDine",
+      "drug_b": "clonazePAM",
+      "seg_a": "NIDine",
+      "seg_b": "nazePAM",
+      "category": "Alpha-2 Agonist vs Benzodiazepine (non-FDA pair)",
+      "clinical_hazard": "Hypotension vs CNS/respiratory depression",
+      "in_executive_synthesis": false,
+      "lowercase_lev_dist": 6,
+      "lowercase_lev_sim_pct": 40.0,
+      "tallman_lev_dist": 7,
+      "tallman_lev_sim_pct": 30.0,
+      "case_envelope": {
+        "len_a": 9,
+        "len_b": 10,
+        "len_diff": 1,
+        "case_diff_overlap": 5,
+        "case_envelope_delta_pct": 60.0
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": -88.0,
+          "width_delta_tm_px": -70.0,
+          "lowercase_ink_divergence_pct": 64.5,
+          "tallman_ink_divergence_pct": 72.4,
+          "tallman_delta_pp": 7.9,
+          "segment_lc_div_pct": 78.4,
+          "segment_tm_div_pct": 85.6,
+          "blur3_lc_div_pct": 50.7,
+          "blur3_tm_div_pct": 58.9
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": -38.0,
+          "width_delta_tm_px": -38.0,
+          "lowercase_ink_divergence_pct": 47.5,
+          "tallman_ink_divergence_pct": 63.8,
+          "tallman_delta_pp": 16.3,
+          "segment_lc_div_pct": 60.4,
+          "segment_tm_div_pct": 77.9,
+          "blur3_lc_div_pct": 38.6,
+          "blur3_tm_div_pct": 53.0
+        },
+        "Arial": {
+          "width_delta_lc_px": -93.0,
+          "width_delta_tm_px": -82.9,
+          "lowercase_ink_divergence_pct": 59.1,
+          "tallman_ink_divergence_pct": 72.0,
+          "tallman_delta_pp": 12.9,
+          "segment_lc_div_pct": 72.8,
+          "segment_tm_div_pct": 84.9,
+          "blur3_lc_div_pct": 46.5,
+          "blur3_tm_div_pct": 58.3
+        }
+      }
+    },
+    {
+      "drug_a": "buPROPion",
+      "drug_b": "busPIRone",
+      "seg_a": "PROP",
+      "seg_b": "sPIR",
+      "category": "Antidepressant vs Anxiolytic",
+      "clinical_hazard": "Seizure threshold vs ineffective anxiolysis",
+      "in_executive_synthesis": false,
+      "lowercase_lev_dist": 5,
+      "lowercase_lev_sim_pct": 44.4,
+      "tallman_lev_dist": 6,
+      "tallman_lev_sim_pct": 33.3,
+      "case_envelope": {
+        "len_a": 9,
+        "len_b": 9,
+        "len_diff": 0,
+        "case_diff_overlap": 1,
+        "case_envelope_delta_pct": 11.1
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": 11.0,
+          "width_delta_tm_px": 15.0,
+          "lowercase_ink_divergence_pct": 70.7,
+          "tallman_ink_divergence_pct": 73.1,
+          "tallman_delta_pp": 2.4,
+          "segment_lc_div_pct": 83.0,
+          "segment_tm_div_pct": 87.4,
+          "blur3_lc_div_pct": 51.1,
+          "blur3_tm_div_pct": 56.0
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": 0.0,
+          "width_delta_tm_px": 0.0,
+          "lowercase_ink_divergence_pct": 58.4,
+          "tallman_ink_divergence_pct": 53.3,
+          "tallman_delta_pp": -5.1,
+          "segment_lc_div_pct": 76.9,
+          "segment_tm_div_pct": 66.6,
+          "blur3_lc_div_pct": 44.8,
+          "blur3_tm_div_pct": 41.5
+        },
+        "Arial": {
+          "width_delta_lc_px": 4.0,
+          "width_delta_tm_px": 21.0,
+          "lowercase_ink_divergence_pct": 61.7,
+          "tallman_ink_divergence_pct": 68.3,
+          "tallman_delta_pp": 6.6,
+          "segment_lc_div_pct": 75.0,
+          "segment_tm_div_pct": 81.1,
+          "blur3_lc_div_pct": 41.3,
+          "blur3_tm_div_pct": 51.9
+        }
+      }
+    },
+    {
+      "drug_a": "DOPamine",
+      "drug_b": "DOBUTamine",
+      "seg_a": "DOP",
+      "seg_b": "DOBUT",
+      "category": "Inotrope / Vasopressor",
+      "clinical_hazard": "Receptor-profile hemodynamic mismatch",
+      "in_executive_synthesis": false,
+      "lowercase_lev_dist": 3,
+      "lowercase_lev_sim_pct": 70.0,
+      "tallman_lev_dist": 3,
+      "tallman_lev_sim_pct": 70.0,
+      "case_envelope": {
+        "len_a": 8,
+        "len_b": 10,
+        "len_diff": 2,
+        "case_diff_overlap": 2,
+        "case_envelope_delta_pct": 40.0
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": -63.0,
+          "width_delta_tm_px": -88.0,
+          "lowercase_ink_divergence_pct": 61.2,
+          "tallman_ink_divergence_pct": 67.2,
+          "tallman_delta_pp": 6.0,
+          "segment_lc_div_pct": 37.8,
+          "segment_tm_div_pct": 42.1,
+          "blur3_lc_div_pct": 47.3,
+          "blur3_tm_div_pct": 54.2
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": -76.0,
+          "width_delta_tm_px": -76.0,
+          "lowercase_ink_divergence_pct": 58.0,
+          "tallman_ink_divergence_pct": 60.0,
+          "tallman_delta_pp": 2.0,
+          "segment_lc_div_pct": 39.5,
+          "segment_tm_div_pct": 43.0,
+          "blur3_lc_div_pct": 47.4,
+          "blur3_tm_div_pct": 50.1
+        },
+        "Arial": {
+          "width_delta_lc_px": -54.0,
+          "width_delta_tm_px": -84.9,
+          "lowercase_ink_divergence_pct": 51.4,
+          "tallman_ink_divergence_pct": 60.7,
+          "tallman_delta_pp": 9.3,
+          "segment_lc_div_pct": 37.1,
+          "segment_tm_div_pct": 43.5,
+          "blur3_lc_div_pct": 38.9,
+          "blur3_tm_div_pct": 49.0
+        }
+      }
+    },
+    {
+      "drug_a": "HYDROmorphone",
+      "drug_b": "morphine",
+      "seg_a": "HYDROmorph",
+      "seg_b": "morph",
+      "category": "High-Alert Opioid",
+      "clinical_hazard": "Approx. 5x-7x parenteral potency difference",
+      "in_executive_synthesis": true,
+      "lowercase_lev_dist": 6,
+      "lowercase_lev_sim_pct": 53.8,
+      "tallman_lev_dist": 6,
+      "tallman_lev_sim_pct": 53.8,
+      "case_envelope": {
+        "len_a": 13,
+        "len_b": 8,
+        "len_diff": 5,
+        "case_diff_overlap": 5,
+        "case_envelope_delta_pct": 76.9
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": 203.0,
+          "width_delta_tm_px": 246.0,
+          "lowercase_ink_divergence_pct": 81.3,
+          "tallman_ink_divergence_pct": 87.0,
+          "tallman_delta_pp": 5.7,
+          "segment_lc_div_pct": 83.6,
+          "segment_tm_div_pct": 91.7,
+          "blur3_lc_div_pct": 70.7,
+          "blur3_tm_div_pct": 76.9
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": 190.0,
+          "width_delta_tm_px": 190.0,
+          "lowercase_ink_divergence_pct": 79.6,
+          "tallman_ink_divergence_pct": 80.8,
+          "tallman_delta_pp": 1.2,
+          "segment_lc_div_pct": 84.4,
+          "segment_tm_div_pct": 85.7,
+          "blur3_lc_div_pct": 68.7,
+          "blur3_tm_div_pct": 70.9
+        },
+        "Arial": {
+          "width_delta_lc_px": 183.0,
+          "width_delta_tm_px": 253.0,
+          "lowercase_ink_divergence_pct": 79.6,
+          "tallman_ink_divergence_pct": 85.8,
+          "tallman_delta_pp": 6.2,
+          "segment_lc_div_pct": 80.9,
+          "segment_tm_div_pct": 89.8,
+          "blur3_lc_div_pct": 67.0,
+          "blur3_tm_div_pct": 76.5
+        }
+      }
+    },
+    {
+      "drug_a": "chlorproMAZINE",
+      "drug_b": "chlorproPAMIDE",
+      "seg_a": "MAZINE",
+      "seg_b": "PAMIDE",
+      "category": "Antipsychotic vs Antidiabetic",
+      "clinical_hazard": "Extrapyramidal effects vs severe hypoglycemia",
+      "in_executive_synthesis": true,
+      "lowercase_lev_dist": 3,
+      "lowercase_lev_sim_pct": 78.6,
+      "tallman_lev_dist": 3,
+      "tallman_lev_sim_pct": 78.6,
+      "case_envelope": {
+        "len_a": 14,
+        "len_b": 14,
+        "len_diff": 0,
+        "case_diff_overlap": 0,
+        "case_envelope_delta_pct": 0.0
+      },
+      "raster_64px": {
+        "PocketGull-Regular": {
+          "width_delta_lc_px": -10.0,
+          "width_delta_tm_px": 0.0,
+          "lowercase_ink_divergence_pct": 46.3,
+          "tallman_ink_divergence_pct": 38.4,
+          "tallman_delta_pp": -7.9,
+          "segment_lc_div_pct": 77.3,
+          "segment_tm_div_pct": 62.1,
+          "blur3_lc_div_pct": 32.0,
+          "blur3_tm_div_pct": 29.1
+        },
+        "PocketGullMono-Regular": {
+          "width_delta_lc_px": 0.0,
+          "width_delta_tm_px": 0.0,
+          "lowercase_ink_divergence_pct": 21.1,
+          "tallman_ink_divergence_pct": 24.4,
+          "tallman_delta_pp": 3.3,
+          "segment_lc_div_pct": 41.3,
+          "segment_tm_div_pct": 44.3,
+          "blur3_lc_div_pct": 14.1,
+          "blur3_tm_div_pct": 18.3
+        },
+        "Arial": {
+          "width_delta_lc_px": -4.0,
+          "width_delta_tm_px": -3.9,
+          "lowercase_ink_divergence_pct": 37.5,
+          "tallman_ink_divergence_pct": 48.8,
+          "tallman_delta_pp": 11.3,
+          "segment_lc_div_pct": 64.5,
+          "segment_tm_div_pct": 73.4,
+          "blur3_lc_div_pct": 23.4,
+          "blur3_tm_div_pct": 35.9
+        }
+      }
+    }
+  ],
+  "confusables": [
+    {
+      "a": "0",
+      "b": "O",
+      "raster": {
+        "PocketGull-Regular": {
+          "adv_a_px": 36.0,
+          "adv_b_px": 50.0,
+          "64px_divergence_pct": 73.6,
+          "16px_divergence_pct": 66.6,
+          "blur3_64px_divergence_pct": 61.3
+        },
+        "PocketGullMono-Regular": {
+          "adv_a_px": 38.0,
+          "adv_b_px": 38.0,
+          "64px_divergence_pct": 31.5,
+          "16px_divergence_pct": 49.3,
+          "blur3_64px_divergence_pct": 26.5
+        },
+        "Arial": {
+          "adv_a_px": 36.0,
+          "adv_b_px": 50.0,
+          "64px_divergence_pct": 73.5,
+          "16px_divergence_pct": 75.3,
+          "blur3_64px_divergence_pct": 62.1
+        }
+      }
+    },
+    {
+      "a": "l",
+      "b": "1",
+      "raster": {
+        "PocketGull-Regular": {
+          "adv_a_px": 16.0,
+          "adv_b_px": 37.0,
+          "64px_divergence_pct": 95.6,
+          "16px_divergence_pct": 91.9,
+          "blur3_64px_divergence_pct": 89.7
+        },
+        "PocketGullMono-Regular": {
+          "adv_a_px": 38.0,
+          "adv_b_px": 38.0,
+          "64px_divergence_pct": 41.3,
+          "16px_divergence_pct": 68.0,
+          "blur3_64px_divergence_pct": 28.6
+        },
+        "Arial": {
+          "adv_a_px": 14.0,
+          "adv_b_px": 36.0,
+          "64px_divergence_pct": 97.5,
+          "16px_divergence_pct": 96.4,
+          "blur3_64px_divergence_pct": 93.0
+        }
+      }
+    },
+    {
+      "a": "I",
+      "b": "l",
+      "raster": {
+        "PocketGull-Regular": {
+          "adv_a_px": 23.0,
+          "adv_b_px": 16.0,
+          "64px_divergence_pct": 66.6,
+          "16px_divergence_pct": 73.8,
+          "blur3_64px_divergence_pct": 47.7
+        },
+        "PocketGullMono-Regular": {
+          "adv_a_px": 38.0,
+          "adv_b_px": 38.0,
+          "64px_divergence_pct": 39.5,
+          "16px_divergence_pct": 68.8,
+          "blur3_64px_divergence_pct": 26.6
+        },
+        "Arial": {
+          "adv_a_px": 18.0,
+          "adv_b_px": 14.0,
+          "64px_divergence_pct": 52.7,
+          "16px_divergence_pct": 52.7,
+          "blur3_64px_divergence_pct": 37.6
+        }
+      }
+    },
+    {
+      "a": "I",
+      "b": "1",
+      "raster": {
+        "PocketGull-Regular": {
+          "adv_a_px": 23.0,
+          "adv_b_px": 37.0,
+          "64px_divergence_pct": 87.5,
+          "16px_divergence_pct": 83.8,
+          "blur3_64px_divergence_pct": 78.4
+        },
+        "PocketGullMono-Regular": {
+          "adv_a_px": 38.0,
+          "adv_b_px": 38.0,
+          "64px_divergence_pct": 48.5,
+          "16px_divergence_pct": 24.0,
+          "blur3_64px_divergence_pct": 32.3
+        },
+        "Arial": {
+          "adv_a_px": 18.0,
+          "adv_b_px": 36.0,
+          "64px_divergence_pct": 95.3,
+          "16px_divergence_pct": 95.0,
+          "blur3_64px_divergence_pct": 89.2
+        }
+      }
+    },
+    {
+      "a": "rn",
+      "b": "m",
+      "raster": {
+        "PocketGull-Regular": {
+          "adv_a_px": 67.0,
+          "adv_b_px": 60.0,
+          "64px_divergence_pct": 70.9,
+          "16px_divergence_pct": 69.8,
+          "blur3_64px_divergence_pct": 51.1
+        },
+        "PocketGullMono-Regular": {
+          "adv_a_px": 76.0,
+          "adv_b_px": 38.0,
+          "64px_divergence_pct": 81.7,
+          "16px_divergence_pct": 74.4,
+          "blur3_64px_divergence_pct": 72.2
+        },
+        "Arial": {
+          "adv_a_px": 57.0,
+          "adv_b_px": 53.0,
+          "64px_divergence_pct": 37.7,
+          "16px_divergence_pct": 23.7,
+          "blur3_64px_divergence_pct": 23.8
+        }
+      }
+    }
+  ]
+}
