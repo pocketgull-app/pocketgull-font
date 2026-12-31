@@ -281,8 +281,8 @@ test('CI Invariant: deploy-pages.yml splits build/deploy jobs and waits for arti
   assert.match(buildSection, /persist-credentials:\s*false/, 'actions/checkout in build must set persist-credentials: false');
   assert.match(
     buildSection,
-    /for dir in fonts css js assets web documentation standards data; do/,
-    'build job must exclude unused duplicate public/ and article/ directories from _site'
+    /for dir in fonts css js assets web documentation standards data christmas-lights audio; do/,
+    'build job must stage christmas-lights and audio while excluding unused duplicate public/ and article/ directories from _site'
   );
   assert.ok(!/pages:\s*write/.test(buildSection), 'build job must not request pages: write');
   assert.ok(!/id-token:\s*write/.test(buildSection), 'build job must not request id-token: write');
@@ -386,6 +386,7 @@ test('Institutional Attribution Invariant: zero personal identity, GearArts, or 
     'llms.txt',
     'index.html',
     'artisan_foundry.html',
+    'christmas-lights/index.html',
     'commercial.html',
     'commercial-success.html',
     'philocardia_tactile_lab.html',

@@ -7,7 +7,6 @@
 
 import 'dart:io';
 import 'dart:typed_data';
-import 'foundry/models.dart';
 import 'foundry/cpal_colr_engine.dart';
 import 'foundry/phinney_auditor.dart';
 
@@ -134,7 +133,10 @@ Uint8List buildNameTable({
 }) {
   final fullName = subFamilyName == 'Regular' ? familyName : '$familyName $subFamilyName';
   final records = <(int, String)>[
-    (0, 'Copyright 2026 PocketGull LLC & The PocketGull Project Authors (https://pocketgull.com). Commercial Studio Edition.'),
+    (
+      0,
+      'Copyright 2026 PocketGull LLC & The PocketGull Project Authors (https://pocketgull.com). Commercial Studio Edition.'
+    ),
     (1, familyName),
     (2, subFamilyName),
     (3, '4.000;PGUL;$postScriptName'),
@@ -309,11 +311,13 @@ Uint8List buildKinpakuColorFont(
   var nextGid = origNumGlyphs;
 
   // Target printable display range: U+0021..U+024F + punctuation
-  final targetCps = kinCmap.keys.where((cp) =>
-    (cp >= 0x0021 && cp <= 0x007E) ||
-    (cp >= 0x00A1 && cp <= 0x024F) ||
-    (cp >= 0x2010 && cp <= 0x203A)
-  ).toList()..sort();
+  final targetCps = kinCmap.keys
+      .where((cp) =>
+          (cp >= 0x0021 && cp <= 0x007E) ||
+          (cp >= 0x00A1 && cp <= 0x024F) ||
+          (cp >= 0x2010 && cp <= 0x203A))
+      .toList()
+    ..sort();
 
   for (final cp in targetCps) {
     final kinGid = kinCmap[cp]!;
@@ -343,7 +347,7 @@ Uint8List buildKinpakuColorFont(
     // COLR v0: Layer 0 = Solid Gold Lacquer Underlay (palette index 1), Layer 1 = Kintsugi Ceramic Wall (palette index 0)
     colrGlyphs.add(ColrBaseGlyph(kinGid, [
       ColrLayer(underlayGid, 1), // 24k Urushi Gold Seam filling the hollow medullary channels!
-      ColrLayer(kinGid, 0),      // Ceramic / Obsidian cortical outer wall
+      ColrLayer(kinGid, 0), // Ceramic / Obsidian cortical outer wall
     ]));
   }
 
@@ -413,7 +417,8 @@ Uint8List buildKinpakuColorFont(
   outTables['CPAL'] = cpal.data;
   outTables['COLR'] = colr.data;
 
-  print('  [COLR] Synthesized ${colrGlyphs.length} 24k Kinpaku Gold-Seam glyphs [$familyName] ($origNumGlyphs -> $nextGid total glyphs, origHMetrics=$origNumHMetrics)');
+  print(
+      '  [COLR] Synthesized ${colrGlyphs.length} 24k Kinpaku Gold-Seam glyphs [$familyName] ($origNumGlyphs -> $nextGid total glyphs, origHMetrics=$origNumHMetrics)');
   return assembleSfnt(outTables);
 }
 
@@ -508,7 +513,8 @@ void exportHerbariumSvgKit(RawSfntFont botanica, Directory svgOutDir) {
       if (count >= 2) {
         List<({double x, double y, bool on})> pts = [];
         for (var idx = cStart; idx <= cEnd; idx++) {
-          pts.add((x: xs[idx].toDouble(), y: (900 - ys[idx]).toDouble(), on: (flags[idx] & 0x01) != 0));
+          pts.add(
+              (x: xs[idx].toDouble(), y: (900 - ys[idx]).toDouble(), on: (flags[idx] & 0x01) != 0));
         }
 
         // Expand implied on-curve midpoints between consecutive off-curve points
@@ -535,7 +541,8 @@ void exportHerbariumSvgKit(RawSfntFont botanica, Directory svgOutDir) {
               i++;
             } else {
               final next = ordered[(i + 1) % ordered.length];
-              pathBuf.write('Q ${p.x.toStringAsFixed(1)} ${p.y.toStringAsFixed(1)} ${next.x.toStringAsFixed(1)} ${next.y.toStringAsFixed(1)} ');
+              pathBuf.write(
+                  'Q ${p.x.toStringAsFixed(1)} ${p.y.toStringAsFixed(1)} ${next.x.toStringAsFixed(1)} ${next.y.toStringAsFixed(1)} ');
               i += 2;
             }
           }
@@ -597,7 +604,8 @@ void main() {
   File(outKinpakuPath).writeAsBytesSync(kinpakuBytes);
   File(outGoldAliasPath).writeAsBytesSync(kintsugiGoldAliasBytes);
   File('${localFoundryDir.path}/PocketGull-Kinpaku.ttf').writeAsBytesSync(kinpakuBytes);
-  File('${localFoundryDir.path}/PocketGull-KintsugiGold.ttf').writeAsBytesSync(kintsugiGoldAliasBytes);
+  File('${localFoundryDir.path}/PocketGull-KintsugiGold.ttf')
+      .writeAsBytesSync(kintsugiGoldAliasBytes);
 
   // Copy Botanica & Kintsugi WOFF2 + TTF for instant live type-tester & Pro ZIP packaging
   File('distribution/upcycled/PocketGull-Botanica.woff2')
@@ -616,7 +624,8 @@ void main() {
       stderr.writeln('FATAL: Phinney audit failed on $p: ${auditReport.message}');
       exit(1);
     }
-    print('  [OTS] ${p.split('/').last} passed 100% Phinney W3C OTS Audit (${auditReport.message}, ${(File(p).lengthSync() / 1024).toStringAsFixed(1)} KB)');
+    print(
+        '  [OTS] ${p.split('/').last} passed 100% Phinney W3C OTS Audit (${auditReport.message}, ${(File(p).lengthSync() / 1024).toStringAsFixed(1)} KB)');
   }
 
   // 3. Export standalone SVG Herbarium Vector Kit

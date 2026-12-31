@@ -1232,12 +1232,16 @@
         artisan_duo_patron: {
           title: 'PocketGull Artisan Duo™ & Patron Pass Ready!',
           zip: 'fonts/foundry/PocketGull-Artisan-Pro-Pack-v4.0.0.zip',
-          btn: '⬇ Download Complete Artisan Duo Suite (.ZIP)'
+          btn: '⬇ Download Complete 5-Edition Suite (.ZIP)',
+          bonusZip: 'christmas-lights/fonts/ChristmasLights-Font-Complete.zip',
+          bonusBtn: '⬇ Download Lumen™ & String-Lights Suite (.ZIP)'
         },
         foundry_agency: {
           title: 'PocketGull Unlimited Agency Suite & Warranty Ready!',
           zip: 'fonts/foundry/PocketGull-Artisan-Pro-Pack-v4.0.0.zip',
-          btn: '⬇ Download Unlimited Agency Suite (.ZIP)'
+          btn: '⬇ Download Unlimited Agency Suite (.ZIP)',
+          bonusZip: 'christmas-lights/fonts/ChristmasLights-Font-Complete.zip',
+          bonusBtn: '⬇ Download Lumen™ & String-Lights Suite (.ZIP)'
         }
       };
 
@@ -1247,6 +1251,7 @@
       var titleEl = document.getElementById('paidTitle');
       var metaEl = document.getElementById('paidMeta');
       var linkEl = document.getElementById('paidDownloadLink');
+      var bonusLinkEl = document.getElementById('paidBonusDownloadLink');
       var licenseEl = document.getElementById('paidLicenseLink');
 
       if (banner && titleEl && linkEl) {
@@ -1256,6 +1261,15 @@
         titleEl.textContent = cfg.title;
         linkEl.setAttribute('href', cfg.zip);
         linkEl.textContent = cfg.btn;
+        if (bonusLinkEl) {
+          if (cfg.bonusZip) {
+            bonusLinkEl.setAttribute('href', cfg.bonusZip);
+            if (cfg.bonusBtn) bonusLinkEl.textContent = cfg.bonusBtn;
+            bonusLinkEl.style.display = 'inline-block';
+          } else {
+            bonusLinkEl.style.display = 'none';
+          }
+        }
         if (licenseEl && cfg.license) {
           licenseEl.setAttribute('href', cfg.license);
           if (cfg.licenseLabel) {

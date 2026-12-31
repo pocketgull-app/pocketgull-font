@@ -880,9 +880,9 @@ def upgrade_domain3_cognitive_axes(tt: TTFont) -> int:
             rel_y = (y - min_y) / h
             # Terminal chisel cut near top (>0.74) and bottom (<0.26) of glyph
             term_band = 1.0 if (rel_y >= 0.74 or rel_y <= 0.26) else 0.35
-            dx = (x - mid_x) * 0.16 + (y - mid_y) * 0.11
-            dy = (x - mid_x) * 0.22 * term_band
-            dy = max(-54.0, min(54.0, dy))
+            dx = (x - mid_x) * 0.045 + (y - mid_y) * 0.08
+            dy = (x - mid_x) * 0.16 * term_band
+            dy = max(-40.0, min(40.0, dy))
             cand_chis.append((int(round(dx)), int(round(dy))))
         d_chis = _safe_deltas(cand_chis, int(round(adv * 0.06)))
 
@@ -891,35 +891,48 @@ def upgrade_domain3_cognitive_axes(tt: TTFont) -> int:
         for x, y in raw_pts:
             bot_f = max(0.0, min(1.0, (380.0 - y) / 380.0))
             top_f = max(0.0, min(1.0, (y - 420.0) / 320.0))
-            dx = (x - mid_x) * (0.26 * bot_f - 0.08 * top_f)
-            dy = -30.0 * bot_f + 8.0 * top_f
+            dx = (x - mid_x) * (0.14 * bot_f - 0.06 * top_f)
+            dy = -22.0 * bot_f + 6.0 * top_f
             cand_grav.append((int(round(dx)), int(round(dy))))
         d_grav = _safe_deltas(cand_grav, int(round(adv * 0.08)))
 
         # 3. BION (High-Salience Saccadic Fixation Anchor Mass)
-        cand_bion = [(int(round((x - mid_x) * 0.18)), int(round((y - mid_y) * 0.12))) for x, y in raw_pts]
+        cand_bion = [(int(round((x - mid_x) * 0.065)), int(round((y - mid_y) * 0.045))) for x, y in raw_pts]
         d_bion = _safe_deltas(cand_bion, int(round(adv * 0.09)))
 
         # 4. BOUM (Herman Bouma +18% Peripheral Lateral Clearance + Slight Counter Opening)
-        cand_boum = [(int(round((x - mid_x) * 0.06 + adv * 0.09)), 0) for x, y in raw_pts]
+        cand_boum = [(int(round((x - mid_x) * 0.02 + adv * 0.09)), 0) for x, y in raw_pts]
         d_boum = _safe_deltas(cand_boum, int(round(adv * 0.18)))
 
         # 5. opsz Display (+1.0, 14pt -> 72pt): Refined headline stroke contrast & crisp display tracking
         cand_opsz_disp = [(int(round(-(x - mid_x) * 0.085)), int(round(-(y - mid_y) * 0.045))) for x, y in raw_pts]
         d_opsz_disp = _safe_deltas(cand_opsz_disp, int(round(-adv * 0.03)))
 
+        # 6. Attenuated secondary uniform-expansion axes (APTR, SMRN, HLNG) for safe multi-axis stacking
+        cand_aptr = [(int(round((x - mid_x) * 0.05)), int(round((y - mid_y) * 0.04))) for x, y in raw_pts]
+        d_aptr = _safe_deltas(cand_aptr, int(round(adv * 0.04)))
+
+        cand_smrn = [(int(round((x - mid_x) * 0.03)), int(round((y - mid_y) * 0.03))) for x, y in raw_pts]
+        d_smrn = _safe_deltas(cand_smrn, int(round(adv * 0.02)))
+
+        cand_hlng = [(int(round((x - mid_x) * 0.045)), int(round((y - mid_y) * 0.045))) for x, y in raw_pts]
+        d_hlng = _safe_deltas(cand_hlng, int(round(adv * 0.04)))
+
         kept = [
             tv for tv in tvs
             if not (
                 len(tv.axes) == 1
                 and (
-                    next(iter(tv.axes.keys())) in ("BION", "GRAV", "BOUM", "CHIS")
+                    next(iter(tv.axes.keys())) in ("BION", "GRAV", "BOUM", "CHIS", "APTR", "SMRN", "HLNG")
                     or (next(iter(tv.axes.keys())) == "opsz" and next(iter(tv.axes.values()))[1] > 0)
                 )
             )
         ]
         kept.extend([
             TupleVariation({"opsz": (0.0, 1.0, 1.0)}, d_opsz_disp),
+            TupleVariation({"APTR": (0.0, 1.0, 1.0)}, d_aptr),
+            TupleVariation({"SMRN": (0.0, 1.0, 1.0)}, d_smrn),
+            TupleVariation({"HLNG": (0.0, 1.0, 1.0)}, d_hlng),
             TupleVariation({"BION": (0.0, 1.0, 1.0)}, d_bion),
             TupleVariation({"GRAV": (0.0, 1.0, 1.0)}, d_grav),
             TupleVariation({"BOUM": (0.0, 1.0, 1.0)}, d_boum),
