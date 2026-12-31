@@ -210,8 +210,8 @@ jobs:
           path: vf-qa-report.json
 
   apple-coretext:
-    name: Apple CoreText & Swift Package Gate (macOS arm64)
-    runs-on: macos-latest
+    name: Apple CoreText & Swift Package Gate (macOS)
+    runs-on: macos-15-intel
     permissions:
       contents: read
     steps:

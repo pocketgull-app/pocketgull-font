@@ -74,6 +74,16 @@
       ],
       "sizeBytes": 18806794,
       "sha256": "00d726338218a1bf4f27f9597555c2e9611f353ca74610250193d8b0f6cff73f"
+    },
+    {
+      "path": "distribution/apple/PocketGull-Mono.mobileconfig",
+      "payloadIdentifier": "app.pocketgull.font.profile.mono.v4.1.0",
+      "payloadUUID": "B223532F-7D1A-53A3-A455-2DF68733C85C",
+      "embeddedFonts": [
+        "PocketGullMono-Regular.ttf"
+      ],
+      "sizeBytes": 1646876,
+      "sha256": "79d5c2fdd508c01904ecd4fd838501092f48aff7e0713e3ac998dfc6077cad26"
     }
   ]
 }
