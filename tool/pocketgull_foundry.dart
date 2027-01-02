@@ -25,6 +25,7 @@ import 'foundry/master_superfamily_compiler.dart';
 import 'foundry/font_scaffolder.dart';
 import 'foundry/opentype_manifest_emitter.dart';
 import 'foundry/web_font_site_auditor.dart';
+import 'foundry/era_auditor.dart';
 
 const fontStems = [
   'PocketGull-Regular',
@@ -92,7 +93,88 @@ String findProjectRoot() {
   return findTypefaceDir().path;
 }
 
-void runAudit() {
+void runEraAudit(String eraArg, List<String> extraArgs) {
+  final asJson = extraArgs.contains('--json');
+  final positional = extraArgs.where((a) => !a.startsWith('--')).toList();
+  final tfRoot = findTypefaceDir().path;
+
+  final eras = eraArg.toLowerCase() == 'all'
+      ? EraRegistry.all
+      : [
+          EraRegistry.resolve(eraArg) ??
+              (throw ArgumentError(
+                'Unknown era "$eraArg". Supported: ${EraRegistry.all.map((e) => e.eraId).join(", ")}, all',
+              )),
+        ];
+
+  final targetFiles = <File>[];
+  if (positional.isNotEmpty) {
+    for (final p in positional) {
+      final direct = File(p);
+      if (direct.existsSync()) {
+        targetFiles.add(direct);
+      } else {
+        final inTtf = File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}$p');
+        targetFiles.add(inTtf.existsSync() ? inTtf : direct);
+      }
+    }
+  } else {
+    // Default canonical PocketGull commercial & telemetry set
+    for (final stem in const [
+      'PocketGullMono-Regular.ttf',
+      'PocketGull-VF.ttf',
+      'PocketGull-Slab-Bold.ttf',
+      'PocketGull-Serif-VF.ttf',
+      'PocketGull-Regular.ttf',
+      'PocketGull-Bold.ttf',
+    ]) {
+      final f = File('$tfRoot${Platform.pathSeparator}fonts${Platform.pathSeparator}ttf${Platform.pathSeparator}$stem');
+      if (f.existsSync()) targetFiles.add(f);
+    }
+  }
+
+  var allOk = true;
+  for (final era in eras) {
+    final reports = targetFiles.map((f) => EraAuditor.audit(f, era)).toList();
+    final ok = EraAuditor.printReports(reports, asJson: asJson);
+    if (!ok) allOk = false;
+  }
+  if (!allOk) exitCode = 1;
+}
+
+void runAudit([List<String> auditArgs = const []]) {
+  final eraIdx = auditArgs.indexOf('--era');
+  if (eraIdx != -1) {
+    if (eraIdx + 1 >= auditArgs.length) {
+      print('[ERROR] Missing value after --era. Example: dart run tool/pocketgull_foundry.dart audit --era 1962');
+      exitCode = 1;
+      return;
+    }
+    final eraVal = auditArgs[eraIdx + 1];
+    final rest = <String>[
+      ...auditArgs.sublist(0, eraIdx),
+      ...auditArgs.sublist(eraIdx + 2),
+    ];
+    try {
+      runEraAudit(eraVal, rest);
+    } catch (e) {
+      print('[ERROR] $e');
+      exitCode = 1;
+    }
+    return;
+  }
+  final eqEra = auditArgs.where((a) => a.startsWith('--era=')).toList();
+  if (eqEra.isNotEmpty) {
+    final eraVal = eqEra.first.substring('--era='.length);
+    final rest = auditArgs.where((a) => !a.startsWith('--era=')).toList();
+    try {
+      runEraAudit(eraVal, rest);
+    } catch (e) {
+      print('[ERROR] $e');
+      exitCode = 1;
+    }
+    return;
+  }
   print('\n======================================================================');
   print('  POCKETGULL TYPEFOUNDRY: FORENSIC SFNT & W3C OTS AUDITOR (DART 3.11)');
   print('======================================================================\n');
@@ -907,6 +989,7 @@ Commands:
   council           The Typographic Council (Lupton -> Cheng -> Phinney -> TEK/UNDRIP)
   tek               Audit Traditional Ecological Knowledge (TEK) & UNDRIP Sovereign Accord
   audit             Forensic W3C OTS & 2-byte word-alignment verification (Thomas Phinney)
+  audit --era <yr>  Era-conditioned Guild x Codebook quality gate (1790..2090, all; optional font path & --json)
   compile           Compile precision Sloan optotypes, Braille & ISMP glyphs into SFNT
   embed             Embed verified pristine Base64 fonts into HTML specimen
   inspect [font]    Inspect glyph metrics, bounds, contours, and flags in pure Dart
@@ -1098,7 +1181,16 @@ Future<void> main(List<String> args) async {
       );
       break;
     case 'audit':
-      runAudit();
+      runAudit(args.skip(1).toList());
+      break;
+    case 'era':
+      final eraVal = args.length > 1 ? args[1] : '1962';
+      try {
+        runEraAudit(eraVal, args.skip(2).toList());
+      } catch (e) {
+        print('[ERROR] $e');
+        exitCode = 1;
+      }
       break;
     case 'mentor':
     case 'detective':
